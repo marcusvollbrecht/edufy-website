@@ -149,6 +149,8 @@
     {
       "id": "esa-ausbildung",
       "titel": "Erster Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 1,
       "von": {
         "schulform": "hauptschule",
         "klasse_min": 9
@@ -178,6 +180,8 @@
     {
       "id": "esa-ausbildung--schulart-mehrere-bildungsgaenge",
       "titel": "Erster Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 2,
       "von": {
         "schulform": "schulart-mehrere-bildungsgaenge",
         "klasse_min": 9
@@ -208,9 +212,12 @@
     {
       "id": "esa-ausbildung--gesamtschule",
       "titel": "Erster Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 7,
       "von": {
         "schulform": "gesamtschule",
-        "klasse_min": 9
+        "klasse_min": 9,
+        "klasse_max": 10
       },
       "schritte": [
         {
@@ -238,6 +245,8 @@
     {
       "id": "msa-ausbildung",
       "titel": "Mittlerer Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 1,
       "von": {
         "schulform": "realschule",
         "klasse_min": 10
@@ -267,6 +276,8 @@
     {
       "id": "msa-ausbildung--schulart-mehrere-bildungsgaenge",
       "titel": "Mittlerer Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 1,
       "von": {
         "schulform": "schulart-mehrere-bildungsgaenge",
         "klasse_min": 10
@@ -297,9 +308,12 @@
     {
       "id": "msa-ausbildung--gesamtschule",
       "titel": "Mittlerer Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 1,
       "von": {
         "schulform": "gesamtschule",
-        "klasse_min": 10
+        "klasse_min": 10,
+        "klasse_max": 10
       },
       "schritte": [
         {
@@ -327,9 +341,12 @@
     {
       "id": "msa-ausbildung--gymnasium",
       "titel": "Mittlerer Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 4,
       "von": {
         "schulform": "gymnasium",
-        "klasse_min": 10
+        "klasse_min": 10,
+        "klasse_max": 10
       },
       "schritte": [
         {
@@ -357,6 +374,8 @@
     {
       "id": "msa-ausbildung--hauptschule",
       "titel": "Mittlerer Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 2,
       "von": {
         "schulform": "hauptschule",
         "klasse_min": 10
@@ -387,6 +406,8 @@
     {
       "id": "msa-fos-studium",
       "titel": "Mittlerer Schulabschluss → Fachoberschule → Studium an einer Fachhochschule",
+      "stufe": "einstieg",
+      "reihenfolge": 2,
       "von": {
         "schulform": "realschule",
         "klasse_min": 10
@@ -415,6 +436,8 @@
     {
       "id": "msa-fos-studium--schulart-mehrere-bildungsgaenge",
       "titel": "Mittlerer Schulabschluss → Fachoberschule → Studium an einer Fachhochschule",
+      "stufe": "einstieg",
+      "reihenfolge": 3,
       "von": {
         "schulform": "schulart-mehrere-bildungsgaenge",
         "klasse_min": 10
@@ -444,9 +467,12 @@
     {
       "id": "msa-fos-studium--gesamtschule",
       "titel": "Mittlerer Schulabschluss → Fachoberschule → Studium an einer Fachhochschule",
+      "stufe": "einstieg",
+      "reihenfolge": 2,
       "von": {
         "schulform": "gesamtschule",
-        "klasse_min": 10
+        "klasse_min": 10,
+        "klasse_max": 10
       },
       "schritte": [
         {
@@ -473,6 +499,8 @@
     {
       "id": "msa-fos-studium--hauptschule",
       "titel": "Mittlerer Schulabschluss → Fachoberschule → Studium an einer Fachhochschule",
+      "stufe": "einstieg",
+      "reihenfolge": 3,
       "von": {
         "schulform": "hauptschule",
         "klasse_min": 10
@@ -502,6 +530,8 @@
     {
       "id": "ausbildung-bos-studium",
       "titel": "Ausbildung → Berufsoberschule → Studium",
+      "stufe": "spaeter",
+      "reihenfolge": 100,
       "von": {
         "schulform": "realschule",
         "klasse_min": 10
@@ -534,6 +564,8 @@
     {
       "id": "ausbildung-bos-studium--schulart-mehrere-bildungsgaenge",
       "titel": "Ausbildung → Berufsoberschule → Studium",
+      "stufe": "spaeter",
+      "reihenfolge": 100,
       "von": {
         "schulform": "schulart-mehrere-bildungsgaenge",
         "klasse_min": 10
@@ -567,6 +599,8 @@
     {
       "id": "ausbildung-bos-studium--gesamtschule",
       "titel": "Ausbildung → Berufsoberschule → Studium",
+      "stufe": "spaeter",
+      "reihenfolge": 100,
       "von": {
         "schulform": "gesamtschule",
         "klasse_min": 10
@@ -600,6 +634,8 @@
     {
       "id": "msa-berufliches-gymnasium",
       "titel": "Mittlerer Schulabschluss → Berufliches Gymnasium → Studium",
+      "stufe": "einstieg",
+      "reihenfolge": 3,
       "von": {
         "schulform": "realschule",
         "klasse_min": 10
@@ -627,6 +663,8 @@
     {
       "id": "msa-berufliches-gymnasium--schulart-mehrere-bildungsgaenge",
       "titel": "Mittlerer Schulabschluss → Berufliches Gymnasium → Studium",
+      "stufe": "einstieg",
+      "reihenfolge": 4,
       "von": {
         "schulform": "schulart-mehrere-bildungsgaenge",
         "klasse_min": 10
@@ -655,9 +693,12 @@
     {
       "id": "msa-berufliches-gymnasium--gesamtschule",
       "titel": "Mittlerer Schulabschluss → Berufliches Gymnasium → Studium",
+      "stufe": "einstieg",
+      "reihenfolge": 6,
       "von": {
         "schulform": "gesamtschule",
-        "klasse_min": 10
+        "klasse_min": 10,
+        "klasse_max": 10
       },
       "schritte": [
         {
@@ -683,6 +724,8 @@
     {
       "id": "abitur-studium",
       "titel": "Abitur → Studium (Bachelor, danach Master möglich)",
+      "stufe": "einstieg",
+      "reihenfolge": 1,
       "von": {
         "schulform": "gymnasium",
         "klasse_min": 10
@@ -717,6 +760,8 @@
     {
       "id": "abitur-studium--gesamtschule",
       "titel": "Abitur → Studium (Bachelor, danach Master möglich)",
+      "stufe": "einstieg",
+      "reihenfolge": 3,
       "von": {
         "schulform": "gesamtschule",
         "klasse_min": 10
@@ -752,6 +797,8 @@
     {
       "id": "abitur-studium--berufliches-gymnasium",
       "titel": "Abitur → Studium (Bachelor, danach Master möglich)",
+      "stufe": "einstieg",
+      "reihenfolge": 1,
       "von": {
         "schulform": "berufliches-gymnasium",
         "klasse_min": 11
@@ -787,6 +834,8 @@
     {
       "id": "abitur-duales-studium",
       "titel": "Abitur oder Fachhochschulreife → duales Studium",
+      "stufe": "einstieg",
+      "reihenfolge": 2,
       "von": {
         "schulform": "gymnasium",
         "klasse_min": 10
@@ -816,6 +865,8 @@
     {
       "id": "abitur-duales-studium--gesamtschule",
       "titel": "Abitur oder Fachhochschulreife → duales Studium",
+      "stufe": "einstieg",
+      "reihenfolge": 4,
       "von": {
         "schulform": "gesamtschule",
         "klasse_min": 10
@@ -846,6 +897,8 @@
     {
       "id": "abitur-duales-studium--berufliches-gymnasium",
       "titel": "Abitur oder Fachhochschulreife → duales Studium",
+      "stufe": "einstieg",
+      "reihenfolge": 2,
       "von": {
         "schulform": "berufliches-gymnasium",
         "klasse_min": 11
@@ -876,6 +929,8 @@
     {
       "id": "abitur-duales-studium--fachoberschule",
       "titel": "Abitur oder Fachhochschulreife → duales Studium",
+      "stufe": "einstieg",
+      "reihenfolge": 1,
       "von": {
         "schulform": "fachoberschule",
         "klasse_min": 11
@@ -906,6 +961,8 @@
     {
       "id": "aufstieg-bachelor-professional",
       "titel": "Ausbildung → Meister/-in, Fachwirt/-in oder Techniker/-in (Bachelor Professional)",
+      "stufe": "spaeter",
+      "reihenfolge": 101,
       "von": {
         "schulform": "hauptschule",
         "klasse_min": 9
@@ -940,6 +997,8 @@
     {
       "id": "aufstieg-bachelor-professional--realschule",
       "titel": "Ausbildung → Meister/-in, Fachwirt/-in oder Techniker/-in (Bachelor Professional)",
+      "stufe": "spaeter",
+      "reihenfolge": 101,
       "von": {
         "schulform": "realschule",
         "klasse_min": 10
@@ -975,6 +1034,8 @@
     {
       "id": "aufstieg-bachelor-professional--schulart-mehrere-bildungsgaenge",
       "titel": "Ausbildung → Meister/-in, Fachwirt/-in oder Techniker/-in (Bachelor Professional)",
+      "stufe": "spaeter",
+      "reihenfolge": 101,
       "von": {
         "schulform": "schulart-mehrere-bildungsgaenge",
         "klasse_min": 9
@@ -1010,6 +1071,8 @@
     {
       "id": "aufstieg-bachelor-professional--gesamtschule",
       "titel": "Ausbildung → Meister/-in, Fachwirt/-in oder Techniker/-in (Bachelor Professional)",
+      "stufe": "spaeter",
+      "reihenfolge": 101,
       "von": {
         "schulform": "gesamtschule",
         "klasse_min": 9
@@ -1045,6 +1108,8 @@
     {
       "id": "aufstieg-bachelor-professional--gymnasium",
       "titel": "Ausbildung → Meister/-in, Fachwirt/-in oder Techniker/-in (Bachelor Professional)",
+      "stufe": "spaeter",
+      "reihenfolge": 101,
       "von": {
         "schulform": "gymnasium",
         "klasse_min": 10
@@ -1080,6 +1145,8 @@
     {
       "id": "aufstieg-master-professional",
       "titel": "Bachelor Professional → Geprüfte/-r Betriebswirt/-in (Master Professional)",
+      "stufe": "spaeter",
+      "reihenfolge": 104,
       "von": {
         "schulform": "realschule",
         "klasse_min": 10
@@ -1107,6 +1174,8 @@
     {
       "id": "aufstieg-master-professional--hauptschule",
       "titel": "Bachelor Professional → Geprüfte/-r Betriebswirt/-in (Master Professional)",
+      "stufe": "spaeter",
+      "reihenfolge": 104,
       "von": {
         "schulform": "hauptschule",
         "klasse_min": 9
@@ -1135,6 +1204,8 @@
     {
       "id": "meister-studium-ohne-abitur",
       "titel": "Meister/-in, Fachwirt/-in oder Techniker/-in → Studium ohne Abitur",
+      "stufe": "spaeter",
+      "reihenfolge": 102,
       "von": {
         "schulform": "hauptschule",
         "klasse_min": 9
@@ -1162,6 +1233,8 @@
     {
       "id": "meister-studium-ohne-abitur--realschule",
       "titel": "Meister/-in, Fachwirt/-in oder Techniker/-in → Studium ohne Abitur",
+      "stufe": "spaeter",
+      "reihenfolge": 102,
       "von": {
         "schulform": "realschule",
         "klasse_min": 10
@@ -1190,6 +1263,8 @@
     {
       "id": "meister-studium-ohne-abitur--schulart-mehrere-bildungsgaenge",
       "titel": "Meister/-in, Fachwirt/-in oder Techniker/-in → Studium ohne Abitur",
+      "stufe": "spaeter",
+      "reihenfolge": 102,
       "von": {
         "schulform": "schulart-mehrere-bildungsgaenge",
         "klasse_min": 9
@@ -1218,6 +1293,8 @@
     {
       "id": "meister-studium-ohne-abitur--gesamtschule",
       "titel": "Meister/-in, Fachwirt/-in oder Techniker/-in → Studium ohne Abitur",
+      "stufe": "spaeter",
+      "reihenfolge": 102,
       "von": {
         "schulform": "gesamtschule",
         "klasse_min": 9
@@ -1246,6 +1323,8 @@
     {
       "id": "berufserfahrung-studium-ohne-abitur",
       "titel": "Ausbildung + Berufserfahrung → fachgebundenes Studium ohne Abitur",
+      "stufe": "spaeter",
+      "reihenfolge": 103,
       "von": {
         "schulform": "hauptschule",
         "klasse_min": 9
@@ -1278,6 +1357,8 @@
     {
       "id": "berufserfahrung-studium-ohne-abitur--realschule",
       "titel": "Ausbildung + Berufserfahrung → fachgebundenes Studium ohne Abitur",
+      "stufe": "spaeter",
+      "reihenfolge": 103,
       "von": {
         "schulform": "realschule",
         "klasse_min": 10
@@ -1311,6 +1392,8 @@
     {
       "id": "berufserfahrung-studium-ohne-abitur--schulart-mehrere-bildungsgaenge",
       "titel": "Ausbildung + Berufserfahrung → fachgebundenes Studium ohne Abitur",
+      "stufe": "spaeter",
+      "reihenfolge": 103,
       "von": {
         "schulform": "schulart-mehrere-bildungsgaenge",
         "klasse_min": 9
@@ -1344,6 +1427,8 @@
     {
       "id": "berufserfahrung-studium-ohne-abitur--gesamtschule",
       "titel": "Ausbildung + Berufserfahrung → fachgebundenes Studium ohne Abitur",
+      "stufe": "spaeter",
+      "reihenfolge": 103,
       "von": {
         "schulform": "gesamtschule",
         "klasse_min": 9
@@ -1373,6 +1458,137 @@
       ],
       "hinweis_laender": "Nach dem KMK-Beschluss (2009) ist mit Ausbildung und in der Regel drei Jahren Berufserfahrung ein fachgebundener Hochschulzugang möglich, oft nach Eignungsprüfung oder Probestudium. Die genauen Regeln legt jedes Bundesland fest.",
       "basis_id": "berufserfahrung-studium-ohne-abitur"
+    },
+    {
+      "id": "abitur-ausbildung",
+      "titel": "Abitur oder Fachhochschulreife → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 3,
+      "von": {
+        "schulform": "gymnasium",
+        "klasse_min": 10
+      },
+      "schritte": [
+        {
+          "titel": "Abitur oder Fachhochschulreife",
+          "dauer_monate": null,
+          "abschluss": "Hochschulzugangsberechtigung"
+        },
+        {
+          "titel": "Duale Ausbildung im Betrieb und in der Berufsschule – mit Abitur oft verkürzbar",
+          "dauer_monate": 36,
+          "abschluss": "Berufsabschluss vor der Kammer (DQR 4)"
+        }
+      ],
+      "ziel_dqr": 4,
+      "ziel_beispiele": [
+        "bankkaufmann",
+        "industriekaufmann",
+        "fachinformatiker",
+        "kaufmann-versicherungen",
+        "mediengestalter"
+      ],
+      "hinweis_laender": "Mit Abitur oder Fachhochschulreife kann die Ausbildung auf Antrag oft verkürzt werden, wenn Betrieb und Kammer zustimmen. Nach der Ausbildung kannst du dich fortbilden (z. B. Fachwirt/-in) oder doch noch studieren.",
+      "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft."
+    },
+    {
+      "id": "abitur-ausbildung--gesamtschule",
+      "titel": "Abitur oder Fachhochschulreife → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 5,
+      "von": {
+        "schulform": "gesamtschule",
+        "klasse_min": 10
+      },
+      "schritte": [
+        {
+          "titel": "Abitur oder Fachhochschulreife",
+          "dauer_monate": null,
+          "abschluss": "Hochschulzugangsberechtigung"
+        },
+        {
+          "titel": "Duale Ausbildung im Betrieb und in der Berufsschule – mit Abitur oft verkürzbar",
+          "dauer_monate": 36,
+          "abschluss": "Berufsabschluss vor der Kammer (DQR 4)"
+        }
+      ],
+      "ziel_dqr": 4,
+      "ziel_beispiele": [
+        "bankkaufmann",
+        "industriekaufmann",
+        "fachinformatiker",
+        "kaufmann-versicherungen",
+        "mediengestalter"
+      ],
+      "hinweis_laender": "Mit Abitur oder Fachhochschulreife kann die Ausbildung auf Antrag oft verkürzt werden, wenn Betrieb und Kammer zustimmen. Nach der Ausbildung kannst du dich fortbilden (z. B. Fachwirt/-in) oder doch noch studieren.",
+      "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft.",
+      "basis_id": "abitur-ausbildung"
+    },
+    {
+      "id": "abitur-ausbildung--berufliches-gymnasium",
+      "titel": "Abitur oder Fachhochschulreife → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 3,
+      "von": {
+        "schulform": "berufliches-gymnasium",
+        "klasse_min": 11
+      },
+      "schritte": [
+        {
+          "titel": "Abitur oder Fachhochschulreife",
+          "dauer_monate": null,
+          "abschluss": "Hochschulzugangsberechtigung"
+        },
+        {
+          "titel": "Duale Ausbildung im Betrieb und in der Berufsschule – mit Abitur oft verkürzbar",
+          "dauer_monate": 36,
+          "abschluss": "Berufsabschluss vor der Kammer (DQR 4)"
+        }
+      ],
+      "ziel_dqr": 4,
+      "ziel_beispiele": [
+        "bankkaufmann",
+        "industriekaufmann",
+        "fachinformatiker",
+        "kaufmann-versicherungen",
+        "mediengestalter"
+      ],
+      "hinweis_laender": "Mit Abitur oder Fachhochschulreife kann die Ausbildung auf Antrag oft verkürzt werden, wenn Betrieb und Kammer zustimmen. Nach der Ausbildung kannst du dich fortbilden (z. B. Fachwirt/-in) oder doch noch studieren.",
+      "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft.",
+      "basis_id": "abitur-ausbildung"
+    },
+    {
+      "id": "abitur-ausbildung--fachoberschule",
+      "titel": "Abitur oder Fachhochschulreife → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 2,
+      "von": {
+        "schulform": "fachoberschule",
+        "klasse_min": 11
+      },
+      "schritte": [
+        {
+          "titel": "Abitur oder Fachhochschulreife",
+          "dauer_monate": null,
+          "abschluss": "Hochschulzugangsberechtigung"
+        },
+        {
+          "titel": "Duale Ausbildung im Betrieb und in der Berufsschule – mit Abitur oft verkürzbar",
+          "dauer_monate": 36,
+          "abschluss": "Berufsabschluss vor der Kammer (DQR 4)"
+        }
+      ],
+      "ziel_dqr": 4,
+      "ziel_beispiele": [
+        "bankkaufmann",
+        "industriekaufmann",
+        "fachinformatiker",
+        "kaufmann-versicherungen",
+        "mediengestalter"
+      ],
+      "hinweis_laender": "Mit Abitur oder Fachhochschulreife kann die Ausbildung auf Antrag oft verkürzt werden, wenn Betrieb und Kammer zustimmen. Nach der Ausbildung kannst du dich fortbilden (z. B. Fachwirt/-in) oder doch noch studieren.",
+      "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft.",
+      "basis_id": "abitur-ausbildung"
     }
   ]
 }

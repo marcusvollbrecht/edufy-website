@@ -71,10 +71,24 @@
         "In der Regel nur für die erste Ausbildung."
       ],
       "selbstcheck": [
-        "Machst du eine Ausbildung in einem Betrieb (nicht nur in einer Schule)?",
-        "Wohnst du während der Ausbildung nicht bei deinen Eltern?",
-        "Ist es deine erste Berufsausbildung?",
-        "Reicht deine Ausbildungsvergütung nicht für Miete und Leben?"
+        {
+          "frage": "Wirst du eine Ausbildung in einem Betrieb machen (nicht nur an einer Schule)?",
+          "haupt": true
+        },
+        {
+          "frage": "Wirst du während der Ausbildung nicht mehr bei deinen Eltern wohnen?",
+          "haupt": true
+        },
+        {
+          "frage": "Wird es deine erste Berufsausbildung sein?",
+          "haupt": true
+        },
+        {
+          "frage": "Wird das Geld von dir und deinen Eltern voraussichtlich nicht für Wohnen und Leben reichen?"
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "ausbildung"
       ],
       "antrag_bei": "Agentur für Arbeit (online oder vor Ort), möglichst schon vor Ausbildungsbeginn",
       "link": "https://www.arbeitsagentur.de/bildung/ausbildung/berufsausbildungsbeihilfe-bab",
@@ -100,9 +114,20 @@
         "Die Fortbildung hat einen Mindestumfang an Unterrichtsstunden (in Voll- oder Teilzeit)."
       ],
       "selbstcheck": [
-        "Hast du eine Berufsausbildung abgeschlossen?",
-        "Willst du eine Fortbildung zum Meister, Fachwirt, Techniker oder Ähnlichem machen?",
-        "Hast du für diese Fortbildung noch kein Aufstiegs-BAföG bekommen?"
+        {
+          "frage": "Hast du eine Berufsausbildung abgeschlossen – oder wirst du sie vor der Fortbildung abschließen?",
+          "haupt": true
+        },
+        {
+          "frage": "Planst du eine Fortbildung zum Meister, Fachwirt, Techniker oder Ähnlichem?",
+          "haupt": true
+        },
+        {
+          "frage": "Hast du für diese Fortbildung bisher kein Aufstiegs-BAföG bekommen?"
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "fortbildung"
       ],
       "antrag_bei": "für Aufstiegs-BAföG zuständige Stelle in deinem Bundesland (Online-Antrag möglich); das Darlehen läuft über die KfW",
       "link": "https://www.aufstiegs-bafoeg.de",
@@ -128,9 +153,20 @@
         "Du arbeitest mindestens 15 Stunden pro Woche oder bist arbeitsuchend gemeldet."
       ],
       "selbstcheck": [
-        "Hast du deine Ausbildung mit sehr guter Note abgeschlossen?",
-        "Bist du jünger als 25 Jahre?",
-        "Arbeitest du mindestens 15 Stunden pro Woche in deinem Beruf?"
+        {
+          "frage": "Hast du deine Ausbildung mit sehr gutem Ergebnis abgeschlossen – oder rechnest du damit?",
+          "haupt": true
+        },
+        {
+          "frage": "Bist du jünger als 25 Jahre?",
+          "haupt": true
+        },
+        {
+          "frage": "Wirst du nach der Ausbildung mindestens 15 Stunden pro Woche arbeiten (oder arbeitsuchend gemeldet sein)?"
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "fortbildung"
       ],
       "antrag_bei": "Bewerbung bei der Kammer bzw. zuständigen Stelle für deinen Ausbildungsberuf (z. B. IHK, Handwerkskammer); Träger ist die SBB",
       "link": "https://www.sbb-stipendien.de/weiterbildungsstipendium",
@@ -157,9 +193,21 @@
         "Du nimmst erfolgreich am Auswahlverfahren teil."
       ],
       "selbstcheck": [
-        "Hast du eine Ausbildung oder Fortbildung mit guten Leistungen abgeschlossen?",
-        "Hast du mindestens zwei Jahre gearbeitet?",
-        "Willst du zum ersten Mal studieren?"
+        {
+          "frage": "Hast du deine Ausbildung mit sehr gutem Ergebnis abgeschlossen – oder rechnest du damit?",
+          "haupt": true
+        },
+        {
+          "frage": "Wirst du vor dem Studium mindestens zwei Jahre im Beruf gearbeitet haben?",
+          "haupt": true
+        },
+        {
+          "frage": "Wird es dein erstes Studium sein?",
+          "haupt": true
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "fortbildung"
       ],
       "antrag_bei": "Online-Bewerbung bei der Stiftung Begabtenförderung berufliche Bildung (SBB), Bewerbungsfristen beachten",
       "link": "https://www.sbb-stipendien.de/aufstiegsstipendium",
@@ -185,9 +233,17 @@
         "Altersgrenze bei Studienbeginn grundsätzlich unter 45 Jahren (Ausnahmen möglich)."
       ],
       "selbstcheck": [
-        "Studierst du oder willst du bald studieren?",
-        "Reicht das Geld von dir und deinen Eltern nicht für dein Studium?",
-        "Studierst du in Vollzeit?"
+        {
+          "frage": "Wirst du in Vollzeit studieren?",
+          "haupt": true
+        },
+        {
+          "frage": "Wird das Geld von dir und deinen Eltern voraussichtlich nicht für Wohnen und Leben reichen?"
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "studium",
+        "dual"
       ],
       "antrag_bei": "BAföG-Amt (Amt für Ausbildungsförderung) beim Studierendenwerk deiner Hochschule; Online-Antrag über „BAföG Digital“",
       "link": "https://www.bafoeg.de",
@@ -213,8 +269,14 @@
         "Die Auswahl trifft deine Hochschule nach eigenen Kriterien."
       ],
       "selbstcheck": [
-        "Studierst du an einer Hochschule oder beginnst du bald ein Studium?",
-        "Hast du gute Noten oder engagierst du dich, z. B. im Verein, in der Schule oder in der Familie?"
+        {
+          "frage": "Hast du gute Noten oder engagierst du dich, z. B. im Verein, in der Schule oder in der Familie?",
+          "haupt": true
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "studium",
+        "dual"
       ],
       "antrag_bei": "deine Hochschule (Bewerbungszeitraum unterscheidet sich je Hochschule)",
       "link": "https://www.deutschlandstipendium.de",
@@ -239,8 +301,13 @@
         "Nach Abschluss der ersten Ausbildung gelten zusätzliche Regeln (z. B. zur Arbeitszeit)."
       ],
       "selbstcheck": [
-        "Bist du jünger als 25 Jahre?",
-        "Bist du in Schule, Ausbildung, Studium oder Freiwilligendienst – oder suchst du einen Ausbildungsplatz?"
+        {
+          "frage": "Bist du jünger als 25 Jahre?",
+          "haupt": true
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "alle"
       ],
       "antrag_bei": "Familienkasse (Antrag stellen deine Eltern)",
       "link": "https://familienportal.de/bmbfsfj/themen/familie/familienleistungen/kindergeld/",
@@ -266,11 +333,16 @@
         "Antrag innerhalb einer Frist nach der Prüfung (je nach Land)."
       ],
       "selbstcheck": [
-        "Hast du eine Meisterprüfung oder eine vergleichbare Aufstiegsfortbildung bestanden oder planst du sie?",
-        "Hast du die Prüfung erst vor kurzer Zeit bestanden (die Länder setzen Antragsfristen)?"
+        {
+          "frage": "Planst du eine Fortbildung zum Meister, Fachwirt, Techniker oder Ähnlichem?",
+          "haupt": true
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "fortbildung"
       ],
       "antrag_bei": "je nach Bundesland, häufig über die Handwerkskammer, IHK oder ein Landesförderinstitut",
-      "link": "https://www.deutsche-handwerks-zeitung.de/meisterbonus-co-hier-gibt-es-praemien-fuer-meisterschueler-145931/",
+      "link": null,
       "quelle": {
         "titel": "Meisterbonus & Co: Hier gibt es Prämien für Meisterschüler und Gründer",
         "herausgeber": "Deutsche Handwerks Zeitung (Sekundärquelle)",
@@ -278,7 +350,7 @@
         "stand": "2026-01"
       },
       "geprueft": false,
-      "hinweis": "Bewusst ohne Länderliste und ohne Beträge: Quellen nennen widersprüchliche Stände (Jan./Apr./Nov. 2026). Link ist eine Sekundärquelle – vor Livegang durch eine amtliche oder Kammer-Übersicht ersetzen.",
+      "hinweis": "Bewusst ohne Länderliste und ohne Beträge: Quellen nennen widersprüchliche Stände (Jan./Apr./Nov. 2026). Link „Zur offiziellen Stelle“ entfernt (S-006, E-SC-5), weil nur eine Sekundärquelle vorlag – durch eine amtliche oder Kammer-Übersicht ersetzen (QUELLEN.md, Lücke 7).",
       "hinweis_oeffentlich": "Nicht jedes Bundesland zahlt eine Prämie, und Höhe und Regeln sind verschieden. Frag bei deiner Handwerkskammer oder IHK nach, was in deinem Bundesland gilt."
     },
     {
@@ -288,20 +360,28 @@
       "art": "Zuschuss",
       "betrag_text": "bedarfsabhängig (abhängig von Einkommen, Miete, Wohnort und Haushaltsgröße)",
       "voraussetzungen": [
-        "Wichtig für Azubis: Wenn du für deine Ausbildung dem Grunde nach Anspruch auf BAB hast (Studierende: auf BAföG), bekommst du in der Regel kein Wohngeld – auch dann nicht, wenn die BAB nur wegen zu hohen Einkommens abgelehnt wurde.",
-        "Ausnahmen sind z. B. möglich, wenn deine Ausbildung grundsätzlich nicht BAB-förderfähig ist (etwa manche Zweitausbildungen) oder wenn im Haushalt jemand ohne BAB-/BAföG-Anspruch lebt (z. B. ein eigenes Kind).",
+        "Wichtig für Azubis und Studierende: Wenn deine Ausbildung oder dein Studium grundsätzlich mit BAB bzw. BAföG gefördert werden kann, bekommst du in der Regel kein Wohngeld – auch dann nicht, wenn dein Antrag nur wegen des Einkommens abgelehnt wurde. Ausnahmen gibt es zum Beispiel, wenn du die Förderung nur als Darlehen bekommst oder wenn in deinem Haushalt jemand ohne diesen Anspruch lebt (etwa dein eigenes Kind).",
         "Du zahlst Miete (oder trägst Kosten für selbst genutztes Wohneigentum) und dein Einkommen liegt unter bestimmten Grenzen."
       ],
       "selbstcheck": [
         {
-          "frage": "Hast du für deine Ausbildung oder dein Studium grundsätzlich Anspruch auf BAB oder BAföG (auch wenn er nur wegen des Einkommens abgelehnt wurde) – und lebst du ohne Kind oder andere Personen ohne diesen Anspruch?",
-          "erwartet": "nein"
+          "frage": "Wird deine Ausbildung oder dein Studium grundsätzlich mit BAB oder BAföG gefördert werden können – auch wenn du wegen des Einkommens nichts bekommst?",
+          "erwartet": "nein",
+          "haupt": true
         },
-        "Zahlst du Miete für deine Wohnung?",
-        "Ist dein Einkommen niedrig?"
+        {
+          "frage": "Wirst du in einer eigenen Wohnung zur Miete wohnen?",
+          "haupt": true
+        },
+        {
+          "frage": "Wird dein Einkommen niedrig sein?"
+        }
+      ],
+      "selbstcheck_vorhaben": [
+        "alle"
       ],
       "antrag_bei": "Wohngeldstelle deiner Stadt oder Gemeinde",
-      "link": "https://www.gesetze-im-internet.de/wogg/__20.html",
+      "link": "https://www.bmwsb.bund.de/",
       "quelle": {
         "titel": "Wohngeldgesetz § 20 Abs. 2 (Ausschluss bei BAföG-/BAB-Anspruch dem Grunde nach)",
         "herausgeber": "Bundesamt für Justiz – gesetze-im-internet.de",
@@ -309,7 +389,7 @@
         "stand": "2026-11"
       },
       "geprueft": false,
-      "hinweis": "Einschränkung nach § 20 Abs. 2 WoGG und Verwaltungsvorschrift, bestätigt durch Merkblätter (Hamburg, Wiesbaden, NRW-FAQ) in Suchauszügen; Gesetzestext nicht direkt gelesen. Ausnahme „BAB/BAföG nur als Darlehen“ wegen Seltenheit nicht aufgenommen.",
+      "hinweis": "Einschränkung nach § 20 Abs. 2 WoGG und Verwaltungsvorschrift, bestätigt durch Merkblätter (Hamburg, Wiesbaden, NRW-FAQ) in Suchauszügen; Gesetzestext nicht direkt gelesen. Ausnahme „Förderung nur als Darlehen“ seit S-006 aufgenommen (E-SC-7). Vor geprueft:true am Gesetzestext § 20 Abs. 2 WoGG prüfen. Link: Startseite des BMWSB (Unterseite Wohngeld/Wohngeldrechner war nicht abrufbar – URL prüfen und ergänzen).",
       "hinweis_oeffentlich": "Azubis mit BAB-Anspruch und Studierende mit BAföG-Anspruch bekommen in der Regel kein Wohngeld. Prüfe zuerst BAB bzw. BAföG."
     }
   ],

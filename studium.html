@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
   <title>Studium entdecken – Studiengänge und duales Studium | Edufy</title>
@@ -14,7 +14,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css" />
-  <!-- Gemeinsame Content-Optik (identisch in berufe/studium/foerderungen/navigator.html; Farben aus index.html) -->
+  <!-- Gemeinsame Content-Optik (identisch in berufe/studium/foerderungen/navigator/vergleich.html; Farben aus index.html) -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -168,6 +168,46 @@
     .grid > li > .card { height:100%; }
     .source a, .sources-box a, .small a, .empty a { display:inline-flex; align-items:center; min-height:44px; }
     .hint { margin:-.25rem 0 .75rem; }
+    /* S-006: Konto-Links, Hinweise, Merken, Vergleich, Begriffe */
+    .nav-links a.nav-cta { border:1.5px solid var(--teall); color:var(--white); margin-left:.25rem; }
+    .nav-links a.nav-cta:hover { background:rgba(94,234,212,.12); }
+    @media (max-width:820px) { .js .nav-links a.nav-cta { margin:.5rem 0 0; border-radius:8px; justify-content:center; } }
+    .notice p + p { margin-top:.4rem; }
+    .notice-alert { background:#FFF7ED; border:1px solid #FDBA74; border-left:5px solid #B45309; color:#7C2D12; }
+    .notice-alert strong { display:inline; }
+    .hinweis-box strong { display:inline; }
+    .info-foot { margin-top:2rem; }
+    .info-foot .sources-box { margin-top:1rem; }
+    .fn { font-size:.875rem; color:var(--slate-text); margin-top:.35rem; }
+    .vorl { color:var(--gold-text); font-weight:600; }
+    .merken { display:flex; flex-direction:column; align-items:flex-start; gap:.4rem; }
+    .merken-status { font-size:.875rem; color:var(--dark); }
+    .merken-status:empty { display:none; }
+    .btn-merken.is-gemerkt { background:#E6F4F1; }
+    .merk-icon { font-size:1.1em; line-height:1; }
+    .konto-hint { background:#F0FDFA; border:1px solid #99F6E4; border-radius:10px; padding:.625rem .875rem; color:var(--dark); font-size:.9375rem; }
+    .konto-hint a { color:var(--teal-text); font-weight:600; display:inline-flex; align-items:center; min-height:44px; }
+    .detail-actions { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-start; margin:1rem 0 .25rem; }
+    .card-actions { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:.25rem 1rem; align-items:center; margin-top:.25rem; }
+    .cmp { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; font-weight:600; font-size:.9375rem; color:var(--dark); cursor:pointer; }
+    .cmp input { width:20px; height:20px; accent-color:var(--teal-dark); margin:0; flex:none; }
+    .cmp:has(input:disabled) { color:var(--slate-text); cursor:not-allowed; }
+    .compare-bar { --focus:#FDE68A; position:sticky; bottom:0; z-index:20; margin-top:1rem; background:var(--navy); color:var(--white); border-radius:12px; padding:.625rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.25rem 1rem; box-shadow:0 -6px 24px rgba(11,31,58,.25); }
+    .compare-info { font-weight:600; font-size:.9375rem; }
+    .compare-actions { display:flex; flex-wrap:wrap; gap:.25rem .75rem; align-items:center; }
+    .compare-bar .btn-primary { background:var(--teall); color:var(--navy); }
+    .compare-bar .btn-primary:hover { background:#99F6E4; }
+    .compare-bar .btn-link { color:#FDE68A; }
+    .begriffe { margin:1rem 0 0; background:var(--off); border-radius:10px; padding:.25rem .875rem; font-size:.9375rem; }
+    .begriffe summary { cursor:pointer; font-weight:600; color:var(--teal-text); min-height:44px; display:flex; align-items:center; }
+    .begriffe dl { padding:.25rem 0 .75rem; }
+    .begriffe dt { font-weight:700; color:var(--navy); margin-top:.4rem; }
+    .begriffe dd { margin:0; color:var(--dark); }
+    .cross { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:1rem; margin:1rem 0 0; }
+    .cross h2 { font-size:1rem; color:var(--navy); margin-bottom:.5rem; }
+    .card-facts span.vorl, .card-facts span.wrap { white-space:normal; }
+    #compare-slot { display:contents; }
+    /* == Ende gemeinsame Optik == */
   </style>
 </head>
 <body>
@@ -183,7 +223,10 @@
       <li><a href="studium.html" data-keep-qs aria-current="page">Studium</a></li>
       <li><a href="foerderungen.html" data-keep-qs>Förderungen</a></li>
       <li><a href="navigator.html" data-keep-qs>Navigator</a></li>
+      <li><a href="vergleich.html" data-keep-qs>Vergleich</a></li>
       <li><a href="index.html">Startseite</a></li>
+      <li><a href="dashboard-schueler.html">Anmelden</a></li>
+      <li><a href="registrierung-schueler.html" class="nav-cta">Konto anlegen</a></li>
     </ul>
   </nav>
 </header>
@@ -192,15 +235,15 @@
 <div class="page-hero" id="hero">
   <div class="page-hero-inner">
     <h1>Studium entdecken</h1>
-    <p>Klassisch an der Hochschule oder dual mit Betrieb? Vergleich Studiengänge nach Dauer, Zugang und Perspektiven – ohne Anmeldung.</p>
+    <p>Klassisch an der Hochschule oder dual mit Betrieb? Vergleiche Studiengänge nach Dauer, Zugang und Perspektiven – auch mit Ausbildungen. Ohne Anmeldung.</p>
   </div>
 </div>
 <div class="wrap">
   <div id="list-view">
     <form class="filters f3" id="filters" role="search" aria-label="Studiengänge durchsuchen und filtern">
       <div class="field">
-        <label for="q">Suche nach Studiengang oder Thema</label>
-        <input type="search" id="q" name="q" placeholder="z. B. Informatik, Wirtschaft, Pflege" autocomplete="off" enterkeyhint="search" />
+        <label for="q">Suche nach Studiengang, Thema oder Interesse</label>
+        <input type="search" id="q" name="q" placeholder="z. B. Informatik, Kinder, Menschen helfen" autocomplete="off" enterkeyhint="search" />
       </div>
       <div class="field">
         <label for="f-art">Art</label>
@@ -218,6 +261,8 @@
     <div id="notfound" class="notice notice-warn" role="status" hidden></div>
     <div id="status-box" hidden></div>
     <ul class="grid" id="list"></ul>
+    <div id="cross" hidden></div>
+    <div id="compare-slot"></div>
     <div id="sources"></div>
   </div>
   <div id="detail-view" hidden></div>
@@ -236,10 +281,17 @@
   </div>
 </footer>
 
+<!-- Konto (Merken/Plan): lokal ausgeliefert, ohne Anmeldung keine Verbindung zu Supabase -->
+<script src="js/vendor/supabase-js-2.45.4.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/schueler-konto.js"></script>
 <script>
-/* Gemeinsame Hilfsfunktionen der Content-Seiten (identisch in berufe/studium/foerderungen/navigator.html).
-   Regeln: keine Template-Literals mit Regex (CLAUDE.md Regel 3), Daten nur per textContent ins DOM,
-   nichts wird gespeichert oder gesendet (kein Cookie, kein Storage, kein Tracking). */
+/* Gemeinsame Hilfsfunktionen der Content-Seiten (identisch in berufe/studium/foerderungen/navigator/vergleich.html).
+   Regeln: keine Template-Literals mit Regex (CLAUDE.md Regel 3), Daten nur per textContent ins DOM.
+   Ohne Anmeldung wird nichts gespeichert oder gesendet (kein Cookie, kein Storage, kein Tracking).
+   Nur wer angemeldet ist und „Merken“ bzw. „Plan speichern“ nutzt, spricht über window.edufyKonto
+   (js/schueler-konto.js) mit Supabase. */
 var Edufy = (function () {
   'use strict';
   var params = new URLSearchParams(window.location.search);
@@ -249,8 +301,11 @@ var Edufy = (function () {
     'Handel', 'Bau', 'Logistik', 'Medien/Gestaltung', 'Öffentlicher Dienst', 'Landwirtschaft/Umwelt'];
   var DIACRITICS = /[̀-ͯ]/g;
   var ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  var NON_WORD = /[^a-z0-9]+/;
   var euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   var dec = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+  var LINK_LOGIN = 'dashboard-schueler.html';
+  var LINK_REGISTER = 'registrierung-schueler.html';
 
   function str(v) { return (v === null || v === undefined) ? '' : String(v); }
   function arr(v) { return Array.isArray(v) ? v : []; }
@@ -304,10 +359,83 @@ var Edufy = (function () {
     var y = yearsText(months);
     return y ? y + ' (' + months + ' Monate)' : '';
   }
+  function semText(s) {
+    if (!isNum(s) || s <= 0) { return ''; }
+    return s + ' Semester (ca. ' + yearsText(s * 6) + ')';
+  }
   function standText(s) {
     var p = str(s).split('-');
     if (p.length >= 2 && p[0].length === 4) { return p[1] + '/' + p[0]; }
     return str(s);
+  }
+
+  /* ---------- Hinweise (Legal L-003: E-SC-1, E-SC-2, E-SC-3, E-SC-10) ---------- */
+  var HINWEIS_ALLGEMEIN = 'Wir stellen diese Angaben sorgfältig zusammen und prüfen sie regelmäßig an den genannten amtlichen Quellen. Beträge und Regeln können sich aber ändern, und Fehler sind nicht ganz auszuschließen. Verbindlich sind nur die Auskünfte und Bescheide der zuständigen Stellen. Das ist eine Orientierung, keine Beratung.';
+  var STAND_UNGEPRUEFT = 'Inhalte im Aufbau – einzelne Angaben prüfen wir noch an den amtlichen Quellen.';
+  var VORLAEUFIG_TEXT = 'vorläufig – Quelle BIBB 2025, Prüfung läuft';
+  var TARIFBEREICHE = { IH: 'Industrie und Handel (IH)', Hw: 'Handwerk (Hw)', FB: 'Freie Berufe (FB)', 'ÖD': 'Öffentlicher Dienst (ÖD)', Lw: 'Landwirtschaft (Lw)' };
+  /* Gesetzliche Mindestausbildungsvergütung nach § 17 Abs. 2 BBiG je Jahr des Ausbildungsbeginns (1.–4. Jahr).
+     Wiedervorlage jährlich zum 1. November (QUELLEN.md). */
+  var MINDESTVERGUETUNG = { 2026: [724, 854, 977, 1014], 2027: [764, 902, 1031, 1070] };
+  var MINDEST_TEXT = 'Achtung: Diese tariflichen Durchschnittswerte liegen unter der gesetzlichen Mindestausbildungsvergütung. Für Ausbildungen, die 2026 beginnen, sind das mindestens 724 € im 1., 854 € im 2. und 977 € im 3. Jahr; für Beginn 2027 mindestens 764 €, 902 € und 1.031 €. Weniger darf nur ein Betrieb zahlen, der an einen Tarifvertrag gebunden ist. Betriebe ohne Tarifvertrag müssen mindestens die Mindestvergütung zahlen.';
+  var MINDEST_QUELLE = 'Quelle: § 17 Berufsbildungsgesetz; Bekanntmachungen der Mindestvergütung für 2026 und 2027 (Bundesgesetzblatt).';
+
+  function tarifText(code) {
+    var b = TARIFBEREICHE[str(code)];
+    return 'Tariflicher Durchschnitt laut BIBB (Stand 1. Oktober 2025' + (b ? ', Bereich ' + b : '') + '). Was du wirklich bekommst, steht in deinem Ausbildungsvertrag. Betriebe ohne Tarifvertrag dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, und müssen mindestens die gesetzliche Mindestausbildungsvergütung zahlen.';
+  }
+  function mindestTabelle() {
+    var jahr = new Date().getFullYear(), best = null;
+    Object.keys(MINDESTVERGUETUNG).forEach(function (j) {
+      var n = Number(j);
+      if (n <= jahr && (best === null || n > best)) { best = n; }
+    });
+    if (best === null) { best = Math.min.apply(null, Object.keys(MINDESTVERGUETUNG).map(Number)); }
+    return MINDESTVERGUETUNG[best];
+  }
+  /* true, wenn ein Lehrjahreswert unter der Mindestvergütung des laufenden Jahres liegt */
+  function unterMindest(v) {
+    if (!v || typeof v !== 'object') { return false; }
+    var t = mindestTabelle();
+    return ['jahr1', 'jahr2', 'jahr3', 'jahr4'].some(function (k, i) { return isNum(v[k]) && v[k] < t[i]; });
+  }
+  function mindestBox() {
+    return el('div', { class: 'notice notice-alert', role: 'note' }, [
+      el('p', null, [el('strong', { text: 'Achtung:' }), ' ' + MINDEST_TEXT.slice('Achtung: '.length)]),
+      el('p', { class: 'small', text: MINDEST_QUELLE })
+    ]);
+  }
+
+  /* Status eines Werts: 'geprueft' | 'vorlaeufig' (geprueft:false, aber Schalter an) | 'verborgen' */
+  function wertStatus(geprueft, zeigen) {
+    if (geprueft === true) { return 'geprueft'; }
+    return zeigen ? 'vorlaeufig' : 'verborgen';
+  }
+  function badgeVorlaeufig(text) { return el('span', { class: 'chip chip-warn', text: text || 'vorläufig' }); }
+
+  function findeGeprueft(o, acc) {
+    if (Array.isArray(o)) { o.forEach(function (x) { findeGeprueft(x, acc); }); return acc; }
+    if (o && typeof o === 'object') {
+      if (o.geprueft === false) { acc.f = true; }
+      if (o.geprueft === true) { acc.t = true; }
+      Object.keys(o).forEach(function (k) { if (o[k] && typeof o[k] === 'object') { findeGeprueft(o[k], acc); } });
+    }
+    return acc;
+  }
+  /* Inhalte gelten nur als geprüft, wenn nichts auf false steht und mindestens etwas ausdrücklich geprüft ist */
+  function inhaltGeprueft(data) {
+    if (!data || typeof data !== 'object') { return false; }
+    var acc = findeGeprueft(data, { f: false, t: false });
+    if (acc.f) { return false; }
+    return data.geprueft === true || acc.t;
+  }
+
+  /* E-SC-1: Hinweisbox oberhalb der Quellenbox + Kopffeld hinweis_oeffentlich */
+  function hinweisBox(data) {
+    return el('aside', { class: 'notice notice-info hinweis-box', 'aria-label': 'Gut zu wissen' }, [
+      el('p', null, [el('strong', { text: 'Gut zu wissen:' }), ' ' + HINWEIS_ALLGEMEIN]),
+      data && data.hinweis_oeffentlich ? el('p', { text: str(data.hinweis_oeffentlich) }) : null
+    ]);
   }
 
   /* Quellenzeile: „Quelle: BIBB – Titel, Stand 10/2025“ + Link */
@@ -322,11 +450,14 @@ var Edufy = (function () {
     if (a) { p.appendChild(document.createTextNode(' · ')); p.appendChild(a); }
     return p;
   }
-  function sourcesBox(data) {
+  function sourcesBox(data, idSuffix) {
+    var hid = 'quellen-h' + (idSuffix ? '-' + idSuffix : '');
     var qs = arr(data && data.quellen);
-    var box = el('section', { class: 'sources-box', 'aria-labelledby': 'quellen-h' }, [
-      el('h2', { id: 'quellen-h', text: 'Quellen und Stand' }),
-      data && data.stand ? el('p', { text: 'Stand der Inhalte: ' + standText(data.stand) }) : null
+    var box = el('section', { class: 'sources-box', 'aria-labelledby': hid }, [
+      el('h2', { id: hid, text: 'Quellen und Stand' }),
+      inhaltGeprueft(data)
+        ? (data.stand ? el('p', { text: 'Stand der Inhalte: ' + standText(data.stand) }) : null)
+        : el('p', { text: STAND_UNGEPRUEFT })
     ]);
     if (qs.length) {
       var ul = el('ul');
@@ -334,7 +465,242 @@ var Edufy = (function () {
       box.appendChild(ul);
     }
     box.appendChild(el('p', { text: 'Fehler entdeckt? Schreib uns an hallo@edufy.world.' }));
-    return box;
+    return el('div', { class: 'info-foot' }, [hinweisBox(data), box]);
+  }
+
+  /* Geld während des Studiums (keine Beträge in den Daten → nur allgemeine Hinweise + Links zu Förderungen) */
+  function studiumGeld(s) {
+    if (s && s.art === 'Duales Studium') {
+      return [el('p', { text: 'Beim dualen Studium zahlt dir der Praxispartner meist eine Vergütung. Wie viel, hängt vom Betrieb ab und steht in deinem Vertrag – Durchschnittswerte haben wir dazu noch nicht.' })];
+    }
+    return [
+      el('p', { text: 'Im Studium bekommst du keine Vergütung. Je nach Situation kannst du z. B. BAföG oder ein Stipendium bekommen. Die meisten Hochschulen verlangen einen Semesterbeitrag; Beträge dazu haben wir nicht.' }),
+      el('ul', { class: 'link-list' }, [
+        el('li', null, [el('a', { href: pageUrl('foerderungen.html', 'bafoeg-studium'), text: 'BAföG (Studium)' })]),
+        el('li', null, [el('a', { href: pageUrl('foerderungen.html', 'deutschlandstipendium'), text: 'Deutschlandstipendium' })])
+      ])
+    ];
+  }
+
+  /* ---------- Fachbegriffe kurz erklärt ---------- */
+  var BEGRIFFE = [
+    { key: 'dqr', name: 'DQR (Deutscher Qualifikationsrahmen)', text: 'ordnet Abschlüsse in 8 Stufen ein. Eine dreijährige Ausbildung liegt meist auf Stufe 4, Meister/-in und Bachelor auf Stufe 6, Master auf Stufe 7. Die Stufe zeigt das Niveau – nicht, wie viel du verdienst.' },
+    { key: 'bachelor professional', name: 'Bachelor Professional', text: 'Zusatzname für Fortbildungsabschlüsse nach einer Ausbildung, z. B. Meister/-in oder Fachwirt/-in. Das ist kein Studium, liegt aber auf derselben DQR-Stufe 6 wie ein Bachelor.' },
+    { key: 'master professional', name: 'Master Professional', text: 'Zusatzname für die nächste Fortbildungsstufe, z. B. Geprüfte/-r Betriebswirt/-in. Das ist kein Studium, liegt aber auf DQR-Stufe 7 wie ein Master.' },
+    { key: 'aufstiegsfortbildung', name: 'Aufstiegsfortbildung', text: 'Weiterbildung nach der Ausbildung (meist mit etwas Berufserfahrung), die mit einer Prüfung endet – z. B. Meister/-in, Fachwirt/-in oder Techniker/-in.' },
+    { key: 'hochschulzugangsberechtigung', name: 'Hochschulzugangsberechtigung', text: 'ein Abschluss, mit dem du studieren darfst, z. B. Abitur, Fachhochschulreife oder ein Meister- bzw. vergleichbarer Fortbildungsabschluss.' },
+    { key: 'fachhochschulreife', name: 'Fachhochschulreife', text: 'berechtigt zum Studium an Fachhochschulen (Hochschulen für angewandte Wissenschaften). Die Regeln unterscheiden sich je nach Bundesland.' },
+    { key: 'primarqualifizierend', name: 'primärqualifizierend', text: 'das Studium führt direkt zum Berufsabschluss – beim Pflegestudium zur Erlaubnis, als Pflegefachperson zu arbeiten.' }
+  ];
+  function begriffeBox(texts) {
+    var t = norm(arr(texts).join(' '));
+    var found = BEGRIFFE.filter(function (b) { return t.indexOf(b.key) !== -1; });
+    if (!found.length) { return null; }
+    var dl = el('dl');
+    found.forEach(function (b) { dl.appendChild(el('dt', { text: b.name })); dl.appendChild(el('dd', { text: b.text })); });
+    return el('details', { class: 'begriffe' }, [el('summary', { text: 'Begriffe kurz erklärt (' + found.map(function (b) { return b.name.split(' (')[0]; }).join(', ') + ')' }), dl]);
+  }
+
+  /* ---------- Suche: ganze Wortanfänge statt Teilstrings ---------- */
+  function tokens(text) { return norm(text).split(NON_WORD).filter(Boolean); }
+  function variants(w) {
+    var v = [w];
+    if (w.length >= 5) {
+      ['en', 'e', 'n', 's'].some(function (suf) {
+        if (w.slice(-suf.length) === suf && w.length - suf.length >= 4) { v.push(w.slice(0, -suf.length)); return true; }
+        return false;
+      });
+    }
+    return v;
+  }
+  /* felder: { name: '...', stich: [...], text: [...] } → Index */
+  function suchIndex(felder) {
+    return { name: tokens(felder.name), stich: tokens(arr(felder.stich).join(' ')), text: tokens(arr(felder.text).join(' ')) };
+  }
+  var ENDUNGEN = ['', 'e', 'en', 'n', 's', 'er', 'es'];
+  /* vs[0] = Suchwort (Wortanfang genügt), vs[1] = Wortstamm (nur mit üblicher Endung, z. B. „pflege“ → „pflegen“) */
+  function prefixHit(list, vs) {
+    return list.some(function (t) {
+      if (t.indexOf(vs[0]) === 0) { return true; }
+      return vs.length > 1 && t.indexOf(vs[1]) === 0 && ENDUNGEN.indexOf(t.slice(vs[1].length)) !== -1;
+    });
+  }
+  /* 0 = kein Treffer; sonst Punktzahl (Name > Stichwort > Text). Jedes Suchwort muss passen. */
+  function suchTreffer(idx, query) {
+    var words = tokens(query);
+    if (!words.length) { return 1; }
+    var score = 0;
+    for (var i = 0; i < words.length; i++) {
+      var vs = variants(words[i]);
+      var s = prefixHit(idx.name, vs) ? 3 : (prefixHit(idx.stich, vs) ? 2 : (prefixHit(idx.text, [words[i]]) ? 1 : 0));
+      if (!s) { return 0; }
+      score += s;
+    }
+    return score;
+  }
+
+  /* ---------- Vergleich: Auswahl nur im URL-Fragment, nichts gespeichert ---------- */
+  var MAX_VERGLEICH = 3;
+  function auswahlLesen(fragment) {
+    var p = new URLSearchParams(str(fragment));
+    var sel = { beruf: [], studium: [] };
+    ['beruf', 'studium'].forEach(function (typ) {
+      str(p.get(typ)).split(',').forEach(function (id) {
+        if (isId(id) && sel[typ].indexOf(id) === -1 && auswahlAnzahl(sel) < MAX_VERGLEICH) { sel[typ].push(id); }
+      });
+    });
+    return sel;
+  }
+  function auswahlAnzahl(sel) { return sel.beruf.length + sel.studium.length; }
+  function auswahlText(sel) {
+    var parts = [];
+    if (sel.beruf.length) { parts.push('beruf=' + sel.beruf.join(',')); }
+    if (sel.studium.length) { parts.push('studium=' + sel.studium.join(',')); }
+    return parts.join('&');
+  }
+  function vergleichUrl(sel) { var t = auswahlText(sel); return 'vergleich.html' + QS + (t ? '#' + t : ''); }
+
+  /* Vergleichsleiste für Listen (Checkbox je Karte + Leiste mit Link) */
+  function vergleichsLeiste(typ, sel, onChange) {
+    var info = el('p', { class: 'compare-info', 'aria-live': 'polite' });
+    var link = el('a', { class: 'btn btn-primary', href: '#', text: 'Vergleichen' });
+    var leeren = el('button', { type: 'button', class: 'btn btn-link', text: 'Auswahl leeren' });
+    var bar = el('div', { class: 'compare-bar', role: 'region', 'aria-label': 'Auswahl zum Vergleichen', hidden: true }, [info, el('div', { class: 'compare-actions' }, [link, leeren])]);
+    function update() {
+      var n = auswahlAnzahl(sel);
+      bar.hidden = n === 0;
+      info.textContent = n + ' von ' + MAX_VERGLEICH + ' zum Vergleich ausgewählt' + (n >= MAX_VERGLEICH ? ' – mehr geht nicht.' : '');
+      link.setAttribute('href', vergleichUrl(sel));
+    }
+    leeren.addEventListener('click', function () { sel.beruf.length = 0; sel.studium.length = 0; update(); onChange(); });
+    function checkbox(id, name) {
+      var cb = el('input', { type: 'checkbox', value: id });
+      cb.checked = sel[typ].indexOf(id) !== -1;
+      cb.disabled = !cb.checked && auswahlAnzahl(sel) >= MAX_VERGLEICH;
+      cb.addEventListener('change', function () {
+        var i = sel[typ].indexOf(id);
+        if (cb.checked && i === -1) {
+          if (auswahlAnzahl(sel) >= MAX_VERGLEICH) { cb.checked = false; return; }
+          sel[typ].push(id);
+        } else if (!cb.checked && i !== -1) { sel[typ].splice(i, 1); }
+        update(); onChange(id);
+      });
+      return el('label', { class: 'cmp' }, [cb, 'Vergleichen', el('span', { class: 'visually-hidden', text: ': ' + name })]);
+    }
+    /* Checkboxen aktualisieren, ohne die Liste neu zu zeichnen (Fokus bleibt erhalten) */
+    function sync(root) {
+      var full = auswahlAnzahl(sel) >= MAX_VERGLEICH;
+      Array.prototype.forEach.call(root.querySelectorAll('.cmp input'), function (cb) {
+        cb.checked = sel[typ].indexOf(cb.value) !== -1;
+        cb.disabled = !cb.checked && full;
+      });
+    }
+    update();
+    return { bar: bar, checkbox: checkbox, update: update, sync: sync };
+  }
+
+  /* ---------- Konto (Merken, Plan speichern) über window.edufyKonto ---------- */
+  var kontoPromise = null;
+  function kontoApi() {
+    var k = window.edufyKonto;
+    return (k && typeof k === 'object') ? k : null;
+  }
+  /* → Promise<{ api: bool, angemeldet: bool }>; robust gegen fehlende Datei, Fehler und Zeitüberschreitung */
+  function konto() {
+    if (kontoPromise) { return kontoPromise; }
+    kontoPromise = new Promise(function (resolve) {
+      var k = kontoApi();
+      if (!k) { resolve({ api: false, angemeldet: false }); return; }
+      var done = false;
+      function fin(v) { if (!done) { done = true; resolve(v); } }
+      var timer = setTimeout(function () { fin({ api: true, angemeldet: false }); }, 8000);
+      var r;
+      try { r = typeof k.ready === 'function' ? k.ready() : k.ready; } catch (e) { clearTimeout(timer); fin({ api: true, angemeldet: false }); return; }
+      Promise.resolve(r).then(function (v) {
+        clearTimeout(timer); fin({ api: true, angemeldet: !!(v && v.angemeldet) });
+      }, function () { clearTimeout(timer); fin({ api: true, angemeldet: false }); });
+    });
+    return kontoPromise;
+  }
+  function kontoRuf(name, args) {
+    var k = kontoApi();
+    if (!k || typeof k[name] !== 'function') { return Promise.reject(new Error('nicht verfügbar')); }
+    try {
+      return Promise.resolve(k[name].apply(k, args)).then(function (res) {
+        if (res === false || (res && typeof res === 'object' && res.error)) { throw new Error('fehlgeschlagen'); }
+        return res;
+      });
+    } catch (e) { return Promise.reject(e); }
+  }
+  function anmeldeHinweis(text) {
+    return el('div', { class: 'konto-hint' }, [
+      el('p', null, [el('strong', { text: text })]),
+      el('p', null, [
+        el('a', { href: LINK_LOGIN, text: 'Anmelden' }), ' oder ',
+        el('a', { href: LINK_REGISTER, text: 'kostenloses Konto anlegen' })
+      ])
+    ]);
+  }
+  var FEHLER_TEXT = 'Das hat leider nicht geklappt. Versuch es später noch einmal.';
+
+  /* Merken-Button: typ 'beruf' | 'studium' | 'foerderung' */
+  function merkButton(typ, refId, name) {
+    var label = el('span', { text: 'Merken' });
+    var icon = el('span', { 'aria-hidden': 'true', class: 'merk-icon', text: '☆' });
+    var btn = el('button', { type: 'button', class: 'btn btn-secondary btn-merken' }, [icon, label]);
+    var status = el('div', { class: 'merken-status', role: 'status' });
+    var gemerkt = false, busy = false;
+    btn.appendChild(el('span', { class: 'visually-hidden', text: ': ' + name }));
+    function zeigen(v) {
+      gemerkt = !!v;
+      label.textContent = gemerkt ? 'Von der Merkliste entfernen' : 'Merken';
+      icon.textContent = gemerkt ? '★' : '☆';
+      btn.classList.toggle('is-gemerkt', gemerkt);
+    }
+    konto().then(function (k) {
+      if (!k.angemeldet) { return; }
+      kontoRuf('istGemerkt', [typ, refId]).then(function (v) { zeigen(v === true || (v && v.gemerkt === true)); }, function () {});
+    });
+    btn.addEventListener('click', function () {
+      if (busy) { return; }
+      konto().then(function (k) {
+        if (!k.angemeldet) {
+          clear(status); status.appendChild(anmeldeHinweis('Zum Merken anmelden oder Konto anlegen'));
+          return;
+        }
+        busy = true; btn.setAttribute('aria-busy', 'true');
+        var wasGemerkt = gemerkt;
+        kontoRuf(wasGemerkt ? 'entfernen' : 'merken', [typ, refId]).then(function () {
+          zeigen(!wasGemerkt);
+          status.textContent = wasGemerkt ? 'Von deiner Merkliste entfernt.' : 'Auf deiner Merkliste. Du findest sie in deinem Konto.';
+        }, function () { status.textContent = FEHLER_TEXT; }).then(function () { busy = false; btn.removeAttribute('aria-busy'); });
+      });
+    });
+    return el('div', { class: 'merken' }, [btn, status]);
+  }
+
+  /* Plan speichern (Navigator): getPlan() → { titel, weg_id, auswahl, schritte } */
+  function planButton(getPlan, name) {
+    var btn = el('button', { type: 'button', class: 'btn btn-secondary' }, ['Als meinen Plan speichern', el('span', { class: 'visually-hidden', text: ': ' + name })]);
+    var status = el('div', { class: 'merken-status', role: 'status' });
+    var busy = false;
+    btn.addEventListener('click', function () {
+      if (busy) { return; }
+      konto().then(function (k) {
+        if (!k.angemeldet) {
+          clear(status); status.appendChild(anmeldeHinweis('Zum Speichern des Plans anmelden oder Konto anlegen'));
+          return;
+        }
+        busy = true; btn.setAttribute('aria-busy', 'true');
+        kontoRuf('planSpeichern', [getPlan()]).then(function () {
+          clear(status);
+          status.appendChild(document.createTextNode('Gespeichert. Du findest deinen Plan in deinem '));
+          status.appendChild(el('a', { href: LINK_LOGIN, text: 'Konto' }));
+          status.appendChild(document.createTextNode('.'));
+        }, function () { status.textContent = FEHLER_TEXT; }).then(function () { busy = false; btn.removeAttribute('aria-busy'); });
+      });
+    });
+    return el('div', { class: 'merken' }, [btn, status]);
   }
 
   function pageUrl(page, id) { return page + QS + (id ? '#' + encodeURIComponent(id) : ''); }
@@ -393,10 +759,15 @@ var Edufy = (function () {
   initChrome();
 
   return {
-    BEISPIEL: BEISPIEL, QS: QS, BEREICHE: BEREICHE,
+    BEISPIEL: BEISPIEL, QS: QS, BEREICHE: BEREICHE, MAX_VERGLEICH: MAX_VERGLEICH, VORLAEUFIG_TEXT: VORLAEUFIG_TEXT,
     str: str, arr: arr, isNum: isNum, isId: isId, norm: norm, el: el, clear: clear,
     safeUrl: safeUrl, externalLink: externalLink, formatEuro: formatEuro, yearsText: yearsText,
-    durationText: durationText, standText: standText, sourceNode: sourceNode, sourcesBox: sourcesBox,
+    durationText: durationText, semText: semText, standText: standText, sourceNode: sourceNode, sourcesBox: sourcesBox,
+    studiumGeld: studiumGeld, hinweisBox: hinweisBox, inhaltGeprueft: inhaltGeprueft, tarifText: tarifText, unterMindest: unterMindest,
+    mindestBox: mindestBox, wertStatus: wertStatus, badgeVorlaeufig: badgeVorlaeufig, begriffeBox: begriffeBox,
+    suchIndex: suchIndex, suchTreffer: suchTreffer, tokens: tokens,
+    auswahlLesen: auswahlLesen, auswahlAnzahl: auswahlAnzahl, auswahlText: auswahlText, vergleichUrl: vergleichUrl,
+    vergleichsLeiste: vergleichsLeiste, konto: konto, merkButton: merkButton, planButton: planButton,
     pageUrl: pageUrl, hashId: hashId, loadJson: loadJson, unavailable: unavailable
   };
 })();
@@ -408,33 +779,42 @@ var Edufy = (function () {
   function $(id) { return document.getElementById(id); }
   var hero = $('hero'), listView = $('list-view'), detailView = $('detail-view'), list = $('list'), count = $('count');
   var form = $('filters'), fQ = $('q'), fArt = $('f-art'), fBereich = $('f-bereich');
-  var resetBtn = $('reset'), notfound = $('notfound');
+  var resetBtn = $('reset'), notfound = $('notfound'), cross = $('cross');
   var ARTEN = ['Studium', 'Duales Studium'];
-  var items = [], byId = {}, searchText = {}, lastScroll = 0, lastId = '';
-  var baseTitle = document.title;
+  var items = [], byId = {}, index = {}, berufe = [], berufIndex = {}, lastScroll = 0, lastId = '';
+  var baseTitle = document.title, headData = null;
+  var sel = { beruf: [], studium: [] };
+  var leiste = null, ungeprueft = true;
 
   count.textContent = 'Studiengänge werden geladen …';
-  E.loadJson('studium').then(init, fail);
+  Promise.all([E.loadJson('studium'), E.loadJson('berufe').catch(function () { return null; })]).then(init, fail);
 
   function fail() {
     form.hidden = true; count.textContent = ''; resetBtn.hidden = true; list.hidden = true;
     E.unavailable($('status-box'), 'Studiengänge');
   }
-  function semText(s) {
-    if (!E.isNum(s) || s <= 0) { return ''; }
-    return s + ' Semester (ca. ' + E.yearsText(s * 6) + ')';
-  }
   function addOptions(select, values) {
     values.forEach(function (x) { select.appendChild(el('option', { value: x, text: x })); });
   }
+  function newLeiste() {
+    leiste = E.vergleichsLeiste('studium', sel, function () { leiste.sync(list); });
+    return leiste.bar;
+  }
 
-  function init(data) {
+  function init(res) {
+    var data = res[0];
+    headData = data;
     items = E.arr(data && data.studiengaenge).filter(function (s) { return s && E.isId(s.id) && s.name; });
     if (!items.length) { fail(); return; }
+    ungeprueft = !E.inhaltGeprueft(data);
     items.sort(function (a, b) { return E.str(a.name).localeCompare(E.str(b.name), 'de'); });
     items.forEach(function (s) {
       byId[s.id] = s;
-      searchText[s.id] = E.norm([s.name, s.kurz, s.bereich].concat(E.arr(s.perspektiven)).join(' '));
+      index[s.id] = E.suchIndex({ name: s.name, stich: s.stichworte, text: [s.kurz, s.bereich, s.art].concat(E.arr(s.perspektiven)) });
+    });
+    berufe = E.arr(res[1] && res[1].berufe).filter(function (b) { return b && E.isId(b.id) && b.name; });
+    berufe.forEach(function (b) {
+      berufIndex[b.id] = E.suchIndex({ name: b.name, stich: b.stichworte, text: [b.kurz, b.bereich].concat(E.arr(b.taetigkeiten), E.arr(b.staerken)) });
     });
     var arten = [], bereiche = [];
     items.forEach(function (s) {
@@ -445,6 +825,7 @@ var Edufy = (function () {
     bereiche.sort(function (a, b) { return a.localeCompare(b, 'de'); });
     addOptions(fArt, arten);
     addOptions(fBereich, bereiche);
+    $('compare-slot').appendChild(newLeiste());
 
     form.addEventListener('submit', function (e) { e.preventDefault(); fQ.blur(); });
     fQ.addEventListener('input', render);
@@ -457,19 +838,42 @@ var Edufy = (function () {
   }
 
   function render() {
-    var words = E.norm(fQ.value).split(' ').filter(Boolean);
+    var q = fQ.value, hasQ = E.tokens(q).length > 0, scores = {};
     var res = items.filter(function (s) {
       if (fArt.value && s.art !== fArt.value) { return false; }
       if (fBereich.value && s.bereich !== fBereich.value) { return false; }
-      return words.every(function (w) { return searchText[s.id].indexOf(w) !== -1; });
+      scores[s.id] = E.suchTreffer(index[s.id], q);
+      return scores[s.id] > 0;
     });
+    if (hasQ) { res.sort(function (a, b) { return (scores[b.id] - scores[a.id]) || E.str(a.name).localeCompare(E.str(b.name), 'de'); }); }
     E.clear(list);
     res.forEach(function (s) { list.appendChild(card(s)); });
     if (!res.length) {
-      list.appendChild(el('li', { class: 'empty', text: 'Nichts gefunden. Probier ein anderes Wort oder setz die Filter zurück.' }));
+      list.appendChild(el('li', { class: 'empty' }, [
+        el('p', { text: 'Nichts gefunden. Probier ein anderes Wort (z. B. „Technik“, „Menschen“, „Wirtschaft“) oder setz die Filter zurück.' }),
+        el('p', null, ['Unsicher, was zu dir passt? ', el('a', { href: E.pageUrl('navigator.html'), text: 'Probier den Bildungsweg-Navigator' }), '.'])
+      ]));
     }
     count.textContent = res.length === 1 ? '1 Studiengang gefunden' : res.length + ' Studiengänge gefunden';
-    resetBtn.hidden = !(words.length || fArt.value || fBereich.value);
+    resetBtn.hidden = !(hasQ || fArt.value || fBereich.value);
+    renderCross(q);
+  }
+
+  /* Passende Ausbildungen zur Suche */
+  function renderCross(q) {
+    E.clear(cross);
+    if (!E.tokens(q).length || !berufe.length) { cross.hidden = true; return; }
+    var hits = berufe.map(function (b) { return { b: b, n: E.suchTreffer(berufIndex[b.id], q) }; })
+      .filter(function (x) { return x.n > 1; })
+      .sort(function (a, b) { return (b.n - a.n) || E.str(a.b.name).localeCompare(E.str(b.b.name), 'de'); })
+      .slice(0, 6);
+    if (!hits.length) { cross.hidden = true; return; }
+    cross.className = 'cross';
+    cross.appendChild(el('h2', { text: 'Passt vielleicht auch: Ausbildung' }));
+    cross.appendChild(el('ul', { class: 'link-list' }, hits.map(function (x) {
+      return el('li', null, [el('a', { href: E.pageUrl('berufe.html', x.b.id), text: x.b.name })]);
+    })));
+    cross.hidden = false;
   }
 
   function chips(s) {
@@ -487,14 +891,24 @@ var Edufy = (function () {
       el('div', { class: 'card-facts' }, [
         E.isNum(s.dauer_semester) ? el('span', { text: 'Dauer: ' + s.dauer_semester + ' Semester' }) : null
       ]),
-      el('span', { class: 'card-more', 'aria-hidden': 'true', text: 'Mehr erfahren →' })
+      el('span', { class: 'card-more', 'aria-hidden': 'true', text: 'Mehr erfahren →' }),
+      el('div', { class: 'card-actions' }, [leiste.checkbox(s.id, s.name)])
     ]);
   }
 
   function route() {
+    var raw = window.location.hash.slice(1);
+    if (raw.indexOf('vergleich=1') === 0) {
+      var s = E.auswahlLesen(raw);
+      sel.beruf = s.beruf;
+      sel.studium = s.studium.filter(function (id) { return byId[id]; });
+      $('compare-slot').replaceChild(newLeiste(), $('compare-slot').firstChild);
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      showList(); notfound.hidden = true; render();
+      return;
+    }
     var id = E.hashId();
     if (id && byId[id]) { showDetail(byId[id]); return; }
-    var raw = window.location.hash.slice(1);
     if (raw && document.getElementById(raw)) { return; }
     showList();
     if (raw) {
@@ -511,6 +925,7 @@ var Edufy = (function () {
     detailView.hidden = true; E.clear(detailView);
     listView.hidden = false; hero.hidden = false;
     document.title = baseTitle;
+    leiste.sync(list); leiste.update();
     window.scrollTo(0, lastScroll);
     var a = lastId && $('card-' + lastId);
     if (a) { a.focus({ preventScroll: true }); }
@@ -543,21 +958,28 @@ var Edufy = (function () {
       chips(s),
       el('h1', { id: 'detail-title', tabindex: '-1', text: s.name }),
       s.kurz ? el('p', { class: 'lead', text: s.kurz }) : null,
+      el('div', { class: 'detail-actions' }, [E.merkButton('studium', s.id, s.name)]),
       el('div', { class: 'facts' }, [
         fact('Art', E.str(s.art) || 'keine Angabe'),
-        fact('Regelstudienzeit', semText(s.dauer_semester) || 'keine Angabe'),
+        fact('Regelstudienzeit', E.semText(s.dauer_semester) || 'keine Angabe'),
         fact('Bereich', E.str(s.bereich) || 'keine Angabe')
-      ])
+      ]),
+      s.hinweis_oeffentlich ? el('p', { class: 'small', text: E.str(s.hinweis_oeffentlich) }) : null
     ];
     if (s.zugang) { parts.push(section('Wer kann das studieren?', [el('p', { text: s.zugang })])); }
     parts.push(section('Zulassung und NC', [
       s.nc_hinweis ? el('p', { text: s.nc_hinweis }) : null,
       el('p', { class: 'small', text: 'Ob es einen NC gibt und wie hoch er ist, hängt von Hochschule und Semester ab. Schau auf der Seite der Hochschule nach.' })
     ]));
+    parts.push(section('Geld während des Studiums', E.studiumGeld(s)));
     var persp = E.arr(s.perspektiven).filter(Boolean);
     if (persp.length) {
       parts.push(section('Was kannst du danach machen?', [el('ul', null, persp.map(function (t) { return el('li', { text: t }); }))]));
     }
+    if (ungeprueft && s.geprueft !== true) {
+      parts.push(el('p', { class: 'small', text: 'Diese Angaben haben wir noch nicht an den amtlichen Quellen geprüft. Verbindlich ist, was die Hochschule sagt.' }));
+    }
+    parts.push(E.begriffeBox([s.zugang, s.nc_hinweis, s.kurz, s.name]));
     var sim = E.arr(s.aehnlich).filter(function (id) { return id !== s.id && byId[id]; });
     if (sim.length) {
       parts.push(section('Ähnliche Studiengänge', [el('ul', { class: 'link-list' }, sim.map(function (id) {
@@ -565,10 +987,12 @@ var Edufy = (function () {
       }))]));
     }
     parts.push(section('Weiterdenken', [el('ul', { class: 'link-list' }, [
+      el('li', null, [el('a', { href: E.vergleichUrl({ beruf: [], studium: [s.id] }), text: 'Mit Ausbildung oder anderem Studium vergleichen' })]),
       el('li', null, [el('a', { href: E.pageUrl('berufe.html'), text: 'Lieber eine Ausbildung?' })]),
       el('li', null, [el('a', { href: E.pageUrl('navigator.html'), text: 'Welcher Weg passt zu mir?' })]),
       el('li', null, [el('a', { href: E.pageUrl('foerderungen.html'), text: 'BAföG und Stipendien' })])
     ])]));
+    parts.push(E.hinweisBox(headData));
     parts.push(shareBox(s.name));
     return el('article', { class: 'detail', 'aria-labelledby': 'detail-title' }, parts);
   }
