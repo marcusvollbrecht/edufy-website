@@ -52,7 +52,7 @@ Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibl
 - danach: edufy-legal (Minderjährige, U16-Flow, Content-Aussagen), edufy-test-schueler (Lena 15, Jonas 18) — erledigt, Berichte: docs/legal/2026-11-25-review-sprint3-schueler.md, feedback/schueler/2026-11-25-schuelerbereich.md
 - [ ] S-005 | S | P0 | Korrekturrunde Konto: Entscheidungen M-1..M-7, E-SK-1..E-SK-6, R-S4..R-S15, Fortschrittsanzeige, „mit der Schule fertig“, Merkliste-/Plan-API (js/schueler-konto.js), Tabelle student_plans — Owner: edufy-dev-schueler „Konto“
 - [ ] S-006 | S | P0 | Korrekturrunde Seiten: E-SC-1..E-SC-9, hinweis_oeffentlich anzeigen, vorläufige Werte (Schalter), Merken-Buttons, Suche mit Stichworten/Synonymen, Navigator (Klasse 9, Abitur→Ausbildung, Fachbegriffe), Selbstcheck kürzen/Zukunft, vergleich.html, Links zu Registrierung/Anmeldung, Förder-Anker, offizielle Links — Owner: edufy-dev-schueler „Seiten“ (+ Recht auf data/*.json für stichworte/Links/Selbstcheck)
-- [ ] S-007 | S | P1 | Datenschutzerklärung Schülerbereich E-DS-9..E-DS-18, Nr. 12 neu, kindgerechte Kurzinfo verlinken — Owner: edufy-dev-landing
+- [x] S-007 | S | P1 | Datenschutzerklärung Schülerbereich E-DS-9..E-DS-18, Nr. 12 neu, kindgerechte Kurzinfo verlinken — Owner: edufy-dev-landing
 - [ ] S-008 | S | P1 | Praktikums-/Kontaktanfrage an Pilotunternehmen (nur aktive Konten, U16 mit eigener Eltern-Freigabe + Info-Mail je Kontakt) — blockiert durch Anwalt (Briefing-Fragen 3–5, 19–30) und Unternehmensbereich U-001
 - [ ] S-009 | S | P1 | Löschroutinen: 24 Monate Inaktivität (Vorwarnung 30 Tage), abgelaufene Eltern-Anfragen, Nachweisdaten-Fristen (Legal 3.6) — Edge Function/Cron
 

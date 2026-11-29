@@ -50,6 +50,9 @@
     .foot nav { display:flex; gap:1.5rem; flex-wrap:wrap; }
     .foot a { color:var(--slate-light); text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
     .foot a:hover, .foot a[aria-current="page"] { color:var(--white); }
+    .kurz { background:var(--white); border:2px solid var(--teal-text); border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
+    .kurz h2 { margin-top:0; padding-top:0; border-top:0; }
+    .kurz p:last-child { margin-bottom:0; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
@@ -69,7 +72,19 @@
   </div>
 
   <h1>Datenschutzerklärung</h1>
-  <p class="lead">Informationen nach Art. 13 Datenschutz-Grundverordnung (DSGVO) · Stand: <span class="ph">[BITTE AUSFÜLLEN: Datum]</span></p>
+  <p class="lead">Informationen nach Art. 13 und 14 Datenschutz-Grundverordnung (DSGVO) · Stand: <span class="ph">[BITTE AUSFÜLLEN: Datum]</span></p>
+
+  <section class="kurz" id="kurz-fuer-schueler" aria-labelledby="h-kurz">
+    <h2 id="h-kurz">Datenschutz bei Edufy – kurz erklärt (für Schülerinnen und Schüler)</h2>
+    <p>Edufy ist kostenlos. Für dein Konto speichern wir deinen Vornamen, Monat und Jahr deiner Geburt, deine Klasse, deine Schulform, deine E-Mail-Adresse, deine Merkliste und deinen persönlichen Plan. Name und PLZ deiner Schule nur, wenn du sie angibst.</p>
+    <p>Bist du unter 16? Dann fragen wir deine Eltern per E-Mail, ob sie einverstanden sind. Ab 16 entscheidest du selbst.</p>
+    <p>Wir verkaufen deine Daten nicht. Unternehmen bekommen von uns keine Daten über dich.</p>
+    <p>Deine Daten liegen auf Servern von Firmen, die für uns arbeiten. Sie dürfen die Daten nicht für sich nutzen.</p>
+    <p>Meldest du dich 24 Monate lang nicht an, löschen wir dein Konto. Vorher schreiben wir dir eine E-Mail.</p>
+    <p>Du darfst jederzeit fragen, was wir über dich gespeichert haben. Du darfst Fehler berichtigen lassen. Und du kannst dein Konto selbst löschen. Schreib uns einfach: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.</p>
+    <p>Du findest etwas unfair? Dann darfst du dich bei einer Datenschutz-Behörde beschweren.</p>
+    <p>Verantwortlich: <span class="ph">[BITTE AUSFÜLLEN: Firma, Ort]</span>. Alles genau: in der <a href="#verantwortlicher">Datenschutzerklärung</a> weiter unten.</p>
+  </section>
 
   <nav class="toc" aria-label="Inhalt dieser Seite">
     <ol>
@@ -78,8 +93,17 @@
       <li><a href="#hosting">Hosting und Server-Logfiles (Vercel)</a></li>
       <li><a href="#ressourcen">Schriften und Programmbibliotheken</a></li>
       <li><a href="#warteliste">Warteliste (Vorregistrierung)</a></li>
-      <li><a href="#registrierung">Registrierung (z.&nbsp;B. Förderverein)</a></li>
+      <li><a href="#registrierung">Registrierung und Nutzerkonten</a>
+        <ul>
+          <li><a href="#registrierung-foerderverein">Förderverein</a></li>
+          <li><a href="#registrierung-schueler">Schülerkonto</a></li>
+          <li><a href="#merkliste-plan">Merkliste und persönlicher Plan</a></li>
+          <li><a href="#eltern-freigabe">Eltern-Freigabe (unter 16 Jahren)</a></li>
+        </ul>
+      </li>
       <li><a href="#supabase">Datenbank und Anmeldung (Supabase)</a></li>
+      <li><a href="#email-versand">E-Mail-Versand</a></li>
+      <li><a href="#inhaltsseiten">Berufe, Studium, Förderungen, Vergleich und Navigator</a></li>
       <li><a href="#kontakt-email">Kontakt per E-Mail</a></li>
       <li><a href="#rechtsgrundlagen">Rechtsgrundlagen im Überblick</a></li>
       <li><a href="#speicherdauer">Speicherdauer</a></li>
@@ -123,14 +147,14 @@
   <ul>
     <li><strong>Schule / Förderverein:</strong> Name der Schule bzw. des Fördervereins, Ihr Name, E-Mail-Adresse, optional Bundesland.</li>
     <li><strong>Unternehmen:</strong> Unternehmensname, Ihr Name, optional Position, E-Mail-Adresse, optional Anzahl der Ausbildungsplätze pro Jahr.</li>
-    <li><strong>Eltern / Schülerinnen und Schüler / Lehrkräfte:</strong> Name, E-Mail-Adresse, Rolle (Elternteil, Schülerin bzw. Schüler ab 16 Jahren, Lehrkraft) sowie die Bestätigung, mindestens 16 Jahre alt zu sein oder sich als Elternteil bzw. Lehrkraft anzumelden. Schülerinnen und Schüler unter 16 Jahren können sich nicht selbst eintragen; für sie können sich die Eltern vormerken lassen. Das Alter des Kindes fragen wir nicht ab.</li>
+    <li><strong>Eltern / Schülerinnen und Schüler / Lehrkräfte:</strong> Name, E-Mail-Adresse, Rolle (Elternteil, Schülerin bzw. Schüler ab 16 Jahren, Lehrkraft) sowie die Bestätigung, mindestens 16 Jahre alt zu sein oder sich als Elternteil bzw. Lehrkraft anzumelden. Schülerinnen und Schüler unter 16 Jahren können sich nicht selbst in die Warteliste eintragen; für sie können sich die Eltern vormerken lassen. Das Alter des Kindes fragen wir nicht ab.</li>
     <li>In allen Fällen: Ihre Einwilligung in die Speicherung zur Kontaktaufnahme zum Pilotstart und den Zeitpunkt der Einwilligung.</li>
   </ul>
   <p>Zweck: Information über den Start des Pilotbetriebs und Kontaktaufnahme dazu. Rechtsgrundlage: Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Die Angabe der Pflichtfelder ist freiwillig; ohne sie ist eine Vormerkung nicht möglich. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, z.&nbsp;B. per E-Mail an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>; wir löschen Ihren Eintrag dann. Die Daten werden nicht an Unternehmen oder sonstige Dritte weitergegeben (Ausnahme: technische Dienstleister als Auftragsverarbeiter, siehe unten).</p>
   <p><span class="ph">[BITTE PRÜFEN: Double-Opt-In-Verfahren und Abmeldeweg (Backlog G-005) beschreiben, sobald umgesetzt]</span></p>
 
-  <h2 id="registrierung">6. Registrierung (z.&nbsp;B. Förderverein)</h2>
-  <p>Wenn Sie ein Konto anlegen, verarbeiten wir die im jeweiligen Registrierungsformular abgefragten Daten zur Bereitstellung des Kontos und der vereinbarten Leistungen. Für die Registrierung eines Fördervereins gilt im Einzelnen:</p>
+  <h2 id="registrierung">6. Registrierung und Nutzerkonten</h2>
+  <p>Wenn Sie ein Konto anlegen, verarbeiten wir die im jeweiligen Registrierungsformular abgefragten Daten zur Bereitstellung des Kontos und der vereinbarten Leistungen. Im Einzelnen gilt:</p>
 
   <h3 id="registrierung-foerderverein">Registrierung als Förderverein</h3>
   <p><strong>Welche Daten:</strong></p>
@@ -142,52 +166,108 @@
     <li>Ihre Bestätigung, im Vorstand des Vereins zu sein oder vom Vorstand beauftragt zu sein, sowie Zeitpunkt der Registrierung mit angezeigtem Datenschutzhinweis.</li>
     <li>Technische Kontodaten: Zeitpunkt der Registrierung, der E-Mail-Bestätigung und der letzten Anmeldung. <span class="ph">[BITTE PRÜFEN: Speichert Supabase Auth zusätzlich IP-Adressen in Audit-Logs? Falls ja, mit Speicherdauer ergänzen]</span></li>
   </ul>
-  <p><strong>Ablauf:</strong> Nach Schritt 1 des Formulars prüfen wir anhand von Schulname und Postleitzahl, ob für diese Schule bereits ein Förderverein registriert ist. Diese beiden Angaben werden dafür an unsere Datenbank übermittelt, aber nicht gespeichert. Bis Sie Ihre E-Mail-Adresse über den Link in unserer Bestätigungs-E-Mail bestätigt haben, speichern wir Ihre Formularangaben vorübergehend in den Metadaten Ihres Kontos. Nach der Bestätigung übernehmen wir sie in die Datenbank und löschen sie aus den Metadaten. Kann die Registrierung endgültig nicht abgeschlossen werden (z.&nbsp;B. weil für die Schule schon ein Förderverein registriert ist), löschen wir die Angaben ebenfalls aus den Metadaten. Nach der Anmeldung speichert Ihr Browser ein Anmelde-Token im lokalen Speicher (siehe Nr. 15).</p>
+  <p><strong>Ablauf:</strong> Nach Schritt 1 des Formulars prüfen wir anhand von Schulname und Postleitzahl, ob für diese Schule bereits ein Förderverein registriert ist. Diese beiden Angaben werden dafür an unsere Datenbank übermittelt, aber nicht gespeichert. Bis Sie Ihre E-Mail-Adresse über den Link in unserer Bestätigungs-E-Mail bestätigt haben, speichern wir Ihre Formularangaben vorübergehend in den Metadaten Ihres Kontos. Nach der Bestätigung übernehmen wir sie in die Datenbank und löschen sie aus den Metadaten. Kann die Registrierung endgültig nicht abgeschlossen werden (z.&nbsp;B. weil für die Schule schon ein Förderverein registriert ist), löschen wir die Angaben ebenfalls aus den Metadaten. Nach der Anmeldung speichert Ihr Browser ein Anmelde-Token im lokalen Speicher (siehe <a href="#cookies">„Cookies und lokaler Speicher“</a>).</p>
   <ul>
     <li>Zweck: Anlegen und Verwalten Ihres Kontos, Zuordnung des Fördervereins zu seiner Schule, Vermeidung doppelter Registrierungen für dieselbe Schule und Kontaktaufnahme für das persönliche Gespräch (Beteiligung des Vereins, Zustimmung der Schulleitung, Jahresvereinbarung).</li>
     <li>Rechtsgrundlage: Für Ihr Nutzerkonto Art. 6 Abs. 1 lit. b DSGVO (Nutzungsverhältnis und vorvertragliche Maßnahmen). Soweit wir Ihre Angaben als Ansprechperson für die Kommunikation mit Ihrem Verein nutzen (z.&nbsp;B. für das persönliche Gespräch und die Jahresvereinbarung), Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Abstimmung mit dem Verein als künftigem Vertragspartner. Ihre freiwillige Telefonnummer nutzen wir nur für Rückfragen und das persönliche Gespräch (Art. 6 Abs. 1 lit. f DSGVO). Vereinsregister-Nummer und Registergericht betreffen den Verein, nicht Ihre Person. Sie können der Verarbeitung auf Grundlage von lit.&nbsp;f jederzeit widersprechen und freiwillige Angaben per E-Mail an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a> löschen lassen.</li>
     <li>Pflichtangaben: Sie sind gesetzlich nicht verpflichtet, uns diese Daten zu geben. Ohne die Pflichtangaben können wir Ihren Verein aber nicht registrieren.</li>
-    <li>Empfänger: Supabase als Auftragsverarbeiter für Datenbank, Anmeldung und den Versand der Bestätigungs- und Passwort-E-Mails (siehe Nr. 7) <span class="ph">[BITTE PRÜFEN: Versand über Supabase oder eigenen E-Mail-Dienst (SMTP)? Dann Anbieter ergänzen]</span>. Weitergabe an Unternehmen oder andere Nutzer der Plattform: <span class="ph">[BITTE AUSFÜLLEN: offene Entscheidung – z.&nbsp;B. ob Unternehmen den Namen des Vereins sehen]</span>.</li>
+    <li>Empfänger: Supabase als Auftragsverarbeiter für Datenbank, Anmeldung und den Versand der Bestätigungs- und Passwort-E-Mails (siehe <a href="#supabase">Nr. 7</a> und <a href="#email-versand">Nr. 8</a>). Weitergabe an Unternehmen oder andere Nutzer der Plattform: <span class="ph">[BITTE AUSFÜLLEN: offene Entscheidung – z.&nbsp;B. ob Unternehmen den Namen des Vereins sehen]</span>.</li>
     <li>Speicherdauer: für die Dauer des Nutzerkontos; danach Löschung, soweit keine gesetzlichen Aufbewahrungspflichten (z.&nbsp;B. §§ 147 AO, 257 HGB bei der Abrechnung der Beteiligung von Fördervereinen) bestehen. Konten, deren E-Mail-Adresse nicht bestätigt wurde, und Konten, die keinem Verein zugeordnet werden konnten, löschen wir nach <span class="ph">[BITTE AUSFÜLLEN: Frist, z.&nbsp;B. 30 Tagen – technische Umsetzung steht noch aus]</span>.</li>
   </ul>
 
+  <h3 id="registrierung-schueler">Schülerkonto</h3>
+  <p>Schülerinnen und Schüler ab 12 Jahren können ein kostenloses Konto anlegen.</p>
+  <p><strong>Welche Daten:</strong></p>
+  <ul>
+    <li>Pflichtangaben: Vorname, Geburtsmonat und -jahr (kein Geburtstag), Klasse, Schulform, E-Mail-Adresse und Passwort (wird von Supabase nur als kryptografischer Hash gespeichert).</li>
+    <li>Freiwillig: Name und Postleitzahl der Schule.</li>
+    <li>Bei unter 16-Jährigen: die E-Mail-Adresse eines Elternteils (siehe <a href="#eltern-freigabe">„Eltern-Freigabe“</a>).</li>
+    <li>Merkliste und persönlicher Plan (siehe <a href="#merkliste-plan">„Merkliste und persönlicher Plan“</a>).</li>
+    <li>Kontostand: eingeschränkt oder freigegeben, Art und Zeitpunkt der Freischaltung, Zeitpunkt der Registrierung und Version des dabei angezeigten Datenschutzhinweises.</li>
+    <li>Technische Kontodaten: Zeitpunkt der Registrierung, der E-Mail-Bestätigung und der letzten Anmeldung. <span class="ph">[BITTE PRÜFEN: IP-Adressen in Supabase-Auth-Audit-Logs, Speicherdauer]</span></li>
+  </ul>
+  <p><strong>Ablauf:</strong> Bis die E-Mail-Adresse bestätigt ist, speichern wir die Formularangaben – bei unter 16-Jährigen einschließlich der Eltern-Adresse – vorübergehend in den Metadaten des Kontos. Nach der Bestätigung übernehmen wir sie in die Datenbank und löschen sie aus den Metadaten. Konten, deren E-Mail-Adresse nicht innerhalb von 7 Tagen bestätigt wird, löschen wir. <span class="ph">[BITTE PRÜFEN: technische Umsetzung der Löschfristen (Backlog S-009)]</span> Nach der Anmeldung speichert der Browser ein Anmelde-Token (siehe <a href="#cookies">„Cookies und lokaler Speicher“</a>).</p>
+  <ul>
+    <li>Zweck: Bereitstellung des Kontos, der Merkliste und des persönlichen Plans, Anzeige passender Inhalte (z.&nbsp;B. Bildungswege für die Schulform) und Prüfung, ob die Zustimmung der Eltern nötig ist.</li>
+    <li>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Nutzungsverhältnis nach unseren Nutzungsbedingungen <span class="ph">[BITTE AUSFÜLLEN: Link zu den Nutzungsbedingungen, sobald vorhanden]</span>). Solange bei unter 16-Jährigen die Entscheidung der Eltern aussteht, Art. 6 Abs. 1 lit. f DSGVO: Unser berechtigtes Interesse ist es, das vom Kind begonnene Freigabeverfahren durchzuführen. Bis dahin ist das Konto eingeschränkt; wir nutzen dafür nur die genannten Angaben und geben sie an niemanden weiter. <span class="ph">[BITTE PRÜFEN nach Anwaltsantwort Fragen 4 und 20]</span></li>
+    <li>Pflichtangaben: Es gibt keine gesetzliche Pflicht, uns diese Daten zu geben. Ohne die Pflichtangaben können wir aber kein Konto anlegen.</li>
+    <li>Empfänger: Supabase als Auftragsverarbeiter (Datenbank, Anmeldung, Bestätigungs- und Passwort-E-Mails) und unser E-Mail-Versanddienst (siehe <a href="#email-versand">„E-Mail-Versand“</a>). Unternehmen, Fördervereine und Schulen erhalten keine Daten aus dem Schülerkonto.</li>
+    <li>Speicherdauer: bis zur Löschung des Kontos. Das Konto kann jederzeit im Dashboard unter „Konto löschen“ gelöscht werden; Profil, Merkliste, persönlichen Plan und Zugang löschen wir dann sofort, aus Datensicherungen nach spätestens <span class="ph">[BITTE AUSFÜLLEN: Tage laut Supabase]</span>. Konten von unter 16-Jährigen, deren Eltern noch nicht entschieden haben, bleiben eingeschränkt bestehen. Lehnen die Eltern ab oder widerrufen sie ihre Freigabe, informieren wir das Kind per E-Mail und löschen das Konto. Konten ohne Anmeldung in den letzten 24 Monaten löschen wir; 30 Tage vorher erhält die Kontoadresse eine Nachricht.</li>
+    <li>Wir bewerten Schülerinnen und Schüler nicht und treffen keine automatisierten Entscheidungen (Art. 22 DSGVO).</li>
+  </ul>
+
+  <h3 id="merkliste-plan">Merkliste und persönlicher Plan</h3>
+  <p>Im Schülerkonto können Berufe, Studiengänge und Förderungen auf eine Merkliste gesetzt und in einem persönlichen Plan festgehalten werden.</p>
+  <ul>
+    <li>Welche Daten: auf der Merkliste, welche Berufe, Studiengänge und Förderungen gemerkt wurden, mit Zeitpunkt; im persönlichen Plan die Einträge, die die Schülerin oder der Schüler selbst aufnimmt (z.&nbsp;B. gewählter Bildungsweg, Berufe und Studiengänge, nächste Schritte), mit Zeitpunkt der letzten Änderung. <span class="ph">[BITTE PRÜFEN: Felder der Tabelle student_plans nach Umsetzung von S-005 abgleichen; falls es Freitextfelder gibt, Hinweis ergänzen, dort keine sensiblen Angaben einzutragen]</span></li>
+    <li>Zweck und Rechtsgrundlage: Bereitstellung dieser Funktionen des Kontos (Art. 6 Abs. 1 lit. b DSGVO).</li>
+    <li>Merkliste und Plan sieht nur die Schülerin oder der Schüler selbst. Wir werten sie nicht aus, nutzen sie nicht für Empfehlungen, Werbung oder Statistiken und geben sie nicht an Unternehmen, Fördervereine oder Schulen weiter.</li>
+    <li>Speicherdauer: bis die Einträge entfernt werden oder das Konto gelöscht wird (siehe <a href="#registrierung-schueler">„Schülerkonto“</a>).</li>
+  </ul>
+
+  <h3 id="eltern-freigabe">Eltern-Freigabe bei Schülerinnen und Schülern unter 16 Jahren</h3>
+  <p>Legt ein Kind unter 16 Jahren ein Konto an, gibt es die E-Mail-Adresse eines Elternteils an. Diese Daten erhalten wir also nicht von Ihnen, sondern von Ihrem Kind (Information nach Art. 14 DSGVO).</p>
+  <p><strong>Welche Daten:</strong> Ihre E-Mail-Adresse. Wenn Sie entscheiden: Ihre Entscheidung (Freigabe, Ablehnung, Widerruf) mit Zeitpunkt, Ihr Vor- und Nachname, Ihre Bestätigung der Sorgeberechtigung sowie die Versionen der E-Mail und der Seite, die Sie gesehen haben. Für den persönlichen Link speichern wir nur einen nicht umkehrbaren Prüfwert (Hash), nicht den Link selbst. Ihre IP-Adresse und Browserkennung speichern wir nicht als Nachweis.</p>
+  <p><strong>Ablauf:</strong> Wir senden Ihnen eine E-Mail mit einem persönlichen Link. Zum Freigeben ist er 14 Tage gültig; ablehnen und widerrufen können Sie jederzeit, auch per E-Mail an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. Auf der Seite zeigen wir Ihnen die Angaben Ihres Kindes. Ihre Freigabe gilt nur für die Nutzung des Kontos. Eine Funktion zur Kontaktaufnahme mit Unternehmen gibt es noch nicht; bevor sie für Ihr Kind startet, bitten wir Sie um eine eigene Freigabe und informieren Sie danach bei jeder Kontaktaufnahme per E-Mail. Je Konto verschicken wir höchstens 3, an dieselbe Adresse höchstens 5 Anfragen in 24 Stunden. Ab dem 16. Geburtstag Ihres Kindes gilt der Link nicht mehr zum Widerrufen oder Löschen, weil Ihr Kind dann nach Art. 8 Abs. 1 DSGVO selbst entscheiden kann; Ihre Anliegen nehmen wir dann unter <a href="mailto:hallo@edufy.world">hallo@edufy.world</a> entgegen. Über die Nutzung durch 16- und 17-Jährige informieren wir die Eltern nicht.</p>
+  <ul>
+    <li>Zweck: Einholen und Nachweis Ihrer Zustimmung, Schutz vor Missbrauch.</li>
+    <li>Rechtsgrundlage: Für die Nutzung Ihrer E-Mail-Adresse Art. 6 Abs. 1 lit. f DSGVO – unser berechtigtes Interesse und das Ihres Kindes ist es, Ihre Zustimmung einzuholen. Ihre Freigabe ist Ihre Zustimmung als gesetzliche Vertretung zur Nutzung des Kontos durch Ihr Kind (Art. 8 Abs. 1 DSGVO, § 108 BGB). Den Nachweis bewahren wir nach Art. 6 Abs. 1 lit. f DSGVO in Verbindung mit Art. 7 Abs. 1 DSGVO auf. <span class="ph">[BITTE PRÜFEN nach Anwaltsantwort Fragen 20 und 22]</span></li>
+    <li>Empfänger: Supabase und unser E-Mail-Versanddienst als Auftragsverarbeiter (siehe <a href="#email-versand">„E-Mail-Versand“</a>). Ihr Kind sieht in seinem Konto Ihre E-Mail-Adresse und den Stand der Anfrage, nicht Ihren Namen.</li>
+    <li>Speicherdauer: Reagieren Sie nicht, bleibt das Konto Ihres Kindes eingeschränkt; Ihre Adresse löschen wir aus der Anfrage 7 Tage nach Ablauf des Links. Ebenso löschen wir die Adresse aus einer alten Anfrage 7 Tage, nachdem ein neuer Link verschickt wurde. Wählen Sie „Ich kenne dieses Kind nicht“, löschen wir Ihre Adresse sofort aus der Anfrage; damit Sie keine weiteren Anfragen bekommen, speichern wir 12 Monate lang nur einen nicht umkehrbaren Prüfwert Ihrer Adresse. Lehnen Sie ab, informieren wir Ihr Kind und löschen das Konto mitsamt Ihrer Ablehnung. Eine erteilte Freigabe speichern wir, solange das Konto besteht; nach Widerruf oder Löschung des Kontos bewahren wir den Nachweis mit eingeschränktem Zugriff bis zum Ende des dritten darauffolgenden Kalenderjahres auf, um nachweisen zu können, dass die Zustimmung vorlag (Art. 17 Abs. 3 lit. e DSGVO). <span class="ph">[BITTE PRÜFEN nach Anwaltsantwort Frage 24; technische Umsetzung der Fristen (Backlog S-009)]</span></li>
+    <li>Ihre Rechte: siehe <a href="#rechte">„Ihre Rechte“</a>. Sie können der Nutzung Ihrer Adresse jederzeit widersprechen; dann schließen wir die Anfrage.</li>
+  </ul>
+
   <h2 id="supabase">7. Datenbank und Anmeldung (Supabase)</h2>
-  <p>Für die Speicherung der Wartelisten- und Registrierungsdaten sowie für die Anmeldung nutzen wir den Dienst Supabase als Auftragsverarbeiter nach Art. 28 DSGVO. Anbieter: Supabase, Inc., <span class="ph">[BITTE AUSFÜLLEN: Anschrift laut DPA]</span>.</p>
+  <p>Für die Speicherung der Wartelisten-, Registrierungs- und Schülerkontodaten (einschließlich Eltern-Freigaben, Merkliste und persönlichem Plan) sowie für die Anmeldung nutzen wir den Dienst Supabase als Auftragsverarbeiter nach Art. 28 DSGVO. Anbieter: Supabase, Inc., <span class="ph">[BITTE AUSFÜLLEN: Anschrift laut DPA]</span>.</p>
   <ul>
     <li>Die Daten werden in der Region <span class="ph">[BITTE AUSFÜLLEN: Region aus Supabase → Project Settings, z.&nbsp;B. „Central EU (Frankfurt)“]</span> gespeichert.</li>
     <li>Auftragsverarbeitungsvertrag: <span class="ph">[BITTE PRÜFEN: DPA im Supabase-Dashboard abgeschlossen? Datum dokumentieren]</span></li>
     <li>Für mögliche Zugriffe aus den USA (z.&nbsp;B. Support) haben wir mit Supabase Standardvertragsklauseln der EU-Kommission (Durchführungsbeschluss (EU) 2021/914, Modul 2) vereinbart (Art. 46 Abs. 2 lit. c DSGVO). <span class="ph">[BITTE PRÜFEN: SCC im DPA enthalten; eine DPF-Zertifizierung von Supabase war bei der Vorprüfung nicht auffindbar]</span></li>
+    <li>Datensicherungen: <span class="ph">[BITTE AUSFÜLLEN: Aufbewahrungsdauer der Backups laut Supabase-Projekteinstellungen]</span>.</li>
   </ul>
 
-  <h2 id="kontakt-email">8. Kontakt per E-Mail</h2>
+  <h2 id="email-versand">8. E-Mail-Versand</h2>
+  <p>Bestätigungs- und Passwort-E-Mails verschickt <span class="ph">[BITTE PRÜFEN: Supabase oder eigener SMTP-Dienst]</span>. Die E-Mail an Eltern und Benachrichtigungen an Schülerinnen und Schüler (z.&nbsp;B. vor einer Löschung) verschickt eine Server-Funktion bei Supabase („Edge Function“) über einen E-Mail-Dienst mit Sitz und Verarbeitung in der EU: <span class="ph">[BITTE AUSFÜLLEN: Anbieter, Sitz, AV-Vertrag]</span>. Die Funktion erzeugt den persönlichen Link, speichert davon nur einen Prüfwert und protokolliert weder den Link noch E-Mail-Adressen. Öffnungs- und Klickverfolgung ist abgeschaltet; wir werten Öffnungen und Klicks nicht aus. Der Anbieter speichert Versandprotokolle für <span class="ph">[BITTE AUSFÜLLEN: Dauer, Ziel höchstens 30 Tage]</span>. <span class="ph">[BITTE PRÜFEN: Region der Edge Function (EU); Tracking beim Anbieter tatsächlich abgeschaltet]</span></p>
+  <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Konto) bzw. lit. f DSGVO (Eltern-Freigabe).</p>
+
+  <h2 id="inhaltsseiten">9. Berufe, Studium, Förderungen, Vergleich und Bildungsweg-Navigator</h2>
+  <p>Diese Seiten können Sie ohne Konto nutzen. Wir setzen dort keine Cookies, speichern nichts im Speicher Ihres Browsers und binden keine fremden Dienste ein. Die Inhalte lädt Ihr Browser als Datei von unserem Server; dabei entstehen nur die Server-Logfiles (siehe <a href="#hosting">„Hosting“</a>). Ihre Antworten im Förder-Selbstcheck werden nur in Ihrem Browser ausgewertet und nicht an uns übertragen.</p>
+  <p>Im Bildungsweg-Navigator (Schulform, Klasse, Interesse) und auf der Vergleichsseite (ausgewählte Berufe und Studiengänge) steht Ihre Auswahl nur im Teil der Adresse hinter dem Zeichen „#“. Wir speichern sie nicht. Dieser Teil wird nicht an unseren Server übertragen, kann aber in Ihrem Browserverlauf stehen und ist enthalten, wenn Sie den Link teilen.</p>
+  <p>Sind Sie mit einem Schülerkonto angemeldet und setzen Sie auf diesen Seiten etwas auf Ihre Merkliste, wird dieser Eintrag mit Ihrem Anmelde-Token an Supabase übertragen und in Ihrem Konto gespeichert (siehe <a href="#merkliste-plan">„Merkliste und persönlicher Plan“</a>). <span class="ph">[BITTE PRÜFEN nach Umsetzung von S-006: Merken-Buttons und Vergleichsseite (lädt sie für Angemeldete die Merkliste?) mit diesem Text abgleichen]</span></p>
+  <p>Links zu anderen Stellen öffnen deren Websites in einem neuen Fenster; dabei übermitteln wir keine Herkunftsadresse (Referrer). Für die Inhalte dieser Websites sind deren Anbieter verantwortlich.</p>
+
+  <h2 id="kontakt-email">10. Kontakt per E-Mail</h2>
   <p>Wenn Sie uns per E-Mail schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Wir löschen sie, wenn die Anfrage erledigt ist und keine Aufbewahrungspflichten bestehen. E-Mail-Anbieter: <span class="ph">[BITTE AUSFÜLLEN]</span>.</p>
 
-  <h2 id="rechtsgrundlagen">9. Rechtsgrundlagen im Überblick</h2>
+  <h2 id="rechtsgrundlagen">11. Rechtsgrundlagen im Überblick</h2>
   <ul>
     <li>Art. 6 Abs. 1 lit. a DSGVO – Einwilligung (Warteliste).</li>
-    <li>Art. 6 Abs. 1 lit. b DSGVO – Vertragserfüllung (Nutzerkonto, Leistungen der Plattform).</li>
+    <li>Art. 6 Abs. 1 lit. b DSGVO – Vertragserfüllung (Nutzerkonten von Fördervereinen und Schülerinnen und Schülern, Leistungen der Plattform).</li>
     <li>Art. 6 Abs. 1 lit. c DSGVO – rechtliche Verpflichtung (z.&nbsp;B. steuerliche Aufbewahrung).</li>
-    <li>Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse (Betrieb und Sicherheit der Website; Kommunikation mit Ansprechpersonen von Fördervereinen; freiwillige Telefonnummer).</li>
+    <li>Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse (Betrieb und Sicherheit der Website; Kommunikation mit Ansprechpersonen von Fördervereinen; freiwillige Telefonnummer; Eltern-Freigabeverfahren; Schülerkonto bis zur Entscheidung der Eltern; Nachweis erteilter Freigaben).</li>
   </ul>
-  <p>Bei Kindern unter 16 Jahren ist eine Einwilligung nur wirksam, wenn die Eltern bzw. Sorgeberechtigten sie erteilen oder ihr zustimmen (Art. 8 DSGVO).</p>
+  <p>Bei Kindern unter 16 Jahren holen wir für die Nutzung des Schülerkontos die Zustimmung eines sorgeberechtigten Elternteils ein (vgl. Art. 8 DSGVO; siehe <a href="#eltern-freigabe">„Eltern-Freigabe“</a>).</p>
 
-  <h2 id="speicherdauer">10. Speicherdauer</h2>
-  <p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist. Wartelisten-Daten löschen wir nach Widerruf der Einwilligung, spätestens jedoch <span class="ph">[BITTE AUSFÜLLEN: z.&nbsp;B. 12 Monate nach Eintrag bzw. nach Pilotstart, falls kein Konto angelegt wird]</span>. Gesetzliche Aufbewahrungsfristen bleiben unberührt.</p>
+  <h2 id="speicherdauer">12. Speicherdauer</h2>
+  <p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist. Wartelisten-Daten löschen wir nach Widerruf der Einwilligung, spätestens jedoch <span class="ph">[BITTE AUSFÜLLEN: z.&nbsp;B. 12 Monate nach Eintrag bzw. nach Pilotstart, falls kein Konto angelegt wird]</span>. Gesetzliche Aufbewahrungsfristen bleiben unberührt. Für Schülerkonten und Eltern-Freigaben gelten die Fristen in den Abschnitten <a href="#registrierung-schueler">„Schülerkonto“</a> und <a href="#eltern-freigabe">„Eltern-Freigabe“</a>.</p>
 
-  <h2 id="empfaenger">11. Empfänger und Drittlandübermittlung</h2>
-  <p>Ihre Daten verarbeiten in unserem Auftrag die oben genannten technischen Dienstleister (Vercel, Supabase<span class="ph">[BITTE PRÜFEN: ggf. E-Mail-Versanddienst]</span>) als Auftragsverarbeiter. Andere Empfänger gibt es nur in den folgenden Fällen:</p>
+  <h2 id="empfaenger">13. Empfänger und Drittlandübermittlung</h2>
+  <p>Ihre Daten verarbeiten in unserem Auftrag die oben genannten technischen Dienstleister (Vercel, Supabase, E-Mail-Versanddienst <span class="ph">[BITTE AUSFÜLLEN: Name]</span>) als Auftragsverarbeiter. Andere Empfänger gibt es nur in den folgenden Fällen:</p>
   <ul>
-    <li>Unternehmen: nur anonyme Statistiken je Schule; persönliche Angaben einer Schülerin oder eines Schülers nur, wenn diese oder dieser selbst Kontakt aufnimmt – bei unter 16-Jährigen nur nach Freigabe der Eltern.</li>
+    <li>Unternehmen: derzeit keine personenbezogenen Daten von Schülerinnen und Schülern. Geplant sind anonyme Statistiken je Schule; persönliche Angaben sollen Unternehmen künftig nur erhalten, wenn eine Schülerin oder ein Schüler selbst Kontakt aufnimmt – bei unter 16-Jährigen nur nach gesonderter Freigabe der Eltern.</li>
+    <li>Eltern: Bei unter 16-Jährigen erhält die angegebene Eltern-Adresse eine E-Mail mit dem Vornamen des Kindes; auf der Freigabe-Seite sieht sie die Angaben aus dem Schülerkonto.</li>
     <li>Schulleitung: Für die Zustimmung der Schulleitung übermitteln wir Name des Fördervereins und der Ansprechperson an die Schule <span class="ph">[BITTE PRÜFEN: erst mit F-006 aufnehmen]</span>.</li>
   </ul>
-  <p>Wir verkaufen keine Daten. <span class="ph">[BITTE PRÜFEN: Rolle des Fördervereins (eigener Verantwortlicher oder gemeinsame Verantwortung nach Art. 26 DSGVO) und Mindestgröße für Statistiken festlegen, sobald das Schüler- und Unternehmensmodul startet]</span></p>
+  <p>Wir verkaufen keine Daten. <span class="ph">[BITTE PRÜFEN: Rolle des Fördervereins (eigener Verantwortlicher oder gemeinsame Verantwortung nach Art. 26 DSGVO) und Mindestgröße für Statistiken festlegen, sobald das Unternehmensmodul startet]</span></p>
 
-  <h2 id="minderjaehrige">12. Kinder und Jugendliche</h2>
-  <p>Unser Angebot richtet sich auch an Schülerinnen und Schüler. Wir erheben bei Minderjährigen nur die unbedingt erforderlichen Daten. In die Warteliste können sich Schülerinnen und Schüler erst ab 16 Jahren selbst eintragen; für Jüngere können sich die Eltern vormerken lassen.</p>
-  <p><strong>Geplant für Schülerkonten (noch nicht verfügbar):</strong> Schülerinnen und Schüler unter 16 Jahren können ein Konto zunächst nur eingeschränkt nutzen. Wir senden einen Bestätigungslink an die E-Mail-Adresse eines Elternteils, die bei der Registrierung angegeben wird. Erst wenn ein Elternteil über diesen Link zustimmt, werden Funktionen freigeschaltet, bei denen Daten an Unternehmen gehen können (Kontaktaufnahme zu einem Unternehmen). Die Zustimmung speichern wir mit Zeitpunkt als Nachweis. Eltern können die Zustimmung jederzeit widerrufen. Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben einer Schülerin oder eines Schülers erhalten sie nur, wenn diese oder dieser selbst Kontakt aufnimmt – bei unter 16-Jährigen nur nach Freigabe der Eltern.</p>
-  <p><span class="ph">[BITTE AUSFÜLLEN: Link zu einer kindgerechten Kurzfassung dieser Datenschutzerklärung in Du-Form (Art. 12 Abs. 1 DSGVO), sobald das Schüler-Modul startet]</span></p>
+  <h2 id="minderjaehrige">14. Kinder und Jugendliche</h2>
+  <p>Edufy richtet sich auch an Schülerinnen und Schüler ab 12 Jahren. Bei Minderjährigen erheben wir nur die Daten, die wir für das Konto brauchen (siehe <a href="#registrierung-schueler">„Schülerkonto“</a>), und nutzen sie nicht für Werbung.</p>
+  <p><strong>Unter 16 Jahren:</strong> Das Konto ist eingeschränkt, bis ein sorgeberechtigtes Elternteil über einen Link per E-Mail zustimmt (siehe <a href="#eltern-freigabe">„Eltern-Freigabe“</a>). Solange die Eltern nicht entschieden haben, bleibt das Konto eingeschränkt bestehen. Lehnen die Eltern ab oder widerrufen sie ihre Freigabe, informieren wir das Kind und löschen das Konto. <strong>Ab 16 Jahren</strong> können Schülerinnen und Schüler selbst entscheiden (Art. 8 Abs. 1 DSGVO); die Eltern werden dann nicht informiert.</p>
+  <p>Unternehmen erhalten von uns keine personenbezogenen Daten von Schülerinnen und Schülern. Eine Funktion zur Kontaktaufnahme mit Unternehmen gibt es noch nicht. Bevor sie startet, ergänzen wir diese Erklärung und holen bei unter 16-Jährigen eine gesonderte Zustimmung der Eltern ein.</p>
+  <p>In die Warteliste können sich Schülerinnen und Schüler erst ab 16 Jahren selbst eintragen; für Jüngere können sich die Eltern vormerken lassen.</p>
+  <p><a href="#kurz-fuer-schueler">Datenschutz kurz erklärt – für Schülerinnen und Schüler</a></p>
 
-  <h2 id="rechte">13. Ihre Rechte</h2>
+  <h2 id="rechte">15. Ihre Rechte</h2>
   <p>Sie haben gegenüber uns folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
   <ul>
     <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
@@ -198,13 +278,13 @@
     <li>Recht auf Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO)</li>
     <li>Recht auf Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
   </ul>
-  <p>Wenden Sie sich dazu an die unter Nr. 1 genannten Kontaktdaten.</p>
+  <p>Wenden Sie sich dazu an die unter <a href="#verantwortlicher">Nr. 1</a> genannten Kontaktdaten.</p>
 
-  <h2 id="beschwerde">14. Beschwerderecht bei einer Aufsichtsbehörde</h2>
+  <h2 id="beschwerde">16. Beschwerderecht bei einer Aufsichtsbehörde</h2>
   <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere in dem Bundesland Ihres Aufenthalts oder unseres Sitzes. Für uns zuständig ist: <span class="ph">[BITTE AUSFÜLLEN: Landesdatenschutzbehörde am Sitz des Unternehmens, mit Anschrift/Website]</span>.</p>
 
-  <h2 id="cookies">15. Cookies und lokaler Speicher</h2>
-  <p>Die Startseite setzt keine Cookies und nutzt keine Analyse- oder Werbedienste. Wenn Sie sich als Förderverein anmelden, speichert Ihr Browser ein Anmelde-Token von Supabase im lokalen Speicher („localStorage“), damit Sie angemeldet bleiben. Das ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig. Das Token wird beim Abmelden gelöscht. Während der Registrierung merkt sich Ihr Browser außerdem Ihre E-Mail-Adresse im Sitzungsspeicher („sessionStorage“), damit Sie auf der Bestätigungsseite die Bestätigungs-E-Mail erneut anfordern können; dieser Eintrag wird beim Schließen des Browser-Tabs automatisch gelöscht und nicht an uns übertragen. <span class="ph">[BITTE PRÜFEN: Gültigkeitsdauer laut Supabase-Einstellungen ergänzen]</span></p>
+  <h2 id="cookies">17. Cookies und lokaler Speicher</h2>
+  <p>Wir setzen keine Cookies und nutzen keine Analyse- oder Werbedienste. Wenn Sie sich anmelden (als Förderverein oder mit einem Schülerkonto), speichert Ihr Browser ein Anmelde-Token von Supabase im lokalen Speicher („localStorage“), damit Sie angemeldet bleiben; es wird beim Abmelden gelöscht. Während der Registrierung merkt sich Ihr Browser Ihre E-Mail-Adresse im Sitzungsspeicher („sessionStorage“), damit Sie die Bestätigungs-E-Mail erneut anfordern können. Auf der Seite für die Eltern-Freigabe hält Ihr Browser den persönlichen Link im Sitzungsspeicher, damit Sie die Seite neu laden können; wir entfernen ihn zugleich aus der Adresszeile. Einträge im Sitzungsspeicher werden beim Schließen des Browser-Tabs automatisch gelöscht und nicht an uns übertragen. Im Bildungsweg-Navigator und auf der Vergleichsseite steht Ihre Auswahl nur in der Adresszeile (siehe <a href="#inhaltsseiten">„Berufe, Studium, Förderungen, Vergleich und Bildungsweg-Navigator“</a>). All das ist für die von Ihnen gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig. <span class="ph">[BITTE PRÜFEN: Gültigkeitsdauer des Tokens laut Supabase-Einstellungen]</span></p>
 </main>
 
 <footer>
