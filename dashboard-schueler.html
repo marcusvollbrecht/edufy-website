@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mein Edufy – Schülerkonto</title>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <meta name="description" content="Dein Edufy-Konto: Merkliste, Freigabe durch deine Eltern und Kontoeinstellungen." />
+  <meta name="description" content="Dein Edufy-Konto: Merkliste, Vergleich, persönliche Pläne, Freigabe durch deine Eltern und Kontoeinstellungen." />
   <meta name="robots" content="noindex" />
   <link rel="icon" href="data:," />
   <style>
@@ -93,6 +93,28 @@
     .badge { display: inline-block; font-size: .8125rem; font-weight: 700; background: #E2E8F0; color: var(--navy); border-radius: 100px; padding: .05rem .6rem; margin-right: .5rem; }
     .merk-main { display: flex; align-items: center; flex-wrap: wrap; flex: 1 1 200px; }
 
+    .merk-vergleich { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .9375rem; cursor: pointer; }
+    .merk-vergleich input { width: 22px; height: 22px; accent-color: var(--teal); cursor: pointer; }
+    .vergleich-leiste { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #E2E8F0; }
+    .vergleich-leiste p { margin-bottom: .5rem; }
+
+    .plan { border: 2px solid #E2E8F0; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+    .plan:last-child { margin-bottom: 0; }
+    .plan h3 { font-size: 1.125rem; }
+    .plan-meta { color: var(--muted); font-size: .9375rem; margin-bottom: .5rem; }
+    .plan-fortschritt { font-weight: 600; margin-bottom: .5rem; }
+    .schritt { border: 0; border-top: 1px solid #E2E8F0; padding: .75rem 0 .25rem; min-width: 0; }
+    .schritt legend { font-weight: 700; color: var(--navy); padding: 0; overflow-wrap: anywhere; }
+    .schritt-felder { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; align-items: start; }
+    .schritt-felder .field { margin-bottom: .5rem; }
+    .schritt-notiz { grid-column: 1 / -1; }
+    input[type="date"], textarea { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #64748B; border-radius: 8px; }
+    textarea { min-height: 72px; resize: vertical; }
+    textarea:focus-visible, input[type="date"]:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    .zaehler { font-size: .875rem; color: var(--muted); }
+    .plan-aktionen { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .75rem; align-items: center; }
+    .plan-bestaetigen { margin-top: .75rem; }
+
     dl.daten { display: grid; grid-template-columns: minmax(140px, 38%) 1fr; gap: .35rem 1rem; }
     dl.daten dt { color: var(--muted); }
     dl.daten dd { overflow-wrap: anywhere; }
@@ -110,6 +132,7 @@
       .btn-row .btn { flex: 1 1 100%; }
       dl.daten { grid-template-columns: 1fr; gap: 0; }
       dl.daten dd { margin-bottom: .5rem; }
+      .schritt-felder { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
@@ -161,22 +184,34 @@
       </section>
 
       <section class="card" aria-labelledby="h-merkliste">
-        <h2 id="h-merkliste">Deine Merkliste</h2>
-        <p id="merkliste-leer" hidden>Du hast dir noch nichts gemerkt. Auf den Seiten zu Berufen, Studium und Förderungen kannst du Einträge auf deine Merkliste setzen.</p>
+        <h2 id="h-merkliste" tabindex="-1">Deine Merkliste</h2>
+        <p id="merkliste-leer" hidden>Du hast dir noch nichts gemerkt. Auf den Seiten zu <a href="berufe.html">Berufen</a>, <a href="studium.html">Studium</a> und <a href="foerderungen.html">Förderungen</a> kannst du Einträge mit „Merken“ auf deine Merkliste setzen.</p>
         <ul class="merkliste" id="merkliste"></ul>
+        <div class="vergleich-leiste" id="vergleich-leiste" hidden>
+          <p id="vergleich-hinweis">Wähle 2 bis 4 Berufe oder Studiengänge aus und vergleiche sie nebeneinander.</p>
+          <a class="btn btn-secondary" id="vergleich-link" href="vergleich.html" hidden>Ausgewählte vergleichen</a>
+        </div>
         <p id="merkliste-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-plaene">
+        <h2 id="h-plaene" tabindex="-1">Deine Pläne</h2>
+        <p id="plaene-leer" hidden>Du hast noch keinen Plan. Im <a href="navigator.html">Bildungsweg-Navigator</a> kannst du einen Weg als Plan speichern – bis zu 3 Pläne. Hier hakst du dann Schritte ab, trägst Termine ein und schreibst dir Notizen.</p>
+        <p id="plaene-hinweis" class="hint" hidden>Notizen sind nur für dich. Schreib bitte keine Gesundheitsdaten oder Angaben über andere Personen hinein.</p>
+        <div id="plaene"></div>
+        <p id="plaene-status" role="status" aria-live="polite"></p>
       </section>
 
       <section class="card" aria-labelledby="h-daten">
         <h2 id="h-daten">Deine Daten bei Edufy</h2>
-        <p>Das haben wir von dir gespeichert – mehr nicht:</p>
+        <p>Das haben wir über dich gespeichert:</p>
         <dl class="daten" id="daten"></dl>
-        <p style="margin-top:1rem">Außerdem deine E-Mail-Adresse und dein Passwort (verschlüsselt) für die Anmeldung. Etwas stimmt nicht? Schreib uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. Mehr dazu in der <a href="datenschutz.html#minderjaehrige">Datenschutzerklärung</a>.</p>
+        <p style="margin-top:1rem">Dazu kommen deine Merkliste und deine Pläne. Außerdem deine E-Mail-Adresse, dein Passwort (nicht lesbar gespeichert) und technische Anmeldedaten, zum Beispiel wann du dich zuletzt angemeldet hast. Etwas stimmt nicht? Schreib uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. <a href="datenschutz.html#kurz-fuer-schueler">Datenschutz kurz erklärt</a> · Mehr dazu in der <a href="datenschutz.html#registrierung-schueler">Datenschutzerklärung</a>.</p>
       </section>
 
       <section class="card" aria-labelledby="h-loeschen">
         <h2 id="h-loeschen">Konto löschen</h2>
-        <p>Wenn du dein Konto löschst, löschen wir sofort alles: dein Profil, deine Merkliste, die Anfragen an deine Eltern und deinen Zugang. Das lässt sich nicht rückgängig machen.</p>
+        <p>Wenn du dein Konto löschst, löschen wir sofort dein Profil, deine Merkliste, deine Pläne und deinen Zugang. Haben deine Eltern dein Konto freigegeben, heben wir nur den Nachweis über ihre Entscheidung noch eine Zeit lang auf, weil wir das gesetzlich nachweisen können müssen (siehe <a href="datenschutz.html#eltern-freigabe">Datenschutzerklärung</a>). Das Löschen lässt sich nicht rückgängig machen.</p>
         <form id="loeschen-form" novalidate>
           <label class="choice"><input type="checkbox" id="loeschen-ok" /> <span>Ja, ich möchte mein Edufy-Konto mit allen Daten löschen.</span></label>
           <div class="btn-row" style="margin-top:.5rem"><button type="submit" class="btn btn-danger" id="btn-loeschen">Konto endgültig löschen</button></div>
@@ -276,12 +311,14 @@
     var statusEl = document.getElementById('status');
 
     var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-    var SCHULFORMEN = { hauptschule: 'Hauptschule / Mittelschule', realschule: 'Realschule', gymnasium: 'Gymnasium', gesamtschule: 'Gesamtschule', oberschule: 'Oberschule / Sekundarschule', gemeinschaftsschule: 'Gemeinschaftsschule / Stadtteilschule', foerderschule: 'Förderschule', berufsbildende_schule: 'Berufsschule / Berufskolleg', sonstige: 'Andere Schulform' };
+    var SCHULFORMEN = { hauptschule: 'Hauptschule / Mittelschule', realschule: 'Realschule', gymnasium: 'Gymnasium', gesamtschule: 'Gesamtschule', oberschule: 'Oberschule / Sekundarschule', gemeinschaftsschule: 'Gemeinschaftsschule / Stadtteilschule', foerderschule: 'Förderschule', berufsbildende_schule: 'Berufsschule / Berufsfachschule / Berufskolleg', fachoberschule: 'Fachoberschule (FOS)', berufsoberschule: 'Berufsoberschule (BOS)', berufliches_gymnasium: 'Berufliches Gymnasium / Fachgymnasium', sonstige: 'Andere Schulform' };
+    // anker: Präfix der Element-ID auf der Inhaltsseite (foerderungen.html nutzt id="f-<id>")
     var TYPEN = {
-      beruf: { label: 'Beruf', seite: 'berufe.html', datei: 'data/berufe.json', liste: 'berufe' },
-      studium: { label: 'Studium', seite: 'studium.html', datei: 'data/studium.json', liste: 'studiengaenge' },
-      foerderung: { label: 'Förderung', seite: 'foerderungen.html', datei: 'data/foerderungen.json', liste: 'foerderungen' }
+      beruf: { label: 'Beruf', seite: 'berufe.html', anker: '', datei: 'data/berufe.json', liste: 'berufe', vergleich: true },
+      studium: { label: 'Studium', seite: 'studium.html', anker: '', datei: 'data/studium.json', liste: 'studiengaenge', vergleich: true },
+      foerderung: { label: 'Förderung', seite: 'foerderungen.html', anker: 'f-', datei: 'data/foerderungen.json', liste: 'foerderungen', vergleich: false }
     };
+    var MAX_VERGLEICH = 4;
 
     function $(id) { return document.getElementById(id); }
     function show(id, on) { $(id).hidden = !on; }
@@ -349,7 +386,9 @@
     function translateError(err) {
       var m = errText(err);
       if (m.indexOf('edufy:nicht_angemeldet') !== -1) return 'Du bist nicht mehr angemeldet. Bitte melde dich neu an.';
-      if (m.indexOf('edufy:zu_jung') !== -1) return 'Ein eigenes Edufy-Konto gibt es ab 13 Jahren. Ohne Konto kannst du dir aber alle Berufe, Studiengänge und Förderungen ansehen.';
+      if (m.indexOf('edufy:zu_jung') !== -1) return 'Ein eigenes Edufy-Konto gibt es ab 12 Jahren. Ohne Konto kannst du dir aber alle Berufe, Studiengänge und Förderungen ansehen.';
+      if (m.indexOf('edufy:eltern_email_gesperrt') !== -1) return 'An diese Adresse dürfen wir keine Anfragen mehr schicken: Die Person hat uns gesagt, dass sie dich nicht kennt. Bitte gib die richtige Adresse deiner Eltern an.';
+      if (m.indexOf('edufy:plan_limit') !== -1) return 'Du hast schon 3 Pläne. Lösch zuerst einen, bevor du einen neuen speicherst.';
       if (m.indexOf('edufy:andere_rolle') !== -1) return 'Mit dieser E-Mail-Adresse gibt es schon ein Edufy-Konto für einen Förderverein. Für ein Schülerkonto nimm bitte eine andere Adresse.';
       if (m.indexOf('edufy:eltern_email_gleich') !== -1) return 'Die E-Mail-Adresse deiner Eltern darf nicht deine eigene sein.';
       if (m.indexOf('edufy:eltern_email') !== -1) return 'Die E-Mail-Adresse deiner Eltern fehlt oder sieht falsch aus.';
@@ -377,11 +416,13 @@
         p_vorname: r.vorname,
         p_geburtsjahr: Number(r.geburtsjahr),
         p_geburtsmonat: Number(r.geburtsmonat),
-        p_klassenstufe: Number(r.klassenstufe),
+        p_klassenstufe: r.schule_fertig ? null : Number(r.klassenstufe),
+        p_schule_fertig: r.schule_fertig === true,
         p_schulform: r.schulform,
         p_schule_name: r.schule_name || null,
         p_plz: r.plz || null,
-        p_eltern_email: r.eltern_email || null
+        p_eltern_email: r.eltern_email || null,
+        p_datenschutz_version: r.datenschutz_version || null
       };
     }
 
@@ -390,7 +431,7 @@
       var body = {};
       if (elternEmail) body.eltern_email = elternEmail;
       try {
-        var r = await db.functions.invoke(FUNCTION_NAME, { body: body });
+        var r = await db.functions.invoke(FUNCTION_NAME, { body: body, region: 'eu-central-1' });
         if (!r.error) return { ok: true, data: r.data };
         var code = '';
         try {
@@ -445,6 +486,18 @@
       var meta = (user && user.user_metadata) || {};
       var reg = meta.registrierung && typeof meta.registrierung === 'object' ? meta.registrierung : null;
       showCards([]);
+      // Konto gibt es nicht mehr (z. B. von den Eltern abgelehnt und gelöscht)?
+      try {
+        var u = await db.auth.getUser();
+        if (u.error || !u.data || !u.data.user) {
+          try { await db.auth.signOut({ scope: 'local' }); } catch (e) { /* egal */ }
+          $('btn-logout').hidden = true;
+          setHeading('Dein Konto gibt es nicht mehr', '');
+          setStatus('info', 'Dieses Konto wurde gelöscht.', ' Vielleicht haben deine Eltern die Freigabe abgelehnt oder zurückgenommen – dann haben wir dir eine E-Mail geschickt. Sprich am besten mit ihnen. Ab 16 kannst du selbst entscheiden und ein neues Konto anlegen. Fragen? ' + KONTAKT, true);
+          addStatusLink('index.html', 'Zur Startseite', false);
+          return;
+        }
+      } catch (e) { /* weiter wie bisher */ }
       if (!reg) {
         setHeading('Mein Edufy', '');
         if (meta.rolle !== 'schueler') {
@@ -482,7 +535,7 @@
     // Nur „Konto löschen“ anzeigen (z. B. bei endgültigem Fehler)
     function showDeleteOnly() {
       show('konto', true);
-      ['freigabe', 'h-entdecken', 'h-merkliste', 'h-daten'].forEach(function (id) {
+      ['freigabe', 'h-entdecken', 'h-merkliste', 'h-plaene', 'h-daten'].forEach(function (id) {
         var sec = $(id).closest('section');
         if (sec) sec.hidden = true;
       });
@@ -492,13 +545,14 @@
     function renderAccount(focus) {
       var a = account;
       showCards(['konto']);
-      ['freigabe', 'h-entdecken', 'h-merkliste', 'h-daten'].forEach(function (id) { var s = $(id).closest('section'); if (s) s.hidden = false; });
+      ['freigabe', 'h-entdecken', 'h-merkliste', 'h-plaene', 'h-daten'].forEach(function (id) { var s = $(id).closest('section'); if (s) s.hidden = false; });
       hideStatus();
       var neu = urlStatus === 'neu' || urlStatus === 'nachholen' || urlStatus === 'email';
-      setHeading('Hallo, ' + a.vorname + '!', neu ? 'Schön, dass du da bist. Dein Konto ist angelegt.' : 'Hier findest du deine Merkliste und alles zu deinem Konto.');
+      setHeading('Hallo, ' + a.vorname + '!', neu ? 'Schön, dass du da bist. Dein Konto ist angelegt.' : 'Hier findest du deine Merkliste, deine Pläne und alles zu deinem Konto.');
       renderFreigabe();
       renderDaten();
       loadMerkliste();
+      loadPlaene();
       if (focus) $('title').focus();
     }
 
@@ -520,10 +574,16 @@
       box.appendChild(n);
       if (a.status === 'aktiv') {
         n.className = 'notice notice-ok';
-        n.appendChild(el('strong', 'Dein Konto ist freigeschaltet.'));
-        if (a.freigabe_art === 'eltern') n.appendChild(document.createTextNode('Deine Eltern haben dein Konto ' + (a.aktiviert_am ? 'am ' + datum(a.aktiviert_am) + ' ' : '') + 'freigegeben.'));
-        else n.appendChild(document.createTextNode('Du kannst Edufy ohne Einschränkungen nutzen.'));
-        addP(n, 'Bald kannst du hier auch selbst Kontakt zu Unternehmen aufnehmen, zum Beispiel für ein Praktikum. Unternehmen bekommen deine Angaben nur, wenn du das selbst willst.');
+        if (a.freigabe_art === 'selbst_ab_16' && a.ab_16) {
+          // E-SK-4 (ab 16)
+          n.appendChild(el('strong', 'Du bist jetzt 16 – ab jetzt entscheidest du selbst.'));
+          n.appendChild(document.createTextNode('Ab 16 brauchst du nach dem Datenschutzrecht keine Zustimmung deiner Eltern mehr, um Edufy zu nutzen. Sprich trotzdem gern mit ihnen darüber.'));
+        } else {
+          n.appendChild(el('strong', 'Dein Konto ist freigeschaltet.'));
+          if (a.freigabe_art === 'eltern') n.appendChild(document.createTextNode('Deine Eltern haben dein Konto ' + (a.aktiviert_am ? 'am ' + datum(a.aktiviert_am) + ' ' : '') + 'freigegeben. '));
+          n.appendChild(document.createTextNode('Du kannst alle Funktionen nutzen, die es bei Edufy schon gibt.'));
+        }
+        addP(n, 'Kontakt zu Unternehmen gibt es noch nicht. Wenn die Funktion kommt, entscheidest du selbst, ob und wem du schreibst – wenn du jünger als 16 bist, erst nachdem deine Eltern auch dafür zugestimmt haben.');
         return;
       }
       if (a.status === 'gesperrt') {
@@ -536,39 +596,50 @@
       var e = a.eltern || {};
       var z = e.zustand || 'nicht_gesendet';
       var row = el('div', '', 'btn-row');
+      var nurAndereAdresse = false;
+      var keineNeueAdresse = false;
       n.className = 'notice notice-warn';
       if (z === 'gesendet' || z === 'wird_gesendet') {
         n.appendChild(el('strong', 'Warte auf die Freigabe deiner Eltern.'));
-        n.appendChild(document.createTextNode('Wir haben ' + (e.mail_gesendet_am ? 'am ' + datum(e.mail_gesendet_am) + ' ' : '') + 'eine E-Mail an ' + e.eltern_email + ' geschickt. Sag deinen Eltern Bescheid – vielleicht ist die E-Mail im Spam-Ordner gelandet.'));
+        n.appendChild(document.createTextNode('Wir haben ' + (e.mail_gesendet_am ? 'am ' + datum(e.mail_gesendet_am) + ' ' : '') + 'eine E-Mail an ' + e.eltern_email + ' geschickt' + (e.ablauf_am ? ' (der Link gilt bis ' + datum(e.ablauf_am) + ')' : '') + '. Sag deinen Eltern Bescheid – vielleicht ist die E-Mail im Spam-Ordner gelandet.'));
       } else if (z === 'abgelaufen') {
         n.appendChild(el('strong', 'Der Link für deine Eltern ist abgelaufen.'));
         n.appendChild(document.createTextNode('Der Link in der E-Mail an ' + e.eltern_email + ' war 14 Tage gültig. Schick deinen Eltern einfach eine neue E-Mail.'));
-      } else if (z === 'abgelehnt') {
-        n.appendChild(el('strong', 'Deine Eltern haben die Freigabe abgelehnt.'));
-        n.appendChild(document.createTextNode('Dein Konto bleibt eingeschränkt. Sprich am besten mit ihnen. Wenn sie es sich anders überlegen, kannst du eine neue E-Mail schicken.'));
-      } else if (z === 'widerrufen') {
-        n.appendChild(el('strong', 'Deine Eltern haben die Freigabe zurückgenommen.'));
-        n.appendChild(document.createTextNode('Dein Konto ist wieder eingeschränkt. Sprich am besten mit ihnen. Wenn sie es sich anders überlegen, kannst du eine neue E-Mail schicken.'));
+      } else if (z === 'unbekannt') {
+        n.appendChild(el('strong', 'Die Person mit dieser Adresse kennt dich nicht.'));
+        n.appendChild(document.createTextNode('Wahrscheinlich war die Adresse vertippt. Wir haben sie gelöscht. Bitte gib die richtige E-Mail-Adresse deiner Eltern an.'));
+        nurAndereAdresse = true;
+      } else if (z === 'abgelehnt' || z === 'widerrufen') {
+        // Nur Altbestand: heute führt eine Ablehnung zur Löschung des Kontos
+        n.appendChild(el('strong', z === 'abgelehnt' ? 'Deine Eltern haben die Freigabe abgelehnt.' : 'Deine Eltern haben die Freigabe zurückgenommen.'));
+        n.appendChild(document.createTextNode('Wenn sie es sich anders überlegen, kannst du ihnen eine neue E-Mail schicken. Eine andere Adresse geht nach einer Ablehnung nur über ' + KONTAKT + '.'));
+        keineNeueAdresse = true;
       } else if (z === 'fehlgeschlagen') {
         n.appendChild(el('strong', 'Die E-Mail an deine Eltern konnte nicht verschickt werden.'));
         n.appendChild(document.createTextNode('Prüf die Adresse ' + (e.eltern_email || '') + ' und versuch es noch einmal.'));
       } else {
         n.appendChild(el('strong', 'Die E-Mail an deine Eltern ist noch nicht verschickt.'));
-        n.appendChild(document.createTextNode('Erst wenn deine Eltern zustimmen, ist dein Konto ganz freigeschaltet.'));
+        n.appendChild(document.createTextNode('Erst wenn deine Eltern zustimmen, ist dein Konto freigegeben.'));
       }
-      addP(n, 'Bis dahin kannst du alles ansehen und dir eine Merkliste anlegen. Nur Kontakt zu Unternehmen geht erst nach der Freigabe.');
+      addP(n, 'Bis dahin kannst du alles ansehen, dir eine Merkliste anlegen und Pläne machen.');
+      addP(n, 'Und wenn deine Eltern nicht reagieren? Dann bleibt dein Konto eingeschränkt – es wird nicht gelöscht. Du kannst ihnen eine neue E-Mail schicken (bis zu 3 am Tag). Lehnen deine Eltern ab, löschen wir dein Konto; du bekommst vorher eine E-Mail.');
       var left = typeof e.anfragen_moeglich === 'number' ? e.anfragen_moeglich : 3;
-      var label = (z === 'nicht_gesendet') ? 'E-Mail an meine Eltern senden' : 'E-Mail erneut senden';
-      var sendBtn = addBtn(row, label, 'btn-primary', function () { sendElternMail(''); });
-      sendBtn.id = 'btn-eltern-senden';
-      var changeBtn = addBtn(row, 'Andere Adresse angeben', 'btn-secondary', function () {
-        show('eltern-aendern', true);
-        $('neue-eltern-email').focus();
-      });
-      changeBtn.setAttribute('aria-controls', 'eltern-aendern');
+      var sendBtn = null;
+      if (!nurAndereAdresse) {
+        var label = (z === 'nicht_gesendet') ? 'E-Mail an meine Eltern senden' : 'E-Mail erneut senden';
+        sendBtn = addBtn(row, label, 'btn-primary', function () { sendElternMail(''); });
+        sendBtn.id = 'btn-eltern-senden';
+      }
+      var changeBtn = null;
+      if (!keineNeueAdresse) {
+        changeBtn = addBtn(row, nurAndereAdresse ? 'Richtige Adresse angeben' : 'Andere Adresse angeben', nurAndereAdresse ? 'btn-primary' : 'btn-secondary', function () {
+          show('eltern-aendern', true);
+          $('neue-eltern-email').focus();
+        });
+        changeBtn.setAttribute('aria-controls', 'eltern-aendern');
+      }
       if (left <= 0) {
-        sendBtn.disabled = true; sendBtn.style.cursor = 'not-allowed';
-        changeBtn.disabled = true; changeBtn.style.cursor = 'not-allowed';
+        [sendBtn, changeBtn].forEach(function (b) { if (b) { b.disabled = true; b.style.cursor = 'not-allowed'; } });
         addP(n, 'Du hast heute schon 3 E-Mails geschickt. Morgen kannst du es wieder versuchen.');
       } else if (left < 3) {
         addP(n, 'Du kannst heute noch ' + (left === 1 ? 'eine E-Mail' : left + ' E-Mails') + ' an deine Eltern schicken.');
@@ -577,8 +648,8 @@
 
       if (a.kann_selbst_freigeben) {
         var n2 = el('div', '', 'notice notice-info');
-        n2.appendChild(el('strong', 'Du bist inzwischen 16 – du kannst dein Konto selbst freischalten.'));
-        n2.appendChild(document.createTextNode('Ab 16 darfst du selbst entscheiden. Deine Eltern müssen dann nicht mehr zustimmen.'));
+        n2.appendChild(el('strong', 'Du bist jetzt 16 – ab jetzt entscheidest du selbst.'));
+        n2.appendChild(document.createTextNode('Ab 16 brauchst du nach dem Datenschutzrecht keine Zustimmung deiner Eltern mehr, um Edufy zu nutzen. Du kannst dein Konto jetzt selbst freischalten. Sprich trotzdem gern mit deinen Eltern darüber.'));
         var row2 = el('div', '', 'btn-row');
         addBtn(row2, 'Konto selbst freischalten', 'btn-primary', selbstFreischalten);
         n2.appendChild(row2);
@@ -593,11 +664,11 @@
       function row(k, v) { dl.appendChild(el('dt', k)); dl.appendChild(el('dd', v || '–')); }
       row('Vorname', a.vorname);
       row('Geburtsmonat und -jahr', (MONATE[a.geburtsmonat - 1] || '') + ' ' + a.geburtsjahr);
-      row('Klasse', String(a.klassenstufe));
+      row('Klasse', a.schule_abgeschlossen ? 'mit der Schule fertig' : String(a.klassenstufe));
       row('Schulform', SCHULFORMEN[a.schulform] || a.schulform);
       row('Schule', a.schule_name || 'nicht angegeben');
       row('PLZ der Schule', a.plz || 'nicht angegeben');
-      if (a.eltern && a.status !== 'aktiv') row('E-Mail deiner Eltern', a.eltern.eltern_email);
+      if (a.eltern && a.status !== 'aktiv' && a.eltern.eltern_email) row('E-Mail deiner Eltern', a.eltern.eltern_email);
       row('Konto angelegt am', datum(a.created_at));
     }
 
@@ -674,13 +745,14 @@
       ul.textContent = '';
       $('merkliste-status').textContent = '';
       var r = await db.from('student_favorites').select('id, typ, ref_id, created_at').order('created_at', { ascending: false });
-      if (r.error) { $('merkliste-status').textContent = 'Deine Merkliste konnte nicht geladen werden.'; return; }
+      if (r.error) { $('merkliste-status').textContent = 'Deine Merkliste konnte nicht geladen werden.'; show('vergleich-leiste', false); return; }
       var rows = r.data || [];
       show('merkliste-leer', rows.length === 0);
       var needed = {};
       rows.forEach(function (f) { if (TYPEN[f.typ]) needed[f.typ] = true; });
       var maps = {};
       for (var t in needed) { maps[t] = await titel(t); }
+      var vergleichbar = 0;
       rows.forEach(function (f) {
         var info = TYPEN[f.typ];
         if (!info) return;
@@ -689,9 +761,24 @@
         var main = el('span', '', 'merk-main');
         main.appendChild(el('span', info.label, 'badge'));
         var a = el('a', name);
-        a.href = info.seite + '#' + encodeURIComponent(f.ref_id);
+        a.href = info.seite + '#' + info.anker + encodeURIComponent(f.ref_id);
         main.appendChild(a);
         li.appendChild(main);
+        if (info.vergleich) {
+          var lab = el('label', '', 'merk-vergleich');
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'js-vergleich';
+          cb.setAttribute('data-typ', f.typ);
+          cb.setAttribute('data-ref', f.ref_id);
+          cb.checked = vergleichbar < MAX_VERGLEICH;
+          cb.addEventListener('change', function () { updateVergleich(cb); });
+          vergleichbar++;
+          lab.appendChild(cb);
+          lab.appendChild(document.createTextNode('Vergleichen'));
+          lab.appendChild(el('span', ' (' + name + ')', 'visually-hidden'));
+          li.appendChild(lab);
+        }
         var b = el('button', 'Entfernen', 'btn-link');
         b.type = 'button';
         b.appendChild(el('span', ' (' + name + ')', 'visually-hidden'));
@@ -699,6 +786,31 @@
         li.appendChild(b);
         ul.appendChild(li);
       });
+      show('vergleich-leiste', vergleichbar > 0);
+      updateVergleich(null);
+    }
+
+    // Link für vergleich.html#beruf=a,b&studium=c aus den angehakten Einträgen
+    function updateVergleich(changed) {
+      var boxes = document.querySelectorAll('.js-vergleich');
+      var gewaehlt = [];
+      for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) gewaehlt.push(boxes[i]);
+      if (changed && changed.checked && gewaehlt.length > MAX_VERGLEICH) {
+        changed.checked = false;
+        $('merkliste-status').textContent = 'Du kannst höchstens ' + MAX_VERGLEICH + ' Einträge auf einmal vergleichen.';
+        gewaehlt = gewaehlt.filter(function (x) { return x !== changed; });
+      }
+      var teile = { beruf: [], studium: [] };
+      gewaehlt.forEach(function (x) { teile[x.getAttribute('data-typ')].push(encodeURIComponent(x.getAttribute('data-ref'))); });
+      var frag = [];
+      if (teile.beruf.length) frag.push('beruf=' + teile.beruf.join(','));
+      if (teile.studium.length) frag.push('studium=' + teile.studium.join(','));
+      var link = $('vergleich-link');
+      link.href = 'vergleich.html#' + frag.join('&');
+      link.hidden = gewaehlt.length < 2;
+      $('vergleich-hinweis').textContent = gewaehlt.length < 2
+        ? 'Wähle 2 bis ' + MAX_VERGLEICH + ' Berufe oder Studiengänge aus und vergleiche sie nebeneinander.'
+        : gewaehlt.length + ' Einträge ausgewählt.';
     }
 
     async function removeFavorite(id, name, btn) {
@@ -707,8 +819,203 @@
       if (r.error) { btn.disabled = false; $('merkliste-status').textContent = '„' + name + '“ konnte nicht entfernt werden.'; return; }
       await loadMerkliste();
       $('merkliste-status').textContent = '„' + name + '“ wurde von deiner Merkliste entfernt.';
-      $('h-merkliste').setAttribute('tabindex', '-1');
       $('h-merkliste').focus();
+    }
+
+    // ---------- Pläne ----------
+    var wegeCache = null;
+    async function wegeInfo() {
+      if (wegeCache) return wegeCache;
+      var info = { wege: {}, schulformen: {} };
+      try {
+        var res = await fetch('data/bildungswege.json', { credentials: 'same-origin' });
+        if (res.ok) {
+          var j = await res.json();
+          ((j && j.wege) || []).forEach(function (w) { if (w && w.id) info.wege[w.id] = w.titel; });
+          ((j && j.schulformen) || []).forEach(function (sf) { if (sf && sf.id) info.schulformen[sf.id] = sf.name; });
+        }
+      } catch (e) { /* Titel sind nur Komfort */ }
+      wegeCache = info;
+      return info;
+    }
+
+    var plaene = [];
+    async function loadPlaene() {
+      var box = $('plaene');
+      box.textContent = '';
+      var r = await db.from('student_plans').select('id, titel, weg_id, auswahl, schritte, updated_at').order('updated_at', { ascending: false });
+      if (r.error) { $('plaene-status').textContent = 'Deine Pläne konnten nicht geladen werden.'; return; }
+      plaene = r.data || [];
+      show('plaene-leer', plaene.length === 0);
+      show('plaene-hinweis', plaene.length > 0);
+      var wi = await wegeInfo();
+      plaene.forEach(function (p, i) { box.appendChild(renderPlan(p, i, wi)); });
+    }
+
+    function fortschrittText(schritte) {
+      var n = schritte.length, d = 0;
+      schritte.forEach(function (s) { if (s && s.erledigt === true) d++; });
+      return n === 0 ? 'Noch keine Schritte.' : d + ' von ' + n + (n === 1 ? ' Schritt' : ' Schritten') + ' erledigt';
+    }
+
+    function renderPlan(p, i, wi) {
+      var schritte = Array.isArray(p.schritte) ? p.schritte : [];
+      var aus = (p.auswahl && typeof p.auswahl === 'object') ? p.auswahl : {};
+      var art = el('article', '', 'plan');
+      var hid = 'plan-h-' + i;
+      art.setAttribute('aria-labelledby', hid);
+      var h = el('h3', p.titel);
+      h.id = hid;
+      h.tabIndex = -1;
+      art.appendChild(h);
+      var meta = [];
+      if (wi.wege[p.weg_id] && wi.wege[p.weg_id] !== p.titel) meta.push('Weg: ' + wi.wege[p.weg_id]);
+      if (aus.schulform) meta.push('Schulform: ' + (wi.schulformen[aus.schulform] || aus.schulform));
+      if (aus.klasse) meta.push(aus.klasse === 'fertig' ? 'Schule abgeschlossen' : 'Klasse ' + aus.klasse);
+      if (aus.bereich) meta.push('Interesse: ' + aus.bereich);
+      if (meta.length) art.appendChild(el('p', meta.join(' · '), 'plan-meta'));
+      var fort = el('p', fortschrittText(schritte), 'plan-fortschritt');
+      fort.id = 'plan-fort-' + i;
+      art.appendChild(fort);
+
+      var form = document.createElement('form');
+      form.noValidate = true;
+      schritte.forEach(function (s, k) {
+        var fs = el('fieldset', '', 'schritt');
+        fs.appendChild(el('legend', (k + 1) + '. ' + (s.titel || 'Schritt')));
+        var grid = el('div', '', 'schritt-felder');
+        var idp = 'p' + i + 's' + k;
+
+        var c = el('label', '', 'choice');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.id = idp + '-erledigt'; cb.checked = s.erledigt === true;
+        cb.setAttribute('data-feld', 'erledigt'); cb.setAttribute('data-k', String(k));
+        cb.addEventListener('change', function () {
+          var tmp = sammleSchritte(form, schritte);
+          fort.textContent = fortschrittText(tmp);
+        });
+        c.appendChild(cb); c.appendChild(document.createTextNode('Erledigt'));
+        grid.appendChild(c);
+
+        var f1 = el('div', '', 'field');
+        var l1 = el('label', 'Erledigen bis'); l1.setAttribute('for', idp + '-datum');
+        var d = document.createElement('input');
+        d.type = 'date'; d.id = idp + '-datum'; d.autocomplete = 'off'; d.min = '2000-01-01'; d.max = '2100-12-31';
+        d.value = s.faellig_am || '';
+        d.setAttribute('data-feld', 'faellig_am'); d.setAttribute('data-k', String(k));
+        f1.appendChild(l1); f1.appendChild(d);
+        grid.appendChild(f1);
+
+        var f2 = el('div', '', 'field schritt-notiz');
+        var l2 = el('label', 'Notiz'); l2.setAttribute('for', idp + '-notiz');
+        var ta = document.createElement('textarea');
+        ta.id = idp + '-notiz'; ta.maxLength = 280; ta.rows = 2; ta.autocomplete = 'off';
+        ta.value = s.notiz || '';
+        ta.setAttribute('data-feld', 'notiz'); ta.setAttribute('data-k', String(k));
+        var z = el('span', '', 'zaehler'); z.id = idp + '-zaehler';
+        ta.setAttribute('aria-describedby', z.id);
+        function zaehle() { z.textContent = ta.value.length + ' von 280 Zeichen'; }
+        ta.addEventListener('input', zaehle); zaehle();
+        f2.appendChild(l2); f2.appendChild(ta); f2.appendChild(z);
+        grid.appendChild(f2);
+
+        fs.appendChild(grid);
+        form.appendChild(fs);
+      });
+
+      var akt = el('div', '', 'plan-aktionen');
+      if (schritte.length) {
+        var save = el('button', 'Änderungen speichern', 'btn btn-primary');
+        save.type = 'submit';
+        save.appendChild(el('span', ' (' + p.titel + ')', 'visually-hidden'));
+        akt.appendChild(save);
+      }
+      var nav = el('a', 'Im Navigator ansehen', 'btn-link');
+      var q = new URLSearchParams();
+      if (aus.schulform) q.set('schulform', aus.schulform);
+      if (aus.klasse) q.set('klasse', aus.klasse);
+      if (aus.bereich) q.set('bereich', aus.bereich);
+      nav.href = 'navigator.html' + (q.toString() ? '#' + q.toString() : '');
+      akt.appendChild(nav);
+      var del = el('button', 'Plan löschen', 'btn btn-secondary');
+      del.type = 'button';
+      del.appendChild(el('span', ' (' + p.titel + ')', 'visually-hidden'));
+      del.setAttribute('aria-expanded', 'false');
+      akt.appendChild(del);
+      form.appendChild(akt);
+
+      var conf = el('div', '', 'notice notice-warn plan-bestaetigen');
+      conf.hidden = true;
+      conf.id = 'plan-loeschen-' + i;
+      del.setAttribute('aria-controls', conf.id);
+      conf.appendChild(el('strong', 'Plan „' + p.titel + '“ wirklich löschen?'));
+      conf.appendChild(document.createTextNode('Das lässt sich nicht rückgängig machen.'));
+      var crow = el('div', '', 'btn-row');
+      var ja = el('button', 'Ja, Plan löschen', 'btn btn-danger'); ja.type = 'button';
+      var nein = el('button', 'Abbrechen', 'btn btn-secondary'); nein.type = 'button';
+      crow.appendChild(ja); crow.appendChild(nein);
+      conf.appendChild(crow);
+      form.appendChild(conf);
+
+      var fb = el('div', '', 'notice');
+      fb.hidden = true; fb.tabIndex = -1;
+      form.appendChild(fb);
+
+      del.addEventListener('click', function () { conf.hidden = false; del.setAttribute('aria-expanded', 'true'); ja.focus(); });
+      nein.addEventListener('click', function () { conf.hidden = true; del.setAttribute('aria-expanded', 'false'); del.focus(); });
+      ja.addEventListener('click', function () { planLoeschen(p, ja); });
+      form.addEventListener('submit', function (ev) { ev.preventDefault(); planSpeichern(p, form, schritte, save, fb); });
+
+      art.appendChild(form);
+      return art;
+    }
+
+    // Explizite Feldzuordnung (kein Spread)
+    function sammleSchritte(form, schritte) {
+      var neu = schritte.map(function (s) {
+        return { titel: String(s.titel || 'Schritt').slice(0, 120), erledigt: s.erledigt === true, faellig_am: s.faellig_am || null, notiz: s.notiz || '' };
+      });
+      var felder = form.querySelectorAll('[data-feld]');
+      for (var i = 0; i < felder.length; i++) {
+        var f = felder[i];
+        var k = Number(f.getAttribute('data-k'));
+        var name = f.getAttribute('data-feld');
+        if (!neu[k]) continue;
+        if (name === 'erledigt') neu[k].erledigt = f.checked;
+        else if (name === 'faellig_am') neu[k].faellig_am = f.value ? f.value : null;
+        else if (name === 'notiz') neu[k].notiz = String(f.value || '').slice(0, 280);
+      }
+      return neu;
+    }
+
+    async function planSpeichern(p, form, schritte, btn, fb) {
+      var neu = sammleSchritte(form, schritte);
+      btn.disabled = true;
+      var r = null;
+      try { r = await db.from('student_plans').update({ schritte: neu }).eq('id', p.id).select('id'); } catch (e) { r = { error: e }; }
+      btn.disabled = false;
+      fb.hidden = false;
+      if (r.error || !r.data || !r.data.length) {
+        fb.className = 'notice notice-error';
+        fb.setAttribute('role', 'alert');
+        fb.textContent = 'Das Speichern hat nicht geklappt. ' + (r.error ? translateError(r.error) : 'Bitte lade die Seite neu.');
+      } else {
+        for (var i = 0; i < neu.length; i++) schritte[i] = neu[i];
+        fb.className = 'notice notice-ok';
+        fb.setAttribute('role', 'status');
+        fb.textContent = 'Gespeichert.';
+      }
+      fb.focus();
+    }
+
+    async function planLoeschen(p, btn) {
+      btn.disabled = true;
+      var r = null;
+      try { r = await db.from('student_plans').delete().eq('id', p.id); } catch (e) { r = { error: e }; }
+      if (r.error) { btn.disabled = false; $('plaene-status').textContent = 'Der Plan „' + p.titel + '“ konnte nicht gelöscht werden.'; return; }
+      await loadPlaene();
+      $('plaene-status').textContent = 'Der Plan „' + p.titel + '“ wurde gelöscht.';
+      $('h-plaene').focus();
     }
 
     // ---------- Konto löschen ----------
@@ -742,7 +1049,7 @@
       showCards([]);
       $('btn-logout').hidden = true;
       setHeading('Dein Konto ist gelöscht', '');
-      setStatus('ok', 'Alles gelöscht.', ' Dein Profil, deine Merkliste und die Anfragen an deine Eltern sind gelöscht. Du kannst jederzeit ein neues Konto anlegen.', true);
+      setStatus('ok', 'Dein Konto ist gelöscht.', ' Dein Profil, deine Merkliste, deine Pläne und dein Zugang sind gelöscht. Du kannst jederzeit ein neues Konto anlegen.', true);
       addStatusLink('index.html', 'Zur Startseite', true);
     });
 
