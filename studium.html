@@ -626,8 +626,11 @@ var Edufy = (function () {
     var k = kontoApi();
     if (!k || typeof k[name] !== 'function') { return Promise.reject(new Error('nicht verfügbar')); }
     try {
+      /* API meldet Fehler als { ok:false, fehler:'CODE' } (kein reject) */
       return Promise.resolve(k[name].apply(k, args)).then(function (res) {
-        if (res === false || (res && typeof res === 'object' && res.error)) { throw new Error('fehlgeschlagen'); }
+        if (res && typeof res === 'object' && (res.ok === false || res.error)) {
+          var err = new Error('fehlgeschlagen'); err.code = str(res.fehler) || 'FEHLER'; throw err;
+        }
         return res;
       });
     } catch (e) { return Promise.reject(e); }
@@ -642,6 +645,26 @@ var Edufy = (function () {
     ]);
   }
   var FEHLER_TEXT = 'Das hat leider nicht geklappt. Versuch es später noch einmal.';
+  var FEHLER_CODES = {
+    LIMIT_merken: 'Deine Merkliste ist voll. Lösch zuerst im Konto ein paar Einträge.',
+    LIMIT_plan: 'Du hast schon 3 Pläne – lösche einen im Dashboard, dann kannst du diesen speichern.',
+    GESPERRT: 'Dein Konto ist gerade eingeschränkt (z. B. weil die Freigabe deiner Eltern noch fehlt). Mehr dazu in deinem Konto.',
+    NETZWERK: 'Keine Verbindung. Prüf dein Internet und versuch es noch einmal.',
+    UNGUELTIG: FEHLER_TEXT,
+    FEHLER: FEHLER_TEXT
+  };
+  /* Fehlermeldung in status schreiben; bei NICHT_ANGEMELDET den Anmelde-Hinweis zeigen */
+  function fehlerAnzeigen(status, e, art) {
+    var code = (e && e.code) || 'FEHLER';
+    clear(status);
+    if (code === 'NICHT_ANGEMELDET') {
+      status.appendChild(anmeldeHinweis(art === 'plan' ? 'Zum Speichern des Plans anmelden oder Konto anlegen' : 'Zum Merken anmelden oder Konto anlegen'));
+      return;
+    }
+    var text = FEHLER_CODES[code + '_' + art] || FEHLER_CODES[code] || FEHLER_TEXT;
+    status.appendChild(document.createTextNode(text + ' '));
+    if (code === 'GESPERRT' || code === 'LIMIT') { status.appendChild(el('a', { href: LINK_LOGIN, text: 'Zum Konto' })); }
+  }
 
   /* Merken-Button: typ 'beruf' | 'studium' | 'foerderung' */
   function merkButton(typ, refId, name) {
@@ -673,7 +696,7 @@ var Edufy = (function () {
         kontoRuf(wasGemerkt ? 'entfernen' : 'merken', [typ, refId]).then(function () {
           zeigen(!wasGemerkt);
           status.textContent = wasGemerkt ? 'Von deiner Merkliste entfernt.' : 'Auf deiner Merkliste. Du findest sie in deinem Konto.';
-        }, function () { status.textContent = FEHLER_TEXT; }).then(function () { busy = false; btn.removeAttribute('aria-busy'); });
+        }, function (e) { fehlerAnzeigen(status, e, 'merken'); }).then(function () { busy = false; btn.removeAttribute('aria-busy'); });
       });
     });
     return el('div', { class: 'merken' }, [btn, status]);
@@ -697,7 +720,7 @@ var Edufy = (function () {
           status.appendChild(document.createTextNode('Gespeichert. Du findest deinen Plan in deinem '));
           status.appendChild(el('a', { href: LINK_LOGIN, text: 'Konto' }));
           status.appendChild(document.createTextNode('.'));
-        }, function () { status.textContent = FEHLER_TEXT; }).then(function () { busy = false; btn.removeAttribute('aria-busy'); });
+        }, function (e) { fehlerAnzeigen(status, e, 'plan'); }).then(function () { busy = false; btn.removeAttribute('aria-busy'); });
       });
     });
     return el('div', { class: 'merken' }, [btn, status]);

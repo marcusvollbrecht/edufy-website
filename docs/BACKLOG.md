@@ -51,7 +51,7 @@ Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibl
 - [x] S-002 | S | P0 | Schülerkonto + U16-Eltern-Freigabe: supabase_setup.sql, registrierung-schueler.html, eltern-freigabe.html, dashboard-schueler.html (Merkliste), Supabase Edge Function für Eltern-Mail — Owner: edufy-dev-schueler (Instanz „Konto“)
 - danach: edufy-legal (Minderjährige, U16-Flow, Content-Aussagen), edufy-test-schueler (Lena 15, Jonas 18) — erledigt, Berichte: docs/legal/2026-11-25-review-sprint3-schueler.md, feedback/schueler/2026-11-25-schuelerbereich.md
 - [x] S-005 | S | P0 | Korrekturrunde Konto: Entscheidungen M-1..M-7, E-SK-1..E-SK-6, R-S4..R-S15, Fortschrittsanzeige, „mit der Schule fertig“, Merkliste-/Plan-API (js/schueler-konto.js), Tabelle student_plans — Owner: edufy-dev-schueler „Konto“
-- [ ] S-006 | S | P0 | Korrekturrunde Seiten: E-SC-1..E-SC-9, hinweis_oeffentlich anzeigen, vorläufige Werte (Schalter), Merken-Buttons, Suche mit Stichworten/Synonymen, Navigator (Klasse 9, Abitur→Ausbildung, Fachbegriffe), Selbstcheck kürzen/Zukunft, vergleich.html, Links zu Registrierung/Anmeldung, Förder-Anker, offizielle Links — Owner: edufy-dev-schueler „Seiten“ (+ Recht auf data/*.json für stichworte/Links/Selbstcheck)
+- [x] S-006 | S | P0 | Korrekturrunde Seiten: E-SC-1..E-SC-9, hinweis_oeffentlich anzeigen, vorläufige Werte (Schalter), Merken-Buttons, Suche mit Stichworten/Synonymen, Navigator (Klasse 9, Abitur→Ausbildung, Fachbegriffe), Selbstcheck kürzen/Zukunft, vergleich.html, Links zu Registrierung/Anmeldung, Förder-Anker, offizielle Links — Owner: edufy-dev-schueler „Seiten“ (+ Recht auf data/*.json für stichworte/Links/Selbstcheck)
 - [x] S-007 | S | P1 | Datenschutzerklärung Schülerbereich E-DS-9..E-DS-18, Nr. 12 neu, kindgerechte Kurzinfo verlinken — Owner: edufy-dev-landing
 - [ ] S-008 | S | P1 | Praktikums-/Kontaktanfrage an Pilotunternehmen (nur aktive Konten, U16 mit eigener Eltern-Freigabe + Info-Mail je Kontakt) — blockiert durch Anwalt (Briefing-Fragen 3–5, 19–30) und Unternehmensbereich U-001
 - [ ] S-009 | S | P1 | Löschroutinen: 24 Monate Inaktivität (Vorwarnung 30 Tage), abgelaufene Eltern-Anfragen, Nachweisdaten-Fristen (Legal 3.6) — Edge Function/Cron
@@ -90,6 +90,9 @@ Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibl
 - [ ] F-010 | F | P1 | Infoschreiben für die Schulleitung (länderspezifisch nach Anwaltsantwort A1/A2) — Quelle: Legal-Review Sprint 2
 
 - [x] F-011 | F | P1 | Texte an Entscheidung Runde 2: in der Pilotphase kurze, jederzeit kündbare Pilotvereinbarung, Jahresvereinbarung erst nach Pilot (registrierung-foerderverein.html ~153/358, foerderverein-bestaetigung.html ~166–167, index.html ~746) — Quelle: Anwalts-Briefing 2026-11-25
+
+- [ ] S-010 | S | P1 | Datenschutzerklärung Nr. 9 an S-006 anpassen (Inhaltsseiten laden supabase-js + schueler-konto.js, Merkliste-Abfrage für Angemeldete, Plan speichern) — Owner: edufy-dev-landing
+- [ ] S-011 | S | P2 | Handy: Filterfeld kompakter, Navigator-Schritt 3 weniger Interessen, Vergleich Spalte Abschluss/DQR — Quelle: Bericht S-006
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)

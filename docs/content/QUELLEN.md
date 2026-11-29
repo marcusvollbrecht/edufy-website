@@ -204,9 +204,19 @@ Nach erfolgreicher Prüfung in der JSON `geprueft: true` setzen und den internen
 
 | Wann | Was | Quelle |
 |---|---|---|
-| jährlich zum 1. Januar | Kindergeld, Mindestausbildungsvergütung (§ 17 BBiG), Aufstiegsstipendium/BAföG-Sätze, Meisterprämien der Länder | Q14, BIBB/BMFTR, Q11, Q12, Q16 |
+| jährlich zum 1. November | Mindestausbildungsvergütung (§ 17 Abs. 2 BBiG, Bekanntmachung im BGBl.) → Konstanten `MINDESTVERGUETUNG`/`MINDEST_TEXT` im gemeinsamen Script aller Content-Seiten (E-SC-3) | BGBl., gesetze-im-internet.de |
+| jährlich zum 1. Januar | Kindergeld, Aufstiegsstipendium/BAföG-Sätze, Meisterprämien der Länder | Q14, Q11, Q12, Q16 |
 | jährlich im Frühjahr | BIBB-Gesamtübersicht tarifliche Ausbildungsvergütungen (erscheint meist zum Jahreswechsel, Stichtag 1.10.) → alle `verguetung`-Werte ersetzen, `stand` anpassen | Q1, Q3 |
 | jährlich im Dezember | BIBB-Rangliste der Neuabschlüsse (Stichtag 30.9.) → Auswahl der 50 Berufe prüfen | Q5 |
 | zum Semesterstart (April/Oktober) | BAföG-Reform (Wohnpauschale 440 € geplant), Aufstiegs-BAföG-Reform (Kabinettsentwurf 07/2026), Deutschlandstipendium | Q9, Q12, Q13 |
 | jährlich (Herbst) | Destatis Studierende nach Fächern, BIBB AusbildungPlus | Q17–Q19 |
 | bei Gesetzesänderung | § 20 WoGG, KMK-Beschlüsse, Neuordnung von Ausbildungsberufen (z. B. neue Berufsnamen) | Q15, Q21, Q22 |
+
+## Nachträge S-006 (2026-11-29)
+
+- **Links „Zur offiziellen Stelle“ (E-SC-5):** Meisterprämie: Button entfernt, weil nur die Sekundärquelle Q16 vorliegt (Quelle bleibt in der Quellenzeile). Lücke 7 bleibt offen: amtliche bzw. Kammer-Übersicht suchen. Wohngeld: Button zeigt auf die Startseite des Bundesministeriums für Wohnen, Stadtentwicklung und Bauwesen (https://www.bmwsb.bund.de/). Die Unterseite zu Wohngeld/Wohngeldrechner war in der Agentenumgebung nicht abrufbar und ist **nicht** verlinkt (keine geratene URL). Bitte die URL prüfen und in `foerderungen.json` → `wohngeld.link` eintragen. Der Gesetzestext § 20 WoGG steht nur noch in der Quellenzeile.
+- **Wohngeld (E-SC-7):** Text mit Ausnahme „Förderung nur als Darlehen“ übernommen. Vor `geprueft:true` am Gesetzestext § 20 Abs. 2 WoGG prüfen.
+- **Mindestausbildungsvergütung (E-SC-3):** 2026: 724 / 854 / 977 / 1.014 €; 2027: 764 / 902 / 1.031 / 1.070 € (aus L-003, dort aus BIBB-Pressemitteilungen). Vor der Übernahme am BGBl. bzw. gesetze-im-internet.de prüfen. Die Seite zeigt den Hinweis automatisch, wenn ein Lehrjahreswert unter der Tabelle des laufenden Jahres liegt (derzeit nur Friseur/-in).
+- **Neuer Weg `abitur-ausbildung`** (Abitur/FHR → duale Ausbildung, oft verkürzbar): aus Vorwissen (§ 8 BBiG, § 27b HwO, Kammerempfehlungen), nicht geprüft.
+- **Fachbegriffe** („Begriffe kurz erklärt“: DQR, Bachelor/Master Professional, Aufstiegsfortbildung, Hochschulzugangsberechtigung, Fachhochschulreife, primärqualifizierend) und die Hinweise zu fehlenden Berufen (Erzieher/-in, Pflegefachmann/-frau, Polizei) stehen im Code, nicht in den JSON-Dateien. Aus Vorwissen (Q23, Q24), mit prüfen.
+- **Selbstcheck-Fragen** wurden für Planende umformuliert und gekürzt (siehe SCHEMA.md); Inhalt der Voraussetzungen unverändert und weiterhin ungeprüft.
