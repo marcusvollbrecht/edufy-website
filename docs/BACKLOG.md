@@ -49,6 +49,7 @@ Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibl
 - [x] S-003 | S | P0 | Content-Datenbasis nach docs/content/SCHEMA.md: data/berufe.json (Top 50), data/studium.json, data/foerderungen.json, data/bildungswege.json, docs/content/QUELLEN.md — Owner: Content-Redaktion (edufy-dev-schueler, Recherche mit Websuche)
 - [x] S-004 | S | P0 | Content-Seiten ohne Login: berufe.html, studium.html, foerderungen.html, navigator.html (lesen data/*.json) — Owner: edufy-dev-schueler (Instanz „Seiten“)
 - [x] S-002 | S | P0 | Schülerkonto + U16-Eltern-Freigabe: supabase_setup.sql, registrierung-schueler.html, eltern-freigabe.html, dashboard-schueler.html (Merkliste), Supabase Edge Function für Eltern-Mail — Owner: edufy-dev-schueler (Instanz „Konto“)
+Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3+ (vorher 3−). Folgearbeit S-011..S-013.
 - danach: edufy-legal (Minderjährige, U16-Flow, Content-Aussagen), edufy-test-schueler (Lena 15, Jonas 18) — erledigt, Berichte: docs/legal/2026-11-25-review-sprint3-schueler.md, feedback/schueler/2026-11-25-schuelerbereich.md
 - [x] S-005 | S | P0 | Korrekturrunde Konto: Entscheidungen M-1..M-7, E-SK-1..E-SK-6, R-S4..R-S15, Fortschrittsanzeige, „mit der Schule fertig“, Merkliste-/Plan-API (js/schueler-konto.js), Tabelle student_plans — Owner: edufy-dev-schueler „Konto“
 - [x] S-006 | S | P0 | Korrekturrunde Seiten: E-SC-1..E-SC-9, hinweis_oeffentlich anzeigen, vorläufige Werte (Schalter), Merken-Buttons, Suche mit Stichworten/Synonymen, Navigator (Klasse 9, Abitur→Ausbildung, Fachbegriffe), Selbstcheck kürzen/Zukunft, vergleich.html, Links zu Registrierung/Anmeldung, Förder-Anker, offizielle Links — Owner: edufy-dev-schueler „Seiten“ (+ Recht auf data/*.json für stichworte/Links/Selbstcheck)
@@ -93,6 +94,9 @@ Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibl
 
 - [x] S-010 | S | P1 | Datenschutzerklärung Nr. 9 an S-006 anpassen (Inhaltsseiten laden supabase-js + schueler-konto.js, Merkliste-Abfrage für Angemeldete, Plan speichern) — Owner: edufy-dev-landing
 - [ ] S-011 | S | P2 | Handy: Filterfeld kompakter, Navigator-Schritt 3 weniger Interessen, Vergleich Spalte Abschluss/DQR, Profilabfrage in js/schueler-konto.js erst bei Bedarf (Datensparsamkeit) — Quelle: Bericht S-006
+
+- [ ] S-012 | S | P1 | Navigator: Interessen auf gemeinsame Oberbegriffe für Berufe und Studium mappen; bis dahin nach Interesse sortieren statt filtern (Abitur→Ausbildung/Studium fallen bei IT/Wirtschaft heraus) — Quelle: feedback/schueler/2026-11-29-schuelerbereich-runde2.md
+- [ ] S-013 | S | P2 | Schüler-Feinschliff aus Testrunde 2: GESPERRT-Text korrigieren (wartende Konten dürfen merken), Plan mit abhakbaren Schritten statt Notiz, „Start ab Klasse 10“ bei Kl. 13/fertig, Vergleich (Abschluss, Bewerbungszeitpunkt, Zeilen bündig), Mindestvergütung statt „keine Angabe“, Pflege/Erzieher (schulische Ausbildungen) ergänzen, Vergütungshinweise nicht mehrfach — Quelle: feedback/schueler/2026-11-29-schuelerbereich-runde2.md
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
