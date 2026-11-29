@@ -39,12 +39,22 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 - Landingpage „Vier Zielgruppen“: bleibt ohne Pilot-Zusatz.
 - **Schülerkonten und gut aufbereiteter Schüler-Content sind Voraussetzung für den Pilot** – ohne sie kein Pilotstart. Minderjährigen-Fragen an den Anwalt bleiben in Gruppe „vor Pilotstart zwingend“.
 
+## Entschiedene Punkte (Marcus, 2026-11-29, Schülerbereich)
+- Vergütungen im **internen Test vorläufig anzeigen** (Kennzeichnung „vorläufig – Prüfung läuft“), vor öffentlichem Start prüfen und Schalter umlegen.
+- Kontonutzen im Pilot: **Merkliste + Vergleich, persönlicher Plan, Praktikums-/Kontaktanfrage** (Kontakt erst nach Anwaltsantwort und eigener Eltern-Freigabe).
+- M-1 Mindestalter **12**. M-2 Wartende U16-Konten bleiben eingeschränkt; **Löschung nur bei Ablehnung/Widerruf der Eltern** (Kind vorher informiert). M-3 Eltern geben **jetzt nur das Konto frei**, Kontaktfunktion braucht später eigene Freigabe + Info-Mail je Kontakt. M-4 **Ab 16 entscheidet das Kind selbst** (Eltern-Link wirkungslos, Eltern vorab informiert). M-5 **Keine Eltern-Info bei 16/17**. M-6 **EU-Mail-Anbieter** mit AV-Vertrag, kein Tracking. M-7 **Löschung nach 24 Monaten Inaktivität**, Vorwarnung 30 Tage.
+
 ## Sprint 3 (2026-11-25) — Ziel: Schülerbereich aufbauen (Content + Schülerkonto)
 Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibliothek (Top 50), Bildungsweg-Navigator, Förderungen, Studiumsbibliothek.
 - [ ] S-003 | S | P0 | Content-Datenbasis nach docs/content/SCHEMA.md: data/berufe.json (Top 50), data/studium.json, data/foerderungen.json, data/bildungswege.json, docs/content/QUELLEN.md — Owner: Content-Redaktion (edufy-dev-schueler, Recherche mit Websuche)
 - [ ] S-004 | S | P0 | Content-Seiten ohne Login: berufe.html, studium.html, foerderungen.html, navigator.html (lesen data/*.json) — Owner: edufy-dev-schueler (Instanz „Seiten“)
 - [ ] S-002 | S | P0 | Schülerkonto + U16-Eltern-Freigabe: supabase_setup.sql, registrierung-schueler.html, eltern-freigabe.html, dashboard-schueler.html (Merkliste), Supabase Edge Function für Eltern-Mail — Owner: edufy-dev-schueler (Instanz „Konto“)
-- danach: edufy-legal (Minderjährige, U16-Flow, Content-Aussagen), edufy-test-schueler (Lena 15, Jonas 18)
+- danach: edufy-legal (Minderjährige, U16-Flow, Content-Aussagen), edufy-test-schueler (Lena 15, Jonas 18) — erledigt, Berichte: docs/legal/2026-11-25-review-sprint3-schueler.md, feedback/schueler/2026-11-25-schuelerbereich.md
+- [ ] S-005 | S | P0 | Korrekturrunde Konto: Entscheidungen M-1..M-7, E-SK-1..E-SK-6, R-S4..R-S15, Fortschrittsanzeige, „mit der Schule fertig“, Merkliste-/Plan-API (js/schueler-konto.js), Tabelle student_plans — Owner: edufy-dev-schueler „Konto“
+- [ ] S-006 | S | P0 | Korrekturrunde Seiten: E-SC-1..E-SC-9, hinweis_oeffentlich anzeigen, vorläufige Werte (Schalter), Merken-Buttons, Suche mit Stichworten/Synonymen, Navigator (Klasse 9, Abitur→Ausbildung, Fachbegriffe), Selbstcheck kürzen/Zukunft, vergleich.html, Links zu Registrierung/Anmeldung, Förder-Anker, offizielle Links — Owner: edufy-dev-schueler „Seiten“ (+ Recht auf data/*.json für stichworte/Links/Selbstcheck)
+- [ ] S-007 | S | P1 | Datenschutzerklärung Schülerbereich E-DS-9..E-DS-18, Nr. 12 neu, kindgerechte Kurzinfo verlinken — Owner: edufy-dev-landing
+- [ ] S-008 | S | P1 | Praktikums-/Kontaktanfrage an Pilotunternehmen (nur aktive Konten, U16 mit eigener Eltern-Freigabe + Info-Mail je Kontakt) — blockiert durch Anwalt (Briefing-Fragen 3–5, 19–30) und Unternehmensbereich U-001
+- [ ] S-009 | S | P1 | Löschroutinen: 24 Monate Inaktivität (Vorwarnung 30 Tage), abgelaufene Eltern-Anfragen, Nachweisdaten-Fristen (Legal 3.6) — Edge Function/Cron
 
 ## Offene Entscheidungen für Marcus
 - [ ] GmbH gründen (nach internem Test) – danach Impressumsangaben ausfüllen, Datenschutzerklärung finalisieren (nach Legal-Vorprüfung, mit Anwalt)
