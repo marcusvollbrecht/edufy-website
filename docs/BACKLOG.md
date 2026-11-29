@@ -46,9 +46,9 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 
 ## Sprint 3 (2026-11-25) — Ziel: Schülerbereich aufbauen (Content + Schülerkonto)
 Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibliothek (Top 50), Bildungsweg-Navigator, Förderungen, Studiumsbibliothek.
-- [ ] S-003 | S | P0 | Content-Datenbasis nach docs/content/SCHEMA.md: data/berufe.json (Top 50), data/studium.json, data/foerderungen.json, data/bildungswege.json, docs/content/QUELLEN.md — Owner: Content-Redaktion (edufy-dev-schueler, Recherche mit Websuche)
-- [ ] S-004 | S | P0 | Content-Seiten ohne Login: berufe.html, studium.html, foerderungen.html, navigator.html (lesen data/*.json) — Owner: edufy-dev-schueler (Instanz „Seiten“)
-- [ ] S-002 | S | P0 | Schülerkonto + U16-Eltern-Freigabe: supabase_setup.sql, registrierung-schueler.html, eltern-freigabe.html, dashboard-schueler.html (Merkliste), Supabase Edge Function für Eltern-Mail — Owner: edufy-dev-schueler (Instanz „Konto“)
+- [x] S-003 | S | P0 | Content-Datenbasis nach docs/content/SCHEMA.md: data/berufe.json (Top 50), data/studium.json, data/foerderungen.json, data/bildungswege.json, docs/content/QUELLEN.md — Owner: Content-Redaktion (edufy-dev-schueler, Recherche mit Websuche)
+- [x] S-004 | S | P0 | Content-Seiten ohne Login: berufe.html, studium.html, foerderungen.html, navigator.html (lesen data/*.json) — Owner: edufy-dev-schueler (Instanz „Seiten“)
+- [x] S-002 | S | P0 | Schülerkonto + U16-Eltern-Freigabe: supabase_setup.sql, registrierung-schueler.html, eltern-freigabe.html, dashboard-schueler.html (Merkliste), Supabase Edge Function für Eltern-Mail — Owner: edufy-dev-schueler (Instanz „Konto“)
 - danach: edufy-legal (Minderjährige, U16-Flow, Content-Aussagen), edufy-test-schueler (Lena 15, Jonas 18) — erledigt, Berichte: docs/legal/2026-11-25-review-sprint3-schueler.md, feedback/schueler/2026-11-25-schuelerbereich.md
 - [ ] S-005 | S | P0 | Korrekturrunde Konto: Entscheidungen M-1..M-7, E-SK-1..E-SK-6, R-S4..R-S15, Fortschrittsanzeige, „mit der Schule fertig“, Merkliste-/Plan-API (js/schueler-konto.js), Tabelle student_plans — Owner: edufy-dev-schueler „Konto“
 - [ ] S-006 | S | P0 | Korrekturrunde Seiten: E-SC-1..E-SC-9, hinweis_oeffentlich anzeigen, vorläufige Werte (Schalter), Merken-Buttons, Suche mit Stichworten/Synonymen, Navigator (Klasse 9, Abitur→Ausbildung, Fachbegriffe), Selbstcheck kürzen/Zukunft, vergleich.html, Links zu Registrierung/Anmeldung, Förder-Anker, offizielle Links — Owner: edufy-dev-schueler „Seiten“ (+ Recht auf data/*.json für stichworte/Links/Selbstcheck)
@@ -68,13 +68,13 @@ Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibl
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
 ## Backlog
-- [ ] S-001 | S | P0 | Schülerbereich: Es existiert im Repo noch kein Schüler-Code/Schema (`supabase_setup.sql` fehlt) → statt Bestandsaufnahme Konzept + Aufbau: Content-Konzept (Berufs-/Studiumsbibliothek, Förderungen), Datenquellen, Schülerkonto inkl. U16-Eltern-Freigabe (S-002) — pilotkritisch laut Entscheidung — Quelle: Marcus
+- [ ] S-001 | S | P0 | Schülerbereich: Es existiert im Repo noch kein Schüler-Code/Schema (`supabase_setup.sql` fehlt) → statt Bestandsaufnahme Konzept + Aufbau: Content-Konzept (Berufs-/Studiumsbibliothek, Förderungen), Datenquellen, Schülerkonto inkl. U16-Eltern-Freigabe (S-002) — pilotkritisch laut Entscheidung — Quelle: Marcus — Umsetzung über S-002..S-009
 - [ ] F-002 | F | P1 | Einladungslink/QR-Code für Schüler im Förderverein-Dashboard — Quelle: Marcus
 - [ ] U-001 | U | P1 | Unternehmens-Registrierung + Firmenprofil (inkl. Supabase-Schema `companies` mit RLS) — Quelle: Marcus
 - [ ] U-002 | U | P2 | Angebot anlegen (Praktikum/Ausbildung) und Sichtbarkeit für Schüler einer Schule — Quelle: Marcus
 - [ ] G-001 | G | P1 | Gemeinsame Navigation mit Rollen-Login (Schüler/Förderverein/Unternehmen) — Quelle: Marcus
 
-- [ ] G-003 | G | P1 | Landingpage-Texte überarbeiten: Rechtschreibung/Typografie, Pitch-Deck-Ton raus, einheitliche CTAs/Begriffe, „Sechs Zielgruppen“ vs. 4 Karten — Quelle: Lektorats-Audit 2026-11-25 (blockiert durch Marcus-Entscheidungen zu Werbeaussagen)
+- [x] G-003 | G | P1 | Landingpage-Texte überarbeiten: Rechtschreibung/Typografie, Pitch-Deck-Ton raus, einheitliche CTAs/Begriffe, „Sechs Zielgruppen“ vs. 4 Karten — Quelle: Lektorats-Audit 2026-11-25 (blockiert durch Marcus-Entscheidungen zu Werbeaussagen)
 - [ ] G-004 | G | P2 | SEO: JSON-LD, robots.txt, sitemap.xml, og-image.jpg, Title/Description mit Suchbegriffen — Quelle: SEO-Audit 2026-11-25
 - [ ] G-005 | G | P2 | Datenschutz Warteliste: Double-Opt-In und Abmeldeweg — Quelle: SEO-Audit 2026-11-25
 - [ ] F-003 | F | P1 | Mehrere Ansprechpersonen pro Förderverein (Einladung in bestehenden Verein statt Fehlermeldung bei zweiter Registrierung) — Quelle: Bericht edufy-dev-foerderverein 2026-11-25
@@ -89,7 +89,7 @@ Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibl
 - [ ] F-009 | F | P3 | Trust-Liste: „Bankverbindung brauchen wir jetzt noch nicht“ — Quelle: feedback/foerderverein/2026-11-25-onboarding-runde2.md
 - [ ] F-010 | F | P1 | Infoschreiben für die Schulleitung (länderspezifisch nach Anwaltsantwort A1/A2) — Quelle: Legal-Review Sprint 2
 
-- [ ] F-011 | F | P1 | Texte an Entscheidung Runde 2: in der Pilotphase kurze, jederzeit kündbare Pilotvereinbarung, Jahresvereinbarung erst nach Pilot (registrierung-foerderverein.html ~153/358, foerderverein-bestaetigung.html ~166–167, index.html ~746) — Quelle: Anwalts-Briefing 2026-11-25
+- [x] F-011 | F | P1 | Texte an Entscheidung Runde 2: in der Pilotphase kurze, jederzeit kündbare Pilotvereinbarung, Jahresvereinbarung erst nach Pilot (registrierung-foerderverein.html ~153/358, foerderverein-bestaetigung.html ~166–167, index.html ~746) — Quelle: Anwalts-Briefing 2026-11-25
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
