@@ -91,8 +91,8 @@ Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibl
 
 - [x] F-011 | F | P1 | Texte an Entscheidung Runde 2: in der Pilotphase kurze, jederzeit kündbare Pilotvereinbarung, Jahresvereinbarung erst nach Pilot (registrierung-foerderverein.html ~153/358, foerderverein-bestaetigung.html ~166–167, index.html ~746) — Quelle: Anwalts-Briefing 2026-11-25
 
-- [ ] S-010 | S | P1 | Datenschutzerklärung Nr. 9 an S-006 anpassen (Inhaltsseiten laden supabase-js + schueler-konto.js, Merkliste-Abfrage für Angemeldete, Plan speichern) — Owner: edufy-dev-landing
-- [ ] S-011 | S | P2 | Handy: Filterfeld kompakter, Navigator-Schritt 3 weniger Interessen, Vergleich Spalte Abschluss/DQR — Quelle: Bericht S-006
+- [x] S-010 | S | P1 | Datenschutzerklärung Nr. 9 an S-006 anpassen (Inhaltsseiten laden supabase-js + schueler-konto.js, Merkliste-Abfrage für Angemeldete, Plan speichern) — Owner: edufy-dev-landing
+- [ ] S-011 | S | P2 | Handy: Filterfeld kompakter, Navigator-Schritt 3 weniger Interessen, Vergleich Spalte Abschluss/DQR, Profilabfrage in js/schueler-konto.js erst bei Bedarf (Datensparsamkeit) — Quelle: Bericht S-006
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
