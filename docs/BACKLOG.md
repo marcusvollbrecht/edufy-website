@@ -138,7 +138,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 
 - [ ] S-016 | S | P2 | Schulzuordnung: in datenschutz.html (Schülerkonto) erwähnen; Verhalten bei pausiertem/beendetem Verein (Zuordnung ausblenden/entfernen); nachträgliche Zuordnung bestehender Konten per Einladungslink; Playwright-Altskript test_all.py (15 Fehler Berufe/Navigator) an S-012-Stand anpassen — Quelle: Bericht S-015
 
-- [ ] G-009 | G | P1 | Datenschutz-Sammelnachtrag: Schulzuordnung (S-016), Aufrufzähler + externer Bewerbungslink + Vergütungsfeld (U-006), Bestätigungsmail an Schulleitung + neue Status (F-014) — Owner: edufy-dev-landing, nach Abschluss F-014
+- [x] G-009 | G | P1 | Datenschutz-Sammelnachtrag: Schulzuordnung (S-016), Aufrufzähler + externer Bewerbungslink + Vergütungsfeld (U-006), Bestätigungsmail an Schulleitung + neue Status (F-014) — Owner: edufy-dev-landing, nach Abschluss F-014
 
 - [ ] Q-001 | G | P1 | Testskripte aus dem Scratchpad ins Repo (`tests/`): SQL-Tests mit Supabase-Stub, Deno-Tests, Playwright-Tests mit Stubs, ein Runner `tests/run-all.sh`, Doku in tests/README.md — Scratchpad ist flüchtig — Owner: general (QA)
 
