@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Als Unternehmen registrieren – Pilotphase kostenlos – Edufy</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <meta name="description" content="Registrieren Sie Ihr Unternehmen für die Pilotphase von Edufy: 6 Monate kostenlos, keine automatische Verlängerung. Stellen Sie Praktika und Ausbildungsplätze vor." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
+      --white: #FFFFFF; --off: #F8FAFC;
+      --text: #1E293B; --muted: #475569; --on-dark: #CBD5E1; --border: #CBD5E1;
+      --error: #B91C1C; --error-bg: #FEF2F2; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
+      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .site-header { background: var(--navy); padding: 0 1rem; }
+    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .logo span { color: var(--teall); }
+    .site-header a.header-link { color: var(--on-dark); text-decoration: none; font-size: .9375rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
+    .site-header a.header-link:hover { color: var(--white); text-decoration: underline; }
+    .site-header :focus-visible { outline-color: var(--teall); }
+
+    main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 5vw, 2.4rem); line-height: 1.15; color: var(--navy); margin-bottom: .75rem; }
+    .lead { color: var(--muted); margin-bottom: 1.25rem; }
+    .trust { list-style: none; display: grid; gap: .5rem; margin-bottom: 1.5rem; }
+    .trust li { display: flex; gap: .6rem; align-items: flex-start; }
+    .trust li::before { content: '✓'; color: var(--teal); font-weight: 700; flex: 0 0 auto; }
+    .trust li.not::before { content: '✕'; color: var(--error); }
+    .login-hint { margin: -.75rem 0 1.5rem; }
+    .login-hint a { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
+
+    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
+    .notice p { margin-top: .5rem; }
+    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
+    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
+    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
+    .notice strong { display: block; margin-bottom: .25rem; }
+    .notice ul { margin: .4rem 0 0 1.2rem; }
+    .notice a { color: inherit; font-weight: 600; }
+
+    .progress { margin-bottom: 1.25rem; }
+    .progress-label { font-weight: 600; color: var(--navy); margin-bottom: .5rem; }
+    .progress ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+    .progress li { font-size: .875rem; color: var(--muted); border-top: 5px solid var(--border); padding-top: .4rem; }
+    .progress li.done { border-top-color: var(--teal); color: var(--text); }
+    .progress li[aria-current="step"] { border-top-color: var(--navy); color: var(--navy); font-weight: 700; }
+    .progress .num { display: block; font-size: .8125rem; }
+
+    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); }
+    .step h2 { font-size: 1.375rem; color: var(--navy); margin-bottom: .35rem; line-height: 1.3; }
+    .step h2:focus { outline: none; }
+    .step h2:focus-visible { outline: 3px solid var(--teal); }
+    .step-intro { color: var(--muted); margin-bottom: 1.25rem; }
+    .field { margin-bottom: 1.1rem; }
+    .field label, .field legend { display: block; font-weight: 600; margin-bottom: .3rem; color: var(--text); }
+    .opt { font-weight: 400; color: var(--muted); }
+    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="url"], select, textarea {
+      width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text);
+      background: var(--white); border: 2px solid #64748B; border-radius: 8px;
+    }
+    textarea { min-height: 7rem; resize: vertical; }
+    select { appearance: auto; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); }
+    .row { display: grid; grid-template-columns: 1fr 2fr; gap: 0 1rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    fieldset { border: 0; }
+    .choice { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .5rem 0; cursor: pointer; font-weight: 400; }
+    .choice input { width: 24px; height: 24px; margin-top: .15rem; flex: 0 0 auto; accent-color: var(--teal); cursor: pointer; }
+    .counter { display: block; font-size: .875rem; color: var(--muted); text-align: right; margin-top: .2rem; }
+    .err { display: block; color: var(--error); font-weight: 600; font-size: .9375rem; margin-top: .3rem; }
+    .err:empty { display: none; }
+    .err::before { content: '⚠ '; }
+    .err:empty::before { content: ''; }
+
+    .actions { display: flex; gap: .75rem; justify-content: space-between; flex-wrap: wrap; margin-top: 1.5rem; }
+    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.5rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn-primary { background: var(--teal); color: var(--white); }
+    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
+    .btn-primary[disabled] { background: #64748B; cursor: wait; }
+    .btn-secondary { background: var(--white); color: var(--navy); border-color: #64748B; }
+    .btn-secondary:hover { border-color: var(--navy); }
+    .btn-link { background: none; border: 0; color: var(--teal); text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 .25rem; }
+    .actions .spacer { flex: 1; }
+
+    .summary-block { border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+    .summary-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+    .summary-head h3 { font-size: 1.0625rem; color: var(--navy); }
+    dl.summary { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: .35rem 1rem; }
+    dl.summary dt { color: var(--muted); }
+    dl.summary dd { overflow-wrap: anywhere; }
+    .next-steps { margin: .5rem 0 0 1.3rem; }
+    .next-steps li { margin-bottom: .35rem; }
+
+    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
+    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
+    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
+    footer a:hover { color: var(--white); }
+    footer :focus-visible { outline-color: var(--teall); }
+
+    @media (max-width: 560px) {
+      main { padding-top: 1.25rem; }
+      .card { padding: 1.1rem; }
+      .row, .row-2 { grid-template-columns: 1fr; }
+      .progress li { font-size: 0; }
+      .progress .num { font-size: .8125rem; }
+      dl.summary { grid-template-columns: 1fr; gap: 0; }
+      dl.summary dd { margin-bottom: .5rem; }
+      .actions .btn { flex: 1 1 100%; }
+      .actions .spacer { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo" aria-label="Edufy – zur Startseite">Edu<span>fy</span></a>
+      <a href="unternehmen-bestaetigung.html#anmelden" class="header-link">Schon registriert? Anmelden</a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <h1>Als Unternehmen registrieren</h1>
+    <p class="lead">Stellen Sie Ihr Unternehmen und Ihre Praktikums- und Ausbildungsangebote Schülerinnen und Schülern vor. Die Registrierung dauert etwa 5 Minuten.</p>
+    <ul class="trust" aria-label="Das Wichtigste zur Pilotphase">
+      <li><span><strong>Pilotphase:</strong> 6 Monate kostenlos, für bis zu 20 Pilotunternehmen. Keine automatische Verlängerung – danach entscheiden Sie selbst, ob Sie weitermachen.</span></li>
+      <li><span><strong>Aufnahme nach Prüfung:</strong> Nach der Registrierung prüft Edufy Ihre Angaben und meldet sich bei Ihnen. Die Pilotbedingungen erhalten Sie vorher. Erst mit der Aufnahme in den Pilot können Sie Angebote veröffentlichen.</span></li>
+      <li><span><strong>Was Sie sehen:</strong> anonyme Statistiken je Partnerschule, zum Beispiel wie viele Schülerinnen und Schüler welcher Klassenstufe Edufy nutzen. Werte unter 10 Personen zeigen wir nicht.</span></li>
+      <li class="not"><span><strong>Was Sie nicht sehen:</strong> keine Namen, keine Kontaktdaten, keine Profile einzelner Schülerinnen und Schüler. Persönliche Angaben erhalten Sie erst, wenn jemand von sich aus Kontakt zu Ihnen aufnimmt – diese Funktion kommt später, bei unter 16-Jährigen nur mit Freigabe der Eltern.</span></li>
+      <li><span><strong>Ihre Angebote:</strong> Praktikum, Ausbildung, duales Studium oder Schnuppertag. Sie erscheinen nur auf der Plattform – nicht in Schulen.</span></li>
+    </ul>
+    <p class="login-hint">Schon registriert? <a href="unternehmen-bestaetigung.html#anmelden">Anmelden</a></p>
+
+    <div id="config-warning" class="notice notice-warn" role="status" hidden>
+      <strong>Hinweis: Die Online-Registrierung ist gerade noch nicht freigeschaltet.</strong>
+      Sie können das Formular schon ansehen und ausfüllen, das Absenden funktioniert aber noch nicht. Schreiben Sie uns gerne: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.
+    </div>
+
+    <nav class="progress" aria-label="Fortschritt der Registrierung">
+      <p class="progress-label" id="progress-label" aria-live="polite">Schritt 1 von 4: Unternehmen</p>
+      <ol>
+        <li data-step="1" aria-current="step"><span class="num">1</span>Unternehmen</li>
+        <li data-step="2"><span class="num">2</span>Ansprechperson</li>
+        <li data-step="3"><span class="num">3</span>Zugang</li>
+        <li data-step="4"><span class="num">4</span>Prüfen &amp; absenden</li>
+      </ol>
+    </nav>
+
+    <form id="wizard" class="card" novalidate>
+      <div id="error-summary" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+
+      <!-- Schritt 1: Unternehmen -->
+      <section class="step" data-step="1" aria-labelledby="h-step1">
+        <h2 id="h-step1" tabindex="-1">Ihr Unternehmen</h2>
+        <p class="step-intro">Diese Angaben (ohne Straße) erscheinen später öffentlich bei Ihren Angeboten.</p>
+        <div class="field">
+          <label for="name">Name des Unternehmens</label>
+          <span class="hint" id="name-hint">So wie er im Handelsregister oder auf Ihrem Briefkopf steht, z. B. „Elektro Yilmaz“</span>
+          <input type="text" id="name" name="name" autocomplete="organization" maxlength="200" required aria-describedby="name-hint name-err" />
+          <span class="err" id="name-err"></span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="rechtsform">Rechtsform</label>
+            <select id="rechtsform" name="rechtsform" required aria-describedby="rechtsform-err">
+              <option value="">Bitte auswählen</option>
+              <option value="einzelunternehmen">Einzelunternehmen / e. K.</option>
+              <option value="gbr">GbR</option>
+              <option value="ohg">OHG</option>
+              <option value="kg">KG</option>
+              <option value="gmbh">GmbH</option>
+              <option value="gmbh_co_kg">GmbH &amp; Co. KG</option>
+              <option value="ug">UG (haftungsbeschränkt)</option>
+              <option value="ag">AG</option>
+              <option value="eg">eG (Genossenschaft)</option>
+              <option value="ev">e. V. (Verein)</option>
+              <option value="oeffentlich">Öffentlicher Arbeitgeber</option>
+              <option value="sonstige">Andere Rechtsform</option>
+            </select>
+            <span class="err" id="rechtsform-err"></span>
+          </div>
+          <div class="field">
+            <label for="groesse">Anzahl Beschäftigte</label>
+            <select id="groesse" name="groesse" required aria-describedby="groesse-err">
+              <option value="">Bitte auswählen</option>
+              <option value="1-9">1 bis 9</option>
+              <option value="10-49">10 bis 49</option>
+              <option value="50-249">50 bis 249</option>
+              <option value="250+">250 und mehr</option>
+            </select>
+            <span class="err" id="groesse-err"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="branche">Branche</label>
+          <select id="branche" name="branche" required aria-describedby="branche-err">
+            <option value="">Bitte auswählen</option>
+            <option value="handwerk">Handwerk</option>
+            <option value="industrie">Industrie / Technik</option>
+            <option value="bau">Bau</option>
+            <option value="handel">Handel</option>
+            <option value="it">IT</option>
+            <option value="gesundheit_pflege">Gesundheit / Pflege</option>
+            <option value="soziales">Soziales / Erziehung</option>
+            <option value="gastronomie_tourismus">Gastronomie / Tourismus</option>
+            <option value="logistik">Logistik / Verkehr</option>
+            <option value="finanzen_versicherung">Banken / Versicherungen</option>
+            <option value="oeffentlicher_dienst">Öffentlicher Dienst</option>
+            <option value="landwirtschaft_umwelt">Landwirtschaft / Umwelt</option>
+            <option value="medien_gestaltung">Medien / Gestaltung</option>
+            <option value="dienstleistung">Dienstleistung</option>
+            <option value="sonstige">Andere Branche</option>
+          </select>
+          <span class="err" id="branche-err"></span>
+        </div>
+        <div class="field">
+          <label for="strasse">Straße und Hausnummer</label>
+          <span class="hint" id="strasse-hint">Wird nicht veröffentlicht.</span>
+          <input type="text" id="strasse" name="strasse" autocomplete="address-line1" maxlength="200" required aria-describedby="strasse-hint strasse-err" />
+          <span class="err" id="strasse-err"></span>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="plz">Postleitzahl</label>
+            <input type="text" id="plz" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="plz-err" />
+            <span class="err" id="plz-err"></span>
+          </div>
+          <div class="field">
+            <label for="ort">Ort</label>
+            <input type="text" id="ort" name="ort" autocomplete="address-level2" maxlength="100" required aria-describedby="ort-err" />
+            <span class="err" id="ort-err"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="website">Website <span class="opt">(freiwillig)</span></label>
+          <span class="hint" id="website-hint">z. B. www.ihre-firma.de</span>
+          <input type="url" id="website" name="website" inputmode="url" autocomplete="url" maxlength="200" aria-describedby="website-hint website-err" />
+          <span class="err" id="website-err"></span>
+        </div>
+        <div class="field">
+          <label for="kurzbeschreibung">Kurzbeschreibung <span class="opt">(freiwillig)</span></label>
+          <span class="hint" id="kurz-hint">Was macht Ihr Unternehmen? Zwei, drei Sätze für Jugendliche. Können Sie auch später schreiben.</span>
+          <textarea id="kurzbeschreibung" name="kurzbeschreibung" maxlength="1000" rows="4" autocomplete="off" aria-describedby="kurz-hint kurz-count"></textarea>
+          <span class="counter" id="kurz-count" aria-live="polite">0 von 1000 Zeichen</span>
+        </div>
+      </section>
+
+      <!-- Schritt 2: Ansprechperson -->
+      <section class="step" data-step="2" aria-labelledby="h-step2" hidden>
+        <h2 id="h-step2" tabindex="-1">Ihre Kontaktdaten</h2>
+        <p class="step-intro">Sie sind unsere Ansprechperson für das Unternehmen. Ihr Name und Ihre Telefonnummer werden nicht veröffentlicht.</p>
+        <div class="row-2">
+          <div class="field">
+            <label for="vorname">Vorname</label>
+            <input type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="100" required aria-describedby="vorname-err" />
+            <span class="err" id="vorname-err"></span>
+          </div>
+          <div class="field">
+            <label for="nachname">Nachname</label>
+            <input type="text" id="nachname" name="nachname" autocomplete="family-name" maxlength="100" required aria-describedby="nachname-err" />
+            <span class="err" id="nachname-err"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="funktion">Ihre Funktion</label>
+          <select id="funktion" name="funktion" autocomplete="organization-title" required aria-describedby="funktion-err">
+            <option value="">Bitte auswählen</option>
+            <option value="inhaber">Inhaber/-in (auch Meister/-in im eigenen Betrieb)</option>
+            <option value="geschaeftsfuehrung">Geschäftsführung</option>
+            <option value="ausbildungsleitung">Ausbildungsleitung</option>
+            <option value="personal">Personalabteilung</option>
+            <option value="sonstiges">Andere Funktion</option>
+          </select>
+          <span class="err" id="funktion-err"></span>
+        </div>
+        <div class="field">
+          <label for="telefon">Telefonnummer <span class="opt">(freiwillig)</span></label>
+          <span class="hint" id="telefon-hint">Für Rückfragen zur Aufnahme in den Pilot – wenn Ihnen ein Anruf lieber ist als eine E-Mail.</span>
+          <input type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="40" aria-describedby="telefon-hint telefon-err" />
+          <span class="err" id="telefon-err"></span>
+        </div>
+      </section>
+
+      <!-- Schritt 3: Zugang -->
+      <section class="step" data-step="3" aria-labelledby="h-step3" hidden>
+        <h2 id="h-step3" tabindex="-1">Ihr Zugang</h2>
+        <p class="step-intro">Mit E-Mail-Adresse und Passwort melden Sie sich später im Unternehmensbereich an.</p>
+        <div class="field">
+          <label for="email">E-Mail-Adresse</label>
+          <span class="hint" id="email-hint">Am besten Ihre geschäftliche Adresse. Hierhin schicken wir einen Bestätigungslink.</span>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint email-err" />
+          <span class="err" id="email-err"></span>
+        </div>
+        <div class="field">
+          <label for="passwort">Passwort wählen</label>
+          <span class="hint" id="passwort-hint">Mindestens 8 Zeichen. Tipp: ein kurzer Satz lässt sich gut merken.</span>
+          <input type="password" id="passwort" name="passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="passwort-hint passwort-err" />
+          <label class="choice"><input type="checkbox" id="passwort-zeigen" /> Passwort anzeigen</label>
+          <span class="err" id="passwort-err"></span>
+        </div>
+        <fieldset class="field">
+          <legend>Bestätigung</legend>
+          <label class="choice"><input type="checkbox" id="vertretung" name="vertretung" required aria-describedby="vertretung-hint vertretung-err" /> <span>Ich handle für das genannte Unternehmen und darf es bei Edufy registrieren.</span></label>
+          <span class="hint" id="vertretung-hint">Edufy richtet sich nur an Unternehmen, nicht an Privatpersonen. Die Pilotbedingungen schließen wir später mit einer vertretungsberechtigten Person.</span>
+          <span class="err" id="vertretung-err"></span>
+        </fieldset>
+        <p class="hint" id="datenschutz-hinweis">Wir verarbeiten Ihre Angaben, um Ihr Konto anzulegen, Ihre Aufnahme in den Pilot zu prüfen und Sie dazu zu kontaktieren. Website, Kurzbeschreibung und Telefonnummer sind freiwillig. Name, Ort, Branche, Größe, Website und Kurzbeschreibung des Unternehmens erscheinen öffentlich bei Ihren Angeboten, sobald Sie welche veröffentlichen – Ihr Name, Ihre E-Mail-Adresse und Ihre Telefonnummer nicht. Details in der <a href="datenschutz.html#registrierung" target="_blank" rel="noopener">Datenschutzerklärung (öffnet in neuem Tab)</a>.</p>
+      </section>
+
+      <!-- Schritt 4: Zusammenfassung -->
+      <section class="step" data-step="4" aria-labelledby="h-step4" hidden>
+        <h2 id="h-step4" tabindex="-1">Bitte prüfen Sie Ihre Angaben</h2>
+        <p class="step-intro">Stimmt alles? Mit „Ändern“ kommen Sie zurück zum jeweiligen Schritt.</p>
+        <div class="summary-block">
+          <div class="summary-head"><h3>Unternehmen</h3><button type="button" class="btn-link" data-goto="1">Ändern<span class="visually-hidden"> (Unternehmen)</span></button></div>
+          <dl class="summary" id="sum-1"></dl>
+        </div>
+        <div class="summary-block">
+          <div class="summary-head"><h3>Ansprechperson</h3><button type="button" class="btn-link" data-goto="2">Ändern<span class="visually-hidden"> (Ansprechperson)</span></button></div>
+          <dl class="summary" id="sum-2"></dl>
+        </div>
+        <div class="summary-block">
+          <div class="summary-head"><h3>Zugang</h3><button type="button" class="btn-link" data-goto="3">Ändern<span class="visually-hidden"> (Zugang)</span></button></div>
+          <dl class="summary" id="sum-3"></dl>
+        </div>
+        <div class="notice notice-info">
+          <strong>So geht es nach dem Absenden weiter</strong>
+          <ol class="next-steps">
+            <li>Sie bekommen eine E-Mail mit einem Bestätigungslink. Bitte klicken Sie darauf.</li>
+            <li>Edufy prüft Ihre Angaben und meldet sich bei Ihnen. Sie erhalten die Pilotbedingungen.</li>
+            <li>Nach der Aufnahme in den Pilot läuft Ihre Pilotphase 6 Monate – kostenlos und ohne automatische Verlängerung.</li>
+            <li>Im Unternehmensbereich legen Sie Angebote an, veröffentlichen sie und sehen anonyme Statistiken Ihrer Partnerschulen.</li>
+          </ol>
+          <p>Die Registrierung ist kostenlos und verpflichtet Sie zu nichts. Eine E-Mail an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a> genügt, und wir löschen Ihre Registrierung.</p>
+        </div>
+        <div id="submit-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="btn-back" hidden>Zurück</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-primary" id="btn-next">Weiter</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit" hidden>Kostenlos registrieren</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Edufy</span>
+      <nav aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="mailto:hallo@edufy.world">Kontakt</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase-js-2.45.4.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var KONTAKT = 'hallo@edufy.world';
+    var TOTAL = 4;
+    var STEP_TITLES = { 1: 'Unternehmen', 2: 'Ansprechperson', 3: 'Zugang', 4: 'Prüfen & absenden' };
+
+    var form = document.getElementById('wizard');
+    var btnBack = document.getElementById('btn-back');
+    var btnNext = document.getElementById('btn-next');
+    var btnSubmit = document.getElementById('btn-submit');
+    var errorSummary = document.getElementById('error-summary');
+    var submitError = document.getElementById('submit-error');
+    var current = 1;
+    var busy = false;
+
+    // ---------- Hilfsfunktionen (bewusst ohne Regex, siehe CLAUDE.md Regel 3) ----------
+    function $(id) { return document.getElementById(id); }
+    function val(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
+    function optText(id) { var s = $(id); return s && s.selectedIndex > 0 ? s.options[s.selectedIndex].text : ''; }
+    function isDigits(s) {
+      if (!s) return false;
+      for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (c < 48 || c > 57) return false; }
+      return true;
+    }
+    function isEmail(s) {
+      if (!s || s.indexOf(' ') !== -1) return false;
+      var at = s.indexOf('@');
+      if (at < 1 || at !== s.lastIndexOf('@')) return false;
+      var domain = s.slice(at + 1);
+      var dot = domain.lastIndexOf('.');
+      return dot > 0 && dot < domain.length - 2;
+    }
+    function isPhone(s) {
+      var allowed = '0123456789+ /-()';
+      var digits = 0;
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        if (allowed.indexOf(ch) === -1) return false;
+        if (isDigits(ch)) digits++;
+      }
+      return digits >= 6;
+    }
+    // Website: „https://“ ergänzen, wenn es fehlt. Leer → ''.
+    function normalizeWebsite(s) {
+      var v = String(s || '').trim();
+      if (!v) return '';
+      var low = v.toLowerCase();
+      if (low.indexOf('http://') !== 0 && low.indexOf('https://') !== 0) v = 'https://' + v;
+      return v;
+    }
+    // Grobe Prüfung (der Server prüft genauer): Hostname mit Punkt, nur erlaubte Zeichen, keine Leerzeichen
+    function isWebsite(s) {
+      if (!s) return true;
+      if (s.length > 200 || s.indexOf(' ') !== -1) return false;
+      var rest = s.slice(s.indexOf('://') + 3);
+      var end = rest.length;
+      ['/', '?', '#', ':'].forEach(function (c) { var p = rest.indexOf(c); if (p !== -1 && p < end) end = p; });
+      var host = rest.slice(0, end).toLowerCase();
+      if (host.length < 4 || host.indexOf('.') < 1 || host.charAt(host.length - 1) === '.' || host.indexOf('..') !== -1) return false;
+      var ok = 'abcdefghijklmnopqrstuvwxyz0123456789-.äöü';
+      for (var i = 0; i < host.length; i++) { if (ok.indexOf(host.charAt(i)) === -1) return false; }
+      var tld = host.slice(host.lastIndexOf('.') + 1);
+      if (tld.length < 2) return false;
+      for (var j = 0; j < tld.length; j++) { var c = tld.charCodeAt(j); if (c < 97 || c > 122) return false; }
+      return true;
+    }
+
+    function setFieldError(id, msg) {
+      var input = $(id);
+      var err = $(id + '-err');
+      if (err) err.textContent = msg || '';
+      if (input) {
+        if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      }
+    }
+
+    // ---------- Validierung je Schritt ----------
+    function validateStep(step) {
+      var errors = [];
+      function check(id, ok, msg) {
+        setFieldError(id, ok ? '' : msg);
+        if (!ok) errors.push({ id: id, msg: msg });
+      }
+      if (step === 1) {
+        check('name', val('name').length >= 2, 'Bitte geben Sie den Namen des Unternehmens ein.');
+        check('rechtsform', val('rechtsform') !== '', 'Bitte wählen Sie die Rechtsform aus.');
+        check('groesse', val('groesse') !== '', 'Bitte wählen Sie die Anzahl der Beschäftigten aus.');
+        check('branche', val('branche') !== '', 'Bitte wählen Sie die Branche aus.');
+        check('strasse', val('strasse').length >= 2, 'Bitte geben Sie Straße und Hausnummer ein.');
+        var plz = val('plz');
+        check('plz', plz.length === 5 && isDigits(plz), plz ? 'Die Postleitzahl muss aus genau 5 Ziffern bestehen.' : 'Bitte geben Sie die Postleitzahl ein.');
+        check('ort', val('ort').length >= 2, 'Bitte geben Sie den Ort ein.');
+        check('website', isWebsite(normalizeWebsite(val('website'))), 'Die Website-Adresse sieht unvollständig aus. Beispiel: www.ihre-firma.de');
+      } else if (step === 2) {
+        check('vorname', val('vorname').length >= 1, 'Bitte geben Sie Ihren Vornamen ein.');
+        check('nachname', val('nachname').length >= 1, 'Bitte geben Sie Ihren Nachnamen ein.');
+        check('funktion', val('funktion') !== '', 'Bitte wählen Sie Ihre Funktion aus.');
+        var tel = val('telefon');
+        check('telefon', tel === '' || isPhone(tel), 'Die Telefonnummer darf nur Ziffern, Leerzeichen und + / - ( ) enthalten.');
+      } else if (step === 3) {
+        var mail = val('email');
+        check('email', isEmail(mail), mail ? 'Die E-Mail-Adresse sieht unvollständig aus. Beispiel: name@firma.de' : 'Bitte geben Sie Ihre E-Mail-Adresse ein.');
+        var pw = $('passwort').value || '';
+        check('passwort', pw.length >= 8, pw ? 'Das Passwort ist zu kurz – bitte mindestens 8 Zeichen.' : 'Bitte wählen Sie ein Passwort (mindestens 8 Zeichen).');
+        check('vertretung', $('vertretung').checked, 'Bitte bestätigen Sie, dass Sie für das Unternehmen handeln.');
+      }
+      return errors;
+    }
+
+    function showErrorSummary(errors) {
+      errorSummary.textContent = '';
+      if (!errors.length) { errorSummary.hidden = true; return; }
+      var strong = document.createElement('strong');
+      strong.textContent = errors.length === 1 ? 'Bitte prüfen Sie eine Angabe:' : 'Bitte prüfen Sie ' + errors.length + ' Angaben:';
+      var ul = document.createElement('ul');
+      errors.forEach(function (e) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + e.id;
+        a.textContent = e.msg;
+        a.addEventListener('click', function (ev) { ev.preventDefault(); var t = $(e.id); if (t) t.focus(); });
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      errorSummary.appendChild(strong);
+      errorSummary.appendChild(ul);
+      errorSummary.hidden = false;
+      errorSummary.focus();
+    }
+
+    // ---------- Navigation ----------
+    function showStep(step, moveFocus) {
+      current = step;
+      var steps = form.querySelectorAll('.step');
+      for (var i = 0; i < steps.length; i++) steps[i].hidden = Number(steps[i].getAttribute('data-step')) !== step;
+      var items = document.querySelectorAll('.progress li');
+      for (var j = 0; j < items.length; j++) {
+        var n = Number(items[j].getAttribute('data-step'));
+        items[j].classList.toggle('done', n < step);
+        if (n === step) items[j].setAttribute('aria-current', 'step'); else items[j].removeAttribute('aria-current');
+      }
+      $('progress-label').textContent = 'Schritt ' + step + ' von ' + TOTAL + ': ' + STEP_TITLES[step];
+      btnBack.hidden = step === 1;
+      btnNext.hidden = step === TOTAL;
+      btnSubmit.hidden = step !== TOTAL;
+      errorSummary.hidden = true;
+      if (step === TOTAL) renderSummary();
+      document.title = STEP_TITLES[step] + ' (Schritt ' + step + ' von ' + TOTAL + ') – Unternehmen registrieren – Edufy';
+      if (moveFocus) {
+        var h = $('h-step' + step);
+        if (h) h.focus();
+        var top = form.getBoundingClientRect().top + window.pageYOffset - 16;
+        if (window.pageYOffset > top) window.scrollTo(0, top);
+      }
+    }
+
+    function next() {
+      var errors = validateStep(current);
+      if (errors.length) { showErrorSummary(errors); return; }
+      if (current === 1) {
+        // Website in der normalisierten Form anzeigen, damit klar ist, was gespeichert wird
+        var w = normalizeWebsite(val('website'));
+        if (w) $('website').value = w;
+      }
+      showStep(current + 1, true);
+    }
+
+    btnNext.addEventListener('click', next);
+    btnBack.addEventListener('click', function () { if (current > 1) showStep(current - 1, true); });
+    form.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && ev.target.tagName === 'INPUT' && ev.target.type !== 'checkbox' && current < TOTAL) {
+        ev.preventDefault();
+        next();
+      }
+    });
+    var gotoButtons = form.querySelectorAll('[data-goto]');
+    for (var g = 0; g < gotoButtons.length; g++) {
+      gotoButtons[g].addEventListener('click', function () { showStep(Number(this.getAttribute('data-goto')), true); });
+    }
+    $('passwort-zeigen').addEventListener('change', function () { $('passwort').type = this.checked ? 'text' : 'password'; });
+    $('kurzbeschreibung').addEventListener('input', function () {
+      $('kurz-count').textContent = this.value.length + ' von 1000 Zeichen';
+    });
+    function clearOnEdit(ev) {
+      var err = $(ev.target.id + '-err');
+      if (err && err.textContent) setFieldError(ev.target.id, '');
+    }
+    form.addEventListener('input', clearOnEdit);
+    form.addEventListener('change', clearOnEdit);
+
+    // ---------- Daten sammeln (explizite Feldzuordnung, kein Spread) ----------
+    function collect() {
+      return {
+        name: val('name'),
+        rechtsform: val('rechtsform'),
+        branche: val('branche'),
+        groesse: val('groesse'),
+        strasse: val('strasse'),
+        plz: val('plz'),
+        ort: val('ort'),
+        website: normalizeWebsite(val('website')),
+        kurzbeschreibung: val('kurzbeschreibung'),
+        vorname: val('vorname'),
+        nachname: val('nachname'),
+        funktion: val('funktion'),
+        telefon: val('telefon'),
+        email: val('email').toLowerCase(),
+        vertretung_bestaetigt: $('vertretung').checked
+      };
+    }
+
+    // Was in user_metadata.registrierung landet (Nachholen nach E-Mail-Bestätigung) – ohne E-Mail/Passwort
+    function buildRegistrierung(d) {
+      return {
+        name: d.name,
+        rechtsform: d.rechtsform,
+        branche: d.branche,
+        groesse: d.groesse,
+        strasse: d.strasse,
+        plz: d.plz,
+        ort: d.ort,
+        website: d.website,
+        kurzbeschreibung: d.kurzbeschreibung,
+        vorname: d.vorname,
+        nachname: d.nachname,
+        funktion: d.funktion,
+        telefon: d.telefon,
+        vertretung_bestaetigt: d.vertretung_bestaetigt
+      };
+    }
+
+    // Parameter für register_company (identisch auf unternehmen-bestaetigung.html)
+    function buildRpcParams(r) {
+      return {
+        p_name: r.name,
+        p_rechtsform: r.rechtsform,
+        p_branche: r.branche,
+        p_groesse: r.groesse,
+        p_strasse: r.strasse,
+        p_plz: r.plz,
+        p_ort: r.ort,
+        p_website: r.website || null,
+        p_kurzbeschreibung: r.kurzbeschreibung || null,
+        p_vorname: r.vorname,
+        p_nachname: r.nachname,
+        p_funktion: r.funktion,
+        p_telefon: r.telefon || null,
+        p_vertretung_bestaetigt: r.vertretung_bestaetigt === true
+      };
+    }
+
+    // ---------- Zusammenfassung ----------
+    function addRow(dl, label, value) {
+      var dt = document.createElement('dt'); dt.textContent = label;
+      var dd = document.createElement('dd'); dd.textContent = value || '–';
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+    function renderSummary() {
+      var d = collect();
+      var s1 = $('sum-1'), s2 = $('sum-2'), s3 = $('sum-3');
+      s1.textContent = ''; s2.textContent = ''; s3.textContent = '';
+      addRow(s1, 'Name', d.name);
+      addRow(s1, 'Rechtsform', optText('rechtsform'));
+      addRow(s1, 'Branche', optText('branche'));
+      addRow(s1, 'Beschäftigte', optText('groesse'));
+      addRow(s1, 'Adresse', d.strasse + ', ' + d.plz + ' ' + d.ort);
+      addRow(s1, 'Website', d.website || 'nicht angegeben');
+      addRow(s1, 'Kurzbeschreibung', d.kurzbeschreibung || 'nicht angegeben');
+      addRow(s2, 'Name', d.vorname + ' ' + d.nachname);
+      addRow(s2, 'Funktion', optText('funktion'));
+      addRow(s2, 'Telefon', d.telefon || 'nicht angegeben');
+      addRow(s3, 'E-Mail', d.email);
+      addRow(s3, 'Passwort', 'festgelegt (wird nicht angezeigt)');
+    }
+
+    // ---------- Fehlermeldungen übersetzen ----------
+    function errText(err) { return String((err && (err.message || err.error_description || err.msg)) || err || '').toLowerCase(); }
+    function translateError(err) {
+      var m = errText(err);
+      if (m.indexOf('edufy:firma_bereits_registriert') !== -1) return 'Ein Unternehmen mit diesem Namen und dieser Postleitzahl ist bereits bei Edufy registriert. Vielleicht hat eine Kollegin oder ein Kollege es schon angemeldet? Schreiben Sie uns an ' + KONTAKT + ' – wir klären das.';
+      if (m.indexOf('edufy:andere_rolle') !== -1) return 'Mit dieser E-Mail-Adresse gibt es bereits ein Schüler- oder Förderverein-Konto. Bitte verwenden Sie für Ihr Unternehmen eine andere E-Mail-Adresse.';
+      if (m.indexOf('edufy:ungueltige_website') !== -1) return 'Die Website-Adresse wurde nicht akzeptiert. Bitte prüfen Sie Schritt 1 (Beispiel: www.ihre-firma.de).';
+      if (m.indexOf('edufy:vertretung_fehlt') !== -1) return 'Bitte bestätigen Sie, dass Sie für das Unternehmen handeln.';
+      if (m.indexOf('edufy:ungueltige_plz') !== -1) return 'Die Postleitzahl ist ungültig. Bitte prüfen Sie Schritt 1.';
+      if (m.indexOf('edufy:') !== -1) return 'Einige Angaben sind unvollständig. Bitte prüfen Sie Ihre Eingaben.';
+      if (m.indexOf('already registered') !== -1 || m.indexOf('already been registered') !== -1 || m.indexOf('already exists') !== -1) return 'Mit dieser E-Mail-Adresse gibt es bereits ein Konto. Bitte melden Sie sich an oder verwenden Sie eine andere E-Mail-Adresse.';
+      if (m.indexOf('password') !== -1 && (m.indexOf('at least') !== -1 || m.indexOf('short') !== -1 || m.indexOf('weak') !== -1)) return 'Das Passwort ist zu kurz oder zu einfach. Bitte wählen Sie mindestens 8 Zeichen.';
+      if (m.indexOf('invalid') !== -1 && m.indexOf('email') !== -1) return 'Die E-Mail-Adresse wurde nicht akzeptiert. Bitte prüfen Sie die Schreibweise.';
+      if (m.indexOf('rate limit') !== -1 || m.indexOf('security purposes') !== -1 || m.indexOf('too many') !== -1) return 'Zu viele Versuche in kurzer Zeit. Bitte warten Sie ein paar Minuten und versuchen Sie es dann erneut.';
+      if (m.indexOf('signups not allowed') !== -1 || m.indexOf('signup is disabled') !== -1) return 'Neue Registrierungen sind gerade nicht möglich. Bitte schreiben Sie uns an ' + KONTAKT + '.';
+      if (m.indexOf('failed to fetch') !== -1 || m.indexOf('network') !== -1 || m.indexOf('load failed') !== -1) return 'Es konnte keine Verbindung hergestellt werden. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.';
+      return 'Leider hat etwas nicht geklappt. Bitte versuchen Sie es in ein paar Minuten erneut oder schreiben Sie uns an ' + KONTAKT + '.';
+    }
+    function isExistingAccount(err) {
+      var m = errText(err);
+      return m.indexOf('already registered') !== -1 || m.indexOf('already been registered') !== -1 || m.indexOf('already exists') !== -1;
+    }
+
+    function addErrorLink(box, href, label) {
+      var p = document.createElement('p');
+      var a = document.createElement('a');
+      a.href = href; a.textContent = label;
+      p.appendChild(a);
+      box.appendChild(p);
+    }
+    function showSubmitError(msg, loginLinks) {
+      submitError.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = 'Die Registrierung wurde noch nicht abgeschlossen.';
+      submitError.appendChild(strong);
+      submitError.appendChild(document.createTextNode(msg));
+      if (loginLinks) {
+        addErrorLink(submitError, 'unternehmen-bestaetigung.html#anmelden', 'Zur Anmeldung');
+        addErrorLink(submitError, 'unternehmen-bestaetigung.html#passwort-vergessen', 'Passwort vergessen?');
+      }
+      submitError.hidden = false;
+      submitError.focus();
+    }
+    function setBusy(state) {
+      busy = state;
+      btnSubmit.disabled = state;
+      btnBack.disabled = state;
+      btnSubmit.setAttribute('aria-busy', state ? 'true' : 'false');
+      btnSubmit.textContent = state ? 'Wird gesendet …' : 'Kostenlos registrieren';
+    }
+    function rememberEmail(email) {
+      try { sessionStorage.setItem('edufy_u_email', email); } catch (e) { /* Speicher nicht verfügbar – egal */ }
+    }
+
+    // ---------- Absenden (Auth-Muster: signUp mit Metadaten → RPC mit expliziter Feldzuordnung) ----------
+    async function submitRegistration() {
+      if (busy) return;
+      for (var s = 1; s < TOTAL; s++) {
+        var errs = validateStep(s);
+        if (errs.length) { showStep(s, true); showErrorSummary(errs); return; }
+      }
+      submitError.hidden = true;
+      if (!window.edufyDbReady || !window.edufyDb) {
+        showSubmitError('Die Online-Registrierung ist technisch noch nicht freigeschaltet. Ihre Angaben wurden nicht gespeichert. Bitte schreiben Sie uns an ' + KONTAKT + '.');
+        return;
+      }
+      setBusy(true);
+      var db = window.edufyDb;
+      var d = collect();
+      var reg = buildRegistrierung(d);
+      try {
+        // 1) Konto anlegen – Registrierungsdaten als Metadaten (für das Nachholen nach der Bestätigung)
+        var res = await db.auth.signUp({
+          email: d.email,
+          password: $('passwort').value,
+          options: {
+            emailRedirectTo: new URL('unternehmen-bestaetigung.html', window.location.href).href,
+            data: {
+              rolle: 'unternehmen',
+              vorname: d.vorname,
+              nachname: d.nachname,
+              registrierung: reg
+            }
+          }
+        });
+        if (res.error) { setBusy(false); showSubmitError(translateError(res.error), isExistingAccount(res.error)); return; }
+        var user = res.data && res.data.user;
+        // Bei aktivierter E-Mail-Bestätigung meldet Supabase vorhandene Adressen nicht als Fehler
+        if (user && Array.isArray(user.identities) && user.identities.length === 0) {
+          setBusy(false);
+          showSubmitError(translateError('already registered'), true);
+          return;
+        }
+        rememberEmail(d.email);
+
+        // 2) Session vorhanden (E-Mail-Bestätigung aus) → Unternehmen sofort anlegen
+        if (res.data && res.data.session) {
+          var rpc = await db.rpc('register_company', buildRpcParams(reg));
+          if (rpc.error) {
+            window.location.href = 'unternehmen-bestaetigung.html?status=nachholen';
+            return;
+          }
+          try { await db.auth.updateUser({ data: { registrierung: null } }); } catch (e) { /* nicht kritisch */ }
+          window.location.href = 'unternehmen-bestaetigung.html?status=fertig';
+          return;
+        }
+        // 3) Keine Session → E-Mail-Bestätigung abwarten, RPC läuft auf der Bestätigungsseite
+        window.location.href = 'unternehmen-bestaetigung.html?status=email';
+      } catch (e) {
+        setBusy(false);
+        showSubmitError(translateError(e));
+      }
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (current !== TOTAL) { next(); return; }
+      submitRegistration();
+    });
+
+    // ---------- Start ----------
+    if (!window.edufyDbReady) $('config-warning').hidden = false;
+    showStep(1, false);
+  })();
+  </script>
+</body>
+</html>
