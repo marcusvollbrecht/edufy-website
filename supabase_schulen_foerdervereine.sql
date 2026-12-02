@@ -140,7 +140,8 @@ create table if not exists public.foerdervereine (
   -- Status nur serverseitig änderbar (kein UPDATE-Recht für Nutzer, siehe Tabellenrechte)
   status              text not null default 'registriert'
                         constraint foerdervereine_status_check check (status in (
-                          'registriert', 'wartet_auf_schulleitung', 'aktiv', 'pausiert', 'beendet')),
+                          'registriert', 'wartet_auf_schulleitung', 'zustimmung_liegt_vor',
+                          'gremien_in_klaerung', 'aktiv', 'pausiert', 'beendet')),
   created_by          uuid references auth.users (id) on delete set null,
   created_at          timestamptz not null default now(),
   updated_at          timestamptz not null default now()
@@ -152,8 +153,10 @@ comment on column public.foerdervereine.iban is 'Später für Auszahlungen; wird
 alter table public.foerdervereine drop constraint if exists foerdervereine_status_check;
 update public.foerdervereine set status = 'registriert' where status = 'neu';
 alter table public.foerdervereine alter column status set default 'registriert';
+-- F-014: zusätzlich 'zustimmung_liegt_vor' und 'gremien_in_klaerung' (Drop + Add ist idempotent)
 alter table public.foerdervereine add constraint foerdervereine_status_check
-  check (status in ('registriert', 'wartet_auf_schulleitung', 'aktiv', 'pausiert', 'beendet'));
+  check (status in ('registriert', 'wartet_auf_schulleitung', 'zustimmung_liegt_vor',
+                    'gremien_in_klaerung', 'aktiv', 'pausiert', 'beendet'));
 
 comment on column public.foerdervereine.status is
   'registriert = Registrierung abgeschlossen, noch nicht aktiv; '
@@ -689,20 +692,27 @@ grant execute on function public.register_foerderverein(
 -- Zustimmung der Schulleitung (F-006), Pilotvereinbarung, Schüler-Einladungs-
 -- code (F-002), Aufräumen (F-004).
 --
--- Statusmodell foerdervereine.status (nur serverseitig geändert):
+-- Statusmodell foerdervereine.status (nur serverseitig geändert; F-014):
 --   registriert ──(Mail an Schulleitung verschickt)──▶ wartet_auf_schulleitung
---   wartet_auf_schulleitung ──(Zustimmung UND Pilotvereinbarung)──▶ aktiv
---   (Reihenfolge Zustimmung/Pilot egal; aktiv wird der Verein, sobald beides da ist)
+--   wartet_auf_schulleitung ──(Zustimmung, Gremien „nein“, Pilot fehlt)──▶ zustimmung_liegt_vor
+--   wartet_auf_schulleitung ──(Zustimmung, Gremien „ja“/„weiß nicht“)──▶ gremien_in_klaerung
+--   gremien_in_klaerung ──(Edufy bestätigt: fv_admin_gremien_geklaert, service_role)──▶
+--       zustimmung_liegt_vor bzw. aktiv (wenn die Pilotvereinbarung schon vorliegt)
+--   zustimmung_liegt_vor ──(Pilotvereinbarung angenommen)──▶ aktiv
+--   (Reihenfolge Zustimmung/Pilot egal; aktiv wird der Verein, sobald gültige Zustimmung,
+--    geklärte Gremien und Pilotvereinbarung vorliegen – edufy_fv_status_aktualisieren)
 --   wartet_auf_schulleitung ──(Ablehnung / Anfrage abgelaufen)──▶ registriert
 --   aktiv ──(Widerruf der Schulleitung)──▶ pausiert (status_grund schulleitung_widerruf)
---   pausiert/schulleitung_widerruf ──(neue Anfrage)──▶ wartet_auf_schulleitung ──▶ aktiv
+--   zustimmung_liegt_vor / gremien_in_klaerung ──(Widerruf)──▶ registriert
+--   pausiert/schulleitung_widerruf ──(neue Anfrage)──▶ wartet_auf_schulleitung ──▶ …
 --   aktiv/pausiert ──(Pilotvereinbarung gekündigt)──▶ beendet (status_grund pilot_gekuendigt)
 --
 -- Tokens (Ansprechperson-Einladung, Schulleitung): Die Edge Function
 -- foerderverein-mails erzeugt das Token, in der Datenbank steht NUR der
 -- SHA-256-Hash. Das Token steht im Link hinter „#“ (nicht in Server-Logs).
 -- Schüler-Einladungscode: kein Geheimnis (wird bewusst verteilt), daher im
--- Klartext; zufällig, 12 Zeichen, funktioniert nur bei status = 'aktiv'.
+-- Klartext; zufällig, 8 Zeichen ohne verwechselbare Zeichen (F-014, zum Abtippen;
+-- alte 12-stellige Codes bleiben gültig), funktioniert nur bei status = 'aktiv'.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
@@ -717,8 +727,11 @@ alter table public.foerdervereine add constraint foerdervereine_status_grund_che
     'schulleitung_anfrage_abgelaufen', 'pilot_gekuendigt', 'support'));
 comment on column public.foerdervereine.status is
   'registriert = Registrierung abgeschlossen, noch nicht aktiv; '
-  'wartet_auf_schulleitung = Anfrage an die Schulleitung verschickt bzw. Zustimmung liegt vor, Pilotvereinbarung fehlt noch (F-006); '
-  'aktiv = Zustimmung der Schulleitung liegt vor und Pilotvereinbarung ist angenommen; '
+  'wartet_auf_schulleitung = Anfrage an die Schulleitung verschickt, Entscheidung steht aus (F-006); '
+  'zustimmung_liegt_vor = Schulleitung hat zugestimmt, keine weiteren Gremien offen, Pilotvereinbarung fehlt noch (F-014); '
+  'gremien_in_klaerung = Schulleitung hat zugestimmt, weitere Gremien/Stellen werden durch Edufy geklärt; '
+  'nur Edufy (service_role, fv_admin_gremien_geklaert) beendet diesen Status (F-014, Muster B.6); '
+  'aktiv = Zustimmung der Schulleitung liegt vor, Gremien geklärt und Pilotvereinbarung ist angenommen; '
   'pausiert = vorübergehend nicht aktiv (z. B. Widerruf der Schulleitung, Support); '
   'beendet = Pilotvereinbarung gekündigt bzw. Zusammenarbeit beendet. '
   'Nur serverseitig (security-definer-Funktionen, Service-Role/Support) änderbar.';
@@ -766,7 +779,11 @@ as $$
               else left(p_email, 1) || '***' || substr(p_email, position('@' in p_email)) end;
 $$;
 
--- 12 Zeichen aus 31 gut lesbaren Zeichen (ohne i, l, o, 0, 1)
+-- Einladungscode für Schülerinnen und Schüler (F-014: Kurzcode zum Abtippen):
+-- 8 Zeichen, nur Großbuchstaben/Ziffern ohne leicht verwechselbare Zeichen
+-- (kein B/8, G/6, I/L/1, O/0, S/5, Z/2) → 24 Zeichen, 24^8 ≈ 1,1 · 10^11 Codes.
+-- Der Code ist kein Geheimnis (wird bewusst verteilt); er funktioniert nur bei status = 'aktiv'.
+-- Ablehnungsverfahren (Byte < 240 = 10 · 24) statt Modulo, damit alle Zeichen gleich häufig sind.
 create or replace function public.edufy_fv_neuer_code()
 returns text
 language plpgsql
@@ -774,18 +791,36 @@ volatile
 set search_path = ''
 as $$
 declare
-  v_abc text := 'abcdefghjkmnpqrstuvwxyz23456789';
-  v_b   bytea := uuid_send(gen_random_uuid()) || uuid_send(gen_random_uuid());
+  v_abc text := 'ACDEFHJKMNPQRTUVWXY34679';
+  v_b   bytea;
   v_r   text := '';
   v_i   int;
+  v_x   int;
 begin
-  for v_i in 0..31 loop
-    continue when v_i in (6, 8, 22, 24);   -- Versions-/Variantenbits der UUIDs
-    v_r := v_r || substr(v_abc, (get_byte(v_b, v_i) % 31) + 1, 1);
-    exit when char_length(v_r) = 12;
+  while char_length(v_r) < 8 loop
+    v_b := uuid_send(gen_random_uuid()) || uuid_send(gen_random_uuid());
+    for v_i in 0..31 loop
+      continue when v_i in (6, 8, 22, 24);   -- Versions-/Variantenbits der UUIDs
+      v_x := get_byte(v_b, v_i);
+      continue when v_x >= 240;
+      v_r := v_r || substr(v_abc, (v_x % 24) + 1, 1);
+      exit when char_length(v_r) = 8;
+    end loop;
   end loop;
   return v_r;
 end;
+$$;
+
+-- Eingabe eines Einladungscodes normalisieren: Leerzeichen/Bindestriche entfernen;
+-- 8 Zeichen → Großbuchstaben (Kurzcode), sonst Kleinbuchstaben (alte 12-stellige Codes)
+create or replace function public.edufy_fv_code_normalisieren(p_code text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select case when char_length(x) = 8 then upper(x) else lower(x) end
+    from (select replace(replace(btrim(coalesce(p_code, '')), '-', ''), ' ', '') as x) t;
 $$;
 
 -- Aktuelle Textversionen (bei jeder inhaltlichen Textänderung hochzählen –
@@ -797,7 +832,7 @@ immutable
 set search_path = ''
 as $$
   select case p_art
-    when 'schulleitung' then 'schulleitung-zustimmung-v1-2026-12-02'
+    when 'schulleitung' then 'schulleitung-zustimmung-v2-2026-12-02'
     when 'pilot'        then 'pilotvereinbarung-entwurf-v0-2026-12-02'
     else null end;
 $$;
@@ -851,6 +886,12 @@ create table if not exists public.schulleitung_zustimmungen (
   kenntnis_beteiligung_bestaetigt boolean,
   gremien_bestaetigt              boolean,
   schulkanaele_erlaubt            boolean,
+  gremien_antwort                 text check (gremien_antwort is null or gremien_antwort in ('ja', 'nein', 'weiss_nicht')),
+  gremien_details                 text check (gremien_details is null or char_length(gremien_details) <= 300),
+  gremien_geklaert_am             timestamptz,
+  gremien_geklaert_notiz          text check (gremien_geklaert_notiz is null or char_length(gremien_geklaert_notiz) <= 500),
+  bestaetigung_mail_am            timestamptz,
+  widerruf_mail_am                timestamptz,
   text_version                    text check (text_version is null or char_length(text_version) <= 80),
   widerrufen_am                   timestamptz,
   widerruf_name                   text check (widerruf_name is null or char_length(widerruf_name) between 2 and 150),
@@ -860,7 +901,7 @@ create table if not exists public.schulleitung_zustimmungen (
         and zeichnungsbefugnis_bestaetigt is true and text_version is not null)),
   constraint schulleitung_zustimmung_inhalt check (
     entscheidung is distinct from 'zustimmung'
-    or (kenntnis_beteiligung_bestaetigt is true and gremien_bestaetigt is true)),
+    or (kenntnis_beteiligung_bestaetigt is true and (gremien_bestaetigt is true or gremien_antwort is not null))),
   constraint schulleitung_widerruf_nur_nach_zustimmung check (
     widerrufen_am is null or entscheidung = 'zustimmung')
 );
@@ -903,12 +944,14 @@ create unique index if not exists pilotvereinbarung_aktiv_uniq
 -- ---------------------------------------------------------------------
 create table if not exists public.foerderverein_einladungscodes (
   foerderverein_id  uuid primary key references public.foerdervereine (id) on delete cascade,
-  code              text not null unique check (code ~ '^[a-z2-9]{12}$'),
+  code              text not null unique
+                      constraint foerderverein_einladungscodes_code_check
+                      check (code ~ '^([ACDEFHJKMNPQRTUVWXY34679]{8}|[a-z2-9]{12})$'),
   erstellt_am       timestamptz not null default now(),
   erneuert_am       timestamptz
 );
 comment on table public.foerderverein_einladungscodes is
-  'Ein Einladungscode je Verein für einladung.html#code=…; gültig nur, solange der Verein aktiv ist. Erneuerbar.';
+  'Ein Einladungscode je Verein für einladung.html#code=… (8 Zeichen, auch zum Abtippen); gültig nur, solange der Verein aktiv ist. Erneuerbar.';
 
 -- ---------------------------------------------------------------------
 -- Tabelle: foerderverein_beitrittsanfragen – nur für das Rate-Limit der
@@ -935,6 +978,62 @@ comment on column public.schulleitung_zustimmungen.schulkanaele_erlaubt is
   'Schulleitung erlaubt, dass der Verein den Einladungslink auch über Kanäle der Schule verteilt '
   '(Elternbrief, Schul-Messenger, Aushang). Ohne diese Angabe nur vereinseigene Kanäle. ANWALT: Frage 2 c.';
 
+-- F-014: Gremien-Abfrage statt Gremien-Checkbox, Nachweis-Mails an die Schulleitung (idempotent)
+alter table public.schulleitung_zustimmungen add column if not exists gremien_antwort text;
+alter table public.schulleitung_zustimmungen add column if not exists gremien_details text;
+alter table public.schulleitung_zustimmungen add column if not exists gremien_geklaert_am timestamptz;
+alter table public.schulleitung_zustimmungen add column if not exists gremien_geklaert_notiz text;
+alter table public.schulleitung_zustimmungen add column if not exists bestaetigung_mail_am timestamptz;
+alter table public.schulleitung_zustimmungen add column if not exists widerruf_mail_am timestamptz;
+alter table public.schulleitung_zustimmungen drop constraint if exists schulleitung_zustimmungen_gremien_antwort_check;
+alter table public.schulleitung_zustimmungen add constraint schulleitung_zustimmungen_gremien_antwort_check
+  check (gremien_antwort is null or gremien_antwort in ('ja', 'nein', 'weiss_nicht'));
+alter table public.schulleitung_zustimmungen drop constraint if exists schulleitung_zustimmungen_gremien_details_check;
+alter table public.schulleitung_zustimmungen add constraint schulleitung_zustimmungen_gremien_details_check
+  check (gremien_details is null or char_length(gremien_details) <= 300);
+alter table public.schulleitung_zustimmungen drop constraint if exists schulleitung_zustimmungen_gremien_geklaert_notiz_check;
+alter table public.schulleitung_zustimmungen add constraint schulleitung_zustimmungen_gremien_geklaert_notiz_check
+  check (gremien_geklaert_notiz is null or char_length(gremien_geklaert_notiz) <= 500);
+alter table public.schulleitung_zustimmungen drop constraint if exists schulleitung_zustimmung_inhalt;
+alter table public.schulleitung_zustimmungen add constraint schulleitung_zustimmung_inhalt check (
+  entscheidung is distinct from 'zustimmung'
+  or (kenntnis_beteiligung_bestaetigt is true and (gremien_bestaetigt is true or gremien_antwort is not null)));
+comment on column public.schulleitung_zustimmungen.gremien_bestaetigt is
+  'Altfeld bis Textversion v1 (Checkbox „Gremien liegen vor oder ich hole sie ein“). Ab v2 null; siehe gremien_antwort.';
+comment on column public.schulleitung_zustimmungen.gremien_antwort is
+  'F-014: Antwort der Schulleitung „Müssen nach Ihrer Kenntnis weitere Gremien zustimmen?“ (ja/nein/weiss_nicht). '
+  'Bei ja/weiss_nicht bleibt der Verein in gremien_in_klaerung, bis Edufy gremien_geklaert_am setzt. ANWALT: Frage 2.';
+comment on column public.schulleitung_zustimmungen.gremien_details is 'Freiwillige Angabe der Schulleitung, welche Gremien/Stellen (max. 300 Zeichen).';
+comment on column public.schulleitung_zustimmungen.gremien_geklaert_am is 'Von Edufy gesetzt (fv_admin_gremien_geklaert), wenn die weiteren Gremien/Stellen zugestimmt haben bzw. nicht nötig sind.';
+comment on column public.schulleitung_zustimmungen.bestaetigung_mail_am is 'Zeitpunkt der Bestätigungsmail an die Schulleitung nach ihrer Entscheidung (höchstens eine).';
+comment on column public.schulleitung_zustimmungen.widerruf_mail_am is 'Zeitpunkt der Bestätigungsmail an die Schulleitung nach ihrem Widerruf (höchstens eine).';
+
+-- F-014: Einladungscodes – Kurzcode (8 Zeichen) zusätzlich zu alten 12-stelligen Codes erlaubt
+alter table public.foerderverein_einladungscodes drop constraint if exists foerderverein_einladungscodes_code_check;
+alter table public.foerderverein_einladungscodes add constraint foerderverein_einladungscodes_code_check
+  check (code ~ '^([ACDEFHJKMNPQRTUVWXY34679]{8}|[a-z2-9]{12})$');
+-- Nur interne Testphase (keine echten Nutzer): alte 12-stellige Codes einmalig durch
+-- Kurzcodes ersetzen. Idempotent – danach gibt es keine 12-stelligen Codes mehr.
+do $$
+declare
+  r record;
+  v_try int;
+begin
+  for r in select c.foerderverein_id from public.foerderverein_einladungscodes c where char_length(c.code) = 12 loop
+    for v_try in 1..5 loop
+      begin
+        update public.foerderverein_einladungscodes
+           set code = public.edufy_fv_neuer_code(), erneuert_am = now()
+         where foerderverein_id = r.foerderverein_id;
+        exit;
+      exception when unique_violation then
+        null;
+      end;
+    end loop;
+  end loop;
+end;
+$$;
+
 alter table public.schulleitung_zustimmungen       enable row level security;
 alter table public.pilotvereinbarungen             enable row level security;
 alter table public.foerderverein_einladungscodes   enable row level security;
@@ -952,7 +1051,9 @@ grant select (id, foerderverein_id, email, eingeladen_von, versand_status, erste
 grant select (id, foerderverein_id, school_id, schulleitung_email, angefragt_von, angefragt_von_name,
               versand_status, angefragt_am, ablauf_am, ersetzt_am, entscheidung, entschieden_am,
               name, funktion, zeichnungsbefugnis_bestaetigt, kenntnis_beteiligung_bestaetigt,
-              gremien_bestaetigt, schulkanaele_erlaubt, text_version, widerrufen_am, widerruf_name)
+              gremien_bestaetigt, schulkanaele_erlaubt, gremien_antwort, gremien_details,
+              gremien_geklaert_am, bestaetigung_mail_am, widerruf_mail_am,
+              text_version, widerrufen_am, widerruf_name)
   on public.schulleitung_zustimmungen to authenticated;
 grant select on public.pilotvereinbarungen to authenticated;
 grant select on public.foerderverein_einladungscodes to authenticated;
@@ -1019,7 +1120,15 @@ begin
 end;
 $$;
 
--- Prüft, ob der Verein aktiv werden kann (gültige Zustimmung + laufende Pilotvereinbarung)
+-- Leitet den Status aus den Fakten ab (F-014):
+--   gültige Zustimmung + offene Gremien           → gremien_in_klaerung
+--   gültige Zustimmung + Pilotvereinbarung         → aktiv (Einladungscode wird angelegt)
+--   gültige Zustimmung ohne Pilotvereinbarung      → zustimmung_liegt_vor
+--   keine gültige Zustimmung (z. B. nach Widerruf) → zustimmung_liegt_vor/gremien_in_klaerung
+--                                                    fallen auf registriert zurück
+-- Nur in den Status registriert, wartet_auf_schulleitung, zustimmung_liegt_vor,
+-- gremien_in_klaerung und pausiert/schulleitung_widerruf wird etwas geändert –
+-- aktiv/beendet/sonstige Pausen bleiben unberührt. Rückgabe: neuer Status.
 create or replace function public.edufy_fv_status_aktualisieren(p_verein uuid)
 returns text
 language plpgsql
@@ -1027,35 +1136,49 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_f     public.foerdervereine;
-  v_zust  boolean;
-  v_pilot boolean;
+  v_f      public.foerdervereine;
+  v_z      public.schulleitung_zustimmungen;
+  v_pilot  boolean;
+  v_ziel   text;
 begin
   select * into v_f from public.foerdervereine f where f.id = p_verein for update;
   if not found then
     return null;
   end if;
-  v_zust := exists (select 1 from public.schulleitung_zustimmungen z
-                    where z.foerderverein_id = p_verein and z.entscheidung = 'zustimmung'
-                      and z.widerrufen_am is null);
+  if not (v_f.status in ('registriert', 'wartet_auf_schulleitung', 'zustimmung_liegt_vor', 'gremien_in_klaerung')
+          or (v_f.status = 'pausiert' and v_f.status_grund = 'schulleitung_widerruf')) then
+    return v_f.status;
+  end if;
+  select * into v_z from public.schulleitung_zustimmungen z
+   where z.foerderverein_id = p_verein and z.entscheidung = 'zustimmung' and z.widerrufen_am is null
+   limit 1;
   v_pilot := exists (select 1 from public.pilotvereinbarungen p
                      where p.foerderverein_id = p_verein and p.gekuendigt_am is null);
-  if v_zust and v_pilot
-     and (v_f.status in ('registriert', 'wartet_auf_schulleitung')
-          or (v_f.status = 'pausiert' and v_f.status_grund = 'schulleitung_widerruf')) then
+  if v_z.id is null then
+    if v_f.status in ('zustimmung_liegt_vor', 'gremien_in_klaerung') then
+      update public.foerdervereine
+         set status = 'registriert', status_geaendert_am = now()
+       where id = p_verein;
+      return 'registriert';
+    end if;
+    return v_f.status;
+  end if;
+  if v_z.gremien_antwort in ('ja', 'weiss_nicht') and v_z.gremien_geklaert_am is null then
+    v_ziel := 'gremien_in_klaerung';
+  elsif v_pilot then
+    v_ziel := 'aktiv';
+  else
+    v_ziel := 'zustimmung_liegt_vor';
+  end if;
+  if v_ziel is distinct from v_f.status then
     update public.foerdervereine
-       set status = 'aktiv', status_grund = null, status_geaendert_am = now()
+       set status = v_ziel, status_grund = null, status_geaendert_am = now()
      where id = p_verein;
+  end if;
+  if v_ziel = 'aktiv' then
     perform public.edufy_fv_code_sicherstellen(p_verein);
-    return 'aktiv';
   end if;
-  if v_zust and not v_pilot and v_f.status = 'registriert' then
-    update public.foerdervereine
-       set status = 'wartet_auf_schulleitung', status_grund = 'schulleitung_angefragt', status_geaendert_am = now()
-     where id = p_verein;
-    return 'wartet_auf_schulleitung';
-  end if;
-  return v_f.status;
+  return v_ziel;
 end;
 $$;
 
@@ -1184,6 +1307,9 @@ begin
       'name', v_z.name,
       'funktion', v_z.funktion,
       'schulkanaele_erlaubt', v_z.schulkanaele_erlaubt,
+      'gremien_antwort', v_z.gremien_antwort,
+      'gremien_details', v_z.gremien_details,
+      'gremien_geklaert_am', v_z.gremien_geklaert_am,
       'widerrufen_am', v_z.widerrufen_am) end,
     'pilot', case when v_pilot.id is null then null else jsonb_build_object(
       'version', v_pilot.version,
@@ -1192,6 +1318,7 @@ begin
       'gekuendigt_am', v_pilot.gekuendigt_am,
       'gekuendigt_name', v_pilot.gekuendigt_name) end,
     'pilot_version_aktuell', public.edufy_fv_textversion('pilot'),
+    'schulleitung_version_aktuell', public.edufy_fv_textversion('schulleitung'),
     'einladungscode', v_code);
   return v_res;
 end;
@@ -1593,10 +1720,113 @@ begin
     end if;
   elsif p_art = 'beitritt' then
     update public.foerderverein_beitrittsanfragen set versand_status = v_status where id = p_id;
+  elsif p_art in ('schulleitung_bestaetigung', 'schulleitung_widerruf') then
+    -- F-014: Bestätigungsmail an die Schulleitung. Der Zeitpunkt wurde beim Vorbereiten
+    -- schon gesetzt (verhindert doppelte Mails); bei Fehlschlag wieder freigeben.
+    if not p_erfolg then
+      if p_art = 'schulleitung_bestaetigung' then
+        update public.schulleitung_zustimmungen set bestaetigung_mail_am = null where id = p_id;
+      else
+        update public.schulleitung_zustimmungen set widerruf_mail_am = null where id = p_id;
+      end if;
+    end if;
   else
     raise exception 'EDUFY:UNGUELTIGE_ANFRAGE';
   end if;
   return jsonb_build_object('ok', true);
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- F-014: Bestätigungsmail an die Schulleitung nach Entscheidung bzw. Widerruf
+-- (Nachweis für die Akte). Aufruf nur durch die Edge Function (Service-Role),
+-- ausgelöst von schulleitung-zustimmung.html mit dem Token (nur der Hash kommt
+-- hier an). Höchstens EINE Mail je Entscheidung und je Widerruf: Der Zeitpunkt
+-- wird sofort gesetzt; fv_mail_ergebnis gibt ihn bei Fehlschlag wieder frei.
+-- Rückgabe {senden:false} wenn schon verschickt.
+-- ---------------------------------------------------------------------
+create or replace function public.fv_schulleitung_bestaetigung_vorbereiten(p_token_hash text, p_art text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_z public.schulleitung_zustimmungen;
+  v_f public.foerdervereine;
+  v_s public.schools;
+begin
+  if coalesce(p_token_hash, '') !~ '^[0-9a-f]{64}$' then raise exception 'EDUFY:TOKEN_UNGUELTIG'; end if;
+  if p_art is null or p_art not in ('entscheidung', 'widerruf') then raise exception 'EDUFY:UNGUELTIGE_ANFRAGE'; end if;
+  select * into v_z from public.schulleitung_zustimmungen z where z.token_hash = p_token_hash for update;
+  if not found then raise exception 'EDUFY:TOKEN_UNGUELTIG'; end if;
+  if p_art = 'entscheidung' then
+    if v_z.entscheidung is null then raise exception 'EDUFY:NOCH_NICHT_ENTSCHIEDEN'; end if;
+    if v_z.bestaetigung_mail_am is not null then
+      return jsonb_build_object('senden', false);
+    end if;
+    update public.schulleitung_zustimmungen set bestaetigung_mail_am = now() where id = v_z.id;
+  else
+    if v_z.widerrufen_am is null then raise exception 'EDUFY:NOCH_NICHT_ENTSCHIEDEN'; end if;
+    if v_z.widerruf_mail_am is not null then
+      return jsonb_build_object('senden', false);
+    end if;
+    update public.schulleitung_zustimmungen set widerruf_mail_am = now() where id = v_z.id;
+  end if;
+  select * into v_f from public.foerdervereine f where f.id = v_z.foerderverein_id;
+  select * into v_s from public.schools s where s.id = v_z.school_id;
+  return jsonb_build_object(
+    'senden', true,
+    'id', v_z.id,
+    'art', p_art,
+    'email', v_z.schulleitung_email,
+    'entscheidung', v_z.entscheidung,
+    'entschieden_am', v_z.entschieden_am,
+    'name', v_z.name,
+    'funktion', v_z.funktion,
+    'gremien_antwort', v_z.gremien_antwort,
+    'gremien_details', v_z.gremien_details,
+    'schulkanaele_erlaubt', v_z.schulkanaele_erlaubt,
+    'text_version', v_z.text_version,
+    'widerrufen_am', v_z.widerrufen_am,
+    'widerruf_name', v_z.widerruf_name,
+    'vereinsname', v_f.vereinsname,
+    'schulname', v_s.name,
+    'ort', v_s.ort,
+    'bundesland', v_s.bundesland);
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- F-014: Gremien geklärt – NUR Edufy (service_role, z. B. SQL-Editor):
+--   select public.fv_admin_gremien_geklaert('<zustimmung-id>', 'Schulkonferenz 12.01. zugestimmt');
+-- Setzt gremien_geklaert_am und berechnet den Vereinsstatus neu
+-- (gremien_in_klaerung → zustimmung_liegt_vor bzw. aktiv). Idempotent.
+-- Muster B.6 Infoschreiben: „Der Verein wird erst tätig, wenn Edufy die Erledigung bestätigt hat.“
+-- ---------------------------------------------------------------------
+create or replace function public.fv_admin_gremien_geklaert(p_zustimmung_id uuid, p_notiz text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_z     public.schulleitung_zustimmungen;
+  v_notiz text := nullif(btrim(coalesce(p_notiz, '')), '');
+begin
+  if v_notiz is null or char_length(v_notiz) > 500 then raise exception 'EDUFY:PFLICHTFELD'; end if;
+  select * into v_z from public.schulleitung_zustimmungen z where z.id = p_zustimmung_id for update;
+  if not found then raise exception 'EDUFY:UNGUELTIGE_ANFRAGE'; end if;
+  if v_z.entscheidung is distinct from 'zustimmung' or v_z.widerrufen_am is not null then
+    raise exception 'EDUFY:KEINE_ZUSTIMMUNG';
+  end if;
+  if v_z.gremien_geklaert_am is null then
+    update public.schulleitung_zustimmungen
+       set gremien_geklaert_am = now(), gremien_geklaert_notiz = v_notiz
+     where id = v_z.id;
+  end if;
+  return jsonb_build_object('ok', true,
+                            'verein_status', public.edufy_fv_status_aktualisieren(v_z.foerderverein_id));
 end;
 $$;
 
@@ -1730,6 +1960,7 @@ declare
   v_z  public.schulleitung_zustimmungen;
   v_f  public.foerdervereine;
   v_s  public.schools;
+  v_funktion text;
   v_zustand text;
 begin
   if char_length(coalesce(p_token, '')) not between 20 and 200 then
@@ -1747,6 +1978,9 @@ begin
   end if;
   select * into v_f from public.foerdervereine f where f.id = v_z.foerderverein_id;
   select * into v_s from public.schools s where s.id = v_z.school_id;
+  -- Funktion der anfragenden Person im Verein (nur solange sie Ansprechperson ist)
+  select p.funktion into v_funktion from public.foerderverein_profiles p
+   where p.id = v_z.angefragt_von and p.foerderverein_id = v_z.foerderverein_id;
   if v_f.status = 'beendet' and v_zustand = 'offen' then
     v_zustand := 'verein_beendet';
   end if;
@@ -1757,20 +1991,34 @@ begin
     'bundesland', v_s.bundesland,
     'vereinsname', v_f.vereinsname,
     'angefragt_von', v_z.angefragt_von_name,
+    'angefragt_von_funktion', v_funktion,
     'angefragt_am', v_z.angefragt_am,
     'ablauf_am', v_z.ablauf_am,
     'entschieden_am', v_z.entschieden_am,
     'name', v_z.name,
     'funktion', v_z.funktion,
+    'kenntnis_beteiligung', v_z.kenntnis_beteiligung_bestaetigt,
+    'gremien_antwort', v_z.gremien_antwort,
+    'gremien_details', v_z.gremien_details,
+    'gremien_geklaert_am', v_z.gremien_geklaert_am,
     'schulkanaele_erlaubt', v_z.schulkanaele_erlaubt,
     'widerrufen_am', v_z.widerrufen_am,
+    'widerruf_name', v_z.widerruf_name,
+    'bestaetigung_mail_am', v_z.bestaetigung_mail_am,
+    'widerruf_mail_am', v_z.widerruf_mail_am,
+    'entschieden_text_version', v_z.text_version,
     'text_version', public.edufy_fv_textversion('schulleitung'));
 end;
 $$;
 
+-- F-014: Gremien-Checkbox (p_gremien boolean) ersetzt durch Abfrage p_gremien_antwort
+-- ('ja' | 'nein' | 'weiss_nicht'); alte Signatur entfernen (Seite und SQL zusammen einspielen)
+drop function if exists public.fv_schulleitung_entscheiden(text, text, text, text, boolean, boolean, boolean, text, boolean);
+
 create or replace function public.fv_schulleitung_entscheiden(
   p_token text, p_entscheidung text, p_name text, p_funktion text,
-  p_zeichnungsbefugnis boolean, p_kenntnis_beteiligung boolean, p_gremien boolean,
+  p_zeichnungsbefugnis boolean, p_kenntnis_beteiligung boolean,
+  p_gremien_antwort text, p_gremien_details text,
   p_text_version text, p_schulkanaele boolean)
 returns jsonb
 language plpgsql
@@ -1778,10 +2026,11 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_z    public.schulleitung_zustimmungen;
-  v_f    public.foerdervereine;
-  v_name text := btrim(coalesce(p_name, ''));
-  v_neu  text;
+  v_z       public.schulleitung_zustimmungen;
+  v_f       public.foerdervereine;
+  v_name    text := btrim(coalesce(p_name, ''));
+  v_details text := nullif(btrim(coalesce(p_gremien_details, '')), '');
+  v_neu     text;
 begin
   if char_length(coalesce(p_token, '')) not between 20 and 200 then raise exception 'EDUFY:TOKEN_UNGUELTIG'; end if;
   select * into v_z from public.schulleitung_zustimmungen z
@@ -1804,16 +2053,21 @@ begin
     raise exception 'EDUFY:UNGUELTIGE_FUNKTION';
   end if;
   if p_zeichnungsbefugnis is distinct from true then raise exception 'EDUFY:ZEICHNUNGSBEFUGNIS_FEHLT'; end if;
-  if p_entscheidung = 'zustimmung'
-     and (p_kenntnis_beteiligung is distinct from true or p_gremien is distinct from true) then
-    raise exception 'EDUFY:BESTAETIGUNG_FEHLT';
+  if p_entscheidung = 'zustimmung' then
+    if p_kenntnis_beteiligung is distinct from true then raise exception 'EDUFY:BESTAETIGUNG_FEHLT'; end if;
+    if p_gremien_antwort is null or p_gremien_antwort not in ('ja', 'nein', 'weiss_nicht') then
+      raise exception 'EDUFY:GREMIEN_FEHLT';
+    end if;
+    if char_length(coalesce(v_details, '')) > 300 then raise exception 'EDUFY:PFLICHTFELD'; end if;
   end if;
 
   update public.schulleitung_zustimmungen
      set entscheidung = p_entscheidung, entschieden_am = now(), name = v_name, funktion = p_funktion,
          zeichnungsbefugnis_bestaetigt = true,
          kenntnis_beteiligung_bestaetigt = (p_entscheidung = 'zustimmung'),
-         gremien_bestaetigt = (p_entscheidung = 'zustimmung'),
+         gremien_bestaetigt = null,
+         gremien_antwort = case when p_entscheidung = 'zustimmung' then p_gremien_antwort end,
+         gremien_details = case when p_entscheidung = 'zustimmung' and p_gremien_antwort = 'ja' then v_details end,
          schulkanaele_erlaubt = (p_entscheidung = 'zustimmung' and p_schulkanaele is true),
          text_version = p_text_version
    where id = v_z.id;
@@ -1871,7 +2125,7 @@ begin
     update public.foerdervereine
        set status = 'pausiert', status_grund = 'schulleitung_widerruf', status_geaendert_am = now()
      where id = v_f.id;
-  elsif v_f.status = 'wartet_auf_schulleitung' then
+  elsif v_f.status in ('wartet_auf_schulleitung', 'zustimmung_liegt_vor', 'gremien_in_klaerung') then
     update public.foerdervereine
        set status = 'registriert', status_grund = 'schulleitung_widerruf', status_geaendert_am = now()
      where id = v_f.id;
@@ -1908,10 +2162,10 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_code text := lower(btrim(coalesce(p_code, '')));
+  v_code text := public.edufy_fv_code_normalisieren(p_code);
   v_s    public.schools;
 begin
-  if v_code !~ '^[a-z2-9]{12}$' then
+  if v_code !~ '^([ACDEFHJKMNPQRTUVWXY34679]{8}|[a-z2-9]{12})$' then
     return jsonb_build_object('gueltig', false);
   end if;
   select s.* into v_s
@@ -1961,6 +2215,8 @@ $$;
 --     (Frist nach Vereinsende klärt der Anwalt – ANWALT: Frage 1/6)
 --   * Beitrittsanfragen (nur Hash, Rate-Limit): 30 Tage
 --   * Status „wartet_auf_schulleitung“ ohne offene Anfrage und ohne Zustimmung → registriert
+--   * Status „zustimmung_liegt_vor“/„gremien_in_klaerung“ ohne gültige Zustimmung → registriert
+--     (Sicherheitsnetz; regulär erledigt das der Widerruf)
 --   * Vereine ohne Ansprechperson (Konto im Supabase-Dashboard gelöscht), ohne
 --     Pilotvereinbarung/Provision, älter als 30 Tage: Verein (+ ungenutzte Schule) löschen;
 --     mit Pilotvereinbarung nur zählen (manuell prüfen)
@@ -2083,6 +2339,19 @@ begin
                               or (z.entscheidung = 'zustimmung' and z.widerrufen_am is null)));
   end if;
 
+  -- 8b) F-014: „zustimmung_liegt_vor“/„gremien_in_klaerung“ ohne gültige Zustimmung → registriert
+  select count(*) + v_status into v_status from public.foerdervereine f
+   where f.status in ('zustimmung_liegt_vor', 'gremien_in_klaerung')
+     and not exists (select 1 from public.schulleitung_zustimmungen z
+                     where z.foerderverein_id = f.id and z.entscheidung = 'zustimmung' and z.widerrufen_am is null);
+  if not p_probelauf then
+    update public.foerdervereine f
+       set status = 'registriert', status_geaendert_am = now()
+     where f.status in ('zustimmung_liegt_vor', 'gremien_in_klaerung')
+       and not exists (select 1 from public.schulleitung_zustimmungen z
+                       where z.foerderverein_id = f.id and z.entscheidung = 'zustimmung' and z.widerrufen_am is null);
+  end if;
+
   -- 9) Vereine ohne Ansprechperson
   for r in
     select f.id, f.school_id,
@@ -2130,6 +2399,7 @@ revoke execute on function public.edufy_fv_token_hash(text) from public, anon, a
 revoke execute on function public.edufy_fv_email_gueltig(text) from public, anon, authenticated;
 revoke execute on function public.edufy_fv_email_maskieren(text) from public, anon, authenticated;
 revoke execute on function public.edufy_fv_neuer_code() from public, anon, authenticated;
+revoke execute on function public.edufy_fv_code_normalisieren(text) from public, anon, authenticated;
 revoke execute on function public.edufy_fv_textversion(text) from public, anon, authenticated;
 revoke execute on function public.edufy_fv_code_sicherstellen(uuid) from public, anon, authenticated;
 revoke execute on function public.edufy_fv_status_aktualisieren(uuid) from public, anon, authenticated;
@@ -2159,8 +2429,8 @@ revoke execute on function public.fv_einladung_info(text) from public;
 grant  execute on function public.fv_einladung_info(text) to anon, authenticated;
 revoke execute on function public.fv_schulleitung_info(text) from public;
 grant  execute on function public.fv_schulleitung_info(text) to anon, authenticated;
-revoke execute on function public.fv_schulleitung_entscheiden(text, text, text, text, boolean, boolean, boolean, text, boolean) from public;
-grant  execute on function public.fv_schulleitung_entscheiden(text, text, text, text, boolean, boolean, boolean, text, boolean) to anon, authenticated;
+revoke execute on function public.fv_schulleitung_entscheiden(text, text, text, text, boolean, boolean, text, text, text, boolean) from public;
+grant  execute on function public.fv_schulleitung_entscheiden(text, text, text, text, boolean, boolean, text, text, text, boolean) to anon, authenticated;
 revoke execute on function public.fv_schulleitung_widerrufen(text, text) from public;
 grant  execute on function public.fv_schulleitung_widerrufen(text, text) to anon, authenticated;
 revoke execute on function public.fv_schueler_einladung_info(text) from public;
@@ -2179,6 +2449,31 @@ revoke execute on function public.fv_mail_ergebnis(text, uuid, boolean) from pub
 grant  execute on function public.fv_mail_ergebnis(text, uuid, boolean) to service_role;
 revoke execute on function public.foerderverein_aufraeumen(boolean) from public, anon, authenticated;
 grant  execute on function public.foerderverein_aufraeumen(boolean) to service_role;
+revoke execute on function public.fv_schulleitung_bestaetigung_vorbereiten(text, text) from public, anon, authenticated;
+grant  execute on function public.fv_schulleitung_bestaetigung_vorbereiten(text, text) to service_role;
+revoke execute on function public.fv_admin_gremien_geklaert(uuid, text) from public, anon, authenticated;
+grant  execute on function public.fv_admin_gremien_geklaert(uuid, text) to service_role;
+
+-- ---------------------------------------------------------------------
+-- F-014: Datenmigration Status (idempotent). Vereine, die nach dem alten Modell
+-- trotz gültiger Zustimmung auf „wartet_auf_schulleitung“ stehen (Zustimmung vor
+-- Pilotvereinbarung), bekommen den richtigen Status (zustimmung_liegt_vor).
+-- Alte Zustimmungen (Textversion v1) haben gremien_antwort = null → gelten als geklärt.
+-- ---------------------------------------------------------------------
+do $$
+declare
+  r record;
+begin
+  for r in
+    select f.id from public.foerdervereine f
+     where f.status = 'wartet_auf_schulleitung'
+       and exists (select 1 from public.schulleitung_zustimmungen z
+                   where z.foerderverein_id = f.id and z.entscheidung = 'zustimmung' and z.widerrufen_am is null)
+  loop
+    perform public.edufy_fv_status_aktualisieren(r.id);
+  end loop;
+end;
+$$;
 
 revoke execute on function public.edufy_set_updated_at() from public, anon, authenticated;
 

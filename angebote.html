@@ -114,8 +114,13 @@
     .card dt { color:var(--slate-text); }
     .card a:not(.btn) { color:var(--teal-text); text-underline-offset:3px; display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
     .beschreibung { white-space:pre-line; color:var(--dark) !important; }
-    .kontakt { margin-top:auto; padding-top:.5rem; display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; }
+    .kontakt { margin-top:auto; padding-top:.75rem; border-top:1px solid var(--border); display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; }
+    .kontakt h3 { font-size:1rem; color:var(--navy); }
+    .kontakt-text { white-space:pre-line; color:var(--dark) !important; }
     .kontakt-hint { font-size:.875rem !important; }
+    .card a.btn-apply { background:var(--teal-text); color:var(--white); border-color:var(--teal-text); text-decoration:none; }
+    .card a.btn-apply:hover { background:var(--teal-darker); border-color:var(--teal-darker); }
+    a[href^="mailto:"] { display:inline-flex; align-items:center; min-height:44px; }
     .empty { background:var(--white); border:1px dashed #94A3B8; border-radius:12px; padding:1.5rem; text-align:center; color:var(--slate-text); }
     .empty p + p { margin-top:.5rem; }
     .grid > .empty { grid-column:1 / -1; }
@@ -196,12 +201,16 @@
     <button type="button" class="btn btn-link" id="reset" hidden>Filter zurücksetzen</button>
   </div>
   <div id="status" role="status"></div>
+  <!-- ANWALT: Frage 4 (Unternehmen) – „So bewirbst du dich“: externer Bewerbungslink/-hinweis des
+       Unternehmens je Angebot (Übergang bis S-008). Nur sichtbar, wenn
+       unternehmen_einstellungen.bewerbung_extern_erlaubt = true (Default true NUR für den internen Test). -->
   <ul class="grid" id="list"></ul>
 
   <div class="info-foot">
     <p><strong>So funktioniert die Liste:</strong> Wir zeigen die neuesten Angebote zuerst – für alle gleich, nicht nach deinem Profil sortiert. Deine Suche bleibt in deinem Browser; wir speichern und senden nichts davon.</p>
+    <p><strong>Anonyme Zählung:</strong> Wenn du eine Beschreibung öffnest oder auf „Zur Bewerbung“ tippst, zählen wir für das Angebot an diesem Tag eins hoch. Wir speichern dabei nur das Angebot, den Tag und die Zahl – nicht, wer du bist, keine IP-Adresse, keine Cookies. Das Unternehmen sieht nur die Summe.</p>
     <p>Die Angebote stammen von Unternehmen in der Pilotphase von Edufy. Für den Inhalt sind die Unternehmen verantwortlich. Stimmt etwas nicht? Schreib uns: <a href="mailto:hallo@edufy.world?subject=Hinweis%20zu%20einem%20Angebot">hallo@edufy.world</a>.</p>
-    <p>Sie sind ein Unternehmen? <a href="registrierung-unternehmen.html">Für die Pilotphase registrieren</a> · <a href="unternehmen-bestaetigung.html#anmelden">Anmelden</a></p>
+    <p>Sie sind ein Unternehmen? <a href="registrierung-unternehmen.html">Für die Pilotphase registrieren</a> · <a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Anmelden</a></p>
   </div>
 </div>
 </main>
@@ -235,15 +244,17 @@
   var GROESSE = { '1-9': '1 bis 9 Beschäftigte', '10-49': '10 bis 49 Beschäftigte', '50-249': '50 bis 249 Beschäftigte', '250+': '250 und mehr Beschäftigte' };
 
   var BEISPIEL_ANGEBOTE = [
-    { id: 'b1', typ: 'praktikum', titel: 'Schülerpraktikum in der Elektrowerkstatt (m/w/d)', beschreibung: 'Zwei Wochen bei uns im Betrieb: Du hilfst beim Verlegen von Leitungen, lernst Messgeräte kennen und bist bei Kundenterminen dabei.\nMitbringen: Neugier und feste Schuhe.', beruf_id: 'elektroniker', plz: '44137', ort: 'Dortmund', beginn: null, dauer: '2 Wochen', mindestalter: 14, sichtbarkeit: 'alle', plz_bereiche: [], firma_name: 'Elektro Beispiel', firma_ort: 'Dortmund', firma_branche: 'handwerk', firma_groesse: '1-9', firma_website: null, firma_beschreibung: 'Familienbetrieb seit 1987, Elektroinstallation für Häuser und kleine Firmen.' },
-    { id: 'b2', typ: 'ausbildung', titel: 'Ausbildung Industriekaufleute (m/w/d)', beschreibung: 'Drei Jahre Ausbildung in Einkauf, Vertrieb, Buchhaltung und Personal. Berufsschule in Dortmund.', beruf_id: 'industriekaufmann', plz: '44135', ort: 'Dortmund', beginn: '2027-08-01', dauer: '3 Jahre', mindestalter: null, sichtbarkeit: 'region', plz_bereiche: ['44', '45'], firma_name: 'Muster Maschinenbau GmbH', firma_ort: 'Dortmund', firma_branche: 'industrie', firma_groesse: '50-249', firma_website: 'https://example.org', firma_beschreibung: 'Wir bauen Verpackungsmaschinen.' },
-    { id: 'b3', typ: 'schnuppertag', titel: 'Schnuppertag Pflege', beschreibung: 'Einen Tag lang eine Pflegefachkraft begleiten und Fragen stellen.', beruf_id: null, plz: '50667', ort: 'Köln', beginn: null, dauer: '1 Tag', mindestalter: 15, sichtbarkeit: 'alle', plz_bereiche: [], firma_name: 'Beispiel-Pflegedienst', firma_ort: 'Köln', firma_branche: 'gesundheit_pflege', firma_groesse: '10-49', firma_website: null, firma_beschreibung: null }
+    { id: 'b1', typ: 'praktikum', titel: 'Schülerpraktikum in der Elektrowerkstatt (m/w/d)', beschreibung: 'Zwei Wochen bei uns im Betrieb: Du hilfst beim Verlegen von Leitungen, lernst Messgeräte kennen und bist bei Kundenterminen dabei.\nMitbringen: Neugier und feste Schuhe.', beruf_id: 'elektroniker-handwerk', plz: '44137', ort: 'Dortmund', beginn: null, dauer: '2 Wochen', mindestalter: 14, sichtbarkeit: 'alle', plz_bereiche: [], verguetung_euro_monat: null, verguetung_text: null, bewerbung_url: null, bewerbung_hinweis: 'Ruf uns an oder komm einfach in der Werkstatt vorbei. Bring deine Praktikumsbescheinigung von der Schule mit.', firma_name: 'Elektro Beispiel', firma_ort: 'Dortmund', firma_branche: 'handwerk', firma_groesse: '1-9', firma_website: null, firma_beschreibung: 'Familienbetrieb seit 1987, Elektroinstallation für Häuser und kleine Firmen.' },
+    { id: 'b2', typ: 'ausbildung', titel: 'Ausbildung Industriekaufleute (m/w/d)', beschreibung: 'Drei Jahre Ausbildung in Einkauf, Vertrieb, Buchhaltung und Personal. Berufsschule in Dortmund.', beruf_id: 'industriekaufmann', plz: '44135', ort: 'Dortmund', beginn: '2027-08-01', dauer: '3 Jahre', mindestalter: null, sichtbarkeit: 'region', plz_bereiche: ['44', '45'], verguetung_euro_monat: 1050, verguetung_text: '1. Jahr 1.050 €, 2. Jahr 1.150 €, 3. Jahr 1.250 €', bewerbung_url: 'https://example.org/karriere', bewerbung_hinweis: 'Bewirb dich über unsere Karriereseite. Anschreiben und letztes Zeugnis reichen.', firma_name: 'Muster Maschinenbau GmbH', firma_ort: 'Dortmund', firma_branche: 'industrie', firma_groesse: '50-249', firma_website: 'https://example.org', firma_beschreibung: 'Wir bauen Verpackungsmaschinen.' },
+    { id: 'b3', typ: 'schnuppertag', titel: 'Schnuppertag Pflege', beschreibung: 'Einen Tag lang eine Pflegefachkraft begleiten und Fragen stellen.', beruf_id: 'pflegefachmann', plz: '50667', ort: 'Köln', beginn: null, dauer: '1 Tag', mindestalter: 15, sichtbarkeit: 'alle', plz_bereiche: [], verguetung_euro_monat: null, verguetung_text: null, bewerbung_url: null, bewerbung_hinweis: null, firma_name: 'Beispiel-Pflegedienst', firma_ort: 'Köln', firma_branche: 'gesundheit_pflege', firma_groesse: '10-49', firma_website: null, firma_beschreibung: null }
   ];
 
   var listEl = document.getElementById('list'), countEl = document.getElementById('count'), statusEl = document.getElementById('status');
   var fTyp = document.getElementById('f-typ'), fOrt = document.getElementById('f-ort'), fBeruf = document.getElementById('f-beruf');
   var resetBtn = document.getElementById('reset');
   var angebote = [], berufe = {};
+  var client = null;          // Supabase-Client ohne Sitzung (nur ohne ?beispiel=1)
+  var gezaehlt = {};          // je Seitenaufruf jedes Angebot/Art höchstens einmal zählen (nur im Arbeitsspeicher)
 
   function str(v) { return v === null || v === undefined ? '' : String(v); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = String(text); return n; }
@@ -258,6 +269,25 @@
   function formatDate(iso) { var p = str(iso).slice(0, 10).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : str(iso); }
   // Nur http(s)-Links nach außen
   function safeUrl(u) { var s = str(u).trim(); var low = s.toLowerCase(); return (low.indexOf('https://') === 0 || low.indexOf('http://') === 0) ? s : ''; }
+  // Bewerbungslink: nur https (wie in der Datenbank geprüft)
+  function httpsUrl(u) { var s = str(u).trim(); return s.toLowerCase().indexOf('https://') === 0 && s.indexOf(' ') === -1 ? s : ''; }
+  function euro(n) { var v = Number(n); return isFinite(v) && v > 0 ? v.toLocaleString('de-DE') + ' €' : ''; }
+  function verguetung(a) {
+    var b = euro(a.verguetung_euro_monat), t = str(a.verguetung_text).trim();
+    if (b && t) return b + ' pro Monat (' + t + ')';
+    if (b) return b + ' pro Monat';
+    return t;
+  }
+  /* Anonymer Zähler (U-006): RPC offer_view bzw. offer_bewerbung_klick. Sendet nur die Angebots-ID –
+     kein Token, keine Kennung; Fehler werden ignoriert. Im Beispielmodus wird nichts gesendet. */
+  function zaehle(art, id) {
+    if (!client || BEISPIEL || !id) return;
+    var key = art + ':' + id;
+    if (gezaehlt[key]) return;
+    gezaehlt[key] = true;
+    var fn = art === 'bewerbung' ? 'offer_bewerbung_klick' : 'offer_view';
+    try { client.rpc(fn, { p_offer_id: id }).then(function () {}, function () {}); } catch (e) { /* egal */ }
+  }
 
   function initNav() {
     var y = document.querySelectorAll('[data-year]');
@@ -269,8 +299,9 @@
     window.matchMedia('(min-width: 901px)').addEventListener('change', function (mq) { if (mq.matches) setMenu(false, false); });
   }
 
+  // Immer die echten Berufe (auch die Beispiel-Angebote verweisen auf echte IDs aus data/berufe.json)
   function loadBerufe() {
-    var url = (BEISPIEL ? 'data/_beispiel/' : 'data/') + 'berufe.json';
+    var url = 'data/berufe.json';
     return fetch(url, { cache: 'no-cache', credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { (Array.isArray(d && d.berufe) ? d.berufe : []).forEach(function (b) { if (b && isId(b.id)) berufe[b.id] = str(b.name) || b.id; }); })
@@ -282,7 +313,7 @@
     var cfg = window.EDUFY_SUPABASE || {};
     if (!cfg.url || !cfg.anonKey || !window.supabase || typeof window.supabase.createClient !== 'function') return null;
     // Eigener Client ohne Sitzung: liest und schreibt keinen Speicher im Browser
-    var client = window.supabase.createClient(cfg.url, cfg.anonKey, {
+    client = window.supabase.createClient(cfg.url, cfg.anonKey, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
     });
     var r = await client.rpc('list_public_offers');
@@ -318,18 +349,21 @@
     facts.appendChild(el('span', null, a.beginn ? 'Beginn: ' + formatDate(a.beginn) : 'Beginn: nach Absprache'));
     if (a.dauer) facts.appendChild(el('span', null, 'Dauer: ' + a.dauer));
     if (a.mindestalter) facts.appendChild(el('span', null, 'ab ' + a.mindestalter + ' Jahren'));
+    var vg = verguetung(a);
+    if (vg) facts.appendChild(el('span', null, 'Vergütung: ' + vg));
     c.appendChild(facts);
     if (a.sichtbarkeit === 'region' && Array.isArray(a.plz_bereiche) && a.plz_bereiche.length) {
       c.appendChild(el('p', 'small', 'Gedacht für Postleitzahlen, die mit ' + a.plz_bereiche.join(', ') + ' beginnen.'));
     }
     if (a.beruf_id && isId(a.beruf_id)) {
       var bl = el('a', null, 'Mehr zum Beruf: ' + (berufe[a.beruf_id] || a.beruf_id));
-      bl.href = 'berufe.html' + (BEISPIEL ? '?beispiel=1' : '') + '#' + encodeURIComponent(a.beruf_id);
+      bl.href = 'berufe.html#' + encodeURIComponent(a.beruf_id);
       c.appendChild(bl);
     }
     var d1 = el('details');
     d1.appendChild(el('summary', null, 'Beschreibung lesen'));
     d1.appendChild(el('p', 'beschreibung', a.beschreibung));
+    d1.addEventListener('toggle', function () { if (d1.open) zaehle('detail', a.id); });
     c.appendChild(d1);
     var d2 = el('details');
     d2.appendChild(el('summary', null, 'Über ' + a.firma_name));
@@ -348,15 +382,28 @@
       d2.appendChild(wl);
     }
     c.appendChild(d2);
+    /* ANWALT: Frage 4 (Unternehmen) – Bewerbungsweg direkt beim Unternehmen (Übergang bis S-008).
+       Die Datenbank liefert bewerbung_url/-hinweis nur, wenn der Schalter bewerbung_extern_erlaubt an ist. */
     var k = el('div', 'kontakt');
-    var b = el('button', 'btn btn-secondary', 'Bewerben/Kontakt – kommt bald');
-    b.type = 'button';
-    b.setAttribute('aria-disabled', 'true');
-    b.setAttribute('aria-describedby', 'k-' + idx);
-    k.appendChild(b);
-    var hint = el('p', 'kontakt-hint', 'Bald kannst du hier über Edufy Kontakt aufnehmen. Wenn du jünger als 16 bist, brauchst du dafür vorher die Freigabe deiner Eltern.');
-    hint.id = 'k-' + idx;
-    k.appendChild(hint);
+    var bUrl = httpsUrl(a.bewerbung_url), bText = str(a.bewerbung_hinweis).trim();
+    if (bUrl || bText) {
+      k.appendChild(el('h3', null, 'So bewirbst du dich'));
+      if (bText) k.appendChild(el('p', 'kontakt-text', bText));
+      if (bUrl) {
+        var ext = el('a', 'btn btn-apply', 'Zur Bewerbung bei ' + a.firma_name);
+        ext.href = bUrl; ext.target = '_blank'; ext.rel = 'noopener noreferrer nofollow';
+        ext.appendChild(el('span', 'visually-hidden', ' (externe Seite, öffnet in neuem Tab)'));
+        ext.setAttribute('aria-describedby', 'k-' + idx);
+        ext.addEventListener('click', function () { zaehle('bewerbung', a.id); });
+        ext.addEventListener('auxclick', function (e) { if (e.button === 1) zaehle('bewerbung', a.id); });
+        k.appendChild(ext);
+        var hint = el('p', 'kontakt-hint', 'Du verlässt Edufy. Auf der Seite des Unternehmens gelten dessen Datenschutzregeln. Edufy gibt keine Daten von dir weiter.');
+        hint.id = 'k-' + idx;
+        k.appendChild(hint);
+      }
+    } else {
+      k.appendChild(el('p', 'kontakt-hint', 'Kontakt über Edufy kommt im Pilot – vorerst direkt beim Unternehmen bewerben.'));
+    }
     c.appendChild(k);
     li.appendChild(c);
     return li;

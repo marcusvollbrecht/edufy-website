@@ -45,6 +45,22 @@
     .trust li { display: flex; gap: .6rem; align-items: flex-start; }
     .trust li::before { content: '✓'; color: var(--teal); font-weight: 700; flex: 0 0 auto; }
     .trust li.not::before { content: '✕'; color: var(--error); }
+    .kurz { display: none; margin-bottom: .75rem; }
+    .jump { display: none; margin-bottom: 1rem; }
+    details.mehr { margin-bottom: 1.5rem; }
+    details.mehr > summary, details.pilot-kurz > summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px; display: flex; align-items: center; }
+    details.mehr[open] > summary { margin-bottom: .5rem; }
+    details.mehr > summary::before, details.pilot-kurz > summary::before { content: '▸'; display: inline-block; width: 1.1rem; flex: 0 0 auto; }
+    details.mehr[open] > summary::before, details.pilot-kurz[open] > summary::before { content: '▾'; }
+    .pilot-info { background: var(--white); border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem 1.1rem; margin-top: 1rem; }
+    .pilot-info h2 { font-size: 1.125rem; color: var(--navy); margin-bottom: .25rem; }
+    .pilot-info ul { margin: .5rem 0 0 1.2rem; }
+    .pilot-info li { margin-bottom: .35rem; }
+    .entwurf { display: inline-block; font-size: .8125rem; font-weight: 700; background: #FEF3C7; color: #78350F; border-radius: 6px; padding: 0 .4rem; margin-left: .35rem; }
+    .small-muted { font-size: .9375rem; color: var(--muted); }
+    details.pilot-kurz { border: 1px solid #E2E8F0; border-radius: 10px; padding: 0 1.1rem; margin-bottom: 1rem; }
+    details.pilot-kurz[open] { padding-bottom: 1rem; }
+    a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
     .login-hint { margin: -.75rem 0 1.5rem; }
     .login-hint a { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
 
@@ -129,6 +145,8 @@
       dl.summary dd { margin-bottom: .5rem; }
       .actions .btn { flex: 1 1 100%; }
       .actions .spacer { display: none; }
+      .kurz, .jump { display: block; }
+      .jump .btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
   </style>
@@ -138,21 +156,41 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a href="index.html" class="logo" aria-label="Edufy – zur Startseite">Edu<span>fy</span></a>
-      <a href="unternehmen-bestaetigung.html#anmelden" class="header-link">Schon registriert? Anmelden</a>
+      <a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden" class="header-link">Schon registriert? Anmelden</a>
     </div>
   </header>
 
   <main id="inhalt">
     <h1>Als Unternehmen registrieren</h1>
     <p class="lead">Stellen Sie Ihr Unternehmen und Ihre Praktikums- und Ausbildungsangebote Schülerinnen und Schülern vor. Die Registrierung dauert etwa 5 Minuten.</p>
-    <ul class="trust" aria-label="Das Wichtigste zur Pilotphase">
-      <li><span><strong>Pilotphase:</strong> 6 Monate kostenlos, für bis zu 20 Pilotunternehmen. Keine automatische Verlängerung – danach entscheiden Sie selbst, ob Sie weitermachen.</span></li>
-      <li><span><strong>Aufnahme nach Prüfung:</strong> Nach der Registrierung prüft Edufy Ihre Angaben und meldet sich bei Ihnen. Die Pilotbedingungen erhalten Sie vorher. Erst mit der Aufnahme in den Pilot können Sie Angebote veröffentlichen.</span></li>
-      <li><span><strong>Was Sie sehen:</strong> anonyme Statistiken je Partnerschule, zum Beispiel wie viele Schülerinnen und Schüler welcher Klassenstufe Edufy nutzen. Werte unter 10 Personen zeigen wir nicht.</span></li>
-      <li class="not"><span><strong>Was Sie nicht sehen:</strong> keine Namen, keine Kontaktdaten, keine Profile einzelner Schülerinnen und Schüler. Persönliche Angaben erhalten Sie erst, wenn jemand von sich aus Kontakt zu Ihnen aufnimmt – diese Funktion kommt später, bei unter 16-Jährigen nur mit Freigabe der Eltern.</span></li>
-      <li><span><strong>Ihre Angebote:</strong> Praktikum, Ausbildung, duales Studium oder Schnuppertag. Sie erscheinen nur auf der Plattform – nicht in Schulen.</span></li>
-    </ul>
-    <p class="login-hint">Schon registriert? <a href="unternehmen-bestaetigung.html#anmelden">Anmelden</a></p>
+    <p class="kurz"><strong>Kurz gesagt:</strong> 6 Monate kostenlos, keine automatische Verlängerung, anonyme Schulstatistiken – keine Schülerdaten.</p>
+    <p class="jump"><a class="btn btn-primary" href="#wizard">Jetzt registrieren (ca. 5 Min.)</a></p>
+    <details class="mehr" id="mehr-infos" open>
+      <summary>Was genau bekomme ich – und was gilt im Pilot?</summary>
+      <ul class="trust" aria-label="Das Wichtigste zur Pilotphase">
+        <li><span><strong>Pilotphase:</strong> 6 Monate kostenlos, für bis zu 20 Pilotunternehmen. Keine automatische Verlängerung – danach entscheiden Sie selbst, ob Sie weitermachen.</span></li>
+        <li><span><strong>Aufnahme nach Prüfung:</strong> Nach der Registrierung prüft Edufy Ihre Angaben und meldet sich bei Ihnen. Die Pilotbedingungen erhalten Sie vorher (Kurzfassung des Entwurfs unten). Erst mit der Aufnahme in den Pilot können Sie Angebote veröffentlichen.</span></li>
+        <li><span><strong>Was Sie sehen:</strong> anonyme Statistiken je Partnerschule, zum Beispiel wie viele Schülerinnen und Schüler welcher Klassenstufe Edufy nutzen (Werte unter 10 Personen zeigen wir nicht), und wie oft Ihre Angebote aufgerufen wurden – anonym gezählt.</span></li>
+        <li class="not"><span><strong>Was Sie nicht sehen:</strong> keine Namen, keine Kontaktdaten, keine Profile einzelner Schülerinnen und Schüler. Persönliche Angaben erhalten Sie erst, wenn jemand von sich aus Kontakt zu Ihnen aufnimmt – bei unter 16-Jährigen nur mit Freigabe der Eltern.</span></li>
+        <li><span><strong>Kontakt zu Ihnen:</strong> Kontaktanfragen über Edufy sind geplant und kommen frühestens im Laufe des Pilots; einen festen Termin gibt es noch nicht. Bis dahin können Sie bei jedem Angebot angeben, wie man sich direkt bei Ihnen bewirbt (z. B. Ihre Karriereseite).</span></li>
+        <li><span><strong>Ihre Angebote:</strong> Praktikum, Ausbildung, duales Studium oder Schnuppertag. Sie erscheinen nur auf der Plattform – nicht in Schulen.</span></li>
+      </ul>
+      <section class="pilot-info" id="pilot-info" aria-labelledby="h-pilot-info">
+        <h2 id="h-pilot-info">Das gilt im Pilot <span class="entwurf">[ENTWURF]</span></h2>
+        <div id="pilot-info-inhalt">
+          <p class="small-muted">Kurzfassung des Entwurfs unserer Pilotbedingungen. Verbindlich ist nur die endgültige Fassung, die Sie vor dem Pilotstart in Textform erhalten.</p>
+          <ul>
+            <li><strong>Dauer:</strong> 6 Monate ab Freischaltung, kostenlos – auch nachträglich entstehen keine Kosten.</li>
+            <li><strong>Keine automatische Verlängerung:</strong> Der Pilot endet von selbst, ohne Kündigung. Aufhören können Sie jederzeit ohne Frist.</li>
+            <li><strong>Preise danach:</strong> Spätestens 4 Wochen vor dem Ende teilen wir Ihnen in Textform mit, zu welchen Bedingungen und Preisen Sie weitermachen können. Ein Folgevertrag entsteht nur, wenn Sie ihn ausdrücklich abschließen. Die Preise stehen heute noch nicht fest.</li>
+            <li><strong>Ihre Daten nach dem Ende:</strong> Ohne Folgevertrag nehmen wir Profil und Angebote innerhalb von 7 Tagen von der Plattform und löschen die Daten Ihres Kontos innerhalb von 30 Tagen, soweit keine Aufbewahrungspflichten bestehen.</li>
+            <li><strong>Keine Zusagen</strong> zu Reichweite, Nutzerzahlen, Kontaktanfragen oder Bewerbungen.</li>
+            <li><strong>Ihre Pflichten:</strong> wahre Angaben (z. B. zu Ort, Dauer, Vergütung), Angebote für alle Geschlechter, Jugendarbeitsschutz beachten, keine Kontaktaufnahme zu Schülerinnen und Schülern außerhalb der Plattform.</li>
+          </ul>
+        </div>
+      </section>
+    </details>
+    <p class="login-hint">Schon registriert? <a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Anmelden</a></p>
 
     <div id="config-warning" class="notice notice-warn" role="status" hidden>
       <strong>Hinweis: Die Online-Registrierung ist gerade noch nicht freigeschaltet.</strong>
@@ -350,12 +388,16 @@
           <strong>So geht es nach dem Absenden weiter</strong>
           <ol class="next-steps">
             <li>Sie bekommen eine E-Mail mit einem Bestätigungslink. Bitte klicken Sie darauf.</li>
-            <li>Edufy prüft Ihre Angaben und meldet sich bei Ihnen. Sie erhalten die Pilotbedingungen.</li>
+            <li>Edufy prüft Ihre Angaben und meldet sich bei Ihnen. Sie erhalten die endgültigen Pilotbedingungen.</li>
             <li>Nach der Aufnahme in den Pilot läuft Ihre Pilotphase 6 Monate – kostenlos und ohne automatische Verlängerung.</li>
             <li>Im Unternehmensbereich legen Sie Angebote an, veröffentlichen sie und sehen anonyme Statistiken Ihrer Partnerschulen.</li>
           </ol>
           <p>Die Registrierung ist kostenlos und verpflichtet Sie zu nichts. Eine E-Mail an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a> genügt, und wir löschen Ihre Registrierung.</p>
         </div>
+        <details class="pilot-kurz" id="pilot-kurz">
+          <summary>Das gilt im Pilot – Kurzfassung <span class="entwurf">[ENTWURF]</span></summary>
+          <div id="pilot-kurz-inhalt"></div>
+        </details>
         <div id="submit-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
       </section>
 
@@ -696,7 +738,7 @@
       submitError.appendChild(strong);
       submitError.appendChild(document.createTextNode(msg));
       if (loginLinks) {
-        addErrorLink(submitError, 'unternehmen-bestaetigung.html#anmelden', 'Zur Anmeldung');
+        addErrorLink(submitError, 'unternehmen-bestaetigung.html?weiter=dashboard#anmelden', 'Zur Anmeldung');
         addErrorLink(submitError, 'unternehmen-bestaetigung.html#passwort-vergessen', 'Passwort vergessen?');
       }
       submitError.hidden = false;
@@ -778,6 +820,15 @@
       if (current !== TOTAL) { next(); return; }
       submitRegistration();
     });
+
+    // ---------- Pilot-Infos ----------
+    // Kurzfassung „Das gilt im Pilot“ auch direkt vor dem Absenden (Schritt 4) zeigen
+    (function () {
+      var src = $('pilot-info-inhalt'), dst = $('pilot-kurz-inhalt');
+      if (src && dst) dst.appendChild(src.cloneNode(true)).removeAttribute('id');
+    })();
+    // Am Handy die Erklärungen eingeklappt, damit das Formular früher beginnt
+    if (window.matchMedia && window.matchMedia('(max-width: 560px)').matches) $('mehr-infos').open = false;
 
     // ---------- Start ----------
     if (!window.edufyDbReady) $('config-warning').hidden = false;

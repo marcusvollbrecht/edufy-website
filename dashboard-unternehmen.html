@@ -117,6 +117,18 @@
     .offer-meta { color: var(--muted); font-size: .9375rem; }
     .offer-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
     .empty { border: 1px dashed #94A3B8; border-radius: 12px; padding: 1.25rem; text-align: center; color: var(--muted); }
+    .offer-stats { font-size: .9375rem; color: var(--text); margin-top: .2rem; }
+    details.info { border: 1px solid var(--line); border-radius: 10px; padding: 0 1rem; margin: .75rem 0 1rem; background: var(--off); }
+    details.info[open] { padding-bottom: .75rem; }
+    details.info > summary::before { content: '▸'; display: inline-block; width: 1.1rem; flex: 0 0 auto; }
+    details.info[open] > summary::before { content: '▾'; }
+    details.info > summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px; display: flex; align-items: center; }
+    details.info ul { margin: .4rem 0 0 1.2rem; }
+    details.info li { margin-bottom: .3rem; }
+    details.info p { margin-top: .4rem; }
+    .entwurf { display: inline-block; font-size: .8125rem; font-weight: 700; background: #FEF3C7; color: #78350F; border-radius: 6px; padding: 0 .4rem; margin-left: .35rem; }
+    .jarbsch { margin: .5rem 0 0; }
+    a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
 
     dl.kv { display: grid; grid-template-columns: minmax(130px, 35%) 1fr; gap: .3rem 1rem; }
     dl.kv dt { color: var(--muted); }
@@ -182,6 +194,18 @@
           <span class="badge" id="status-badge"></span>
         </div>
         <div id="status-text"></div>
+        <details class="info" id="pilot-info">
+          <summary>Das gilt im Pilot<span class="entwurf">[ENTWURF]</span></summary>
+          <p class="small muted">Kurzfassung des Entwurfs unserer Pilotbedingungen. Verbindlich ist nur die endgültige Fassung, die Sie vor dem Pilotstart in Textform erhalten.</p>
+          <ul class="small">
+            <li><strong>Dauer:</strong> 6 Monate ab Freischaltung, kostenlos – auch nachträglich entstehen keine Kosten.</li>
+            <li><strong>Keine automatische Verlängerung:</strong> Der Pilot endet von selbst, ohne Kündigung. Aufhören können Sie jederzeit ohne Frist.</li>
+            <li><strong>Preise danach:</strong> Spätestens 4 Wochen vor dem Ende teilen wir Ihnen in Textform mit, zu welchen Bedingungen und Preisen Sie weitermachen können<span id="pilot-preisinfo-datum"></span>. Ein Folgevertrag entsteht nur, wenn Sie ihn ausdrücklich abschließen. Die Preise stehen heute noch nicht fest.</li>
+            <li><strong>Ihre Daten nach dem Ende:</strong> Ohne Folgevertrag nehmen wir Profil und Angebote innerhalb von 7 Tagen von der Plattform und löschen die Daten Ihres Kontos innerhalb von 30 Tagen, soweit keine Aufbewahrungspflichten bestehen.</li>
+            <li><strong>Keine Zusagen</strong> zu Reichweite, Nutzerzahlen, Kontaktanfragen oder Bewerbungen.</li>
+            <li><strong>Kontaktfunktion:</strong> Kontaktanfragen über Edufy sind geplant und kommen frühestens im Laufe des Pilots; einen festen Termin gibt es noch nicht. Bis dahin können Sie bei jedem Angebot einen direkten Bewerbungsweg angeben.</li>
+          </ul>
+        </details>
       </section>
 
       <!-- Angebote -->
@@ -195,7 +219,15 @@
 
         <form id="offer-form" class="card" style="box-shadow:none;margin-top:1rem" novalidate hidden aria-labelledby="h-offer-form">
           <h3 id="h-offer-form" tabindex="-1">Neues Angebot</h3>
-          <p class="hint" style="margin:.25rem 0 1rem">Bitte keine Namen oder Kontaktdaten von Mitarbeitenden ins Angebot schreiben – die Kontaktfunktion für Schülerinnen und Schüler kommt später über Edufy. Formulieren Sie Angebote für alle Geschlechter (m/w/d) und achten Sie bei Minderjährigen auf das Jugendarbeitsschutzgesetz.</p>
+          <details class="info" id="offer-hinweise">
+            <summary>Hinweise zum Angebot</summary>
+            <ul class="small">
+              <li>Bitte keine Namen oder privaten Kontaktdaten von Mitarbeitenden in Titel und Beschreibung. Wie man sich bewirbt, gehört ins Feld „So bewerben sich Interessierte“.</li>
+              <li>Formulieren Sie Angebote für alle Geschlechter (m/w/d).</li>
+              <li>Angaben zu Ort, Dauer und Vergütung müssen stimmen.</li>
+              <li>Bei Minderjährigen gilt das Jugendarbeitsschutzgesetz (Arbeitszeiten, Pausen, keine gefährlichen Arbeiten, Gefährdungsbeurteilung). Allgemeiner Hinweis, keine Rechtsberatung.</li>
+            </ul>
+          </details>
           <div id="offer-errors" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
           <div class="row-2">
             <div class="field">
@@ -255,9 +287,24 @@
               <input type="text" id="o-dauer" maxlength="60" autocomplete="off" aria-describedby="o-dauer-hint" />
             </div>
           </div>
+          <fieldset class="field" aria-describedby="o-verguetung-hint">
+            <legend>Vergütung <span class="opt">(freiwillig)</span></legend>
+            <span class="hint" id="o-verguetung-hint">Betrag pro Monat, als Text oder beides. Bei Ausbildungen gilt mindestens die Mindestausbildungsvergütung (§ 17 BBiG), soweit kein Tarifvertrag gilt.</span>
+            <div class="row">
+              <div class="field" style="margin-bottom:.5rem">
+                <label for="o-verguetung-betrag">Euro pro Monat (brutto)</label>
+                <input type="text" id="o-verguetung-betrag" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="o-verguetung-betrag-err" />
+                <span class="err" id="o-verguetung-betrag-err"></span>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="o-verguetung-text">oder als Text</label>
+                <input type="text" id="o-verguetung-text" maxlength="100" autocomplete="off" placeholder="z. B. 1. Jahr 1.000 €, 2. Jahr 1.100 €" />
+              </div>
+            </div>
+          </fieldset>
           <div class="field">
             <label for="o-alter">Mindestalter <span class="opt">(freiwillig)</span></label>
-            <select id="o-alter">
+            <select id="o-alter" aria-describedby="o-jarbsch">
               <option value="">Kein Mindestalter</option>
               <option value="12">ab 12 Jahren</option>
               <option value="13">ab 13 Jahren</option>
@@ -267,7 +314,32 @@
               <option value="17">ab 17 Jahren</option>
               <option value="18">ab 18 Jahren</option>
             </select>
+            <!-- ANWALT: Frage 44 (JArbSchG-Hinweis, Haftungsrisiko) – allgemeiner Hinweis, keine Prüfung durch Edufy -->
+            <div class="notice notice-info jarbsch" id="o-jarbsch" aria-live="polite" hidden>
+              <strong>Jugendarbeitsschutz: unter 15 Jahren nur als Schulpraktikum</strong>
+              <p>Kinder unter 15 und Jugendliche in der Vollzeitschulpflicht dürfen grundsätzlich nicht beschäftigt werden. Zulässig ist vor allem ein Betriebspraktikum im Rahmen der Schule (z. B. Schülerpraktikum, Berufsorientierung) – mit Arbeitszeitgrenzen, Pausen, ohne gefährliche Arbeiten und mit Gefährdungsbeurteilung. Für Schulpraktika gelten zusätzlich die Vorgaben des Landes und der Schule.</p>
+              <p>Allgemeiner Hinweis, keine Rechtsberatung. Die Einhaltung prüfen Sie in eigener Verantwortung. <!-- LINK-PLATZHALTER: offizielle Informationen zum Jugendarbeitsschutz (z. B. Bundesarbeitsministerium) – Link erst nach Freigabe durch Legal eintragen --><span id="o-jarbsch-link">Einen Link zu offiziellen Informationen ergänzen wir hier nach rechtlicher Prüfung.</span></p>
+            </div>
           </div>
+          <!-- ANWALT: Frage 4 (Unternehmen) – externer Bewerbungsweg je Angebot (Übergang bis S-008);
+               öffentlich nur, wenn unternehmen_einstellungen.bewerbung_extern_erlaubt = true -->
+          <fieldset class="field" aria-describedby="o-bewerbung-hint">
+            <legend>So bewerben sich Interessierte <span class="opt">(freiwillig)</span></legend>
+            <span class="hint" id="o-bewerbung-hint">Bis die Kontaktfunktion über Edufy kommt, zeigen wir bei Ihrem Angebot „So bewirbst du dich“ mit Ihrem Text und Link. Edufy gibt dabei keine Daten von Schülerinnen und Schülern weiter. Bitte keine Formulare, die mehr Daten abfragen als für eine Bewerbung nötig.</span>
+            <p class="notice notice-warn" id="o-bewerbung-aus" hidden>Diese Angaben werden zurzeit nicht öffentlich angezeigt. Sie können sie trotzdem schon eintragen.</p>
+            <div class="field">
+              <label for="o-bewerbung-url">Link zur Bewerbung oder Karriereseite</label>
+              <span class="hint" id="o-bewerbung-url-hint">Nur sichere Adressen (https://), z. B. „https://www.ihre-firma.de/karriere“</span>
+              <input type="url" id="o-bewerbung-url" inputmode="url" maxlength="300" autocomplete="url" aria-describedby="o-bewerbung-url-hint o-bewerbung-url-err" />
+              <span class="err" id="o-bewerbung-url-err"></span>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="o-bewerbung-hinweis">Kurzer Hinweis zur Bewerbung</label>
+              <span class="hint" id="o-bewerbung-hinweis-hint">z. B. „Bewerbung per Mail an ausbildung@ihre-firma.de oder über unsere Karriereseite. Anschreiben und letztes Zeugnis genügen.“ Höchstens 300 Zeichen.</span>
+              <textarea id="o-bewerbung-hinweis" maxlength="300" rows="3" autocomplete="off" aria-describedby="o-bewerbung-hinweis-hint o-bewerbung-hinweis-count"></textarea>
+              <span class="counter" id="o-bewerbung-hinweis-count" aria-live="polite">0 von 300 Zeichen</span>
+            </div>
+          </fieldset>
           <fieldset class="field" aria-describedby="o-sicht-err">
             <legend>Für wen ist das Angebot gedacht?</legend>
             <label class="choice"><input type="radio" name="o-sicht" value="alle" checked /> <span>Für alle – öffentlich auf der Angebotsseite</span></label>
@@ -286,12 +358,10 @@
             </div>
             <span class="err" id="o-sicht-err"></span>
           </fieldset>
-          <div class="field" id="o-pub-wrap">
-            <label class="choice"><input type="checkbox" id="o-veroeffentlicht" aria-describedby="o-pub-hint" /> <span>Angebot veröffentlichen</span></label>
-            <span class="hint" id="o-pub-hint"></span>
-          </div>
+          <p class="hint" id="o-pub-hint"></p>
           <div class="actions">
-            <button type="submit" class="btn btn-primary" id="btn-offer-save">Angebot speichern</button>
+            <button type="submit" class="btn btn-secondary" id="btn-offer-draft" data-publish="0" aria-describedby="o-pub-hint">Als Entwurf speichern</button>
+            <button type="submit" class="btn btn-primary" id="btn-offer-publish" data-publish="1" aria-describedby="o-pub-hint">Veröffentlichen</button>
             <button type="button" class="btn btn-secondary" id="btn-offer-cancel">Abbrechen</button>
           </div>
         </form>
@@ -460,7 +530,8 @@
           <div id="daten-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
         </form>
         <h3 style="margin-top:1.5rem">Registrierung löschen</h3>
-        <p class="small muted">Eine E-Mail genügt: Wir löschen Ihr Konto, Ihr Firmenprofil und alle Angebote. <a href="mailto:hallo@edufy.world?subject=Unternehmenskonto%20l%C3%B6schen" id="mail-loeschen">E-Mail an hallo@edufy.world schreiben</a></p>
+        <p class="small muted">Eine E-Mail genügt: Wir löschen Ihr Konto, Ihr Firmenprofil und alle Angebote.</p>
+        <p class="small"><a href="mailto:hallo@edufy.world?subject=Unternehmenskonto%20l%C3%B6schen" id="mail-loeschen">E-Mail an hallo@edufy.world schreiben</a></p>
       </section>
     </div>
   </main>
@@ -487,9 +558,9 @@
     var db = window.edufyDbReady ? window.edufyDb : null;
     var TYP = { praktikum: 'Praktikum', ausbildung: 'Ausbildung', duales_studium: 'Duales Studium', schnuppertag: 'Schnuppertag' };
     var GRUPPE = { '5-7': 'Klasse 5 bis 7', '8': 'Klasse 8', '9': 'Klasse 9', '10': 'Klasse 10', '11-13': 'Klasse 11 bis 13', 'fertig': 'Schule abgeschlossen' };
-    var OFFER_COLS = 'id, typ, titel, beschreibung, beruf_id, plz, ort, beginn, dauer, mindestalter, veroeffentlicht, veroeffentlicht_am, sichtbarkeit, sichtbar_plz_bereiche, sichtbar_fuer_schulen, updated_at';
+    var OFFER_COLS = 'id, typ, titel, beschreibung, beruf_id, plz, ort, beginn, dauer, mindestalter, veroeffentlicht, veroeffentlicht_am, sichtbarkeit, sichtbar_plz_bereiche, sichtbar_fuer_schulen, bewerbung_url, bewerbung_hinweis, verguetung_euro_monat, verguetung_text, updated_at';
 
-    var state = { user: null, info: null, pilot: false, offers: [], schools: null, berufe: {}, studium: {}, editId: null };
+    var state = { user: null, info: null, pilot: false, offers: [], stats: null, schools: null, berufe: {}, studium: {}, editId: null, publish: false };
 
     // ---------- Hilfsfunktionen (ohne Regex, CLAUDE.md Regel 3) ----------
     function $(id) { return document.getElementById(id); }
@@ -554,6 +625,39 @@
       var p = String(iso).slice(0, 10).split('-');
       return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : String(iso);
     }
+    // ISO-Datum minus n Tage (UTC, ohne Zeitzonen-Verschiebung)
+    function minusDays(iso, n) {
+      var t = Date.parse(String(iso).slice(0, 10) + 'T00:00:00Z');
+      if (isNaN(t)) return '';
+      return new Date(t - n * 86400000).toISOString().slice(0, 10);
+    }
+    // Bewerbungslink: „https://“ ergänzen, wenn das Schema fehlt; http:// bleibt (wird abgelehnt)
+    function normalizeHttps(s) {
+      var v = String(s || '').trim();
+      if (!v) return '';
+      var low = v.toLowerCase();
+      if (low.indexOf('http://') !== 0 && low.indexOf('https://') !== 0) v = 'https://' + v;
+      return v;
+    }
+    function isHttpsUrl(s) {
+      if (!s) return true;
+      if (s.length > 300 || s.toLowerCase().indexOf('https://') !== 0) return false;
+      return isWebsite(s.slice(0, 200));
+    }
+    // Ganze Euro (1–10000), Punkte als Tausendertrenner erlaubt; leer → null; ungültig → NaN
+    function parseEuro(s) {
+      var v = String(s || '').trim();
+      if (!v) return null;
+      var clean = v.split('.').join('').split(' ').join('').split('€').join('');
+      if (!isDigits(clean)) return NaN;
+      var n = Number(clean);
+      return n >= 1 && n <= 10000 ? n : NaN;
+    }
+    function euro(n) { return Number(n).toLocaleString('de-DE') + ' €'; }
+    function canEdit() {
+      var c = state.info.company;
+      return c.status === 'registriert' || state.pilot;
+    }
     function daysUntil(iso, todayIso) {
       var a = Date.parse(String(todayIso).slice(0, 10) + 'T00:00:00Z');
       var b = Date.parse(String(iso).slice(0, 10) + 'T00:00:00Z');
@@ -572,6 +676,8 @@
       if (m.indexOf('edufy:kein_unternehmen') !== -1) return 'Ihr Konto ist keinem Unternehmen zugeordnet.';
       if (m.indexOf('row-level security') !== -1) return 'Ihr Unternehmen kann gerade keine Angebote anlegen oder ändern (Pilot beendet oder nicht aufgenommen).';
       if (m.indexOf('companies_name_plz_uniq') !== -1 || m.indexOf('duplicate key') !== -1) return 'Ein Unternehmen mit diesem Namen und dieser Postleitzahl gibt es bei Edufy schon.';
+      if (m.indexOf('offers_bewerbung_url_check') !== -1) return 'Der Bewerbungslink wurde nicht akzeptiert. Bitte eine sichere Adresse mit https:// angeben.';
+      if (m.indexOf('offers_verguetung_check') !== -1) return 'Die Vergütung wurde nicht akzeptiert (1 bis 10.000 Euro pro Monat, Text höchstens 100 Zeichen).';
       if (m.indexOf('website') !== -1) return 'Die Website-Adresse wurde nicht akzeptiert. Beispiel: www.ihre-firma.de';
       if (m.indexOf('check constraint') !== -1 || m.indexOf('violates') !== -1) return 'Einige Angaben passen nicht. Bitte prüfen Sie Ihre Eingaben.';
       if (m.indexOf('failed to fetch') !== -1 || m.indexOf('network') !== -1 || m.indexOf('load failed') !== -1) return 'Es konnte keine Verbindung hergestellt werden. Bitte prüfen Sie Ihre Internetverbindung.';
@@ -651,7 +757,9 @@
         var d = daysUntil(c.pilot_ende, info.heute);
         badge.textContent = 'Pilot läuft'; badge.className = 'badge badge-ok';
         p('Ihre kostenlose Pilotphase läuft vom ' + formatDate(c.pilot_start) + ' bis ' + formatDate(c.pilot_ende) + (d !== null ? ' (noch ' + (d + 1) + (d === 0 ? ' Tag' : ' Tage') + ').' : '.'));
-        p('Sie können Angebote veröffentlichen und anonyme Statistiken Ihrer Partnerschulen ansehen. Die Pilotphase endet automatisch und verlängert sich nicht. Rechtzeitig vor dem Ende sprechen wir mit Ihnen über das Danach.');
+        var preis = minusDays(c.pilot_ende, 28);
+        p('Sie können Angebote veröffentlichen und anonyme Statistiken Ihrer Partnerschulen ansehen. Die Pilotphase endet automatisch und verlängert sich nicht. Zu Preisen und Bedingungen für die Zeit danach hören Sie spätestens 4 Wochen vor dem Ende von uns' + (preis ? ' (bis ' + formatDate(preis) + ')' : '') + ' – laut Entwurf der Pilotbedingungen.');
+        if (preis) $('pilot-preisinfo-datum').textContent = ' – bei Ihnen spätestens am ' + formatDate(preis);
       } else if (c.status === 'registriert') {
         badge.textContent = 'Wartet auf Freigabe durch Edufy'; badge.className = 'badge badge-wait';
         p('Vielen Dank für Ihre Registrierung. Wir prüfen Ihre Angaben und melden uns bei Ihnen. Die Pilotphase ist auf 20 Unternehmen begrenzt.');
@@ -662,12 +770,13 @@
       } else {
         badge.textContent = 'Pilot beendet'; badge.className = 'badge';
         p('Ihre Pilotphase ist beendet' + (c.pilot_ende ? ' (letzter Tag: ' + formatDate(c.pilot_ende) + ')' : '') + '. Ihre Angebote sind nicht mehr öffentlich. Es entstehen keine Kosten – es gibt keine automatische Verlängerung.');
+        p('Angebote können Sie nicht mehr anlegen oder bearbeiten, nur noch löschen. Ohne Folgevertrag löschen wir die Daten Ihres Kontos laut Entwurf der Pilotbedingungen innerhalb von 30 Tagen.');
       }
       $('angebote-intro').textContent = state.pilot
-        ? 'Veröffentlichte Angebote erscheinen auf der öffentlichen Angebotsseite – ohne Ihre Kontaktdaten. Schülerinnen und Schüler können Sie darüber noch nicht direkt kontaktieren; diese Funktion kommt später.'
-        : 'Entwürfe sehen nur Sie. Veröffentlichen können Sie ab der Aufnahme in den Pilot.';
-      var canEdit = c.status === 'registriert' || c.status === 'pilot_aktiv';
-      $('btn-new-offer').hidden = !canEdit;
+        ? 'Veröffentlichte Angebote erscheinen auf der öffentlichen Angebotsseite. Eine Kontaktfunktion über Edufy gibt es noch nicht – geben Sie deshalb bei jedem Angebot an, wie man sich direkt bei Ihnen bewirbt. Aufrufe zählen wir anonym: wie oft die Beschreibung geöffnet und wie oft auf „Zur Bewerbung“ getippt wurde (ohne IP-Adresse, ohne Cookies).'
+        : (canEdit() ? 'Entwürfe sehen nur Sie. Veröffentlichen können Sie ab der Aufnahme in den Pilot.' : 'Ihre Angebote sind nicht öffentlich.');
+      $('btn-new-offer').hidden = !canEdit();
+      if (!canEdit()) closeOfferForm(false);
       $('stats-locked').hidden = state.pilot;
       $('stats-form').hidden = !state.pilot;
     }
@@ -690,10 +799,9 @@
     function renderOffers() {
       var wrap = $('offers-list');
       wrap.textContent = '';
-      var c = state.info.company;
-      var canEdit = c.status === 'registriert' || c.status === 'pilot_aktiv';
+      var editable = canEdit();
       if (!state.offers.length) {
-        wrap.appendChild(el('p', 'empty', canEdit ? 'Noch keine Angebote. Legen Sie mit „Neues Angebot“ Ihr erstes Angebot an.' : 'Keine Angebote vorhanden.'));
+        wrap.appendChild(el('p', 'empty', editable ? 'Noch keine Angebote. Legen Sie mit „Neues Angebot“ Ihr erstes Angebot an.' : 'Keine Angebote vorhanden.'));
         return;
       }
       var ul = el('ul', 'offers');
@@ -710,8 +818,16 @@
         if (o.mindestalter) meta.push('ab ' + o.mindestalter + ' Jahren');
         meta.push(sichtText(o));
         if (o.beruf_id) meta.push('Beruf: ' + (state.berufe[o.beruf_id] || o.beruf_id));
+        if (o.verguetung_euro_monat) meta.push(euro(o.verguetung_euro_monat) + ' pro Monat');
+        else if (o.verguetung_text) meta.push('Vergütung: ' + o.verguetung_text);
+        meta.push(o.bewerbung_url || o.bewerbung_hinweis ? 'Bewerbungsweg angegeben' : 'Kein Bewerbungsweg angegeben');
         li.appendChild(el('p', 'offer-meta', meta.join(' · ')));
-        if (canEdit) {
+        var st30 = state.stats ? state.stats[o.id] : null;
+        if (state.stats && (o.veroeffentlicht || st30)) {
+          var a30 = st30 ? st30.aufrufe : 0, k30 = st30 ? st30.bewerbung_klicks : 0;
+          li.appendChild(el('p', 'offer-stats', 'Aufrufe letzte 30 Tage: ' + a30 + ' · Klicks auf „Zur Bewerbung“: ' + k30));
+        }
+        if (editable) {
           var act = el('div', 'offer-actions');
           var bEdit = el('button', 'btn btn-secondary btn-small', 'Bearbeiten');
           bEdit.type = 'button';
@@ -745,6 +861,16 @@
       wrap.appendChild(ul);
     }
 
+    // Anonyme Zähler der letzten 30 Tage (U-006). Fehlt die Funktion noch (SQL nicht eingespielt), ohne Zahlen weiter.
+    async function loadStats() {
+      try {
+        var r = await db.rpc('offer_stats', { p_tage: 30 });
+        if (r.error) throw r.error;
+        var map = {};
+        (r.data || []).forEach(function (x) { if (x && x.offer_id) map[x.offer_id] = { aufrufe: Number(x.aufrufe) || 0, bewerbung_klicks: Number(x.bewerbung_klicks) || 0 }; });
+        state.stats = map;
+      } catch (e) { state.stats = null; }
+    }
     async function refreshOffers() {
       try { await loadOffers(); renderOffers(); }
       catch (e) { setNotice('offers-status', 'error', 'Die Angebote konnten nicht geladen werden.', ' ' + translateError(e), true); }
@@ -816,7 +942,8 @@
       state.editId = o ? o.id : null;
       $('h-offer-form').textContent = o ? 'Angebot bearbeiten' : 'Neues Angebot';
       $('offer-errors').hidden = true;
-      ['o-typ', 'o-titel', 'o-beschreibung', 'o-plz', 'o-ort', 'o-beginn', 'o-plz-bereiche', 'o-schulen', 'o-sicht'].forEach(function (f) { setFieldError(f, ''); });
+      if (!canEdit()) return;
+      ['o-typ', 'o-titel', 'o-beschreibung', 'o-plz', 'o-ort', 'o-beginn', 'o-plz-bereiche', 'o-schulen', 'o-sicht', 'o-verguetung-betrag', 'o-bewerbung-url'].forEach(function (f) { setFieldError(f, ''); });
       $('o-typ').value = o ? o.typ : '';
       $('o-beruf').value = o && o.beruf_id ? o.beruf_id : '';
       if (o && o.beruf_id && $('o-beruf').value !== o.beruf_id) {
@@ -830,6 +957,13 @@
       $('o-beginn').value = o && o.beginn ? String(o.beginn).slice(0, 10) : '';
       $('o-dauer').value = o && o.dauer ? o.dauer : '';
       $('o-alter').value = o && o.mindestalter ? String(o.mindestalter) : '';
+      $('o-verguetung-betrag').value = o && o.verguetung_euro_monat ? String(o.verguetung_euro_monat) : '';
+      $('o-verguetung-text').value = o && o.verguetung_text ? o.verguetung_text : '';
+      $('o-bewerbung-url').value = o && o.bewerbung_url ? o.bewerbung_url : '';
+      $('o-bewerbung-hinweis').value = o && o.bewerbung_hinweis ? o.bewerbung_hinweis : '';
+      $('o-bewerbung-hinweis-count').textContent = $('o-bewerbung-hinweis').value.length + ' von 300 Zeichen';
+      $('o-bewerbung-aus').hidden = state.info.bewerbung_extern_erlaubt !== false;
+      updateJarbsch();
       var sicht = o ? o.sichtbarkeit : 'alle';
       var radios = document.querySelectorAll('input[name="o-sicht"]');
       for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === sicht;
@@ -842,11 +976,14 @@
         renderSchoolCheckboxes(o && o.sichtbar_fuer_schulen ? o.sichtbar_fuer_schulen : []);
       }
       updateSichtUi();
-      $('o-veroeffentlicht').checked = !!(o && o.veroeffentlicht);
-      $('o-veroeffentlicht').disabled = !state.pilot;
+      // Zwei klare Knöpfe statt Checkbox: „Veröffentlichen“ nur im laufenden Pilot
+      $('btn-offer-publish').hidden = !state.pilot;
+      $('btn-offer-publish').textContent = o && o.veroeffentlicht ? 'Speichern (bleibt veröffentlicht)' : 'Veröffentlichen';
+      $('btn-offer-draft').textContent = o && o.veroeffentlicht ? 'Zurückziehen und als Entwurf speichern' : 'Als Entwurf speichern';
+      $('btn-offer-draft').className = state.pilot ? 'btn btn-secondary' : 'btn btn-primary';
       $('o-pub-hint').textContent = state.pilot
-        ? 'Veröffentlichte Angebote erscheinen sofort auf der öffentlichen Angebotsseite (bei „Nur für bestimmte Partnerschulen“ nur für deren angemeldete Schülerinnen und Schüler).'
-        : 'Veröffentlichen ist ab der Aufnahme in den Pilot möglich. Bis dahin wird das Angebot als Entwurf gespeichert.';
+        ? '„Veröffentlichen“: Das Angebot erscheint sofort auf der öffentlichen Angebotsseite (bei „Nur für bestimmte Partnerschulen“ nur für deren angemeldete Schülerinnen und Schüler). „Als Entwurf speichern“: Nur Sie sehen es.'
+        : 'Veröffentlichen ist ab der Aufnahme in den Pilot möglich. Bis dahin speichern Sie Angebote als Entwurf – nur Sie sehen sie.';
       $('offer-form').hidden = false;
       $('btn-new-offer').setAttribute('aria-expanded', 'true');
       $('h-offer-form').focus();
@@ -882,6 +1019,14 @@
           errors.push({ id: first ? first.id : 'o-sicht-schulen', msg: 'Bitte wählen Sie mindestens eine Partnerschule aus.' });
         }
       } else setFieldError('o-schulen', '');
+      var betrag = parseEuro(val('o-verguetung-betrag'));
+      check('o-verguetung-betrag', !(typeof betrag === 'number' && isNaN(betrag)), 'Bitte geben Sie die Vergütung als ganzen Euro-Betrag pro Monat an (1 bis 10.000), z. B. „1000“ – oder lassen Sie das Feld leer.');
+      var bu = val('o-bewerbung-url');
+      var buN = normalizeHttps(bu);
+      var buMsg = '';
+      if (bu && buN.toLowerCase().indexOf('http://') === 0) buMsg = 'Bitte eine sichere Adresse mit https:// angeben (nicht http://).';
+      else if (!isHttpsUrl(buN)) buMsg = 'Der Link sieht unvollständig aus. Beispiel: https://www.ihre-firma.de/karriere';
+      check('o-bewerbung-url', !buMsg, buMsg);
       return errors;
     }
 
@@ -894,6 +1039,7 @@
         for (var i = 0; i < cbs.length; i++) schulen.push(cbs[i].value);
       }
       var alter = val('o-alter');
+      var betrag = parseEuro(val('o-verguetung-betrag'));
       return {
         typ: val('o-typ'),
         titel: val('o-titel'),
@@ -904,21 +1050,32 @@
         beginn: val('o-beginn') || null,
         dauer: val('o-dauer') || null,
         mindestalter: alter ? Number(alter) : null,
-        veroeffentlicht: state.pilot && $('o-veroeffentlicht').checked,
+        verguetung_euro_monat: typeof betrag === 'number' && !isNaN(betrag) ? betrag : null,
+        verguetung_text: val('o-verguetung-text') || null,
+        bewerbung_url: normalizeHttps(val('o-bewerbung-url')) || null,
+        bewerbung_hinweis: val('o-bewerbung-hinweis') || null,
+        veroeffentlicht: state.pilot && state.publish,
         sichtbarkeit: sicht,
         sichtbar_plz_bereiche: sicht === 'region' ? (parsePlzBereiche(val('o-plz-bereiche')) || []) : [],
         sichtbar_fuer_schulen: schulen
       };
     }
 
+    // Welcher Knopf hat abgeschickt? (Enter im Feld = erster Knopf = Entwurf)
+    ['btn-offer-draft', 'btn-offer-publish'].forEach(function (id) {
+      $(id).addEventListener('click', function () { state.publish = this.getAttribute('data-publish') === '1'; });
+    });
     $('offer-form').addEventListener('submit', async function (ev) {
       ev.preventDefault();
+      if (ev.submitter && ev.submitter.getAttribute) state.publish = ev.submitter.getAttribute('data-publish') === '1';
+      if (!canEdit()) return;
       var errors = validateOffer();
       if (errors.length) { showErrorList('offer-errors', errors); return; }
       $('offer-errors').hidden = true;
-      var btn = $('btn-offer-save');
+      var btn = state.publish && state.pilot ? $('btn-offer-publish') : $('btn-offer-draft');
       var data = collectOffer();
       var wasEdit = !!state.editId;
+      var prev = wasEdit ? offerById(state.editId) : null;
       busy(btn, true);
       try {
         var r = wasEdit
@@ -928,8 +1085,10 @@
         busy(btn, false);
         closeOfferForm(false);
         await loadOffers(); renderOffers();
-        setNotice('offers-status', 'ok', wasEdit ? 'Änderungen gespeichert.' : 'Angebot gespeichert.',
-          ' „' + data.titel + '“ ' + (data.veroeffentlicht ? 'ist veröffentlicht.' : 'ist als Entwurf gespeichert.'), true);
+        var warOnline = wasEdit && prev && prev.veroeffentlicht;
+        setNotice('offers-status', 'ok',
+          data.veroeffentlicht ? (warOnline ? 'Änderungen gespeichert.' : 'Angebot veröffentlicht.') : (warOnline ? 'Angebot zurückgezogen.' : (wasEdit ? 'Änderungen gespeichert.' : 'Angebot gespeichert.')),
+          ' „' + data.titel + '“ ' + (data.veroeffentlicht ? 'ist auf der öffentlichen Angebotsseite sichtbar.' : 'ist als Entwurf gespeichert – nicht öffentlich.'), true);
       } catch (e) {
         busy(btn, false);
         var box = setNotice('offer-errors', 'error', 'Das Angebot wurde nicht gespeichert.', ' ' + translateError(e), true);
@@ -943,6 +1102,15 @@
     var sichtRadios = document.querySelectorAll('input[name="o-sicht"]');
     for (var sr = 0; sr < sichtRadios.length; sr++) sichtRadios[sr].addEventListener('change', updateSichtUi);
     $('o-beschreibung').addEventListener('input', function () { $('o-beschreibung-count').textContent = this.value.length + ' von 3000 Zeichen'; });
+    $('o-bewerbung-hinweis').addEventListener('input', function () { $('o-bewerbung-hinweis-count').textContent = this.value.length + ' von 300 Zeichen'; });
+    // Jugendarbeitsschutz-Hinweis bei Mindestalter unter 15 (bzw. Praktikum/Schnuppertag ohne Mindestalter)
+    function updateJarbsch() {
+      var a = val('o-alter'), typ = val('o-typ');
+      var unter15 = a ? Number(a) < 15 : (typ === 'praktikum' || typ === 'schnuppertag');
+      $('o-jarbsch').hidden = !unter15;
+    }
+    $('o-alter').addEventListener('change', updateJarbsch);
+    $('o-typ').addEventListener('change', updateJarbsch);
     $('offer-form').addEventListener('input', function (ev) { var e2 = $(ev.target.id + '-err'); if (e2 && e2.textContent) setFieldError(ev.target.id, ''); });
 
     // ---------- Schulstatistik ----------
@@ -1155,6 +1323,7 @@
         renderStatus();
         fillProfile();
         await loadOffers();
+        await loadStats();
         renderOffers();
         if (state.pilot) { try { await ensureSchools(); } catch (e) { /* Schulliste optional */ } }
         $('page-status').hidden = true;
