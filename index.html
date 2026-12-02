@@ -254,6 +254,9 @@
     .ziel-card li { color:var(--slate-light); font-size:.8125rem; display:flex; gap:.5rem; align-items:flex-start; }
     .ziel-card li::before { content:'→'; content:'→' / ''; color:var(--teal-on-dark); flex-shrink:0; }
     .ziel-note { margin-top:1.5rem; color:var(--slate-light); font-size:.8125rem; text-align:center; }
+    .ziel-links { margin-top:1rem; display:flex; flex-wrap:wrap; gap:0 1rem; }
+    .ziel-links a, .price-alt a, .price-school a { color:var(--teall); font-size:.8125rem; font-weight:600; display:inline-flex; align-items:center; min-height:44px; text-underline-offset:3px; }
+    .ziel-links a:hover, .price-alt a:hover, .price-school a:hover { color:var(--white); }
 
     /* Funktionen */
     #funktionen { background:var(--off); }
@@ -325,6 +328,8 @@
     .price-grid-single { grid-template-columns:1fr; max-width:560px; margin-left:auto; margin-right:auto; }
     .price-terms { margin:1.25rem 0 0; line-height:1.6; }
     .price-cta { margin-top:1.5rem; }
+    .price-list li.soon::before { content:'○'; content:'○' / ''; font-weight:400; }
+    .price-alt { margin-top:.75rem; color:var(--slate-light); font-size:.8125rem; line-height:1.6; }
     .price-school {
       margin-top:2rem; padding:1.25rem;
       background:rgba(13,148,136,.1); border:1px solid rgba(13,148,136,.25);
@@ -458,6 +463,7 @@
     <a href="#wege">Bildungswege</a>
     <a href="#foerderung">Förderungen</a>
     <a href="#unternehmen">Für Unternehmen</a>
+    <a href="#anmelden">Anmelden</a>
   </div>
   <div class="nav-actions">
     <a href="#waitlist" class="btn-nav">Jetzt vorregistrieren</a>
@@ -594,17 +600,19 @@
           <li>Praktikumssuche und digitales Praktikumstagebuch</li>
           <li>Passende Nachhilfe finden (geplant)</li>
         </ul>
+        <p class="ziel-links"><a href="berufe.html">Berufe entdecken</a><a href="navigator.html">Bildungsweg-Navigator</a><a href="registrierung-schueler.html">Schülerkonto anlegen</a></p>
       </div>
       <div class="ziel-card">
         <div class="ziel-icon" aria-hidden="true" style="background:rgba(13,148,136,.15)">🏢</div>
         <h3>Unternehmen</h3>
         <ul>
-          <li>Unternehmensprofil mit Videos und Azubi-Berichten</li>
+          <li>Unternehmensprofil (Videos und Azubi-Berichte geplant)</li>
           <li>Ausbildungs- und Praktikumsangebote veröffentlichen</li>
-          <li>Anonyme Statistiken je Partnerschule (z. B. Interesse an Berufsfeldern)</li>
-          <li>Kontaktanfragen von Schülerinnen und Schülern, die sich für Ihr Angebot interessieren</li>
+          <li>Anonyme Statistik je Partnerschule – zunächst Zahl der aktiven Konten je Klassenstufe (Interessen-Statistik geplant)</li>
+          <li>Kontaktaufnahme durch interessierte Schülerinnen und Schüler (in Vorbereitung)</li>
           <li>Kontaktdaten nur, wenn Jugendliche selbst Kontakt aufnehmen – unter 16 nur mit Freigabe der Eltern</li>
         </ul>
+        <p class="ziel-links"><a href="registrierung-unternehmen.html">Als Unternehmen registrieren</a><a href="angebote.html">Angebote ansehen</a></p>
       </div>
       <div class="ziel-card">
         <div class="ziel-icon" aria-hidden="true" style="background:rgba(244,63,94,.15)">🏫</div>
@@ -615,6 +623,7 @@
           <li>Fertige Materialien zur Berufsorientierung für Lehrkräfte (geplant)</li>
           <li>Start nur mit Zustimmung der Schulleitung</li>
         </ul>
+        <p class="ziel-links"><a href="registrierung-foerderverein.html">Förderverein registrieren</a></p>
       </div>
       <div class="ziel-card">
         <div class="ziel-icon" aria-hidden="true" style="background:rgba(16,185,129,.15)">📚</div>
@@ -627,7 +636,7 @@
         </ul>
       </div>
     </div>
-    <p class="ziel-note reveal">Edufy befindet sich im Aufbau. Die Funktionen starten schrittweise ab der Pilotphase.</p>
+    <p class="ziel-note reveal">Edufy befindet sich im internen Test, der Pilot ist in Vorbereitung. Die verlinkten Bereiche sind Vorabversionen und können sich noch ändern; weitere Funktionen starten schrittweise ab der Pilotphase.</p>
   </div>
 </section>
 
@@ -754,7 +763,7 @@
     <div class="reveal">
       <div class="sec-label">Für Unternehmen</div>
       <h2 class="sec-title lt">Azubis früh erreichen –<br>mit Respekt vor dem Datenschutz.</h2>
-      <p class="sec-sub lt">Über Edufy stellen Sie Ihr Unternehmen und Ihre Ausbildungs- und Praktikumsangebote Schülerinnen und Schülern in Ihrer Region vor. Sie sehen anonyme Statistiken je Schule. Persönliche Angaben erhalten Sie erst, wenn Jugendliche von sich aus Kontakt zu Ihnen aufnehmen.</p>
+      <p class="sec-sub lt">Über Edufy stellen Sie Ihr Unternehmen und Ihre Ausbildungs- und Praktikumsangebote Schülerinnen und Schülern in Ihrer Region vor. Sie sehen anonyme Statistiken je Schule. Persönliche Angaben erhalten Sie erst, wenn Jugendliche von sich aus Kontakt zu Ihnen aufnehmen – diese Kontaktfunktion ist noch in Vorbereitung.</p>
     </div>
     <div class="price-grid price-grid-single reveal">
       <div class="price-card feat">
@@ -765,16 +774,18 @@
         <ul class="price-list">
           <li>Unternehmensprofil</li>
           <li>Ausbildungs- und Praktikumsangebote veröffentlichen</li>
-          <li>Anonyme Statistiken je Partnerschule</li>
-          <li>Kontaktanfragen interessierter Schülerinnen und Schüler</li>
+          <li>Anonyme Statistik je Partnerschule (keine Namen, keine Kontaktdaten)</li>
+          <li class="soon">In Vorbereitung: Schülerinnen und Schüler können von sich aus Kontakt zu Ihnen aufnehmen</li>
         </ul>
         <p class="price-period price-terms">Keine automatische Verlängerung: Nach der Pilotphase entscheiden Sie selbst, ob Sie weitermachen. Die Preise danach legen wir mit dem Feedback der Pilotunternehmen fest.</p>
-        <a href="#waitlist" class="btn-primary price-cta" data-open-tab="unternehmen">Pilot anfragen <span aria-hidden="true">→</span></a>
+        <a href="registrierung-unternehmen.html" class="btn-primary price-cta">Pilot anfragen <span aria-hidden="true">→</span></a>
+        <p class="price-alt">Pilotstart in Vorbereitung. <a href="angebote.html">Angebote ansehen</a> · Lieber erst vormerken? <a href="#waitlist" data-open-tab="unternehmen">Warteliste für Unternehmen</a></p>
       </div>
     </div>
     <div class="price-school reveal">
       <strong><span aria-hidden="true">🏫</span> Fördervereine profitieren mit</strong>
       Der Förderverein der Schule wird an den Einnahmen beteiligt, die Edufy mit Unternehmen über diese Schule erzielt (nach der für Unternehmen kostenlosen Pilotphase). Voraussetzung sind die Zustimmung der Schulleitung, in der Pilotphase eine kurze, jederzeit kündbare Pilotvereinbarung und danach eine Jahresvereinbarung mit dem Förderverein. Die Einzelheiten besprechen wir persönlich.
+      <br><a href="registrierung-foerderverein.html">Förderverein registrieren <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -919,6 +930,9 @@
           <a href="#wege">Bildungswege</a>
           <a href="#foerderung">Förderungen</a>
           <a href="#netzwerk">Zusammenspiel</a>
+          <a href="berufe.html">Berufe entdecken</a>
+          <a href="navigator.html">Bildungsweg-Navigator</a>
+          <a href="angebote.html">Praktika &amp; Ausbildungsplätze</a>
         </div>
         <div class="footer-col">
           <h2>Zielgruppen</h2>
@@ -928,9 +942,21 @@
           <a href="#ziele">Nachhilfe</a>
         </div>
         <div class="footer-col">
+          <h2 id="anmelden" tabindex="-1">Anmelden</h2>
+          <a href="dashboard-schueler.html#anmelden">Schülerkonto</a>
+          <a href="dashboard-foerderverein.html">Förderverein</a>
+          <a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Unternehmen</a>
+        </div>
+        <div class="footer-col">
+          <h2>Registrieren</h2>
+          <a href="registrierung-schueler.html">Schülerkonto anlegen</a>
+          <a href="registrierung-foerderverein.html">Förderverein</a>
+          <a href="registrierung-unternehmen.html">Unternehmen (Pilot)</a>
+        </div>
+        <div class="footer-col">
           <h2>Kontakt</h2>
           <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>
-          <a href="#waitlist">Pilot anfragen</a>
+          <a href="#waitlist">Warteliste</a>
           <a href="impressum.html">Impressum</a>
           <a href="datenschutz.html">Datenschutz</a>
         </div>

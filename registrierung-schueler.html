@@ -88,6 +88,10 @@
     .err:empty { display: none; }
     .err::before { content: '⚠ '; }
     .err:empty::before { content: ''; }
+    .einladung-feld { background: var(--info-bg); border: 1px solid #99F6E4; border-radius: 10px; padding: .9rem 1rem; margin-bottom: 1.1rem; color: #134E4A; }
+    .einladung-feld legend { font-weight: 700; color: #134E4A; padding: 0; margin-bottom: .25rem; }
+    .einladung-feld .hint { color: #134E4A; margin: .35rem 0 0; }
+    .einladung-feld .choice { font-weight: 600; }
     .ds-hinweis { background: var(--off); border: 1px solid #E2E8F0; border-radius: 10px; padding: .9rem 1rem; font-size: .9375rem; }
     .ds-hinweis strong { color: var(--navy); }
     .ds-hinweis ul { margin: .35rem 0 .35rem 1.2rem; }
@@ -151,6 +155,8 @@
       <strong>Hinweis: Das Anlegen von Konten ist gerade noch nicht freigeschaltet.</strong>
       Du kannst das Formular schon ansehen, aber noch nicht absenden. Fragen? Schreib uns: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.
     </div>
+
+    <div id="einladung-hinweis" class="notice notice-info" role="status" hidden></div>
 
     <div class="progress" role="group" aria-label="Fortschritt">
       <p class="progress-label" id="progress-label" aria-live="polite">Schritt 1 von 3: Über dich</p>
@@ -241,6 +247,13 @@
           </div>
         </div>
         <p class="notice notice-info" id="klasse-hinweis" role="status" hidden></p>
+        <!-- S-015: nur bei gültigem Einladungslink (#schule=<id>) -->
+        <fieldset class="einladung-feld" id="einladung-feld" hidden>
+          <legend id="einladung-frage">Du registrierst dich über die Einladung deiner Schule. Richtig?</legend>
+          <label class="choice"><input type="checkbox" id="schule_zuordnen" name="schule_zuordnen" checked aria-describedby="einladung-erklaerung" /> <span id="einladung-label">Ja, das ist meine Schule. Ordne mein Konto ihr zu.</span></label>
+          <p class="hint" id="einladung-erklaerung">Die Schule und ihr Förderverein bekommen von uns weder deinen Namen noch andere Daten von dir. Unternehmen sehen über eine Schule höchstens zusammengefasste Zahlen, zum Beispiel wie viele Schülerinnen und Schüler welcher Klassen dabei sind – und erst ab 10 Personen. Du kannst die Zuordnung jederzeit in deinem Konto entfernen. Nicht deine Schule? Dann nimm den Haken raus.</p>
+        </fieldset>
+        <div id="schule-freitext">
         <div class="row-plz">
           <div class="field">
             <label for="schule_name">Name deiner Schule <span class="opt">(freiwillig)</span></label>
@@ -254,6 +267,7 @@
           </div>
         </div>
         <p class="hint" id="schule-hint">Freiwillig. Hilft uns, dich später deiner Schule zuzuordnen, wenn der Förderverein deiner Schule bei Edufy mitmacht.</p>
+        </div>
       </section>
 
       <!-- Schritt: Eltern (nur unter 16) -->
@@ -352,6 +366,8 @@
     var submitError = document.getElementById('submit-error');
     var current = 'ich';
     var busy = false;
+    // S-015: gültige Einladung { school_id, schulname, ort } oder null
+    var einladung = null;
 
     // ---------- Hilfsfunktionen (bewusst ohne Regex in Template-Literals) ----------
     function $(id) { return document.getElementById(id); }
@@ -359,6 +375,16 @@
     function isDigits(s) {
       if (!s) return false;
       for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (c < 48 || c > 57) return false; }
+      return true;
+    }
+    // UUID-Format ohne Regex prüfen (8-4-4-4-12 Hex-Zeichen)
+    function isUuid(s) {
+      if (typeof s !== 'string' || s.length !== 36) return false;
+      for (var i = 0; i < 36; i++) {
+        var c = s.charAt(i);
+        if (i === 8 || i === 13 || i === 18 || i === 23) { if (c !== '-') return false; continue; }
+        if ('0123456789abcdefABCDEF'.indexOf(c) === -1) return false;
+      }
       return true;
     }
     function isEmail(s) {
@@ -424,9 +450,10 @@
       } else if (step === 'schule') {
         check('klassenstufe', val('klassenstufe') !== '', 'Bitte wähle deine Klasse.');
         check('schulform', val('schulform') !== '', 'Bitte wähle deine Schulform.');
-        var sn = val('schule_name');
+        // Bei Zuordnung über die Einladung sind die Freitext-Felder ausgeblendet und werden nicht übertragen
+        var sn = schuleZugeordnet() ? '' : val('schule_name');
         check('schule_name', sn === '' || sn.length >= 2, 'Der Schulname ist zu kurz. Du kannst das Feld auch leer lassen.');
-        var plz = val('plz');
+        var plz = schuleZugeordnet() ? '' : val('plz');
         check('plz', plz === '' || (plz.length === 5 && isDigits(plz)), 'Die Postleitzahl hat genau 5 Ziffern. Du kannst das Feld auch leer lassen.');
         plausibilitaet();
       } else if (step === 'eltern') {
@@ -560,9 +587,77 @@
     form.addEventListener('input', clearOnEdit);
     form.addEventListener('change', clearOnEdit);
 
+    // ---------- S-015: Einladungslink #schule=<school_id> ----------
+    function schuleZugeordnet() { return !!einladung && $('schule_zuordnen').checked; }
+    function schuleAusFragment() {
+      var h = window.location.hash || '';
+      if (h.length < 2) return null;
+      var teile = h.substring(1).split('&');
+      for (var i = 0; i < teile.length; i++) {
+        var kv = teile[i].split('=');
+        if (kv[0] === 'schule') {
+          var v = '';
+          try { v = decodeURIComponent(kv.slice(1).join('=')); } catch (e) { v = ''; }
+          return v.trim();
+        }
+      }
+      return null;
+    }
+    function zuordnungAnzeigen() {
+      var an = schuleZugeordnet();
+      $('schule-freitext').hidden = an;
+      if (an) { setFieldError('schule_name', ''); setFieldError('plz', ''); }
+    }
+    function einladungHinweis(typ, titel, text) {
+      var box = $('einladung-hinweis');
+      box.className = 'notice notice-' + typ;
+      box.textContent = '';
+      var st = document.createElement('strong');
+      st.textContent = titel;
+      box.appendChild(st);
+      box.appendChild(document.createTextNode(text));
+      box.hidden = false;
+    }
+    function einladungUngueltig(text) {
+      einladung = null;
+      $('einladung-feld').hidden = true;
+      zuordnungAnzeigen();
+      einladungHinweis('info', 'Diese Einladung können wir gerade nicht zuordnen.', text);
+    }
+    async function einladungPruefen() {
+      var id = schuleAusFragment();
+      if (id === null) return;   // normaler Aufruf ohne Einladung
+      if (!isUuid(id)) {
+        einladungUngueltig('Der Einladungslink ist unvollständig. Du kannst dich trotzdem ganz normal registrieren und deine Schule als Text angeben.');
+        return;
+      }
+      if (!window.edufyDbReady || !window.edufyDb) return;   // Hinweis „noch nicht freigeschaltet“ steht schon da
+      try {
+        var r = await window.edufyDb.rpc('fv_schule_kurzinfo', { p_school_id: id.toLowerCase() });
+        if (r.error) throw r.error;
+        var info = r.data || {};
+        if (info.gueltig !== true || !info.schulname) {
+          einladungUngueltig('Der Link ist nicht (mehr) gültig – zum Beispiel, weil der Förderverein der Schule gerade nicht bei Edufy mitmacht. Du kannst dich trotzdem ganz normal registrieren und deine Schule als Text angeben.');
+          return;
+        }
+        einladung = { school_id: String(info.school_id || id).toLowerCase(), schulname: String(info.schulname), ort: info.ort ? String(info.ort) : '' };
+        var name = einladung.schulname + (einladung.ort ? ' in ' + einladung.ort : '');
+        einladungHinweis('info', 'Einladung von deiner Schule', 'Du registrierst dich über die Einladung der ' + name + '. Im Schritt „Deine Schule“ kannst du festlegen, ob dein Konto dieser Schule zugeordnet wird.');
+        $('einladung-frage').textContent = 'Du registrierst dich über die Einladung der ' + name + '. Ist das deine Schule?';
+        $('einladung-label').textContent = 'Ja, das ist meine Schule. Ordne mein Konto der ' + einladung.schulname + ' zu.';
+        $('schule_zuordnen').checked = true;
+        $('einladung-feld').hidden = false;
+        zuordnungAnzeigen();
+      } catch (e) {
+        einladungUngueltig('Wir konnten die Einladung gerade nicht prüfen. Du kannst dich trotzdem ganz normal registrieren und deine Schule als Text angeben.');
+      }
+    }
+    $('schule_zuordnen').addEventListener('change', zuordnungAnzeigen);
+
     // ---------- Daten sammeln (explizite Feldzuordnung, kein Spread) ----------
     function collect() {
       var u16 = isUnder16();
+      var zugeordnet = schuleZugeordnet();
       return {
         vorname: val('vorname'),
         geburtsjahr: Number(val('geburtsjahr')),
@@ -570,8 +665,10 @@
         schule_fertig: val('klassenstufe') === KLASSE_FERTIG,
         klassenstufe: val('klassenstufe') === KLASSE_FERTIG ? null : Number(val('klassenstufe')),
         schulform: val('schulform'),
-        schule_name: val('schule_name'),
-        plz: val('plz'),
+        // Mit Schulzuordnung über die Einladung keine Freitext-Angaben (Datensparsamkeit)
+        schule_name: zugeordnet ? '' : val('schule_name'),
+        plz: zugeordnet ? '' : val('plz'),
+        school_id: zugeordnet ? einladung.school_id : null,
         // Ab 16 wird keine Eltern-Adresse übertragen (Datensparsamkeit)
         eltern_email: u16 ? val('eltern_email').toLowerCase() : '',
         email: val('email').toLowerCase()
@@ -590,7 +687,8 @@
         schule_name: d.schule_name,
         plz: d.plz,
         eltern_email: d.eltern_email,
-        datenschutz_version: DSH_VERSION
+        datenschutz_version: DSH_VERSION,
+        school_id: d.school_id || null
       };
     }
 
@@ -606,7 +704,9 @@
         p_schule_name: r.schule_name || null,
         p_plz: r.plz || null,
         p_eltern_email: r.eltern_email || null,
-        p_datenschutz_version: r.datenschutz_version || null
+        p_datenschutz_version: r.datenschutz_version || null,
+        // S-015: wird serverseitig nur bei einladbarer Schule übernommen
+        p_school_id: r.school_id || null
       };
     }
 
@@ -728,6 +828,7 @@
     // ---------- Start ----------
     if (!window.edufyDbReady) $('config-warning').hidden = false;
     showStep('ich', false);
+    einladungPruefen();
   })();
   </script>
 </body>

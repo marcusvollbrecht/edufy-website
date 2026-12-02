@@ -274,7 +274,7 @@ export function baueBeitrittMail(
     { art: "p", text: name + " (" + person.email + ") wollte den Förderverein der " + ohneZeilenumbruch(d.schulname) + " (" + ohneZeilenumbruch(d.ort) + ") bei Edufy registrieren. Ihr Verein „" + ohneZeilenumbruch(d.vereinsname) + "“ ist dort schon registriert. Deshalb bittet " + person.vorname + " Sie um eine Einladung als weitere Ansprechperson." },
     { art: "p", text: "Sie kennen die Person und möchten sie dabeihaben? Dann laden Sie sie in Ihrem Förderverein-Dashboard unter „Ansprechpersonen“ mit dieser E-Mail-Adresse ein:" },
     { art: "button", label: "Zum Förderverein-Dashboard", href: base + "/dashboard-foerderverein.html#ansprechpersonen" },
-    { art: "p", text: "Sie kennen die Person nicht? Dann müssen Sie nichts tun. Wir haben der Person keine Angaben zu Ihrem Verein oder zu Ihnen mitgeteilt. Die Adresse der Person speichern wir nicht." },
+    { art: "p", text: "Sie kennen die Person nicht? Dann müssen Sie nichts tun. Wir haben der Person keine Angaben zu Ihrem Verein oder zu Ihnen mitgeteilt. Die Adresse der Person speichern wir nicht im Klartext – nur einen Prüfwert für 30 Tage, um wiederholte Anfragen zu begrenzen." },
     { art: "p", text: "Verantwortlich: " + verantwortlich() + " · Impressum: " + base + "/impressum.html · Fragen: " + KONTAKT },
     { art: "p", text: "Viele Grüße\nIhr Edufy-Team" },
     { art: "klein", text: "(" + MAIL_VERSION.beitritt + ")" },

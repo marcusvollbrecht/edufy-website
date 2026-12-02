@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Edufy – Schema Schülerkonto, Eltern-Freigabe (unter 16), Merkliste, Pläne
--- Datei: supabase_setup.sql   (Aufgaben S-002, S-005, S-009)
+-- Datei: supabase_setup.sql   (Aufgaben S-002, S-005, S-009, S-015)
 --
 -- Einspielen: Supabase → SQL Editor → kompletten Inhalt einfügen → „Run“.
 -- Die Datei ist idempotent (mehrfach ausführbar, ohne Daten zu löschen) und
@@ -10,6 +10,9 @@
 -- Datei VOR dem Förderverein-Schema, fehlt nur der Fremdschlüssel
 -- student_profiles.school_id → schools.id. Dann diese Datei nach dem
 -- Förderverein-Schema einfach noch einmal ausführen (Hinweis im Log).
+-- S-015 (Schulzuordnung über Einladungslink) prüft zur Laufzeit, ob
+-- public.edufy_schule_einladbar(uuid) aus dem Förderverein-Schema existiert;
+-- fehlt sie, wird die Schulangabe ignoriert (kein Fehler).
 --
 -- Zusätzlich nötig: Edge Function supabase/functions/schueler-eltern-freigabe
 -- (Eltern-Mail verschicken; bei Ablehnung/Widerruf das Kind informieren und
@@ -66,6 +69,14 @@
 --     - Schülerkonten mit unbestätigter E-Mail-Adresse nach 7 Tagen löschen
 --     - inaktive Konten (24 Monate, Vorwarnung ≥ 30 Tage vorher) löschen
 --     - betrieb_protokoll nach 13 Monaten löschen
+-- * S-015 Schulzuordnung: Kommt ein Schüler über den Einladungslink eines
+--   aktiven Fördervereins (registrierung-schueler.html#schule=<school_id>),
+--   setzt register_student student_profiles.school_id – aber nur, wenn
+--   edufy_schule_einladbar() true liefert (sonst still ignoriert). Der
+--   Schüler kann die Zuordnung im Dashboard abwählen bzw. später entfernen
+--   (schueler_schulzuordnung_entfernen). Direkt setzen kann er school_id
+--   nicht (keine Spaltenrechte). Die Freitext-Schulangabe bleibt für
+--   Schüler ohne Einladung.
 --
 -- Alter (nur Monat + Jahr bekannt)
 -- --------------------------------
@@ -90,7 +101,7 @@
 -- 1. supabase.auth.signUp({ email, password, options: { data: {
 --      rolle: 'schueler', registrierung: { vorname, geburtsjahr, geburtsmonat,
 --      klassenstufe, schule_fertig, schulform, schule_name, plz, eltern_email,
---      datenschutz_version } }, emailRedirectTo: '<Domain>/dashboard-schueler.html' } })
+--      datenschutz_version, school_id } }, emailRedirectTo: '<Domain>/dashboard-schueler.html' } })
 -- 2a. Session vorhanden: sofort rpc('register_student', {...}); bei unter 16
 --     danach functions.invoke('schueler-eltern-freigabe').
 -- 2b. Keine Session (E-Mail-Bestätigung an): dashboard-schueler.html holt
@@ -280,6 +291,9 @@ comment on column public.student_profiles.freigabe_art is
 comment on column public.student_profiles.klassenstufe is 'Klasse 5–13; null, wenn schule_abgeschlossen = true.';
 comment on column public.student_profiles.schule_abgeschlossen is '„Ich bin schon fertig mit der Schule“ (dann keine Klasse).';
 comment on column public.student_profiles.schule_name is 'Freiwillige Freitext-Angabe der Schule (keine Prüfung, keine Zuordnung).';
+comment on column public.student_profiles.school_id is
+  'Zuordnung zu einer Schule (S-015): nur über register_student nach Einladungslink eines aktiven Fördervereins '
+  '(edufy_schule_einladbar); entfernen über schueler_schulzuordnung_entfernen. Nicht direkt änderbar.';
 comment on column public.student_profiles.datenschutzhinweis_am is
   'Zeitpunkt, zu dem die Registrierung mit angezeigtem Datenschutzhinweis abgeschickt wurde.';
 comment on column public.student_profiles.datenschutzhinweis_version is
@@ -769,6 +783,8 @@ create policy "parental_email_sperrliste_kein_zugriff" on public.parental_email_
 -- Alte Signaturen aus S-002 entfernen (Signatur geändert bzw. ersetzt)
 -- ---------------------------------------------------------------------
 drop function if exists public.register_student(text, int, int, int, text, text, text, text);
+-- S-015: register_student hat jetzt zusätzlich p_school_id (alte Signatur entfernen)
+drop function if exists public.register_student(text, int, int, int, boolean, text, text, text, text, text);
 drop function if exists public.schueler_eltern_mail_vorbereiten(uuid, text, text);
 -- Ablehnen/Widerrufen/Löschen per Token durfte anon direkt – jetzt nur noch
 -- über die Edge Function (Kind wird vorher informiert, E-SK-5).
@@ -780,6 +796,9 @@ drop function if exists public.revoke_parental_consent(text, boolean);
 --   ZU_JUNG, UNGUELTIGE_KLASSE, UNGUELTIGE_SCHULFORM, UNGUELTIGE_PLZ,
 --   ELTERN_EMAIL_FEHLT, ELTERN_EMAIL_UNGUELTIG, ELTERN_EMAIL_GLEICH, ELTERN_EMAIL_GESPERRT
 -- p_schule_fertig = true → p_klassenstufe wird ignoriert (null gespeichert).
+-- p_school_id (S-015, aus dem Einladungslink): wird nur übernommen, wenn
+--   public.edufy_schule_einladbar(p_school_id) existiert und true liefert
+--   (Schule hat einen aktiven Förderverein). Sonst still ignoriert.
 -- Rückgabe (nichts Geheimes!): jsonb { status: 'angelegt' | 'bereits_registriert',
 --   konto_status, eltern_freigabe_noetig, eltern_mail_ausstehend }
 -- ---------------------------------------------------------------------
@@ -793,7 +812,8 @@ create or replace function public.register_student(
   p_schule_name          text,
   p_plz                  text,
   p_eltern_email         text,
-  p_datenschutz_version  text
+  p_datenschutz_version  text,
+  p_school_id            uuid default null
 )
 returns jsonb
 language plpgsql
@@ -814,6 +834,8 @@ declare
   v_monate       int;
   v_unter_16     boolean;
   v_fv_konto     boolean := false;
+  v_school       uuid := null;
+  v_einladbar    boolean := false;
 begin
   if v_uid is null then
     raise exception 'EDUFY:NICHT_ANGEMELDET';
@@ -876,6 +898,16 @@ begin
     raise exception 'EDUFY:NICHT_ANGEMELDET';
   end if;
 
+  -- S-015: Schulzuordnung nur bei einladbarer Schule (Prüfung zur Laufzeit,
+  -- weil das Förderverein-Schema evtl. noch nicht eingespielt ist)
+  if p_school_id is not null
+     and to_regprocedure('public.edufy_schule_einladbar(uuid)') is not null then
+    execute 'select public.edufy_schule_einladbar($1)' into v_einladbar using p_school_id;
+    if coalesce(v_einladbar, false) then
+      v_school := p_school_id;
+    end if;
+  end if;
+
   v_unter_16 := public.edufy_schueler_alter_sicher(p_geburtsjahr, p_geburtsmonat) < 16;
   if v_unter_16 then
     if v_eltern is null then
@@ -894,12 +926,12 @@ begin
 
   begin
     insert into public.student_profiles (id, vorname, geburtsjahr, geburtsmonat, klassenstufe,
-                                         schule_abgeschlossen, schulform, schule_name, plz,
+                                         schule_abgeschlossen, schulform, schule_name, plz, school_id,
                                          status, freigabe_art, aktiviert_am,
                                          datenschutzhinweis_am, datenschutzhinweis_version,
                                          letzte_aktivitaet_am)
     values (v_uid, v_vorname, p_geburtsjahr, p_geburtsmonat, v_klasse,
-            v_fertig, p_schulform, v_schule, v_plz,
+            v_fertig, p_schulform, v_schule, v_plz, v_school,
             case when v_unter_16 then 'wartet_auf_eltern' else 'aktiv' end,
             case when v_unter_16 then null else 'ab_16_bei_registrierung' end,
             case when v_unter_16 then null else now() end,
@@ -938,6 +970,8 @@ $$;
 --   fehlgeschlagen | ersetzt | unbekannt | bestaetigt | adresse_geloescht
 --   (S-009: Adresse 7 Tage nach Ablauf/Ersetzen gelöscht → neue Adresse nötig)
 --   (| abgelehnt | widerrufen nur Altbestand)
+-- schule_zuordnung (S-015): null oder { schulname, ort } der zugeordneten
+--   Schule (keine IDs nach außen)
 -- ---------------------------------------------------------------------
 create or replace function public.get_my_student_account()
 returns jsonb
@@ -955,6 +989,7 @@ declare
   v_elt   jsonb := null;
   v_ab16  boolean;
   v_neu16 boolean := false;
+  v_schule jsonb := null;
 begin
   if v_uid is null then
     raise exception 'EDUFY:NICHT_ANGEMELDET';
@@ -1006,6 +1041,13 @@ begin
       'anfragen_moeglich', greatest(0, 3 - v_n24));
   end if;
 
+  -- S-015: zugeordnete Schule (schools evtl. noch nicht vorhanden → dynamisch)
+  if v_p.school_id is not null and to_regclass('public.schools') is not null then
+    execute 'select jsonb_build_object(''schulname'', s.name, ''ort'', s.ort)
+               from public.schools s where s.id = $1'
+      into v_schule using v_p.school_id;
+  end if;
+
   return jsonb_build_object(
     'vorname', v_p.vorname,
     'geburtsjahr', v_p.geburtsjahr,
@@ -1022,7 +1064,38 @@ begin
     'eltern', v_elt,
     'ab_16', v_ab16,
     'gerade_16_geworden', v_neu16,
+    'schule_zuordnung', v_schule,
     'kann_selbst_freigeben', v_p.status = 'wartet_auf_eltern' and v_ab16);
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- RPC: schueler_schulzuordnung_entfernen – S-015: eigene Schulzuordnung
+-- entfernen (school_id = null). Idempotent. Wieder zuordnen geht nur über
+-- einen neuen Einladungslink (derzeit nur bei der Registrierung).
+-- Rückgabe: jsonb { entfernt: boolean }
+-- ---------------------------------------------------------------------
+create or replace function public.schueler_schulzuordnung_entfernen()
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_n   int := 0;
+begin
+  if v_uid is null then
+    raise exception 'EDUFY:NICHT_ANGEMELDET';
+  end if;
+  if not exists (select 1 from public.student_profiles p where p.id = v_uid) then
+    raise exception 'EDUFY:KEIN_SCHUELERKONTO';
+  end if;
+  update public.student_profiles set school_id = null
+   where id = v_uid and school_id is not null;
+  get diagnostics v_n = row_count;
+  return jsonb_build_object('entfernt', v_n > 0);
 end;
 $$;
 
@@ -2034,8 +2107,10 @@ revoke execute on function public.current_student_is_active() from public, anon;
 grant  execute on function public.current_student_is_active() to authenticated;
 
 -- Schüler (angemeldet)
-revoke execute on function public.register_student(text, int, int, int, boolean, text, text, text, text, text) from public, anon;
-grant  execute on function public.register_student(text, int, int, int, boolean, text, text, text, text, text) to authenticated;
+revoke execute on function public.register_student(text, int, int, int, boolean, text, text, text, text, text, uuid) from public, anon;
+grant  execute on function public.register_student(text, int, int, int, boolean, text, text, text, text, text, uuid) to authenticated;
+revoke execute on function public.schueler_schulzuordnung_entfernen() from public, anon;
+grant  execute on function public.schueler_schulzuordnung_entfernen() to authenticated;
 revoke execute on function public.get_my_student_account() from public, anon;
 grant  execute on function public.get_my_student_account() to authenticated;
 revoke execute on function public.self_activate_student_at_16() from public, anon;
