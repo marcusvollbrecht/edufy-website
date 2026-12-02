@@ -51,6 +51,7 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 - [ ] D-002 | G | P1 | Rollout des Designsystems auf alle Seiten (nach Freigabe D-001 durch Marcus und nach Abschluss Sprint 4) — Owner: edufy-design + Bereichsentwickler
 
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
+Status: abgeschlossen 2026-12-02. Tests: `tests/run-all.sh` (1.064 SQL-Prüfungen, Deno, ~1.530 Playwright-Prüfungen) grün. Offen: G-001 + D-002 nach Design-Freigabe.
 - S-011 + S-012 + S-013 → edufy-dev-schueler „Seiten“ (Inhaltsseiten, data/, Texte in Konto-Seiten nur für GESPERRT/Plan)
 - S-009 Löschroutinen Schüler + F-004 Aufräumen Förderverein → edufy-dev-schueler „Betrieb“ (supabase_setup.sql, sql/foerderverein_cleanup.sql, supabase/functions/aufraeumen)
 - F-002 + F-003 + F-006 + Förderverein-Dashboard → edufy-dev-foerderverein
@@ -136,11 +137,11 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 
 - [x] F-014 | F | P1 | Nachbesserung Testrunde 3: Status nach Schulleitungs-Zustimmung korrekt („Zustimmung liegt vor – Pilotvereinbarung fehlt“), Gremien-Checkbox ersetzen durch Abfrage (ja/nein/weiß nicht) + Status „Gremien in Klärung“ ohne Pflicht für die Schule, Nachweis für die Schulleitung (Bestätigungsmail + Druckansicht), Vorschau der Schulleitungsseite im Dashboard, QR-Texte widerspruchsfrei je Schulkanal-Erlaubnis, Druckvorlage Aushang/Elternbrief + Kurzcode, einladung.html auch für Eltern, Sätze zu Schülerdaten präzise (Rückfall), Dashboard mobil einklappbar, Einladungs-Annahme mit vorausgefüllter Adresse, Rückfrage-Option für die Schulleitung — Quelle: feedback/foerderverein/2026-12-02-dashboard-schulleitung.md
 
-- [ ] S-016 | S | P2 | Schulzuordnung: in datenschutz.html (Schülerkonto) erwähnen; Verhalten bei pausiertem/beendetem Verein (Zuordnung ausblenden/entfernen); nachträgliche Zuordnung bestehender Konten per Einladungslink; Playwright-Altskript test_all.py (15 Fehler Berufe/Navigator) an S-012-Stand anpassen — Quelle: Bericht S-015
+- [ ] S-016 | S | P2 | Schulzuordnung: in datenschutz.html (Schülerkonto) erwähnen; Verhalten bei pausiertem/beendetem Verein (Zuordnung ausblenden/entfernen); nachträgliche Zuordnung bestehender Konten per Einladungslink; (test_all.py erledigt in Q-001) — Quelle: Bericht S-015
 
 - [x] G-009 | G | P1 | Datenschutz-Sammelnachtrag: Schulzuordnung (S-016), Aufrufzähler + externer Bewerbungslink + Vergütungsfeld (U-006), Bestätigungsmail an Schulleitung + neue Status (F-014) — Owner: edufy-dev-landing, nach Abschluss F-014
 
-- [ ] Q-001 | G | P1 | Testskripte aus dem Scratchpad ins Repo (`tests/`): SQL-Tests mit Supabase-Stub, Deno-Tests, Playwright-Tests mit Stubs, ein Runner `tests/run-all.sh`, Doku in tests/README.md — Scratchpad ist flüchtig — Owner: general (QA)
+- [x] Q-001 | G | P1 | Testskripte aus dem Scratchpad ins Repo (`tests/`): SQL-Tests mit Supabase-Stub, Deno-Tests, Playwright-Tests mit Stubs, ein Runner `tests/run-all.sh`, Doku in tests/README.md — Scratchpad ist flüchtig — Owner: general (QA)
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)

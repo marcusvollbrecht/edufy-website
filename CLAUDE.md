@@ -30,10 +30,11 @@ Fördervereine und Unternehmen verbindet.
    (kein Spread-Operator) → optionale Folgeaufrufe als separate REST-Calls.
 3. **Keine Regex in Template-Literals.** Muster wie `\d` in Hilfsfunktionen außerhalb des
    Template-Literals auslagern – sonst bricht die ganze Seite still.
-4. **JS-Validierung vor Übergabe:** `<script>`-Blöcke extrahieren und mit `node --check`
+4. **Tests:** Vor Übergabe `docs/validate.sh` und die betroffenen Bereiche aus `tests/run-all.sh` ausführen; neue Tests in `tests/` ablegen (nicht im Scratchpad).
+5. **JS-Validierung vor Übergabe:** `<script>`-Blöcke extrahieren und mit `node --check`
    prüfen (siehe `docs/validate.sh`).
-5. Keine Secrets im Code außer dem öffentlichen Supabase-Anon-Key.
-6. DSGVO: Schüler sind oft minderjährig → Datensparsamkeit, keine Kontaktdaten von Schülern
+6. Keine Secrets im Code außer dem öffentlichen Supabase-Anon-Key.
+7. DSGVO: Schüler sind oft minderjährig → Datensparsamkeit, keine Kontaktdaten von Schülern
    an Unternehmen ohne explizite Einwilligung (bei U16 Einwilligung der Eltern).
 
 ## Agentensystem

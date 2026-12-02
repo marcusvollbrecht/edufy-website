@@ -1,0 +1,272 @@
+"""Playwright (Python): Inhaltsseiten für Schüler – Berufe, Studium, Förderungen (Selbstcheck), Navigator, Vergleich;
+Merken/Plan über window.edufyKonto (Stub angemeldet/nicht angemeldet/Datei fehlt sowie echte js/schueler-konto.js),
+Fehlercodes der Konto-API, Schalter VORLAEUFIGE_WERTE_ZEIGEN. Quelle: QA-Scratchpad s015/basetest/test_all.py + harness.py
+(an den aktuellen Stand angepasst, u. a. S-012). Aufruf: python3 tests/e2e/schueler_inhalte.test.py"""
+import json, os, sys, re
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+import edufy_pw as E
+from playwright.sync_api import sync_playwright
+
+httpd, BASE = E.server(6)
+# Anzahl Berufe aus den Daten (S-012 hat die Liste erweitert; früher fest 50)
+N_BERUFE = len(json.load(open(os.path.join(E.REPO, 'data', 'berufe.json'), encoding='utf-8'))['berufe'])
+
+STUB = """
+window.__konto = { calls: [], merk: {} };
+window.edufyKonto = {
+  ready: Promise.resolve({ angemeldet: %(angemeldet)s }),
+  merken: function (typ, id) { window.__konto.calls.push(['merken', typ, id]); if (window.__konto.merkFehler) { return Promise.resolve({ ok: false, fehler: window.__konto.merkFehler }); } window.__konto.merk[typ + ':' + id] = true; return Promise.resolve({ ok: true }); },
+  entfernen: function (typ, id) { window.__konto.calls.push(['entfernen', typ, id]); delete window.__konto.merk[typ + ':' + id]; return Promise.resolve({ ok: true }); },
+  istGemerkt: function (typ, id) { return Promise.resolve(!!window.__konto.merk[typ + ':' + id]); },
+  liste: function () { return Promise.resolve([]); },
+  planSpeichern: function (p) { window.__konto.calls.push(['planSpeichern', p]); return Promise.resolve(window.__konto.planFehler ? { ok: false, fehler: window.__konto.planFehler } : { ok: true, id: 'x' }); }
+};
+"""
+
+class Ctx:
+    def __init__(self, pw, width, konto=None, js_enabled=True):
+        """konto: None = Datei fehlt (404), 'aus' = Stub nicht angemeldet, 'an' = Stub angemeldet"""
+        self.browser = E.browser(pw)
+        mobile = width < 600
+        self.ctx = self.browser.new_context(viewport={'width': width, 'height': 844 if mobile else 900},
+                                            is_mobile=mobile, has_touch=mobile, java_script_enabled=js_enabled)
+        self.errors, self.console_errors, self.external = [], [], []
+        def route(r):
+            url = r.request.url
+            if not url.startswith(BASE):
+                self.external.append(url); return r.abort()
+            if url.split('?')[0].endswith('js/schueler-konto.js'):
+                if konto == 'echt':
+                    return r.continue_()
+                if konto is None:
+                    return r.fulfill(status=404, body='')
+                return r.fulfill(status=200, content_type='application/javascript',
+                                 body=STUB % {'angemeldet': 'true' if konto == 'an' else 'false'})
+            return r.continue_()
+        self.ctx.route('**/*', route)
+        self.page = self.ctx.new_page()
+        self.page.on('pageerror', lambda e: self.errors.append(str(e)))
+        def con(m):
+            if m.type == 'error' and 'schueler-konto.js' not in m.text and 'Failed to load resource' not in m.text:
+                self.console_errors.append(m.text)
+        self.page.on('console', con)
+
+    def goto(self, path):
+        self.page.goto(BASE + path)
+        self.page.wait_for_load_state('networkidle')
+
+    def overflow(self):
+        return self.page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+
+    def close(self):
+        self.browser.close()
+
+P = E.Pruefer()
+def check(cond, msg):
+    P.pruef(msg, cond)
+
+def names(p, sel):
+    return p.eval_on_selector_all(sel, 'els=>els.map(e=>e.textContent.trim())')
+
+def common(c, label):
+    check(c.overflow() <= 0, f'{label}: kein horizontaler Overflow ({c.overflow()})')
+    check(not c.errors, f'{label}: keine JS-Fehler {c.errors}')
+    check(not c.console_errors, f'{label}: keine Konsolenfehler {c.console_errors}')
+    check(not c.external, f'{label}: keine externen Requests {c.external}')
+
+SUCHE = {  # Feedback-Testfälle: erwartete Treffer (Berufe) bzw. Studium-Vorschläge
+    'Tiere': ['Tiermedizinische/-r Fachangestellte/-r'],
+    'Kinder': [], 'Handy': ['Fachinformatiker/-in'], 'Gaming': ['Fachinformatiker/-in'],
+    'Mode': ['Kaufmann/-frau im Einzelhandel'], 'Menschen helfen': ['Medizinische/-r Fachangestellte/-r'],
+    'draußen': ['Gärtner/-in', 'Dachdecker/-in'], 'kreativ': ['Mediengestalter/-in Digital und Print'],
+    'Pflege': ['Medizinische/-r Fachangestellte/-r'], 'Polizei': [], 'Erzieher': [],
+}
+NICHT = {'Tiere': ['Dachdecker/-in', 'Industriemechaniker/-in', 'Tischler/-in']}
+
+with sync_playwright() as pw:
+    for width in (390, 1280):
+        for konto in (None, 'aus', 'an'):
+            L = f'[{width}px, Konto={konto}]'
+            c = Ctx(pw, width, konto); p = c.page
+            # ---------------- Berufe
+            c.goto('berufe.html')
+            check(p.inner_text('#count') == '%d Berufe gefunden' % N_BERUFE, L + ' Berufe geladen (' + p.inner_text('#count') + ')')
+            check('was verdienen Azubis im Schnitt' in p.inner_text('#hero'), L + ' E-SC-4 Einleitung')
+            check(p.is_visible('text=Gut zu wissen:'), L + ' E-SC-1 Hinweisbox sichtbar')
+            check('Inhalte im Aufbau' in p.inner_text('#sources'), L + ' E-SC-10 Stand ungeprüft')
+            nav = p.locator('#nav-menu')
+            check(nav.locator('a[href="dashboard-schueler.html"]').count() == 1 and nav.locator('a[href="registrierung-schueler.html"]').count() == 1, L + ' Anmelden/Konto anlegen in Navigation')
+            if konto == 'an':
+                for q, exp in SUCHE.items():
+                    p.fill('#q', q)
+                    got = names(p, '#list .card h2')
+                    ok = all(e in got for e in exp) and not any(n in got for n in NICHT.get(q, []))
+                    extra = names(p, '#cross a') + ([p.inner_text('#missing')[:30]] if p.is_visible('#missing') else [])
+                    check(ok and (got or extra), f'{L} Suche „{q}“ → {got[:4]} | {extra[:3]}')
+                p.fill('#q', '')
+            # Vergleich-Checkboxen
+            p.locator('#list .cmp input').nth(0).check()
+            p.locator('#list .cmp input').nth(1).check()
+            href = p.get_attribute('.compare-bar a.btn-primary', 'href')
+            check(p.is_visible('.compare-bar') and href.startswith('vergleich.html#beruf='), L + ' Vergleichsleiste ' + href)
+            p.locator('#list .cmp input').nth(2).check()
+            check(p.locator('#list .cmp input:disabled').count() == N_BERUFE - 3, L + ' max. 3 auswählbar')
+            check(c.overflow() <= 0, L + ' kein Overflow mit Vergleichsleiste')
+            # Detail Friseur
+            p.goto(BASE + 'berufe.html#friseur'); p.wait_for_timeout(250)
+            t = p.inner_text('#detail-view')
+            check('vorläufig – Quelle BIBB 2025, Prüfung läuft' in t and '623' in t, L + ' vorläufige Werte mit Kennzeichnung')
+            check('Achtung: Diese tariflichen Durchschnittswerte liegen unter der gesetzlichen Mindestausbildungsvergütung' in t, L + ' E-SC-3 Mindestvergütung')
+            check('Bereich Handwerk (Hw)' in t and 'höchstens 20 % unter dem Tarif' in t, L + ' E-SC-2 Text')
+            p.click('.btn-merken'); p.wait_for_timeout(250)
+            st = p.inner_text('.merken-status')
+            if konto == 'an':
+                check('Auf deiner Merkliste' in st and p.evaluate('window.__konto.calls')[-1] == ['merken', 'beruf', 'friseur'], L + ' Merken Beruf (angemeldet)')
+                check('Von der Merkliste entfernen' in p.inner_text('.btn-merken'), L + ' Button-Status gemerkt')
+                p.click('.btn-merken'); p.wait_for_timeout(200)
+                check(p.evaluate('window.__konto.calls')[-1] == ['entfernen', 'beruf', 'friseur'], L + ' Entfernen')
+            else:
+                check('Zum Merken anmelden oder Konto anlegen' in st and p.locator('.merken-status a[href="registrierung-schueler.html"]').count() == 1, L + ' Merken ohne Anmeldung → Hinweis + Links')
+            p.goto(BASE + 'berufe.html#fachinformatiker'); p.wait_for_timeout(200)
+            check('Achtung: Diese tariflichen' not in p.inner_text('#detail-view'), L + ' kein Mindest-Hinweis bei Fachinformatiker')
+            common(c, L + ' berufe')
+            # ---------------- Studium
+            c.goto('studium.html#dual-informatik'); p.wait_for_timeout(200)
+            t = p.inner_text('#detail-view')
+            check('Geld während des Studiums' in t and 'in der Regel nicht' in t, L + ' Studium Detail: Geld + E-SC-9')
+            p.click('.btn-merken'); p.wait_for_timeout(200)
+            if konto == 'an':
+                check(p.evaluate('window.__konto.calls')[-1] == ['merken', 'studium', 'dual-informatik'], L + ' Merken Studium')
+            p.goto(BASE + 'studium.html'); p.wait_for_timeout(200)
+            p.fill('#q', 'Kinder')
+            check('Soziale Arbeit' in names(p, '#list .card h2'), L + ' Studium-Suche Kinder')
+            common(c, L + ' studium')
+            # ---------------- Förderungen
+            c.goto('foerderungen.html')
+            check('Unverbindliche Orientierung – kein Bescheid, keine Beratung' in p.inner_text('#selbstcheck'), L + ' E-SC-6 Hinweis')
+            wohn = p.inner_text('#f-wohngeld')
+            check('nur als Darlehen' in wohn and 'Zur offiziellen Stelle' in wohn, L + ' E-SC-7 Wohngeld + Link')
+            check(p.get_attribute('#f-wohngeld a.btn-primary', 'href').startswith('https://www.bmwsb.bund.de'), L + ' Wohngeld-Link BMWSB')
+            check(p.locator('#f-meisterpraemie a.btn-primary').count() == 0, L + ' Meisterprämie ohne „offizielle Stelle“')
+            check('vorläufig' in p.inner_text('#f-bafoeg-studium'), L + ' Förderbetrag vorläufig gekennzeichnet')
+            p.click('#check-start')
+            p.check('input[name="vorhaben"][value="studium"]')
+            n_vis = p.locator('#questions fieldset').count()
+            check(1 <= n_vis <= 10, f'{L} Selbstcheck Studium: {n_vis} Fragen sichtbar')
+            legends = names(p, '#questions legend')
+            def ans(text_part, val):
+                for i, lg in enumerate(legends):
+                    if text_part in lg:
+                        p.locator('#questions fieldset').nth(i).locator(f'input[value="{val}"]').check(); return
+                raise Exception('Frage fehlt: ' + text_part)
+            ans('Vollzeit', 'ja'); ans('gute Noten', 'ja'); ans('jünger als 25', 'ja'); ans('grundsätzlich mit BAB oder BAföG', 'ja')
+            p.click('#check-form button[type="submit"]'); p.wait_for_timeout(200)
+            r = p.inner_text('#check-result')
+            passt = r.split('Könnte zu dir passen')[1].split('Unklar')[0].split('Passt nach')[0] if 'Könnte zu dir passen' in r else ''
+            check('Deine Orientierung' in r and 'BAföG (Studium)' in passt, L + ' Jonas: BAföG „könnte passen“')
+            check('Wohngeld' in r.split('Passt nach deinen Antworten eher nicht')[1] if 'eher nicht' in r else False, L + ' Jonas: Wohngeld eher nicht (mit Grund)')
+            p.check('input[name="vorhaben"][value="fortbildung"]')
+            check(p.is_visible('#more-btn') and p.locator('#questions fieldset').count() <= 8, L + ' Fortbildung: Rest progressiv')
+            p.click('#more-btn')
+            check(p.is_visible('#questions-more fieldset'), L + ' weitere Fragen aufklappbar')
+            for h in ('bab', 'f-bab'):
+                p.goto(BASE + 'foerderungen.html#' + h); p.wait_for_timeout(300)
+                ok = p.evaluate("document.activeElement && document.activeElement.id") == 'f-bab'
+                top = p.evaluate("document.getElementById('f-bab').getBoundingClientRect().top")
+                check(ok and -5 < top < 300, f'{L} Anker #{h} (top={top:.0f})')
+            p.goto(BASE + 'foerderungen.html'); p.wait_for_timeout(200)
+            p.locator('#f-kindergeld .btn-merken').click(); p.wait_for_timeout(200)
+            if konto == 'an':
+                check(p.evaluate('window.__konto.calls')[-1] == ['merken', 'foerderung', 'kindergeld'], L + ' Merken Förderung')
+            common(c, L + ' foerderungen')
+            # ---------------- Navigator
+            c.goto('navigator.html#schulform=realschule&klasse=9')
+            p.wait_for_timeout(200)
+            first = names(p, '#res-list .weg h3')
+            check(first and first[0].startswith('Mittlerer Schulabschluss → duale Ausbildung'), L + ' Realschule Kl. 9: erster Weg ' + (first[0] if first else '-'))
+            check(not any('Master Professional' in x for x in first), L + ' DQR-7-Weg nicht unter den naheliegenden')
+            body = p.inner_text('#results')
+            check(body.count('beginnt ab Klasse') == 0 and body.count('Die meisten dieser Wege starten ab Klasse 10') == 1, L + ' Klassenhinweis einmal')
+            check(p.locator('details.later').count() == 1, L + ' „Und danach?“ eingeklappt')
+            check(p.locator('#res-terms details.begriffe').count() == 1 and 'DQR' in p.inner_text('#res-terms'), L + ' Begriffe erklärt')
+            p.locator('#res-list .weg').first.locator('button').click(); p.wait_for_timeout(250)
+            if konto == 'an':
+                call = p.evaluate('window.__konto.calls')[-1]
+                ok = call[0] == 'planSpeichern' and call[1]['weg_id'] == 'msa-ausbildung' and call[1]['auswahl']['klasse'] == '9' and len(call[1]['schritte']) >= 2 and call[1]['titel']
+                check(ok, L + ' Plan speichern ' + json.dumps(call[1], ensure_ascii=False)[:120])
+            else:
+                check('Zum Speichern des Plans anmelden' in p.inner_text('#res-list .weg >> nth=0'), L + ' Plan ohne Anmeldung → Hinweis')
+            p.goto(BASE + 'navigator.html#schulform=gymnasium&klasse=13'); p.wait_for_timeout(250)
+            w = names(p, '#res-list .weg h3')
+            check(any('duale Ausbildung' in x and x.startswith('Abitur') for x in w) and not any(x.startswith('Mittlerer') for x in w), L + ' Gymnasium 13: Abitur → Ausbildung, kein MSA-Weg ' + str(w))
+            common(c, L + ' navigator')
+            # ---------------- Vergleich
+            c.goto('vergleich.html#beruf=friseur,fachinformatiker&studium=dual-informatik')
+            cols = p.locator('.cmp-col')
+            check(cols.count() == 3, L + ' Vergleich: 3 Spalten')
+            boxes = [cols.nth(i).bounding_box() for i in range(3)]
+            side = abs(boxes[0]['y'] - boxes[1]['y']) < 2
+            check(side == (width >= 760), L + ' Vergleich: ' + ('nebeneinander' if side else 'untereinander'))
+            t = p.inner_text('#cmp-list')
+            check('vorläufig' in t and 'Mindestausbildungsvergütung' in t and 'Praxispartner' in t, L + ' Vergleich: Vergütung/vorläufig/dual')
+            check(p.is_disabled('#add-select'), L + ' Vergleich voll → Auswahl gesperrt')
+            cols.nth(0).locator('button', has_text='Entfernen').click(); p.wait_for_timeout(100)
+            check(p.evaluate('location.hash') == '#beruf=fachinformatiker&studium=dual-informatik', L + ' Fragment nach Entfernen ' + p.evaluate('location.hash'))
+            p.select_option('#add-select', 'studium:bwl'); p.click('#add-btn'); p.wait_for_timeout(100)
+            check('studium=dual-informatik,bwl' in p.evaluate('location.hash') and 'BAföG' in p.inner_text('#cmp-list'), L + ' hinzufügen Studium + BAföG-Hinweis')
+            more = p.get_attribute('#cmp-more a >> nth=0', 'href')
+            p.click('#cmp-more a >> nth=0'); p.wait_for_timeout(300)
+            check(p.is_visible('.compare-bar') and '2 von 3' not in p.inner_text('.compare-bar') and '3 von 3' in p.inner_text('.compare-bar'), L + ' Auswahl in Berufeliste übernommen ' + more)
+            c.goto('vergleich.html')
+            check(p.is_visible('#cmp-empty'), L + ' Vergleich leer: Hinweis')
+            common(c, L + ' vergleich')
+            c.close()
+
+    # ---------------- Fehlercodes der Konto-API und echte Datei js/schueler-konto.js
+    c = Ctx(pw, 390, 'an'); p = c.page
+    c.goto('navigator.html#schulform=realschule&klasse=9')
+    p.evaluate("window.__konto.planFehler = 'LIMIT'")
+    p.locator('#res-list .weg').first.locator('button').click(); p.wait_for_timeout(200)
+    t = p.inner_text('#res-list .weg >> nth=0')
+    check('schon 3 Pläne' in t and 'Gespeichert' not in t, 'LIMIT beim Plan → Meldung, nicht „Gespeichert“')
+    call = p.evaluate('window.__konto.calls')[-1][1]
+    check(set(call['schritte'][0].keys()) == {'titel', 'erledigt', 'faellig_am', 'notiz'}, 'Plan-Schritte im API-Format ' + str(call['schritte'][0]))
+    p.evaluate("window.__konto.planFehler = 'GESPERRT'")
+    p.locator('#res-list .weg').nth(1).locator('button').click(); p.wait_for_timeout(200)
+    check('gesperrt' in p.inner_text('#res-list .weg >> nth=1') and 'hallo@edufy.world' in p.inner_text('#res-list .weg >> nth=1'), 'GESPERRT beim Plan → Meldung')
+    c.goto('berufe.html#koch'); p.wait_for_timeout(200)
+    p.evaluate("window.__konto.merkFehler = 'NETZWERK'")
+    p.click('.btn-merken'); p.wait_for_timeout(200)
+    check('Keine Verbindung' in p.inner_text('.merken-status') and 'Merken' in p.inner_text('.btn-merken'), 'NETZWERK beim Merken → Meldung')
+    common(c, 'Fehlercodes'); c.close()
+    for width in (390, 1280):
+        c = Ctx(pw, width, 'echt'); p = c.page
+        for pg in ('berufe.html#friseur', 'studium.html#bwl', 'foerderungen.html', 'navigator.html#schulform=gymnasium&klasse=13', 'vergleich.html#beruf=koch'):
+            c.goto(pg); p.wait_for_timeout(150)
+            p.locator('.btn-merken, .weg button').first.click(); p.wait_for_timeout(300)
+            check('anmelden oder Konto anlegen' in p.inner_text('.merken-status >> nth=0'), f'[{width}] echte schueler-konto.js ({pg}): Hinweis ohne Anmeldung')
+        check(p.evaluate('typeof window.edufyKonto') == 'object', f'[{width}] echte Datei geladen')
+        common(c, f'[{width}] echte Konto-Datei'); c.close()
+
+    # ---------------- vorläufige Werte AUS (Schalter false)
+    for width in (390, 1280):
+        c = Ctx(pw, width, 'aus'); p = c.page
+        def flip(route):
+            r = route.fetch(); body = r.text().replace('const VORLAEUFIGE_WERTE_ZEIGEN = true;', 'const VORLAEUFIGE_WERTE_ZEIGEN = false;')
+            route.fulfill(response=r, body=body)
+        for pg in ('berufe.html', 'foerderungen.html', 'vergleich.html'):
+            p.route('**/' + pg, flip)
+        c.goto('berufe.html')
+        check('wird noch geprüft' in p.inner_text('#list') and '(vorläufig)' not in p.inner_text('#list'), f'[{width}] aus: Karten ohne Beträge')
+        p.goto(BASE + 'berufe.html#friseur'); p.wait_for_timeout(200)
+        t = p.inner_text('#detail-view')
+        check('623' not in t and 'Wir prüfen die Zahlen gerade' in t and 'Achtung: Diese' not in t, f'[{width}] aus: Detail ohne Beträge')
+        c.goto('foerderungen.html')
+        check('992' not in p.inner_text('#f-bafoeg-studium') and 'wird noch geprüft' in p.inner_text('#f-bafoeg-studium'), f'[{width}] aus: Förderbetrag verborgen')
+        c.goto('vergleich.html#beruf=friseur')
+        check('623' not in p.inner_text('#cmp-list') and 'wird noch geprüft' in p.inner_text('#cmp-list'), f'[{width}] aus: Vergleich ohne Beträge')
+        common(c, f'[{width}] aus')
+        c.close()
+
+httpd.shutdown()
+sys.exit(P.ende('Schüler-Inhaltsseiten'))

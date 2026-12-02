@@ -3,10 +3,14 @@
 #   EDUFY_TEST_PGPORT   Port des Test-Postgres (Standard 54329)
 #   EDUFY_TEST_PGBIN    Verzeichnis mit initdb/pg_ctl/psql (Standard: automatisch suchen)
 #   EDUFY_TEST_KEEP_PG  1 = Datenverzeichnis nach dem Lauf nicht löschen (Fehlersuche)
+#   EDUFY_TEST_NO_PG    1 = kein Postgres starten (SQL- und Datenbank-Tests werden übersprungen)
 # Nach pg_start sind PGHOST/PGPORT/PGUSER exportiert; psql/createdb/dropdb funktionieren ohne weitere Angaben.
 
 pg_find_bin() {
-  if [ -n "${EDUFY_TEST_PGBIN:-}" ] && [ -x "$EDUFY_TEST_PGBIN/initdb" ]; then echo "$EDUFY_TEST_PGBIN"; return 0; fi
+  if [ -n "${EDUFY_TEST_PGBIN:-}" ]; then
+    [ -x "$EDUFY_TEST_PGBIN/initdb" ] && { echo "$EDUFY_TEST_PGBIN"; return 0; }
+    return 1
+  fi
   local d
   d=$(dirname "$(command -v initdb 2>/dev/null)" 2>/dev/null)
   if [ -n "$d" ] && [ -x "$d/initdb" ]; then echo "$d"; return 0; fi
@@ -22,6 +26,7 @@ pg_as() {
 }
 
 pg_start() {
+  [ "${EDUFY_TEST_NO_PG:-0}" = "1" ] && { echo "Postgres abgeschaltet (EDUFY_TEST_NO_PG=1)"; return 1; }
   PG_BIN=$(pg_find_bin) || { echo "Postgres-Binärdateien (initdb) nicht gefunden"; return 1; }
   export PATH="$PG_BIN:$PATH"
   PG_OSUSER=$(id -un)

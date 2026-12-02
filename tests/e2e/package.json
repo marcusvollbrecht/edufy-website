@@ -1,0 +1,11 @@
+{
+  "name": "edufy-e2e-tests",
+  "private": true,
+  "description": "Hilfsmodule für die Playwright-Tests (Playwright selbst wird global bzw. aus EDUFY_TEST_NODE_MODULES verwendet)",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0"
+  }
+}
