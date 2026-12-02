@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Edufy – Schema Unternehmen: Firmenprofil, Mitglieder, Angebote,
 --         Pilot-Freigabe (max. 20), Schulstatistik (k-anonym)
--- Datei: sql/unternehmen.sql   (Aufgaben U-001, U-002)
+-- Datei: sql/unternehmen.sql   (Aufgaben U-001, U-002, U-006)
 --
 -- Einspielen: Supabase → SQL Editor → kompletten Inhalt einfügen → „Run“.
 -- Die Datei ist idempotent (mehrfach ausführbar, ohne Daten zu löschen).
@@ -73,6 +73,17 @@
 --   -- Pilotplätze (Standard 20) bzw. Interessen-Statistik (Standard aus)
 --   update public.unternehmen_einstellungen set pilot_max_unternehmen = 20;
 --   update public.unternehmen_einstellungen set statistik_interessen_freigegeben = true;
+--   -- Externer Bewerbungsweg je Angebot („So bewirbst du dich“, U-006) – Standard an
+--   -- (interner Test); vor echtem Pilot Anwaltsfrage 4 (Unternehmen) klären:
+--   update public.unternehmen_einstellungen set bewerbung_extern_erlaubt = false;
+--   -- Aufrufzähler: höchstens so viele Zählungen je Angebot, Art und Tag (Standard 500)
+--   update public.unternehmen_einstellungen set aufrufe_max_pro_tag = 500;
+--
+-- U-006 (2026-12-02): offers.bewerbung_url (nur https) / bewerbung_hinweis (≤ 300),
+--   offers.verguetung_euro_monat / verguetung_text, anonymer Zähler offer_aufrufe
+--   (nur Angebot + Tag + Art + Anzahl; keine IP, keine Sitzung, kein Konto) über
+--   offer_view() / offer_bewerbung_klick() (anon), Auswertung offer_stats() (Unternehmen).
+--   Angebote anlegen/ändern nur, solange der Pilot nach DATUM läuft (oder Status registriert).
 -- =====================================================================
 
 begin;
@@ -144,6 +155,17 @@ as $$
       or (char_length(p) <= 200 and p ~* '^https?://[a-z0-9äöü]([a-z0-9äöü-]*[a-z0-9äöü])?(\.[a-z0-9äöü]([a-z0-9äöü-]*[a-z0-9äöü])?)*\.[a-z]{2,}(:[0-9]{1,5})?([/?#][^[:space:]]*)?$');
 $$;
 
+-- Bewerbungslink (U-006): nur https, sonst wie Website, höchstens 300 Zeichen
+create or replace function public.edufy_bewerbung_url_gueltig(p text)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select p is null
+      or (char_length(p) <= 300 and p ~* '^https://[a-z0-9äöü]([a-z0-9äöü-]*[a-z0-9äöü])?(\.[a-z0-9äöü]([a-z0-9äöü-]*[a-z0-9äöü])?)*\.[a-z]{2,}(:[0-9]{1,5})?([/?#][^[:space:]]*)?$');
+$$;
+
 -- ---------------------------------------------------------------------
 -- Tabelle: unternehmen_einstellungen – eine Zeile, nur für Edufy
 -- ---------------------------------------------------------------------
@@ -160,6 +182,19 @@ create table if not exists public.unternehmen_einstellungen (
 comment on table public.unternehmen_einstellungen is
   'Einstellungen Unternehmensbereich (genau eine Zeile). Nur Edufy (service_role/SQL Editor). '
   'statistik_interessen_freigegeben erst nach Legal-Freigabe und Anpassung der Datenschutzerklärung (#merkliste-plan) einschalten.';
+-- U-006: externer Bewerbungsweg (Schalter) und Rate-Limit des Aufrufzählers
+alter table public.unternehmen_einstellungen
+  add column if not exists bewerbung_extern_erlaubt boolean not null default true;
+alter table public.unternehmen_einstellungen
+  add column if not exists aufrufe_max_pro_tag int not null default 500;
+alter table public.unternehmen_einstellungen drop constraint if exists unternehmen_einstellungen_aufrufe_check;
+alter table public.unternehmen_einstellungen add constraint unternehmen_einstellungen_aufrufe_check
+  check (aufrufe_max_pro_tag between 1 and 100000);
+comment on column public.unternehmen_einstellungen.bewerbung_extern_erlaubt is
+  'U-006: Bewerbungslink/-hinweis der Angebote öffentlich anzeigen (Übergang bis S-008). Default true nur für den internen Test; '
+  'vor echtem Pilot Anwaltsfrage 4 (Unternehmen) klären.';
+comment on column public.unternehmen_einstellungen.aufrufe_max_pro_tag is
+  'U-006: höchstens so viele Zählungen je Angebot, Art (detail/bewerbung) und Tag (Rate-Limit des anonymen Zählers).';
 insert into public.unternehmen_einstellungen (id) values (true) on conflict (id) do nothing;
 
 drop trigger if exists unternehmen_einstellungen_set_updated_at on public.unternehmen_einstellungen;
@@ -286,6 +321,27 @@ create table if not exists public.offers (
   created_at             timestamptz not null default now(),
   updated_at             timestamptz not null default now()
 );
+-- U-006: Bewerbungsweg (Übergang bis S-008) und Vergütung – alles freiwillig
+alter table public.offers add column if not exists bewerbung_url         text null;
+alter table public.offers add column if not exists bewerbung_hinweis     text null;
+alter table public.offers add column if not exists verguetung_euro_monat int  null;
+alter table public.offers add column if not exists verguetung_text       text null;
+alter table public.offers drop constraint if exists offers_bewerbung_url_check;
+alter table public.offers add constraint offers_bewerbung_url_check check (public.edufy_bewerbung_url_gueltig(bewerbung_url));
+alter table public.offers drop constraint if exists offers_bewerbung_hinweis_check;
+alter table public.offers add constraint offers_bewerbung_hinweis_check check (
+  bewerbung_hinweis is null or char_length(bewerbung_hinweis) between 1 and 300);
+alter table public.offers drop constraint if exists offers_verguetung_check;
+alter table public.offers add constraint offers_verguetung_check check (
+  (verguetung_euro_monat is null or verguetung_euro_monat between 1 and 10000)
+  and (verguetung_text is null or char_length(verguetung_text) between 1 and 100));
+comment on column public.offers.bewerbung_url is
+  'U-006: optionaler Link zum Bewerbungsweg des Unternehmens (nur https). Öffentlich nur, wenn unternehmen_einstellungen.bewerbung_extern_erlaubt.';
+comment on column public.offers.bewerbung_hinweis is
+  'U-006: optionaler Text zum Bewerbungsweg (≤ 300 Zeichen), z. B. „Bewerbung per Mail an … oder über unsere Karriereseite“.';
+comment on column public.offers.verguetung_euro_monat is 'U-006: optionale Vergütung in Euro pro Monat (brutto).';
+comment on column public.offers.verguetung_text is 'U-006: optionale Vergütung als Text, z. B. „1. Jahr 1.000 €, 2. Jahr 1.100 €“.';
+
 alter table public.offers drop constraint if exists offers_typ_check;
 alter table public.offers add constraint offers_typ_check check (typ in (
   'praktikum', 'ausbildung', 'duales_studium', 'schnuppertag'));
@@ -327,6 +383,28 @@ comment on table public.school_stats_abrufe is
 create index if not exists school_stats_abrufe_company_idx on public.school_stats_abrufe (company_id, abgerufen_am);
 
 -- ---------------------------------------------------------------------
+-- Tabelle: offer_aufrufe – anonymer Zähler je Angebot und Tag (U-006)
+-- Nur Angebot, Tag, Art und Anzahl: KEINE IP, keine Sitzung, kein Konto,
+-- keine Uhrzeit. Schreiben nur über offer_view()/offer_bewerbung_klick(),
+-- lesen nur über offer_stats() (eigene Angebote). Rate-Limit: höchstens
+-- unternehmen_einstellungen.aufrufe_max_pro_tag je Angebot, Art und Tag.
+-- Löschung: mit dem Angebot (cascade); ältere Tage als 400 Tage über
+-- edufy_offer_aufrufe_aufraeumen() (Routine S-009/F-004).
+-- ---------------------------------------------------------------------
+create table if not exists public.offer_aufrufe (
+  offer_id  uuid not null references public.offers (id) on delete cascade,
+  tag       date not null,
+  art       text not null,
+  anzahl    int  not null default 0 check (anzahl >= 0),
+  primary key (offer_id, tag, art)
+);
+alter table public.offer_aufrufe drop constraint if exists offer_aufrufe_art_check;
+alter table public.offer_aufrufe add constraint offer_aufrufe_art_check check (art in ('detail', 'bewerbung'));
+comment on table public.offer_aufrufe is
+  'U-006: anonyme Tageszähler je Angebot (detail = Beschreibung geöffnet, bewerbung = Klick auf „So bewirbst du dich“). '
+  'Ohne Personenbezug (keine IP/Sitzung/Konto). Nur über RPCs.';
+
+-- ---------------------------------------------------------------------
 -- Hilfsfunktionen für Policies (security definer, gegen rekursive Policies)
 -- ---------------------------------------------------------------------
 create or replace function public.current_company_id()
@@ -349,7 +427,9 @@ as $$
   select m.rolle from public.company_members m where m.user_id = auth.uid();
 $$;
 
--- Darf das eigene Unternehmen Angebote anlegen/ändern? (nicht bei abgelehnt/beendet)
+-- Darf das eigene Unternehmen Angebote anlegen/ändern? Nur bei registriert
+-- (Entwürfe vorbereiten) oder laufendem Pilot (Status UND Datum, U-006) –
+-- nicht bei abgelehnt/beendet/abgelaufen. Löschen bleibt immer erlaubt.
 create or replace function public.edufy_company_darf_bearbeiten()
 returns boolean
 language sql
@@ -359,7 +439,7 @@ set search_path = ''
 as $$
   select exists (select 1 from public.companies c
                  where c.id = public.current_company_id()
-                   and c.status in ('registriert', 'pilot_aktiv'));
+                   and (c.status = 'registriert' or public.edufy_pilot_laeuft(c.status, c.pilot_ende)));
 $$;
 
 -- ---------------------------------------------------------------------
@@ -529,6 +609,10 @@ begin
      and not public.edufy_schulen_aktiv(new.sichtbar_fuer_schulen) then
     raise exception 'EDUFY:UNGUELTIGE_SCHULE';
   end if;
+  -- U-006: leere Texte → null (CHECKs prüfen danach Länge bzw. https)
+  new.bewerbung_url := nullif(btrim(coalesce(new.bewerbung_url, '')), '');
+  new.bewerbung_hinweis := nullif(btrim(coalesce(new.bewerbung_hinweis, '')), '');
+  new.verguetung_text := nullif(btrim(coalesce(new.verguetung_text, '')), '');
   -- Duplikate in Arrays entfernen
   new.sichtbar_fuer_schulen := array(select distinct x from unnest(new.sichtbar_fuer_schulen) as x order by x);
   new.sichtbar_plz_bereiche := array(select distinct x from unnest(new.sichtbar_plz_bereiche) as x order by x);
@@ -549,13 +633,14 @@ alter table public.companies                 enable row level security;
 alter table public.company_members           enable row level security;
 alter table public.offers                    enable row level security;
 alter table public.school_stats_abrufe       enable row level security;
+alter table public.offer_aufrufe             enable row level security;
 
 -- ---------------------------------------------------------------------
 -- Tabellenrechte (zusätzlich zu RLS). Supabase vergibt standardmäßig alle
 -- Rechte an anon/authenticated – deshalb erst alles entziehen.
 -- ---------------------------------------------------------------------
 revoke all on public.unternehmen_einstellungen, public.companies, public.company_members,
-              public.offers, public.school_stats_abrufe
+              public.offers, public.school_stats_abrufe, public.offer_aufrufe
   from anon, authenticated;
 
 -- Unternehmen: lesen; ändern nur Profilfelder (nicht status, pilot_*, created_by)
@@ -570,15 +655,17 @@ grant update (vorname, nachname, funktion, telefon) on public.company_members to
 -- Angebote: lesen, anlegen, ändern (ohne company_id), löschen
 grant select, delete on public.offers to authenticated;
 grant insert (typ, titel, beschreibung, beruf_id, plz, ort, beginn, dauer, mindestalter,
-              veroeffentlicht, sichtbarkeit, sichtbar_plz_bereiche, sichtbar_fuer_schulen)
+              veroeffentlicht, sichtbarkeit, sichtbar_plz_bereiche, sichtbar_fuer_schulen,
+              bewerbung_url, bewerbung_hinweis, verguetung_euro_monat, verguetung_text)
   on public.offers to authenticated;
 grant update (typ, titel, beschreibung, beruf_id, plz, ort, beginn, dauer, mindestalter,
-              veroeffentlicht, sichtbarkeit, sichtbar_plz_bereiche, sichtbar_fuer_schulen)
+              veroeffentlicht, sichtbarkeit, sichtbar_plz_bereiche, sichtbar_fuer_schulen,
+              bewerbung_url, bewerbung_hinweis, verguetung_euro_monat, verguetung_text)
   on public.offers to authenticated;
 
 -- service_role (Edufy-Backend/Dashboard) braucht volle Tabellenrechte
 grant select, insert, update, delete on public.unternehmen_einstellungen, public.companies,
-  public.company_members, public.offers, public.school_stats_abrufe to service_role;
+  public.company_members, public.offers, public.school_stats_abrufe, public.offer_aufrufe to service_role;
 
 -- ---------------------------------------------------------------------
 -- Policies
@@ -591,6 +678,12 @@ create policy "unternehmen_einstellungen_kein_zugriff" on public.unternehmen_ein
 
 drop policy if exists "school_stats_abrufe_kein_zugriff" on public.school_stats_abrufe;
 create policy "school_stats_abrufe_kein_zugriff" on public.school_stats_abrufe
+  for all to anon, authenticated
+  using (false) with check (false);
+
+-- offer_aufrufe: kein direkter Zugriff (nur über security-definer-RPCs)
+drop policy if exists "offer_aufrufe_kein_zugriff" on public.offer_aufrufe;
+create policy "offer_aufrufe_kein_zugriff" on public.offer_aufrufe
   for all to anon, authenticated
   using (false) with check (false);
 
@@ -795,6 +888,8 @@ begin
       'created_at', v_c.created_at),
     'pilot_laeuft', public.edufy_pilot_laeuft(v_c.status, v_c.pilot_ende),
     'heute', public.edufy_heute(),
+    'bewerbung_extern_erlaubt', coalesce((select e.bewerbung_extern_erlaubt from public.unternehmen_einstellungen e where e.id), false),
+    'aufrufe_max_pro_tag', (select e.aufrufe_max_pro_tag from public.unternehmen_einstellungen e where e.id),
     'member', jsonb_build_object(
       'vorname', v_m.vorname, 'nachname', v_m.nachname, 'funktion', v_m.funktion,
       'email', v_m.email, 'telefon', v_m.telefon, 'rolle', v_m.rolle));
@@ -1014,8 +1109,12 @@ $$;
 -- created_by, Schul-IDs). Sichtbarkeit „schulen“ nur für angemeldete
 -- Schülerkonten, die einer dieser Schulen zugeordnet sind.
 -- Keine Sortierung nach Profilen (DSA Art. 28, Legal Frage 15): neueste zuerst.
+-- U-006: + Vergütung; Bewerbungslink/-hinweis nur, wenn
+-- unternehmen_einstellungen.bewerbung_extern_erlaubt (sonst null).
+-- Rückgabetyp geändert → vorher löschen (create or replace reicht nicht).
 -- ---------------------------------------------------------------------
-create or replace function public.list_public_offers()
+drop function if exists public.list_public_offers();
+create function public.list_public_offers()
 returns table (
   id                 uuid,
   typ                text,
@@ -1029,6 +1128,10 @@ returns table (
   mindestalter       smallint,
   sichtbarkeit       text,
   plz_bereiche       text[],
+  verguetung_euro_monat int,
+  verguetung_text    text,
+  bewerbung_url      text,
+  bewerbung_hinweis  text,
   veroeffentlicht_am timestamptz,
   firma_name         text,
   firma_ort          text,
@@ -1045,7 +1148,11 @@ as $$
 declare
   v_uid    uuid := auth.uid();
   v_school uuid := null;
+  v_extern boolean;
 begin
+  select coalesce(e.bewerbung_extern_erlaubt, false) into v_extern
+    from public.unternehmen_einstellungen e where e.id;
+  v_extern := coalesce(v_extern, false);
   if v_uid is not null then
     select p.school_id into v_school
       from public.student_profiles p
@@ -1053,7 +1160,11 @@ begin
   end if;
   return query
     select o.id, o.typ, o.titel, o.beschreibung, o.beruf_id, o.plz, o.ort, o.beginn, o.dauer,
-           o.mindestalter, o.sichtbarkeit, o.sichtbar_plz_bereiche, o.veroeffentlicht_am,
+           o.mindestalter, o.sichtbarkeit, o.sichtbar_plz_bereiche,
+           o.verguetung_euro_monat, o.verguetung_text,
+           case when v_extern then o.bewerbung_url end,
+           case when v_extern then o.bewerbung_hinweis end,
+           o.veroeffentlicht_am,
            c.name, c.ort, c.branche, c.groesse, c.website, c.kurzbeschreibung
       from public.offers o
       join public.companies c on c.id = o.company_id
@@ -1065,6 +1176,130 @@ begin
      order by o.veroeffentlicht_am desc nulls last, o.id
      limit 500;
 end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- Zähler (U-006): edufy_offer_zaehlen – intern, nicht direkt aufrufbar
+-- Zählt nur Angebote, die der Aufrufer laut list_public_offers sehen darf
+-- (veröffentlicht, Pilot läuft, Beginn nicht vorbei, Sichtbarkeit passt).
+-- Bewerbungsklicks nur, wenn ein Bewerbungsweg angezeigt wird.
+-- Rate-Limit: höchstens aufrufe_max_pro_tag je Angebot, Art und Tag –
+-- darüber wird still nicht mehr gezählt. Unbekannte/unsichtbare Angebote:
+-- still nichts (keine Auskunft, ob es sie gibt). Speichert nichts außer
+-- Angebot, Tag, Art und Anzahl.
+-- ---------------------------------------------------------------------
+create or replace function public.edufy_offer_zaehlen(p_offer_id uuid, p_art text)
+returns void
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid    uuid := auth.uid();
+  v_school uuid := null;
+  v_max    int;
+  v_extern boolean;
+  v_ok     boolean;
+begin
+  if p_offer_id is null or p_art is null or p_art not in ('detail', 'bewerbung') then
+    return;
+  end if;
+  select e.aufrufe_max_pro_tag, e.bewerbung_extern_erlaubt into v_max, v_extern
+    from public.unternehmen_einstellungen e where e.id;
+  v_max := coalesce(v_max, 500);
+  v_extern := coalesce(v_extern, false);
+  if v_uid is not null then
+    select p.school_id into v_school
+      from public.student_profiles p
+     where p.id = v_uid and p.status in ('wartet_auf_eltern', 'aktiv');
+  end if;
+  select exists (
+    select 1 from public.offers o
+      join public.companies c on c.id = o.company_id
+     where o.id = p_offer_id
+       and o.veroeffentlicht
+       and public.edufy_pilot_laeuft(c.status, c.pilot_ende)
+       and (o.beginn is null or o.beginn >= public.edufy_heute())
+       and (o.sichtbarkeit in ('alle', 'region')
+            or (o.sichtbarkeit = 'schulen' and v_school is not null and v_school = any (o.sichtbar_fuer_schulen)))
+       and (p_art = 'detail'
+            or (v_extern and (o.bewerbung_url is not null or o.bewerbung_hinweis is not null))))
+    into v_ok;
+  if not v_ok then
+    return;
+  end if;
+  insert into public.offer_aufrufe as a (offer_id, tag, art, anzahl)
+  values (p_offer_id, public.edufy_heute(), p_art, 1)
+  on conflict (offer_id, tag, art) do update
+    set anzahl = a.anzahl + 1
+    where a.anzahl < v_max;
+end;
+$$;
+
+-- Öffentlich (anon): Beschreibung eines Angebots wurde geöffnet
+create or replace function public.offer_view(p_offer_id uuid)
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  select public.edufy_offer_zaehlen(p_offer_id, 'detail');
+$$;
+
+-- Öffentlich (anon): Klick auf „So bewirbst du dich“ (externer Link)
+create or replace function public.offer_bewerbung_klick(p_offer_id uuid)
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  select public.edufy_offer_zaehlen(p_offer_id, 'bewerbung');
+$$;
+
+-- Unternehmen: Summen der letzten p_tage Tage (Standard 30, heute eingeschlossen)
+-- je eigenem Angebot. Auch nach dem Pilot lesbar (eigene Zahlen).
+create or replace function public.offer_stats(p_tage int default 30)
+returns table (offer_id uuid, aufrufe int, bewerbung_klicks int)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_company uuid := public.current_company_id();
+  v_tage    int := least(greatest(coalesce(p_tage, 30), 1), 400);
+begin
+  if auth.uid() is null then
+    raise exception 'EDUFY:NICHT_ANGEMELDET';
+  end if;
+  if v_company is null then
+    raise exception 'EDUFY:KEIN_UNTERNEHMEN';
+  end if;
+  return query
+    select o.id,
+           coalesce(sum(a.anzahl) filter (where a.art = 'detail'), 0)::int,
+           coalesce(sum(a.anzahl) filter (where a.art = 'bewerbung'), 0)::int
+      from public.offers o
+      left join public.offer_aufrufe a
+        on a.offer_id = o.id and a.tag > public.edufy_heute() - v_tage
+     where o.company_id = v_company
+     group by o.id;
+end;
+$$;
+
+-- Aufräumen (Routine, nur Edufy): Tageszähler älter als 400 Tage löschen
+create or replace function public.edufy_offer_aufrufe_aufraeumen()
+returns int
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  with d as (delete from public.offer_aufrufe a where a.tag < public.edufy_heute() - 400 returning 1)
+  select count(*)::int from d;
 $$;
 
 -- ---------------------------------------------------------------------
@@ -1128,6 +1363,8 @@ revoke execute on function public.edufy_plz_bereiche_gueltig(text[]) from public
 grant  execute on function public.edufy_plz_bereiche_gueltig(text[]) to authenticated, service_role;
 revoke execute on function public.edufy_website_gueltig(text) from public, anon;
 grant  execute on function public.edufy_website_gueltig(text) to authenticated, service_role;
+revoke execute on function public.edufy_bewerbung_url_gueltig(text) from public, anon;
+grant  execute on function public.edufy_bewerbung_url_gueltig(text) to authenticated, service_role;
 
 -- Policy-Hilfen und RPCs für angemeldete Nutzer
 revoke execute on function public.current_company_id() from public, anon;
@@ -1147,8 +1384,18 @@ grant  execute on function public.list_partner_schools() to authenticated;
 revoke execute on function public.school_stats(uuid) from public, anon;
 grant  execute on function public.school_stats(uuid) to authenticated;
 
--- Öffentlich: nur die Angebotsliste
+-- Öffentlich: nur die Angebotsliste und die anonymen Zähler (U-006)
 revoke execute on function public.list_public_offers() from public;
 grant  execute on function public.list_public_offers() to anon, authenticated;
+revoke execute on function public.edufy_offer_zaehlen(uuid, text) from public, anon, authenticated;
+grant  execute on function public.edufy_offer_zaehlen(uuid, text) to service_role;
+revoke execute on function public.offer_view(uuid) from public;
+grant  execute on function public.offer_view(uuid) to anon, authenticated;
+revoke execute on function public.offer_bewerbung_klick(uuid) from public;
+grant  execute on function public.offer_bewerbung_klick(uuid) to anon, authenticated;
+revoke execute on function public.offer_stats(int) from public, anon;
+grant  execute on function public.offer_stats(int) to authenticated;
+revoke execute on function public.edufy_offer_aufrufe_aufraeumen() from public, anon, authenticated;
+grant  execute on function public.edufy_offer_aufrufe_aufraeumen() to service_role;
 
 commit;

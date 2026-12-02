@@ -86,6 +86,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] Bestätigte Schülerkonten ohne abgeschlossene Registrierung (Metadaten inkl. Eltern-Adresse): Löschfrist festlegen – Vorschlag 7 Tage wie unbestätigte Konten
 - [ ] Schulstatistik für Unternehmen: Darf die Merkliste (aggregiert, k=10) für Interessen-Statistiken genutzt werden? Heute in der Datenschutzerklärung ausgeschlossen, technisch vorbereitet aber AUS. Zählt das Pilot-Limit 20 gleichzeitig aktive oder alle jemals aufgenommenen Unternehmen?
 - [ ] Widerruf der Schulleitung: Pilotvereinbarung „pausiert“ (heute technisch) oder „beendet“ (so im Vertragsentwurf pv-fv Nr. 2.3)?
+- [ ] Höhe der Beteiligung (30 %) gegenüber der Schulleitung nennen? (Test: Schulleiterin würde ohne Zahl nicht zustimmen; Legal empfiehlt Ja, E-V1)
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
 ## Backlog
@@ -131,6 +132,8 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 
 - [ ] U-006 | U | P1 | Nachbesserung Unternehmen (Testrunde 1): optionales Feld „So bewirbst du dich“ (Link zur Karriereseite, Schalter, ANWALT-Frage 4 markiert) statt totem Kontakt-Knopf, Zeitangabe zur Kontaktfunktion, Pilotbedingungen vor Absenden verlinken, Infos „nach dem Pilot“, Jugendarbeitsschutz-Hinweis bei Mindestalter < 15, Vergütungsfeld, Veröffentlichen klarer, Formular am Handy früher, abgelaufener Pilot ohne Bearbeiten, Beispiel-IDs korrigieren, Aufrufzähler je Angebot (anonym) — Quelle: feedback/unternehmen/2026-12-02-unternehmensbereich.md
 - [x] G-008 | G | P1 | Landingpage: Unternehmens-Karte ehrlich (keine Kontaktanfragen versprechen), „Pilot anfragen“ → registrierung-unternehmen.html, Links zu angebote.html, Förderverein-Registrierung und Schüler-Konto — Quelle: feedback/unternehmen/2026-12-02-unternehmensbereich.md
+
+- [ ] F-014 | F | P1 | Nachbesserung Testrunde 3: Status nach Schulleitungs-Zustimmung korrekt („Zustimmung liegt vor – Pilotvereinbarung fehlt“), Gremien-Checkbox ersetzen durch Abfrage (ja/nein/weiß nicht) + Status „Gremien in Klärung“ ohne Pflicht für die Schule, Nachweis für die Schulleitung (Bestätigungsmail + Druckansicht), Vorschau der Schulleitungsseite im Dashboard, QR-Texte widerspruchsfrei je Schulkanal-Erlaubnis, Druckvorlage Aushang/Elternbrief + Kurzcode, einladung.html auch für Eltern, Sätze zu Schülerdaten präzise (Rückfall), Dashboard mobil einklappbar, Einladungs-Annahme mit vorausgefüllter Adresse, Rückfrage-Option für die Schulleitung — Quelle: feedback/foerderverein/2026-12-02-dashboard-schulleitung.md
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
