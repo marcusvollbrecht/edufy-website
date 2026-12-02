@@ -81,6 +81,8 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] Auftragsverarbeitungsverträge mit Vercel und Supabase abschließen
 - [ ] Anwalt: zusätzlich Fragen A14–A18 aus docs/legal/2026-11-25-review-sprint2.md
 - [ ] Hinweisblatt Steuern für Fördervereine (nach Steuerberater)
+- [ ] Vertragsentscheidungen E-V1..E-V10 (docs/legal/vertraege/README.md), u. a. 30 % in nicht öffentlichen Dokumenten nennen, festes Pilot-Enddatum, Stripe-Gebühren, Zuordnung mehrerer Schulen
+- [ ] Vertragsentwürfe docs/legal/vertraege/ als Anlagen 11–15 an den Anwalt, Jahresvereinbarung zusätzlich an den Steuerberater
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
 ## Backlog
@@ -113,7 +115,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] S-012 | S | P1 | Navigator: Interessen auf gemeinsame Oberbegriffe für Berufe und Studium mappen; bis dahin nach Interesse sortieren statt filtern (Abitur→Ausbildung/Studium fallen bei IT/Wirtschaft heraus) — Quelle: feedback/schueler/2026-11-29-schuelerbereich-runde2.md
 - [ ] S-013 | S | P2 | Schüler-Feinschliff aus Testrunde 2: GESPERRT-Text korrigieren (wartende Konten dürfen merken), Plan mit abhakbaren Schritten statt Notiz, „Start ab Klasse 10“ bei Kl. 13/fertig, Vergleich (Abschluss, Bewerbungszeitpunkt, Zeilen bündig), Mindestvergütung statt „keine Angabe“, Pflege/Erzieher (schulische Ausbildungen) ergänzen, Vergütungshinweise nicht mehrfach — Quelle: feedback/schueler/2026-11-29-schuelerbereich-runde2.md
 
-- [ ] L-004 | G | P0 | Vertrags- und Textentwürfe: Nutzungsbedingungen Schülerkonto, Pilotvereinbarung Förderverein, Pilotbedingungen Unternehmen, Infoschreiben Schulleitung — Owner: edufy-legal → docs/legal/vertraege/
+- [x] L-004 | G | P0 | Vertrags- und Textentwürfe: Nutzungsbedingungen Schülerkonto, Pilotvereinbarung Förderverein, Pilotbedingungen Unternehmen, Infoschreiben Schulleitung — Owner: edufy-legal → docs/legal/vertraege/
 - [ ] F-012 | F | P1 | Förderverein-Dashboard (dashboard-foerderverein.html): Status, nächste Schritte, Ansprechpersonen, Einladungen — Owner: edufy-dev-foerderverein
 
 ## Erledigt
