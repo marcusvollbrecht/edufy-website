@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Edufy – Sitemap (G-004): nur öffentliche, indexierbare Seiten -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://edufy.world/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://edufy.world/berufe.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://edufy.world/studium.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://edufy.world/foerderungen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://edufy.world/navigator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://edufy.world/vergleich.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+</urlset>

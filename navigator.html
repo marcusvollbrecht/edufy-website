@@ -460,6 +460,48 @@ var Edufy = (function () {
     ]);
   }
 
+  /* ---------- S-013: Art der Ausbildung und gesetzliches Minimum ohne Tarifwert ---------- */
+  var ART_TEXT = { dual: 'Duale Ausbildung (Betrieb und Berufsschule)', schulisch: 'Schulische Ausbildung', beamtenausbildung: 'Ausbildung im öffentlichen Dienst (Beamtenausbildung)' };
+  var ART_KURZ = { schulisch: 'schulisch', beamtenausbildung: 'Beamtenausbildung' };
+  /* Mindestausbildungsvergütung (§ 17 BBiG) gilt nur für Ausbildungen nach BBiG/HwO (art "dual" bzw. ohne Angabe) */
+  function istBBiG(b) { return !!b && (!b.art || b.art === 'dual'); }
+  function artText(b) { return ART_TEXT[str(b && b.art)] || ART_TEXT.dual; }
+  function artKurz(b) { return ART_KURZ[str(b && b.art)] || ''; }
+  function mindestJahre() { return Object.keys(MINDESTVERGUETUNG).map(Number).sort(function (a, b) { return a - b; }); }
+  /* Neuester bekannter Ausbildungsbeginn bis einschließlich nächstes Jahr */
+  function mindestAktuell() {
+    var grenze = new Date().getFullYear() + 1, best = null;
+    mindestJahre().forEach(function (j) { if (j <= grenze) { best = j; } });
+    if (best === null) { best = mindestJahre()[0]; }
+    return { jahr: best, werte: MINDESTVERGUETUNG[best] };
+  }
+  /* Kurztext für Karten: „gesetzliches Minimum: 764 € (1. Jahr, Beginn 2027)“ */
+  function mindestKurz() {
+    var m = mindestAktuell();
+    return 'gesetzliches Minimum: ' + euro.format(m.werte[0]) + ' im Monat (1. Jahr, Beginn ' + m.jahr + ')';
+  }
+  var MINDEST_UNTERGRENZE = 'Einen tariflichen Durchschnittswert haben wir für diesen Beruf noch nicht. Als Untergrenze zeigen wir die gesetzliche Mindestausbildungsvergütung: Betriebe ohne Tarifvertrag müssen mindestens so viel zahlen. Weniger darf nur ein Betrieb zahlen, der an einen Tarifvertrag gebunden ist. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag.';
+  /* Tabelle „gesetzliches Minimum“ je Lehrjahr und Ausbildungsbeginn */
+  function mindestNodes(dauerMonate) {
+    var jahre = mindestJahre();
+    var n = isNum(dauerMonate) && dauerMonate > 0 ? Math.max(1, Math.min(4, Math.ceil(dauerMonate / 12))) : 3;
+    var rows = [];
+    for (var i = 0; i < n; i++) {
+      rows.push(el('tr', null, [el('th', { scope: 'row', text: (i + 1) + '. Lehrjahr' })].concat(jahre.map(function (j) {
+        return el('td', { class: 'num', text: euro.format(MINDESTVERGUETUNG[j][i]) });
+      }))));
+    }
+    return [
+      el('div', { class: 'table-wrap' }, [el('table', null, [
+        el('caption', null, ['Gesetzliches Minimum pro Monat (brutto) ', el('span', { class: 'chip chip-warn', text: 'gesetzliches Minimum' })]),
+        el('thead', null, [el('tr', null, [el('th', { scope: 'col', text: 'Lehrjahr' })].concat(jahre.map(function (j) { return el('th', { scope: 'col', text: 'Beginn ' + j }); })))]),
+        el('tbody', null, rows)
+      ])]),
+      el('p', { class: 'small', text: MINDEST_UNTERGRENZE }),
+      el('p', { class: 'small', text: MINDEST_QUELLE })
+    ];
+  }
+
   /* Status eines Werts: 'geprueft' | 'vorlaeufig' (geprueft:false, aber Schalter an) | 'verborgen' */
   function wertStatus(geprueft, zeigen) {
     if (geprueft === true) { return 'geprueft'; }
@@ -525,7 +567,11 @@ var Edufy = (function () {
   /* Geld während des Studiums (keine Beträge in den Daten → nur allgemeine Hinweise + Links zu Förderungen) */
   function studiumGeld(s) {
     if (s && s.art === 'Duales Studium') {
-      return [el('p', { text: 'Beim dualen Studium zahlt dir der Praxispartner meist eine Vergütung. Wie viel, hängt vom Betrieb ab und steht in deinem Vertrag – Durchschnittswerte haben wir dazu noch nicht.' })];
+      var m = mindestAktuell();
+      return [
+        el('p', { text: 'Beim dualen Studium zahlt dir der Praxispartner meist eine Vergütung. Wie viel, hängt vom Betrieb ab und steht in deinem Vertrag – Durchschnittswerte haben wir dazu noch nicht.' }),
+        el('p', { class: 'small', text: 'Machst du im dualen Studium zusätzlich eine Ausbildung (ausbildungsintegrierend), gilt für diesen Ausbildungsvertrag das Berufsbildungsgesetz – also als Untergrenze die gesetzliche Mindestausbildungsvergütung (Beginn ' + m.jahr + ': ' + euro.format(m.werte[0]) + ' im 1. Jahr), außer ein Tarifvertrag, an den der Betrieb gebunden ist, regelt etwas anderes.' })
+      ];
     }
     return [
       el('p', { text: 'Im Studium bekommst du keine Vergütung. Je nach Situation kannst du z. B. BAföG oder ein Stipendium bekommen. Die meisten Hochschulen verlangen einen Semesterbeitrag; Beträge dazu haben wir nicht.' }),
@@ -702,7 +748,8 @@ var Edufy = (function () {
   var FEHLER_CODES = {
     LIMIT_merken: 'Deine Merkliste ist voll. Lösch zuerst im Konto ein paar Einträge.',
     LIMIT_plan: 'Du hast schon 3 Pläne – lösche einen im Dashboard, dann kannst du diesen speichern.',
-    GESPERRT: 'Dein Konto ist gerade eingeschränkt (z. B. weil die Freigabe deiner Eltern noch fehlt). Mehr dazu in deinem Konto.',
+    /* GESPERRT kommt nur bei status = 'gesperrt' (Sperre durch den Support). Konten, die auf die Eltern warten, dürfen merken und Pläne speichern. */
+    GESPERRT: 'Dein Konto ist gesperrt. Deshalb kannst du gerade nichts merken oder speichern. Schreib uns an hallo@edufy.world, dann klären wir das.',
     NETZWERK: 'Keine Verbindung. Prüf dein Internet und versuch es noch einmal.',
     UNGUELTIG: FEHLER_TEXT,
     FEHLER: FEHLER_TEXT
@@ -771,9 +818,9 @@ var Edufy = (function () {
         busy = true; btn.setAttribute('aria-busy', 'true');
         kontoRuf('planSpeichern', [getPlan()]).then(function () {
           clear(status);
-          status.appendChild(document.createTextNode('Gespeichert. Du findest deinen Plan in deinem '));
+          status.appendChild(document.createTextNode('Gespeichert. In deinem '));
           status.appendChild(el('a', { href: LINK_LOGIN, text: 'Konto' }));
-          status.appendChild(document.createTextNode('.'));
+          status.appendChild(document.createTextNode(' kannst du die Schritte abhaken und Termine eintragen.'));
         }, function (e) { fehlerAnzeigen(status, e, 'plan'); }).then(function () { busy = false; btn.removeAttribute('aria-busy'); });
       });
     });
@@ -841,7 +888,8 @@ var Edufy = (function () {
     safeUrl: safeUrl, externalLink: externalLink, formatEuro: formatEuro, yearsText: yearsText,
     durationText: durationText, semText: semText, standText: standText, sourceNode: sourceNode, sourcesBox: sourcesBox,
     studiumGeld: studiumGeld, hinweisBox: hinweisBox, inhaltGeprueft: inhaltGeprueft, tarifText: tarifText, unterMindest: unterMindest,
-    mindestBox: mindestBox, wertStatus: wertStatus, badgeVorlaeufig: badgeVorlaeufig, begriffeBox: begriffeBox,
+    mindestBox: mindestBox, mindestNodes: mindestNodes, mindestKurz: mindestKurz, istBBiG: istBBiG, artText: artText, artKurz: artKurz,
+    wertStatus: wertStatus, badgeVorlaeufig: badgeVorlaeufig, begriffeBox: begriffeBox,
     suchIndex: suchIndex, suchTreffer: suchTreffer, tokens: tokens,
     auswahlLesen: auswahlLesen, auswahlAnzahl: auswahlAnzahl, auswahlText: auswahlText, vergleichUrl: vergleichUrl,
     vergleichsLeiste: vergleichsLeiste, konto: konto, merkButton: merkButton, planButton: planButton,

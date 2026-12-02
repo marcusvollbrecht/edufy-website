@@ -1,0 +1,16 @@
+# Edufy – robots.txt (G-004)
+# Öffentliche Seiten stehen in der Sitemap. Seiten mit persönlichen Links oder
+# Konten (Token im URL-Fragment, Registrierung, Dashboard) sollen nicht gecrawlt
+# werden; sie tragen zusätzlich <meta name="robots" content="noindex">.
+# Hinweis: robots.txt ist kein Zugriffsschutz.
+
+User-agent: *
+Allow: /
+Disallow: /warteliste-bestaetigt.html
+Disallow: /eltern-freigabe.html
+Disallow: /dashboard-
+Disallow: /registrierung-
+Disallow: /foerderverein-bestaetigung.html
+Disallow: /data/_beispiel/
+
+Sitemap: https://edufy.world/sitemap.xml
