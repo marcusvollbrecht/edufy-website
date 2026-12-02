@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Einladung zu Edufy – kostenlos Berufe und Studium entdecken</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <meta name="description" content="Dein Förderverein lädt dich zu Edufy ein: kostenlos Berufe, Ausbildungsvergütungen, Studiengänge und Förderungen entdecken." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <link rel="icon" href="data:," />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
+      --white: #FFFFFF; --off: #F8FAFC;
+      --text: #1E293B; --muted: #475569; --on-dark: #94A3B8;
+      --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
+      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .site-header { background: var(--navy); padding: 0 1rem; }
+    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .logo span { color: var(--teall); }
+    .header-link { color: var(--white); display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
+    .header-link:hover { color: var(--teall); }
+    .site-header :focus-visible { outline-color: var(--teall); }
+    .hero { background: var(--navy); color: var(--white); padding: 2.5rem 1rem 3rem; }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.12; margin-bottom: .75rem; }
+    .hero p { color: #E2E8F0; font-size: 1.125rem; max-width: 40rem; }
+    .schule { display: inline-block; background: rgba(94, 234, 212, .15); color: var(--teall); border: 1px solid rgba(94, 234, 212, .4); border-radius: 100px; padding: .2rem .8rem; font-size: .9375rem; font-weight: 600; margin-bottom: 1rem; }
+    .btn { font: inherit; font-weight: 700; font-size: 1.0625rem; min-height: 52px; padding: .8rem 1.6rem; border-radius: 10px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
+    .btn-primary { background: var(--teall); color: var(--navy); }
+    .btn-primary:hover { background: #99F6E4; color: var(--navy); }
+    .btn-outline { background: transparent; color: var(--white); border-color: rgba(226, 232, 240, .7); }
+    .btn-outline:hover { border-color: var(--white); color: var(--white); }
+    .hero .btn-row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .hero :focus-visible { outline-color: var(--teall); }
+    main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    h2 { font-size: 1.35rem; color: var(--navy); margin-bottom: .75rem; line-height: 1.3; }
+    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.5rem; border: 1px solid; }
+    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
+    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
+    .notice strong { display: block; margin-bottom: .25rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .kachel { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.25rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); display: block; text-decoration: none; color: var(--text); }
+    .kachel:hover { border-color: var(--teal); color: var(--text); }
+    .kachel h3 { color: var(--navy); font-size: 1.125rem; margin-bottom: .25rem; }
+    .kachel .mehr { color: var(--teal); font-weight: 600; display: inline-block; margin-top: .4rem; }
+    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); margin-bottom: 1.5rem; }
+    ul.punkte { margin: .25rem 0 0 1.25rem; }
+    ul.punkte li { margin-bottom: .45rem; }
+    .cta { text-align: center; padding: 1.5rem 1rem 0; }
+    .cta .btn-primary { background: var(--teal); color: var(--white); }
+    .cta .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
+    .klein { font-size: .9375rem; color: var(--muted); margin-top: .75rem; }
+    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
+    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
+    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
+    footer a:hover { color: var(--white); }
+    footer :focus-visible { outline-color: var(--teall); }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero .btn-row .btn, .cta .btn { flex: 1 1 100%; width: 100%; }
+      .card { padding: 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo" aria-label="Edufy – zur Startseite">Edu<span>fy</span></a>
+      <a href="dashboard-schueler.html" class="header-link">Schon ein Konto? Anmelden</a>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-inner">
+      <p class="schule" id="schule-badge" hidden></p>
+      <h1 id="title">Finde heraus, was zu dir passt.</h1>
+      <p id="hero-text">Edufy hilft dir kostenlos bei der Berufs- und Studienwahl: Berufe mit Ausbildungsvergütung, Studiengänge, Förderungen und ein Navigator für deinen Bildungsweg.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" id="cta-oben" href="registrierung-schueler.html">Kostenloses Konto anlegen</a>
+        <a class="btn btn-outline" href="berufe.html">Erst mal stöbern</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="inhalt">
+    <div id="status" class="notice notice-info" role="status" aria-live="polite" hidden></div>
+
+    <h2>Das kannst du bei Edufy machen</h2>
+    <div class="grid">
+      <a class="kachel" href="berufe.html"><h3>Berufe entdecken</h3><span>Ausbildungsberufe mit Vergütung, Dauer und Voraussetzungen.</span><span class="mehr">Zu den Berufen</span></a>
+      <a class="kachel" href="studium.html"><h3>Studiengänge vergleichen</h3><span>Was du wo studieren kannst – auch duale Studiengänge.</span><span class="mehr">Zum Studium</span></a>
+      <a class="kachel" href="navigator.html"><h3>Deinen Weg planen</h3><span>Der Bildungsweg-Navigator zeigt dir, wie es nach der Schule weitergehen kann.</span><span class="mehr">Zum Navigator</span></a>
+      <a class="kachel" href="foerderungen.html"><h3>Förderungen finden</h3><span>BAföG, Berufsausbildungsbeihilfe und mehr – mit kurzem Selbstcheck.</span><span class="mehr">Zu den Förderungen</span></a>
+    </div>
+
+    <section class="card" aria-labelledby="h-konto">
+      <h2 id="h-konto">Warum ein Konto?</h2>
+      <p>Alle Inhalte kannst du ohne Konto ansehen. Mit einem kostenlosen Konto kannst du dir Berufe und Studiengänge merken, sie vergleichen und deinen eigenen Plan speichern.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-daten">
+      <h2 id="h-daten">Deine Daten bei Edufy</h2>
+      <ul class="punkte">
+        <li>Edufy ist für dich kostenlos. Ein Konto kannst du ab 12 Jahren anlegen.</li>
+        <li>Wir fragen nur wenig ab: deinen Vornamen, Geburtsmonat und -jahr, Klasse, Schulform und deine E-Mail-Adresse. Deinen Nachnamen oder deine Adresse brauchen wir nicht.</li>
+        <li>Bist du jünger als 16, muss ein Elternteil dein Konto per E-Mail freigeben.</li>
+        <li>Unternehmen bekommen von uns keine persönlichen Daten von dir. Sie sehen nur anonyme Zahlen für ganze Schulen.</li>
+        <li>Der Förderverein deiner Schule sieht nicht, wer sich anmeldet.</li>
+      </ul>
+      <p class="klein">Mehr dazu in unserer <a href="datenschutz.html#kurz-fuer-schueler">Kurzinfo zum Datenschutz für Schülerinnen und Schüler</a>.</p>
+    </section>
+
+    <div class="cta">
+      <a class="btn btn-primary" id="cta-unten" href="registrierung-schueler.html">Kostenloses Konto anlegen</a>
+      <p class="klein" id="cta-hinweis">Dauert etwa 3 Minuten.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Edufy</span>
+      <nav aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="mailto:hallo@edufy.world">Kontakt</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase-js-2.45.4.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var db = window.edufyDbReady ? window.edufyDb : null;
+    function $(id) { return document.getElementById(id); }
+
+    // Nur a–z und 2–9, genau 12 Zeichen (ohne Regex)
+    function codeGueltig(c) {
+      if (!c || c.length !== 12) return false;
+      for (var i = 0; i < c.length; i++) {
+        var ch = c.charCodeAt(i);
+        if (!((ch >= 97 && ch <= 122) || (ch >= 50 && ch <= 57))) return false;
+      }
+      return true;
+    }
+    function leseCode() {
+      var h = window.location.hash || '';
+      if (h.length < 2) return '';
+      return String(new URLSearchParams(h.substring(1)).get('code') || '').trim().toLowerCase();
+    }
+    function zeigeHinweis(text) {
+      var s = $('status');
+      s.className = 'notice notice-warn';
+      s.textContent = '';
+      var st = document.createElement('strong');
+      st.textContent = 'Dieser Einladungslink ist nicht mehr gültig.';
+      s.appendChild(st);
+      s.appendChild(document.createTextNode(text));
+      s.hidden = false;
+    }
+
+    // Registrierungslink mit Schulbezug: registrierung-schueler.html#schule=<school_id>
+    function setzeSchule(info) {
+      var ziel = 'registrierung-schueler.html#schule=' + encodeURIComponent(info.school_id);
+      $('cta-oben').href = ziel;
+      $('cta-unten').href = ziel;
+      var badge = $('schule-badge');
+      badge.textContent = info.schulname + (info.ort ? ', ' + info.ort : '');
+      badge.hidden = false;
+      $('title').textContent = 'Dein Förderverein lädt dich zu Edufy ein.';
+      $('cta-hinweis').textContent = 'Dauert etwa 3 Minuten. Deine Schule ist dann schon ausgewählt – du kannst sie aber ändern oder weglassen.';
+    }
+
+    async function init() {
+      var code = leseCode();
+      if (!code) return;   // Seite ohne Einladung: allgemeine Infos
+      if (!codeGueltig(code)) { zeigeHinweis(' Du kannst Edufy trotzdem kostenlos nutzen.'); return; }
+      if (!db) return;     // noch nicht konfiguriert: allgemeine Infos
+      try {
+        var r = await db.rpc('fv_schueler_einladung_info', { p_code: code });
+        if (r.error) return;
+        if (r.data && r.data.gueltig === true && r.data.school_id) setzeSchule(r.data);
+        else zeigeHinweis(' Du kannst Edufy trotzdem kostenlos nutzen – ohne Schulbezug.');
+      } catch (e) { /* allgemeine Infos bleiben stehen */ }
+    }
+    init();
+  })();
+  </script>
+</body>
+</html>

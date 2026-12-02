@@ -84,13 +84,14 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] Vertragsentscheidungen E-V1..E-V10 (docs/legal/vertraege/README.md), u. a. 30 % in nicht öffentlichen Dokumenten nennen, festes Pilot-Enddatum, Stripe-Gebühren, Zuordnung mehrerer Schulen
 - [ ] Vertragsentwürfe docs/legal/vertraege/ als Anlagen 11–15 an den Anwalt, Jahresvereinbarung zusätzlich an den Steuerberater
 - [ ] Bestätigte Schülerkonten ohne abgeschlossene Registrierung (Metadaten inkl. Eltern-Adresse): Löschfrist festlegen – Vorschlag 7 Tage wie unbestätigte Konten
+- [ ] Schulstatistik für Unternehmen: Darf die Merkliste (aggregiert, k=10) für Interessen-Statistiken genutzt werden? Heute in der Datenschutzerklärung ausgeschlossen, technisch vorbereitet aber AUS. Zählt das Pilot-Limit 20 gleichzeitig aktive oder alle jemals aufgenommenen Unternehmen?
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
 ## Backlog
 - [ ] S-001 | S | P0 | Schülerbereich: Es existiert im Repo noch kein Schüler-Code/Schema (`supabase_setup.sql` fehlt) → statt Bestandsaufnahme Konzept + Aufbau: Content-Konzept (Berufs-/Studiumsbibliothek, Förderungen), Datenquellen, Schülerkonto inkl. U16-Eltern-Freigabe (S-002) — pilotkritisch laut Entscheidung — Quelle: Marcus — Umsetzung über S-002..S-009
 - [ ] F-002 | F | P1 | Einladungslink/QR-Code für Schüler im Förderverein-Dashboard — Quelle: Marcus
-- [ ] U-001 | U | P0 | Unternehmens-Registrierung + Firmenprofil (inkl. Supabase-Schema `companies` mit RLS) — Quelle: Marcus
-- [ ] U-002 | U | P2 | Angebot anlegen (Praktikum/Ausbildung) und Sichtbarkeit für Schüler einer Schule — Quelle: Marcus
+- [x] U-001 | U | P0 | Unternehmens-Registrierung + Firmenprofil (inkl. Supabase-Schema `companies` mit RLS) — Quelle: Marcus
+- [x] U-002 | U | P2 | Angebot anlegen (Praktikum/Ausbildung) und Sichtbarkeit für Schüler einer Schule — Quelle: Marcus
 - [ ] G-001 | G | P1 | Gemeinsame Navigation mit Rollen-Login (Schüler/Förderverein/Unternehmen) — Quelle: Marcus
 
 - [x] G-003 | G | P1 | Landingpage-Texte überarbeiten: Rechtschreibung/Typografie, Pitch-Deck-Ton raus, einheitliche CTAs/Begriffe, „Sechs Zielgruppen“ vs. 4 Karten — Quelle: Lektorats-Audit 2026-11-25 (blockiert durch Marcus-Entscheidungen zu Werbeaussagen)
@@ -120,6 +121,9 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] F-012 | F | P1 | Förderverein-Dashboard (dashboard-foerderverein.html): Status, nächste Schritte, Ansprechpersonen, Einladungen — Owner: edufy-dev-foerderverein
 
 - [ ] S-014 | S | P2 | Nachzüge S-009: dashboard-schueler.html Zustand `adresse_geloescht` (Text + „andere Adresse angeben“ statt „erneut senden“); datenschutz.html Platzhalter „technische Umsetzung S-009“ entfernen — Quelle: Bericht S-009
+
+- [ ] U-004 | U | P1 | Datenschutzerklärung: Abschnitt #registrierung-unternehmen, Schulstatistik (k=10, Abrufprotokoll), Angebotsliste; Links der Unternehmensseiten darauf umstellen — Owner: edufy-dev-landing (+ Freigabe 4 Unternehmensseiten nur für Links)
+- [ ] U-005 | U | P2 | Unternehmen: Konto löschen per Knopf, weitere Mitglieder einladen, Löschroutine Abrufprotokoll 90 Tage — Quelle: Bericht U-001
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)

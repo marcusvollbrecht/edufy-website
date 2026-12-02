@@ -138,7 +138,7 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a href="index.html" class="logo" aria-label="Edufy – zur Startseite">Edu<span>fy</span></a>
-      <a href="foerderverein-bestaetigung.html#anmelden" class="header-link">Schon registriert? Anmelden</a>
+      <a href="dashboard-foerderverein.html" class="header-link">Schon registriert? Anmelden</a>
     </div>
   </header>
 
@@ -153,7 +153,7 @@
       <li><span><strong>Erst später verbindlich:</strong> Bevor Ihr Verein aktiv wird, braucht es die Zustimmung Ihrer Schulleitung (je nach Bundesland auch weiterer Gremien) und eine kurze Pilotvereinbarung, die Ihr Vorstand abschließt. Sie ist kostenlos und jederzeit kündbar. Die Jahresvereinbarung folgt erst nach der Pilotphase. Alles erklären wir im Gespräch.</span></li>
       <li><span><strong>Steuern:</strong> Die Beteiligung ist keine Spende, sondern eine Vergütung. Sie kann für Ihren Verein steuerliche Folgen haben, zum Beispiel bei der Körperschaft- oder Umsatzsteuer. Bitte klären Sie das vor der Jahresvereinbarung mit Ihrer Steuerberatung oder Ihrem Finanzamt.</span></li>
     </ul>
-    <p class="login-hint">Schon registriert? <a href="foerderverein-bestaetigung.html#anmelden">Anmelden</a></p>
+    <p class="login-hint">Schon registriert? <a href="dashboard-foerderverein.html">Anmelden</a></p>
 
     <div id="config-warning" class="notice notice-warn" role="status" hidden>
       <strong>Hinweis: Die Online-Registrierung ist gerade noch nicht freigeschaltet.</strong>
@@ -555,7 +555,8 @@
       var strong = document.createElement('strong');
       strong.textContent = 'Für diese Schule ist bereits ein Förderverein registriert.';
       box.appendChild(strong);
-      box.appendChild(document.createTextNode('Bitte sprechen Sie Ihre Vorstandskolleginnen und -kollegen an oder kontaktieren Sie uns – wir helfen Ihnen gerne weiter. Falls es sich um eine andere Schule handelt, prüfen Sie bitte Name und Postleitzahl oder schreiben Sie uns ebenfalls.'));
+      box.appendChild(document.createTextNode('Vermutlich hat jemand aus Ihrem Vorstand den Verein schon registriert. Bitten Sie diese Person um eine Einladung – dann bekommen Sie einen eigenen Zugang. Falls es sich um eine andere Schule handelt, prüfen Sie bitte Name und Postleitzahl oder schreiben Sie uns.'));
+      if (window.edufyDbReady && window.edufyDb) box.appendChild(buildJoinRequest(name, plz));
       var p1 = document.createElement('p');
       var mail = document.createElement('a');
       mail.href = 'mailto:' + KONTAKT +
@@ -567,12 +568,87 @@
       var p2 = document.createElement('p');
       p2.appendChild(document.createTextNode('Sie haben selbst schon ein Konto? '));
       var login = document.createElement('a');
-      login.href = 'foerderverein-bestaetigung.html#anmelden';
+      login.href = 'dashboard-foerderverein.html';
       login.textContent = 'Anmelden';
       p2.appendChild(login);
       box.appendChild(p2);
       box.hidden = false;
       box.focus();
+    }
+
+    // ---------- F-003: Ansprechperson des bestehenden Vereins um Einladung bitten ----------
+    // Kein Formular im Formular: Felder in einem div, Absenden per Knopf (Enter abgefangen).
+    // Die Ansprechpersonen erhalten Name + E-Mail-Adresse; die anfragende Person erfährt nichts über den Verein.
+    function joinField(id, label, type, autocomplete) {
+      var wrap = document.createElement('div');
+      wrap.className = 'field';
+      var l = document.createElement('label');
+      l.setAttribute('for', id);
+      l.textContent = label;
+      var i = document.createElement('input');
+      i.type = type; i.id = id; i.autocomplete = autocomplete; i.maxLength = type === 'email' ? 254 : 100;
+      i.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('btn-join').click(); } });
+      wrap.appendChild(l); wrap.appendChild(i);
+      return wrap;
+    }
+    function buildJoinRequest(schulname, plz) {
+      var d = document.createElement('div');
+      d.className = 'join';
+      var h = document.createElement('p');
+      h.style.marginTop = '.75rem';
+      h.innerHTML = '<strong>Ansprechperson des Vereins um Einladung bitten</strong>';
+      d.appendChild(h);
+      var t = document.createElement('p');
+      t.textContent = 'Wir schicken den Ansprechpersonen des bereits registrierten Vereins Ihren Namen und Ihre E-Mail-Adresse und bitten sie, Sie einzuladen. Wer das ist, teilen wir Ihnen nicht mit.';
+      d.appendChild(t);
+      d.appendChild(joinField('join-vorname', 'Ihr Vorname', 'text', 'given-name'));
+      d.appendChild(joinField('join-nachname', 'Ihr Nachname', 'text', 'family-name'));
+      d.appendChild(joinField('join-email', 'Ihre E-Mail-Adresse', 'email', 'email'));
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'btn-join'; b.className = 'btn btn-secondary';
+      b.textContent = 'Um Einladung bitten';
+      var st = document.createElement('p');
+      st.id = 'join-status';
+      st.setAttribute('role', 'status');
+      st.setAttribute('tabindex', '-1');
+      b.addEventListener('click', function () { sendJoinRequest(schulname, plz, b, st); });
+      d.appendChild(b);
+      d.appendChild(st);
+      return d;
+    }
+    var joinBusy = false;
+    async function sendJoinRequest(schulname, plz, btn, st) {
+      if (joinBusy) return;
+      var vn = val('join-vorname'), nn = val('join-nachname'), em = val('join-email').toLowerCase();
+      if (!vn || !nn || !isEmail(em)) {
+        st.textContent = 'Bitte geben Sie Vorname, Nachname und eine gültige E-Mail-Adresse ein.';
+        (!vn ? $('join-vorname') : !nn ? $('join-nachname') : $('join-email')).focus();
+        return;
+      }
+      joinBusy = true; btn.disabled = true;
+      var msg = '';
+      try {
+        var r = await window.edufyDb.functions.invoke('foerderverein-mails', { region: 'eu-central-1', body: {
+          aktion: 'beitritt_anfragen', schulname: schulname, plz: plz, vorname: vn, nachname: nn, email: em
+        } });
+        if (r.error) {
+          var code = '';
+          try { if (r.error.context && typeof r.error.context.json === 'function') { var j = await r.error.context.json(); code = String((j && j.error) || ''); } } catch (e2) { code = ''; }
+          if (code.indexOf('LIMIT_ERREICHT') !== -1) msg = 'Es wurden in den letzten 24 Stunden schon mehrere Anfragen gesendet. Bitte versuchen Sie es morgen erneut oder schreiben Sie uns an ' + KONTAKT + '.';
+          else if (code.indexOf('MAIL_NICHT_KONFIGURIERT') !== -1) msg = 'Der E-Mail-Versand ist bei Edufy noch nicht eingerichtet. Bitte schreiben Sie uns an ' + KONTAKT + '.';
+          else msg = 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie uns an ' + KONTAKT + '.';
+          btn.disabled = false;
+        } else {
+          msg = 'Danke! Wir haben die Ansprechpersonen des Vereins gebeten, Sie einzuladen. Die Einladung kommt per E-Mail an ' + em + '.';
+          btn.hidden = true;
+        }
+      } catch (e) {
+        msg = 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.';
+        btn.disabled = false;
+      }
+      joinBusy = false;
+      st.textContent = msg;
+      st.focus();
     }
 
     var checking = false;
@@ -747,7 +823,7 @@
       submitError.appendChild(strong);
       submitError.appendChild(document.createTextNode(msg));
       if (loginLinks) {
-        addErrorLink(submitError, 'foerderverein-bestaetigung.html#anmelden', 'Zur Anmeldung');
+        addErrorLink(submitError, 'dashboard-foerderverein.html', 'Zur Anmeldung');
         addErrorLink(submitError, 'foerderverein-bestaetigung.html#passwort-vergessen', 'Passwort vergessen?');
       }
       submitError.hidden = false;

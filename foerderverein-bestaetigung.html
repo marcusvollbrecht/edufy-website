@@ -65,8 +65,14 @@
 
     .field { margin-bottom: 1rem; }
     .field label { display: block; font-weight: 600; margin-bottom: .3rem; }
-    input[type="email"], input[type="password"], input[type="text"] { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #94A3B8; border-radius: 8px; }
-    input:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    input[type="email"], input[type="password"], input[type="text"], input[type="tel"], select { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #94A3B8; border-radius: 8px; }
+    input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    .err { display: block; color: var(--error); font-size: .9375rem; margin-top: .25rem; font-weight: 600; }
+    .err:empty { display: none; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    dl.daten { display: grid; grid-template-columns: minmax(8rem, 30%) 1fr; gap: .35rem 1rem; margin-bottom: 1rem; }
+    dl.daten dt { font-weight: 600; color: var(--navy); }
+    dl.daten dd { overflow-wrap: anywhere; }
     input[aria-invalid="true"] { border-color: var(--error); }
     .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.5rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
     .btn-primary { background: var(--teal); color: var(--white); }
@@ -99,6 +105,9 @@
       .card { padding: 1.1rem; }
       .btn-row .btn { flex: 1 1 100%; }
       ol.steps > li { padding-left: 2.9rem; }
+      .row { grid-template-columns: 1fr; }
+      dl.daten { grid-template-columns: 1fr; gap: 0; }
+      dl.daten dd { margin-bottom: .5rem; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
@@ -160,11 +169,12 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
         </li>
         <li id="step-schulleitung">
           <h3>Zustimmung der Schulleitung einholen <span class="badge">Infoschreiben kommt bald</span></h3>
-          <p>Bevor Ihr Verein aktiv wird, muss Ihre Schulleitung formal zustimmen. Sie bestätigt damit, dass sie Edufy kennt, dass sie weiß, dass Ihr Verein an den Einnahmen von Edufy beteiligt wird, und dass sie einverstanden ist, dass Ihr Verein Edufy bekannt macht. Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Je nach Bundesland müssen außerdem weitere Gremien zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger – das klären wir vorab mit Ihnen. Für das Gespräch mit Ihrer Schulleitung stellen wir Ihnen ein Infoschreiben bereit – es kommt in Kürze.</p>
+          <!-- ANWALT: Frage 1 und 2 (Inhalt der Zustimmung, Gremien je Bundesland) -->
+          <p>Bevor Ihr Verein aktiv wird, muss Ihre Schulleitung formal zustimmen. Sie bestätigt damit, dass sie Edufy kennt, dass sie weiß, dass Ihr Verein an den Einnahmen von Edufy beteiligt wird, und dass sie einverstanden ist, dass Ihr Verein Edufy bekannt macht. Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Je nach Bundesland müssen außerdem weitere Gremien zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger – das klären wir vorab mit Ihnen. Für das Gespräch mit Ihrer Schulleitung stellen wir Ihnen ein Infoschreiben bereit – es kommt in Kürze. Die Anfrage an Ihre Schulleitung schicken Sie nach dem Gespräch aus Ihrem <a href="dashboard-foerderverein.html#schulleitung">Förderverein-Dashboard</a>.</p>
         </li>
         <li>
           <h3>Pilotvereinbarung abschließen</h3>
-          <p>Ihr Vorstand schließt eine kurze Pilotvereinbarung mit Edufy. Sie ist kostenlos und jederzeit kündbar. Mit der Zustimmung der Schulleitung und der Pilotvereinbarung wird Ihr Verein aktiv.</p>
+          <p>Ihr Vorstand schließt eine kurze Pilotvereinbarung mit Edufy – im <a href="dashboard-foerderverein.html#pilot">Förderverein-Dashboard</a>. Sie ist kostenlos und jederzeit kündbar. Mit der Zustimmung der Schulleitung und der Pilotvereinbarung wird Ihr Verein aktiv.</p>
           <p style="margin-top:.5rem">Pilotphase: Unternehmen testen Edufy zunächst kostenlos. In dieser Zeit gibt es noch keine Einnahmen und deshalb auch noch keine Auszahlung an Ihren Verein.</p>
         </li>
         <li>
@@ -173,10 +183,73 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
           <p style="margin-top:.5rem">Die Beteiligung ist keine Spende, sondern eine Vergütung und kann für Ihren Verein steuerliche Folgen haben. Bitte stimmen Sie das vor der Jahresvereinbarung mit Ihrer Steuerberatung oder Ihrem Finanzamt ab.</p>
         </li>
         <li>
-          <h3>Schülerinnen und Schüler einladen <span class="badge">kommt bald</span></h3>
-          <p>Sobald Ihr Verein aktiv ist, erhalten Sie hier einen Einladungslink und einen QR-Code, den Sie an Schülerinnen, Schüler und Eltern weitergeben können.</p>
+          <h3>Schülerinnen und Schüler einladen</h3>
+          <p>Sobald Ihr Verein aktiv ist, finden Sie im <a href="dashboard-foerderverein.html#einladen">Förderverein-Dashboard</a> einen Einladungslink und einen QR-Code, den Sie an Schülerinnen, Schüler und Eltern weitergeben können.</p>
         </li>
       </ol>
+    </section>
+
+    <!-- F-003: Einladung als weitere Ansprechperson (Link aus der E-Mail: #einladung=<token>) -->
+    <section class="card" id="einladung" aria-labelledby="h-einladung" hidden>
+      <h2 id="h-einladung">Einladung als Ansprechperson</h2>
+      <dl class="daten">
+        <dt>Förderverein</dt><dd id="ei-verein"></dd>
+        <dt>Schule</dt><dd id="ei-schule"></dd>
+        <dt>Eingeladen von</dt><dd id="ei-von"></dd>
+        <dt>Eingeladene Adresse</dt><dd id="ei-email"></dd>
+        <dt>Gültig bis</dt><dd id="ei-ablauf"></dd>
+      </dl>
+      <p id="ei-intro" style="margin-bottom:1rem">Als Ansprechperson sehen Sie im Förderverein-Dashboard den Stand Ihres Vereins und können die nächsten Schritte erledigen. Bitte nutzen Sie die E-Mail-Adresse, an die die Einladung ging.</p>
+      <form id="einladung-form" novalidate>
+        <div id="ei-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+        <div class="row">
+          <div class="field">
+            <label for="ei-vorname">Vorname</label>
+            <input type="text" id="ei-vorname" autocomplete="given-name" maxlength="100" required aria-describedby="ei-vorname-err" />
+            <span class="err" id="ei-vorname-err"></span>
+          </div>
+          <div class="field">
+            <label for="ei-nachname">Nachname</label>
+            <input type="text" id="ei-nachname" autocomplete="family-name" maxlength="100" required aria-describedby="ei-nachname-err" />
+            <span class="err" id="ei-nachname-err"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ei-funktion">Funktion im Verein</label>
+          <select id="ei-funktion" required aria-describedby="ei-funktion-err">
+            <option value="">Bitte auswählen</option>
+            <option value="vorsitz">Vorsitz</option>
+            <option value="stellv_vorsitz">Stellvertretender Vorsitz</option>
+            <option value="kassenwart">Kassenwart / Kassenwartin</option>
+            <option value="schriftfuehrung">Schriftführung</option>
+            <option value="beisitz">Beisitz</option>
+            <option value="sonstiges">Andere Funktion</option>
+          </select>
+          <span class="err" id="ei-funktion-err"></span>
+        </div>
+        <div class="field">
+          <label for="ei-telefon">Telefonnummer <span class="hint" style="display:inline">(freiwillig, nur für Rückfragen von Edufy)</span></label>
+          <input type="tel" id="ei-telefon" autocomplete="tel" maxlength="40" />
+        </div>
+        <div id="ei-konto">
+          <div class="field">
+            <label for="ei-mail">E-Mail-Adresse</label>
+            <input type="email" id="ei-mail" autocomplete="email" maxlength="254" required aria-describedby="ei-mail-err" />
+            <span class="err" id="ei-mail-err"></span>
+          </div>
+          <div class="field">
+            <label for="ei-passwort">Passwort wählen</label>
+            <span class="hint" id="ei-passwort-hint">Mindestens 8 Zeichen.</span>
+            <input type="password" id="ei-passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="ei-passwort-hint ei-passwort-err" />
+            <span class="err" id="ei-passwort-err"></span>
+          </div>
+        </div>
+        <label class="choice"><input type="checkbox" id="ei-vertretung" aria-describedby="ei-vertretung-err" /> <span>Ich gehöre zum Vorstand dieses Vereins oder bin vom Vorstand beauftragt, Edufy für den Verein zu betreuen.</span></label>
+        <span class="err" id="ei-vertretung-err"></span>
+        <p class="hint" style="margin:.5rem 0 1rem">Datenschutz: Wir speichern Ihren Namen, Ihre Funktion, Ihre E-Mail-Adresse und – freiwillig – Ihre Telefonnummer, um Ihnen den Zugang für Ihren Verein zu geben (Art. 6 Abs. 1 lit. b DSGVO). Die anderen Ansprechpersonen Ihres Vereins sehen Name, Funktion und E-Mail-Adresse. Mehr in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <button type="submit" class="btn btn-primary" id="btn-einladung">Einladung annehmen</button>
+      </form>
+      <p id="ei-login-hinweis" style="margin-top:1rem">Sie haben schon ein Edufy-Konto mit dieser Adresse? <button type="button" class="btn-link" id="btn-ei-login">Erst anmelden</button></p>
     </section>
 
     <!-- Anmeldung, z. B. wenn der Bestätigungslink auf einem anderen Gerät geöffnet wurde -->
@@ -259,6 +332,26 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
     // Link aus „Passwort vergessen?“: ?modus=passwort (eigener Parameter) bzw. type=recovery (Supabase)
     var recoveryMode = params.get('modus') === 'passwort' || hashParams.get('type') === 'recovery';
     var PAGE_URL = new URL('foerderverein-bestaetigung.html', window.location.href).href;
+    var FUNCTION_NAME = 'foerderverein-mails';
+    // F-003: Einladungs-Token aus dem Link (#einladung=…); nur im Tab gemerkt, nie an Server-Logs
+    var inviteToken = readInviteToken();
+    var invite = null;
+
+    function readInviteToken() {
+      var t = '';
+      if (window.location.hash.indexOf('einladung=') !== -1) {
+        t = hashParams.get('einladung') || '';
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* egal */ }
+        try { sessionStorage.setItem('edufy_fv_einladung', t); } catch (e) { /* egal */ }
+        return t;
+      }
+      try { t = sessionStorage.getItem('edufy_fv_einladung') || ''; } catch (e) { t = ''; }
+      return t;
+    }
+    function forgetInviteToken() {
+      inviteToken = '';
+      try { sessionStorage.removeItem('edufy_fv_einladung'); } catch (e) { /* egal */ }
+    }
 
     function $(id) { return document.getElementById(id); }
     function show(id, on) { $(id).hidden = !on; }
@@ -321,9 +414,9 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
       box.hidden = false;
     }
 
-    // Welche Karten sichtbar sind: schritte | anmelden | erneut-senden | neues-passwort
+    // Welche Karten sichtbar sind: schritte | einladung | anmelden | erneut-senden | neues-passwort
     function showCards(list) {
-      ['schritte', 'anmelden', 'erneut-senden', 'neues-passwort'].forEach(function (id) {
+      ['schritte', 'einladung', 'anmelden', 'erneut-senden', 'neues-passwort'].forEach(function (id) {
         show(id, list.indexOf(id) !== -1);
       });
     }
@@ -378,6 +471,21 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
 
     function translateError(err) {
       var m = errText(err);
+      var EINL = {
+        'edufy:email_passt_nicht': 'Die Einladung gilt für eine andere E-Mail-Adresse. Bitte melden Sie sich mit der eingeladenen Adresse an – oder bitten Sie Ihren Verein, Sie mit Ihrer Adresse neu einzuladen.',
+        'edufy:einladung_abgelaufen': 'Die Einladung ist abgelaufen. Bitte bitten Sie Ihren Verein um eine neue Einladung.',
+        'edufy:einladung_angenommen': 'Diese Einladung wurde bereits angenommen.',
+        'edufy:einladung_zurueckgezogen': 'Diese Einladung wurde zurückgezogen. Bitte fragen Sie bei Ihrem Verein nach.',
+        'edufy:token_ungueltig': 'Dieser Einladungslink ist ungültig. Bitte öffnen Sie den Link direkt aus der E-Mail.',
+        'edufy:bereits_in_verein': 'Ihr Konto gehört bereits zu einem anderen Förderverein. Für einen zweiten Verein brauchen Sie ein eigenes Konto mit einer anderen E-Mail-Adresse.',
+        'edufy:verein_beendet': 'Dieser Förderverein nimmt nicht mehr an Edufy teil.',
+        'edufy:vertretung_fehlt': 'Bitte bestätigen Sie, dass Sie zum Vorstand gehören oder beauftragt sind.',
+        'edufy:limit_erreicht': 'Es wurden in den letzten 24 Stunden schon mehrere Anfragen gesendet. Bitte versuchen Sie es morgen erneut.',
+        'edufy:mail_nicht_konfiguriert': 'Der E-Mail-Versand ist bei Edufy noch nicht eingerichtet. Bitte schreiben Sie uns an ' + KONTAKT + '.',
+        'edufy:mail_versand_fehlgeschlagen': 'Die E-Mail konnte nicht verschickt werden. Bitte versuchen Sie es später erneut.',
+        'edufy:nicht_erreichbar': 'Der Dienst ist gerade nicht erreichbar. Bitte versuchen Sie es später erneut.'
+      };
+      for (var k in EINL) { if (m.indexOf(k) !== -1) return EINL[k]; }
       if (m.indexOf('edufy:nicht_angemeldet') !== -1) return 'Sie sind nicht mehr angemeldet. Bitte melden Sie sich erneut an.';
       if (m.indexOf('edufy:') !== -1) return 'Einige Angaben aus Ihrer Registrierung sind unvollständig. Bitte schreiben Sie uns an ' + KONTAKT + '.';
       if (m.indexOf('invalid login credentials') !== -1) return 'E-Mail-Adresse oder Passwort stimmen nicht. Bitte prüfen Sie Ihre Eingabe.';
@@ -419,6 +527,182 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
       setStatus('ok', 'Registrierung abgeschlossen.',
         (vereinsname ? '„' + vereinsname + '“ ist jetzt bei Edufy registriert. ' : 'Ihr Verein ist jetzt bei Edufy registriert. ') +
         'Wir melden uns in Kürze für ein persönliches Gespräch bei Ihnen. Ihr nächster Schritt danach: die Zustimmung Ihrer Schulleitung einholen.', true);
+      addStatusLink('dashboard-foerderverein.html', 'Zum Förderverein-Dashboard', true);
+    }
+
+    // ---------- F-003: Einladung als Ansprechperson ----------
+    async function loadInvite() {
+      var r = await db.rpc('fv_einladung_info', { p_token: inviteToken });
+      if (r.error) throw r.error;
+      invite = r.data || { zustand: 'ungueltig' };
+      return invite;
+    }
+
+    function showInvite(user) {
+      var z = invite ? invite.zustand : 'ungueltig';
+      setHeading('Einladung zu Edufy', 'Sie wurden eingeladen, als weitere Ansprechperson für einen Förderverein bei Edufy mitzuwirken.');
+      if (z !== 'offen') {
+        showCards([]);
+        var t = {
+          angenommen: 'Diese Einladung wurde bereits angenommen. Melden Sie sich einfach im Förderverein-Dashboard an.',
+          abgelaufen: 'Diese Einladung ist abgelaufen. Bitte bitten Sie Ihren Verein, Sie im Dashboard erneut einzuladen.',
+          zurueckgezogen: 'Diese Einladung wurde zurückgezogen. Bitte fragen Sie bei Ihrem Verein nach.',
+          verein_beendet: 'Dieser Förderverein nimmt nicht mehr an Edufy teil.'
+        }[z] || 'Dieser Einladungslink ist ungültig. Bitte öffnen Sie den Link direkt aus der E-Mail.';
+        setStatus(z === 'angenommen' ? 'info' : 'warn', 'Die Einladung kann nicht mehr angenommen werden.', ' ' + t, true);
+        if (z === 'angenommen') addStatusLink('dashboard-foerderverein.html', 'Zum Förderverein-Dashboard', true);
+        forgetInviteToken();
+        return;
+      }
+      $('ei-verein').textContent = invite.vereinsname;
+      $('ei-schule').textContent = invite.schulname + ', ' + invite.ort;
+      $('ei-von').textContent = invite.eingeladen_von || 'Ihrem Verein';
+      $('ei-email').textContent = invite.email_maskiert || '';
+      $('ei-ablauf').textContent = new Date(invite.ablauf_am).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+      $('ei-konto').hidden = !!user;
+      $('ei-login-hinweis').hidden = !!user;
+      $('btn-einladung').textContent = user ? 'Einladung annehmen' : 'Konto anlegen und Einladung annehmen';
+      var meta = (user && user.user_metadata) || {};
+      if (meta.vorname && !$('ei-vorname').value) $('ei-vorname').value = meta.vorname;
+      if (meta.nachname && !$('ei-nachname').value) $('ei-nachname').value = meta.nachname;
+      showCards(['einladung']);
+      hideStatus();
+    }
+
+    function showInviteDone(vereinsname) {
+      markEmailDone();
+      forgetInviteToken();
+      setHeading('Willkommen bei Edufy!', 'Sie sind jetzt Ansprechperson für „' + vereinsname + '“.');
+      showCards([]);
+      setStatus('ok', 'Einladung angenommen.', ' Im Förderverein-Dashboard sehen Sie den Stand Ihres Vereins und die nächsten Schritte.', true);
+      addStatusLink('dashboard-foerderverein.html', 'Zum Förderverein-Dashboard', true);
+    }
+
+    function setFieldErr(id, text) {
+      $(id + '-err').textContent = text || '';
+      var i = $(id);
+      if (i.type !== 'checkbox') { if (text) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); }
+    }
+
+    async function acceptInvite(params) {
+      var r = await db.rpc('fv_einladung_annehmen', {
+        p_token: params.token,
+        p_vorname: params.vorname,
+        p_nachname: params.nachname,
+        p_funktion: params.funktion,
+        p_telefon: params.telefon || null,
+        p_vertretung_bestaetigt: params.vertretung_bestaetigt === true
+      });
+      if (r.error) throw r.error;
+      return r.data;
+    }
+
+    var inviteBusy = false;
+    $('einladung-form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (inviteBusy) return;
+      var box = $('ei-error');
+      box.hidden = true;
+      var loggedIn = $('ei-konto').hidden;
+      var f = {
+        token: inviteToken,
+        vorname: $('ei-vorname').value.trim(),
+        nachname: $('ei-nachname').value.trim(),
+        funktion: $('ei-funktion').value,
+        telefon: $('ei-telefon').value.trim(),
+        vertretung_bestaetigt: $('ei-vertretung').checked
+      };
+      var email = $('ei-mail').value.trim().toLowerCase();
+      var pw = $('ei-passwort').value || '';
+      ['ei-vorname', 'ei-nachname', 'ei-funktion', 'ei-mail', 'ei-passwort', 'ei-vertretung'].forEach(function (id) { setFieldErr(id, ''); });
+      var errs = [];
+      if (!f.vorname) { setFieldErr('ei-vorname', 'Bitte geben Sie Ihren Vornamen ein.'); errs.push('ei-vorname'); }
+      if (!f.nachname) { setFieldErr('ei-nachname', 'Bitte geben Sie Ihren Nachnamen ein.'); errs.push('ei-nachname'); }
+      if (!f.funktion) { setFieldErr('ei-funktion', 'Bitte wählen Sie Ihre Funktion aus.'); errs.push('ei-funktion'); }
+      if (!loggedIn && !isEmail(email)) { setFieldErr('ei-mail', 'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de'); errs.push('ei-mail'); }
+      if (!loggedIn && pw.length < 8) { setFieldErr('ei-passwort', 'Bitte wählen Sie ein Passwort mit mindestens 8 Zeichen.'); errs.push('ei-passwort'); }
+      if (!f.vertretung_bestaetigt) { setFieldErr('ei-vertretung', 'Bitte bestätigen Sie, dass Sie zum Vorstand gehören oder beauftragt sind.'); errs.push('ei-vertretung'); }
+      if (errs.length) { $(errs[0]).focus(); return; }
+      inviteBusy = true; $('btn-einladung').disabled = true;
+      try {
+        if (loggedIn) {
+          var res = await acceptInvite(f);
+          showInviteDone((res && res.vereinsname) || invite.vereinsname);
+          return;
+        }
+        // Konto anlegen: Metadaten mit expliziter Feldzuordnung, Annahme danach (sofort oder nach E-Mail-Bestätigung)
+        var su = await db.auth.signUp({
+          email: email,
+          password: pw,
+          options: {
+            emailRedirectTo: PAGE_URL,
+            data: {
+              rolle: 'foerderverein',
+              vorname: f.vorname,
+              nachname: f.nachname,
+              einladung: { token: f.token, funktion: f.funktion, telefon: f.telefon || null, vertretung_bestaetigt: true }
+            }
+          }
+        });
+        if (su.error) throw su.error;
+        var u = su.data && su.data.user;
+        if (u && Array.isArray(u.identities) && u.identities.length === 0) {
+          box.textContent = 'Mit dieser E-Mail-Adresse gibt es schon ein Konto. Bitte melden Sie sich zuerst an.';
+          box.hidden = false; box.focus();
+          return;
+        }
+        try { sessionStorage.setItem('edufy_fv_email', email); } catch (e) { /* egal */ }
+        if (su.data && su.data.session) {
+          await finishRegistration(su.data.user);
+          return;
+        }
+        showAwaitingEmail(email);
+        setHeading('Bitte bestätigen Sie Ihre E-Mail-Adresse', 'Wir haben Ihnen eine E-Mail an ' + email + ' geschickt. Bitte schauen Sie auch im Spam-Ordner nach.');
+        setStatus('info', 'Fast geschafft: Bitte bestätigen Sie Ihre E-Mail-Adresse.',
+          ' Nach dem Klick auf den Link in unserer E-Mail ist die Einladung angenommen.');
+        showCards(['erneut-senden']);
+      } catch (e) {
+        box.textContent = translateError(e);
+        if (errText(e).indexOf('already') !== -1) box.textContent = 'Mit dieser E-Mail-Adresse gibt es schon ein Konto. Bitte melden Sie sich zuerst an.';
+        box.hidden = false; box.focus();
+      } finally {
+        inviteBusy = false; $('btn-einladung').disabled = false;
+      }
+    });
+    $('btn-ei-login').addEventListener('click', function () {
+      show('anmelden', true);
+      $('login-email').focus();
+    });
+
+    // ---------- F-003: Dublette → Ansprechperson des bestehenden Vereins um Einladung bitten ----------
+    // Die Ansprechpersonen bekommen Name + E-Mail-Adresse; wir erfahren/zeigen nichts über den Verein.
+    async function requestJoin(reg, email, button) {
+      button.disabled = true;
+      var p = document.createElement('p');
+      p.setAttribute('role', 'status');
+      try {
+        var r = await db.functions.invoke(FUNCTION_NAME, { region: 'eu-central-1', body: {
+          aktion: 'beitritt_anfragen',
+          schulname: reg.schulname,
+          plz: reg.plz,
+          vorname: reg.vorname,
+          nachname: reg.nachname,
+          email: email
+        } });
+        if (r.error) {
+          var code = '';
+          try { if (r.error.context && typeof r.error.context.json === 'function') { var j = await r.error.context.json(); code = (j && j.error) || ''; } } catch (e2) { code = ''; }
+          throw new Error(code || 'EDUFY:NICHT_ERREICHBAR');
+        }
+        p.textContent = 'Danke! Wir haben die Ansprechpersonen des Vereins gebeten, Sie einzuladen. Die Einladung kommt per E-Mail an ' + email + '.';
+        button.hidden = true;
+      } catch (e) {
+        p.textContent = translateError(e);
+        button.disabled = false;
+      }
+      statusEl.appendChild(p);
+      p.setAttribute('tabindex', '-1');
+      p.focus();
     }
 
     function showDuplicate(reg, email, cleaned) {
@@ -433,7 +717,19 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
         'Förderverein bereits registriert' + (schule ? ': ' + schule : '') + (plz ? ', ' + plz : ''),
         'Guten Tag,\n\nich wollte den Förderverein ' + (schule ? 'der Schule „' + schule + '“ ' : 'unserer Schule ') + (plz ? '(PLZ ' + plz + ') ' : '') +
         'bei Edufy registrieren. Laut Edufy ist für diese Schule bereits ein Förderverein registriert.\nMein Konto: ' + (email || '') +
-        '\n\nBitte melden Sie sich bei mir.\n\nViele Grüße'), 'E-Mail an ' + KONTAKT + ' schreiben', true);
+        '\n\nBitte melden Sie sich bei mir.\n\nViele Grüße'), 'E-Mail an ' + KONTAKT + ' schreiben', false);
+      if (reg && reg.schulname && reg.plz && reg.vorname && reg.nachname && email) {
+        addStatusText('Sie können auch die Ansprechpersonen des bestehenden Vereins um eine Einladung bitten. Dafür schicken wir ihnen Ihren Namen und Ihre E-Mail-Adresse. Wer das ist, teilen wir Ihnen nicht mit.');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-primary';
+        b.textContent = 'Ansprechperson des Vereins um Einladung bitten';
+        b.addEventListener('click', function () { requestJoin(reg, email, b); });
+        var bp = document.createElement('p');
+        bp.style.marginTop = '.5rem';
+        bp.appendChild(b);
+        statusEl.appendChild(bp);
+      }
       if (cleaned) addStatusText('Ihre Registrierungsangaben (Name, Telefon, Vereinsdaten) haben wir aus Ihrem Konto wieder gelöscht.');
     }
 
@@ -471,7 +767,7 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
 
     // Datensparsamkeit: Registrierungsdaten (Name, Telefon, Vereinsdaten) aus den Konto-Metadaten löschen
     async function clearRegistrationMetadata(all) {
-      var data = all ? { registrierung: null, vorname: null, nachname: null } : { registrierung: null };
+      var data = all ? { registrierung: null, einladung: null, vorname: null, nachname: null } : { registrierung: null, einladung: null };
       try {
         var r = await db.auth.updateUser({ data: data });
         return !r.error;
@@ -493,11 +789,46 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
       try {
         var prof = await db.from('foerderverein_profiles').select('id, foerderverein_id').eq('id', user.id).maybeSingle();
         if (prof.error) throw prof.error;
+        var meta = user.user_metadata || {};
         if (prof.data) {
+          if (inviteToken) {
+            // Mit Konto eines Vereins eingeladen: gleicher Verein → ok, anderer Verein → Hinweis
+            try {
+              await acceptInvite({ token: inviteToken });
+              showInviteDone(await loadVereinsname(prof.data.foerderverein_id));
+            } catch (e1) {
+              forgetInviteToken();
+              showDone(await loadVereinsname(prof.data.foerderverein_id));
+              setStatus('warn', 'Die Einladung konnte nicht angenommen werden.', ' ' + translateError(e1), true);
+              addStatusLink('dashboard-foerderverein.html', 'Zum Förderverein-Dashboard', true);
+            }
+            return;
+          }
+          if (meta.einladung) await clearRegistrationMetadata(false);
           showDone(await loadVereinsname(prof.data.foerderverein_id));
           return;
         }
-        var meta = user.user_metadata || {};
+        // F-003: Konto wurde über eine Einladung angelegt (Daten in den Metadaten)
+        if (meta.einladung && typeof meta.einladung === 'object' && meta.einladung.token) {
+          var ei = meta.einladung;
+          try {
+            var acc = await acceptInvite({ token: ei.token, vorname: meta.vorname, nachname: meta.nachname, funktion: ei.funktion, telefon: ei.telefon, vertretung_bestaetigt: ei.vertretung_bestaetigt === true });
+            await clearRegistrationMetadata(false);
+            showInviteDone((acc && acc.vereinsname) || '');
+          } catch (e2) {
+            if (isFinalError(e2)) await clearRegistrationMetadata(true);
+            forgetInviteToken();
+            setHeading('Die Einladung konnte nicht angenommen werden', 'Ihr Konto ist angelegt, aber noch keinem Verein zugeordnet.');
+            showCards([]);
+            setStatus('error', 'Die Einladung konnte nicht angenommen werden.', ' ' + translateError(e2), true);
+          }
+          return;
+        }
+        if (inviteToken) {
+          try { await loadInvite(); } catch (e3) { invite = { zustand: 'ungueltig' }; }
+          showInvite(user);
+          return;
+        }
         reg = meta.registrierung && typeof meta.registrierung === 'object' ? meta.registrierung : null;
         if (!reg) {
           showNoData();
@@ -756,6 +1087,12 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
         return;
       }
       var email = storedEmail();
+      if (inviteToken) {
+        try { await loadInvite(); } catch (e4) { invite = null; setStatus('error', 'Die Einladung konnte nicht geladen werden.', ' ' + translateError(e4), true); return; }
+        showInvite(null);
+        prefillEmail(email);
+        return;
+      }
       if (wantsReset) {
         showLoginView('Passwort vergessen?', 'Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.');
         openForgot(true);
