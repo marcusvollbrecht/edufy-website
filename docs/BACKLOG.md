@@ -123,7 +123,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 
 - [ ] S-014 | S | P2 | Nachzüge S-009: dashboard-schueler.html Zustand `adresse_geloescht` (Text + „andere Adresse angeben“ statt „erneut senden“); datenschutz.html Platzhalter „technische Umsetzung S-009“ entfernen — Quelle: Bericht S-009
 
-- [ ] U-004 | U | P1 | Datenschutzerklärung: Abschnitt #registrierung-unternehmen, Schulstatistik (k=10, Abrufprotokoll), Angebotsliste; Links der Unternehmensseiten darauf umstellen — Owner: edufy-dev-landing (+ Freigabe 4 Unternehmensseiten nur für Links)
+- [x] U-004 | U | P1 | Datenschutzerklärung: Abschnitt #registrierung-unternehmen, Schulstatistik (k=10, Abrufprotokoll), Angebotsliste; Links der Unternehmensseiten darauf umstellen — Owner: edufy-dev-landing (+ Freigabe 4 Unternehmensseiten nur für Links)
 - [ ] U-005 | U | P2 | Unternehmen: Konto löschen per Knopf, weitere Mitglieder einladen, Löschroutine Abrufprotokoll 90 Tage — Quelle: Bericht U-001
 
 - [ ] S-015 | S | P1 | Schüler-Registrierung wertet Einladungslink aus: `#schule=<uuid>` → Schulname via rpc fv_schule_kurzinfo, register_student setzt school_id nur nach edufy_schule_einladbar() — Owner: edufy-dev-schueler „Konto“
