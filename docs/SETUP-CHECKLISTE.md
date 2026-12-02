@@ -40,7 +40,11 @@ Abhaken mit `[x]`.
   - [ ] „Bestätigungs-E-Mail erneut senden“ und „Passwort vergessen“ ausprobieren, auch auf dem Handy.
 - [ ] Gefundene Fehler an den PM melden. Er trägt sie ins Backlog ein.
 
-### A4. Optional: Vercel-Preview für den internen Test
+### A4. Vercel nur geschützt (Pflicht bis zur GmbH)
+- [ ] **Die Website darf bis zur GmbH-Gründung nicht öffentlich erreichbar sein.** Die Landingpage verlinkt echte Registrierungsformulare; ohne Schutz könnten sich echte Personen (auch Minderjährige) anmelden.
+- [ ] Vercel → Settings → Deployment Protection: Schutz für **alle** Deployments (auch Production) aktivieren, und edufy.world erst nach der Gründung verbinden.
+
+### A4b. Optional: Vercel-Preview für den internen Test
 Nur wenn du auf echten Geräten testen willst. Die Preview bleibt passwortgeschützt und nur für das eigene Team sichtbar.
 - [ ] Vercel → Projekt mit dem GitHub-Repo verbinden und als Branch `claude/friendly-hamilton-rqw23h` wählen.
       Die Domain edufy.world **nicht** verbinden.

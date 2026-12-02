@@ -209,7 +209,7 @@
         <div id="schulzuordnung" class="subbox" hidden>
           <h3 id="h-schulzuordnung">Deine Schule bei Edufy</h3>
           <p id="schulzuordnung-text"></p>
-          <p>Die Schule und ihr Förderverein bekommen von uns weder deinen Namen noch andere Daten von dir. Unternehmen sehen über eine Schule höchstens zusammengefasste Zahlen – und erst ab 10 Personen. Wenn du die Zuordnung entfernst, zählst du dort nicht mehr mit. Wieder zuordnen geht im Moment nicht.</p>
+          <p>Die Schule und ihr Förderverein bekommen von uns weder deinen Namen noch andere Daten von dir. Unternehmen sehen über eine Schule höchstens zusammengefasste Zahlen – und erst ab 10 Personen. Wenn du die Zuordnung entfernst, zählst du dort nicht mehr mit. Rückgängig machen kannst du das im Moment nicht selbst.</p>
           <div class="btn-row"><button type="button" class="btn btn-secondary" id="btn-schule-entfernen" aria-expanded="false" aria-controls="schule-entfernen-confirm">Schule nicht mehr zuordnen</button></div>
           <div id="schule-entfernen-confirm" hidden>
             <p style="margin-top:.75rem"><strong>Zuordnung wirklich entfernen?</strong></p>
@@ -218,8 +218,8 @@
               <button type="button" class="btn btn-secondary" id="btn-schule-entfernen-nein">Abbrechen</button>
             </div>
           </div>
-          <div id="schulzuordnung-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </div>
+        <div id="schulzuordnung-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
         <p style="margin-top:1rem">Dazu kommen deine Merkliste und deine Pläne. Außerdem deine E-Mail-Adresse, dein Passwort (nicht lesbar gespeichert) und technische Anmeldedaten, zum Beispiel wann du dich zuletzt angemeldet hast. Etwas stimmt nicht? Schreib uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. <a href="datenschutz.html#kurz-fuer-schueler">Datenschutz kurz erklärt</a> · Mehr dazu in der <a href="datenschutz.html#registrierung-schueler">Datenschutzerklärung</a>.</p>
       </section>
 
@@ -690,9 +690,14 @@
       row('Klasse', a.schule_abgeschlossen ? 'mit der Schule fertig' : String(a.klassenstufe));
       row('Schulform', SCHULFORMEN[a.schulform] || a.schulform);
       var sz = a.schule_zuordnung;
-      if (sz && sz.schulname) row('Zugeordnete Schule', sz.schulname + (sz.ort ? ', ' + sz.ort : ''));
-      row('Schule', a.schule_name || 'nicht angegeben');
-      row('PLZ der Schule', a.plz || 'nicht angegeben');
+      if (sz && sz.schulname) {
+        row('Zugeordnete Schule', sz.schulname + (sz.ort ? ', ' + sz.ort : ''));
+        if (a.schule_name) row('Schule (deine Angabe)', a.schule_name);
+        if (a.plz) row('PLZ der Schule', a.plz);
+      } else {
+        row('Schule', a.schule_name || 'nicht angegeben');
+        row('PLZ der Schule', a.plz || 'nicht angegeben');
+      }
       if (a.eltern && a.status !== 'aktiv' && a.eltern.eltern_email) row('E-Mail deiner Eltern', a.eltern.eltern_email);
       row('Konto angelegt am', datum(a.created_at));
       renderSchulzuordnung();
@@ -727,10 +732,6 @@
         account.schule_zuordnung = null;
         renderDaten();
         setBox('schulzuordnung-feedback', 'ok', 'Erledigt: Dein Konto ist keiner Schule mehr zugeordnet.');
-        show('schulzuordnung', true);
-        $('schulzuordnung-text').textContent = '';
-        ['h-schulzuordnung', 'btn-schule-entfernen'].forEach(function (id) { $(id).hidden = true; });
-        Array.prototype.forEach.call($('schulzuordnung').querySelectorAll('p'), function (p) { p.hidden = true; });
       } catch (e) {
         setBox('schulzuordnung-feedback', 'error', translateError(e));
       }
