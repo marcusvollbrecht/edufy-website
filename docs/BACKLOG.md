@@ -44,6 +44,15 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 - Kontonutzen im Pilot: **Merkliste + Vergleich, persönlicher Plan, Praktikums-/Kontaktanfrage** (Kontakt erst nach Anwaltsantwort und eigener Eltern-Freigabe).
 - M-1 Mindestalter **12**. M-2 Wartende U16-Konten bleiben eingeschränkt; **Löschung nur bei Ablehnung/Widerruf der Eltern** (Kind vorher informiert). M-3 Eltern geben **jetzt nur das Konto frei**, Kontaktfunktion braucht später eigene Freigabe + Info-Mail je Kontakt. M-4 **Ab 16 entscheidet das Kind selbst** (Eltern-Link wirkungslos, Eltern vorab informiert). M-5 **Keine Eltern-Info bei 16/17**. M-6 **EU-Mail-Anbieter** mit AV-Vertrag, kein Tracking. M-7 **Löschung nach 24 Monaten Inaktivität**, Vorwarnung 30 Tage.
 
+## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
+- S-011 + S-012 + S-013 → edufy-dev-schueler „Seiten“ (Inhaltsseiten, data/, Texte in Konto-Seiten nur für GESPERRT/Plan)
+- S-009 Löschroutinen Schüler + F-004 Aufräumen Förderverein → edufy-dev-schueler „Betrieb“ (supabase_setup.sql, sql/foerderverein_cleanup.sql, supabase/functions/aufraeumen)
+- F-002 + F-003 + F-006 + Förderverein-Dashboard → edufy-dev-foerderverein
+- U-001 + U-002 (nur Schulstatistiken, keine Schülerdaten, Pilot kostenlos) → edufy-dev-unternehmen, danach edufy-test-unternehmen
+- G-005 Double-Opt-In Warteliste + G-004 SEO → edufy-dev-landing
+- L-004 Entwürfe Nutzungsbedingungen Schüler, Pilotvereinbarung Förderverein, Pilotbedingungen Unternehmen, Infoschreiben Schulleitung (F-010) → edufy-legal
+- danach: Tests (Förderverein, Unternehmen), Legal-Review Sprint 4, G-001 gemeinsame Navigation (zuletzt, berührt alle Seiten)
+
 ## Sprint 3 (2026-11-25) — Ziel: Schülerbereich aufbauen (Content + Schülerkonto)
 Entscheidung Marcus: kein Bestandscode, neu aufbauen; Pilot-Content = Berufsbibliothek (Top 50), Bildungsweg-Navigator, Förderungen, Studiumsbibliothek.
 - [x] S-003 | S | P0 | Content-Datenbasis nach docs/content/SCHEMA.md: data/berufe.json (Top 50), data/studium.json, data/foerderungen.json, data/bildungswege.json, docs/content/QUELLEN.md — Owner: Content-Redaktion (edufy-dev-schueler, Recherche mit Websuche)
@@ -71,7 +80,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 ## Backlog
 - [ ] S-001 | S | P0 | Schülerbereich: Es existiert im Repo noch kein Schüler-Code/Schema (`supabase_setup.sql` fehlt) → statt Bestandsaufnahme Konzept + Aufbau: Content-Konzept (Berufs-/Studiumsbibliothek, Förderungen), Datenquellen, Schülerkonto inkl. U16-Eltern-Freigabe (S-002) — pilotkritisch laut Entscheidung — Quelle: Marcus — Umsetzung über S-002..S-009
 - [ ] F-002 | F | P1 | Einladungslink/QR-Code für Schüler im Förderverein-Dashboard — Quelle: Marcus
-- [ ] U-001 | U | P1 | Unternehmens-Registrierung + Firmenprofil (inkl. Supabase-Schema `companies` mit RLS) — Quelle: Marcus
+- [ ] U-001 | U | P0 | Unternehmens-Registrierung + Firmenprofil (inkl. Supabase-Schema `companies` mit RLS) — Quelle: Marcus
 - [ ] U-002 | U | P2 | Angebot anlegen (Praktikum/Ausbildung) und Sichtbarkeit für Schüler einer Schule — Quelle: Marcus
 - [ ] G-001 | G | P1 | Gemeinsame Navigation mit Rollen-Login (Schüler/Förderverein/Unternehmen) — Quelle: Marcus
 
@@ -97,6 +106,9 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 
 - [ ] S-012 | S | P1 | Navigator: Interessen auf gemeinsame Oberbegriffe für Berufe und Studium mappen; bis dahin nach Interesse sortieren statt filtern (Abitur→Ausbildung/Studium fallen bei IT/Wirtschaft heraus) — Quelle: feedback/schueler/2026-11-29-schuelerbereich-runde2.md
 - [ ] S-013 | S | P2 | Schüler-Feinschliff aus Testrunde 2: GESPERRT-Text korrigieren (wartende Konten dürfen merken), Plan mit abhakbaren Schritten statt Notiz, „Start ab Klasse 10“ bei Kl. 13/fertig, Vergleich (Abschluss, Bewerbungszeitpunkt, Zeilen bündig), Mindestvergütung statt „keine Angabe“, Pflege/Erzieher (schulische Ausbildungen) ergänzen, Vergütungshinweise nicht mehrfach — Quelle: feedback/schueler/2026-11-29-schuelerbereich-runde2.md
+
+- [ ] L-004 | G | P0 | Vertrags- und Textentwürfe: Nutzungsbedingungen Schülerkonto, Pilotvereinbarung Förderverein, Pilotbedingungen Unternehmen, Infoschreiben Schulleitung — Owner: edufy-legal → docs/legal/vertraege/
+- [ ] F-012 | F | P1 | Förderverein-Dashboard (dashboard-foerderverein.html): Status, nächste Schritte, Ansprechpersonen, Einladungen — Owner: edufy-dev-foerderverein
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
