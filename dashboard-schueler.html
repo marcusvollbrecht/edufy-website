@@ -206,6 +206,20 @@
         <h2 id="h-daten">Deine Daten bei Edufy</h2>
         <p>Das haben wir über dich gespeichert:</p>
         <dl class="daten" id="daten"></dl>
+        <div id="schulzuordnung" class="subbox" hidden>
+          <h3 id="h-schulzuordnung">Deine Schule bei Edufy</h3>
+          <p id="schulzuordnung-text"></p>
+          <p>Die Schule und ihr Förderverein bekommen von uns weder deinen Namen noch andere Daten von dir. Unternehmen sehen über eine Schule höchstens zusammengefasste Zahlen – und erst ab 10 Personen. Wenn du die Zuordnung entfernst, zählst du dort nicht mehr mit. Wieder zuordnen geht im Moment nicht.</p>
+          <div class="btn-row"><button type="button" class="btn btn-secondary" id="btn-schule-entfernen" aria-expanded="false" aria-controls="schule-entfernen-confirm">Schule nicht mehr zuordnen</button></div>
+          <div id="schule-entfernen-confirm" hidden>
+            <p style="margin-top:.75rem"><strong>Zuordnung wirklich entfernen?</strong></p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-schule-entfernen-ja">Ja, entfernen</button>
+              <button type="button" class="btn btn-secondary" id="btn-schule-entfernen-nein">Abbrechen</button>
+            </div>
+          </div>
+          <div id="schulzuordnung-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </div>
         <p style="margin-top:1rem">Dazu kommen deine Merkliste und deine Pläne. Außerdem deine E-Mail-Adresse, dein Passwort (nicht lesbar gespeichert) und technische Anmeldedaten, zum Beispiel wann du dich zuletzt angemeldet hast. Etwas stimmt nicht? Schreib uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. <a href="datenschutz.html#kurz-fuer-schueler">Datenschutz kurz erklärt</a> · Mehr dazu in der <a href="datenschutz.html#registrierung-schueler">Datenschutzerklärung</a>.</p>
       </section>
 
@@ -422,7 +436,9 @@
         p_schule_name: r.schule_name || null,
         p_plz: r.plz || null,
         p_eltern_email: r.eltern_email || null,
-        p_datenschutz_version: r.datenschutz_version || null
+        p_datenschutz_version: r.datenschutz_version || null,
+        // S-015: Schule aus dem Einladungslink – serverseitig nur bei einladbarer Schule übernommen
+        p_school_id: r.school_id || null
       };
     }
 
@@ -597,6 +613,7 @@
       var z = e.zustand || 'nicht_gesendet';
       var row = el('div', '', 'btn-row');
       var nurAndereAdresse = false;
+      var andereAdresseLabel = '';
       var keineNeueAdresse = false;
       n.className = 'notice notice-warn';
       if (z === 'gesendet' || z === 'wird_gesendet') {
@@ -614,6 +631,12 @@
         n.appendChild(el('strong', z === 'abgelehnt' ? 'Deine Eltern haben die Freigabe abgelehnt.' : 'Deine Eltern haben die Freigabe zurückgenommen.'));
         n.appendChild(document.createTextNode('Wenn sie es sich anders überlegen, kannst du ihnen eine neue E-Mail schicken. Eine andere Adresse geht nach einer Ablehnung nur über ' + KONTAKT + '.'));
         keineNeueAdresse = true;
+      } else if (z === 'adresse_geloescht') {
+        // S-009/S-014: Löschroutine hat die Eltern-Adresse entfernt → nur neue Adresse möglich
+        n.appendChild(el('strong', 'Bitte gib die E-Mail-Adresse deiner Eltern noch einmal an.'));
+        n.appendChild(document.createTextNode('Deine letzte Anfrage an deine Eltern ist abgelaufen oder wurde ersetzt. Aus Datenschutzgründen haben wir die Adresse danach gelöscht. Gib sie einfach noch einmal an – gern auch dieselbe wie vorher –, dann schicken wir deinen Eltern eine neue E-Mail.'));
+        nurAndereAdresse = true;
+        andereAdresseLabel = 'Andere Adresse angeben';
       } else if (z === 'fehlgeschlagen') {
         n.appendChild(el('strong', 'Die E-Mail an deine Eltern konnte nicht verschickt werden.'));
         n.appendChild(document.createTextNode('Prüf die Adresse ' + (e.eltern_email || '') + ' und versuch es noch einmal.'));
@@ -632,7 +655,7 @@
       }
       var changeBtn = null;
       if (!keineNeueAdresse) {
-        changeBtn = addBtn(row, nurAndereAdresse ? 'Richtige Adresse angeben' : 'Andere Adresse angeben', nurAndereAdresse ? 'btn-primary' : 'btn-secondary', function () {
+        changeBtn = addBtn(row, andereAdresseLabel || (nurAndereAdresse ? 'Richtige Adresse angeben' : 'Andere Adresse angeben'), nurAndereAdresse ? 'btn-primary' : 'btn-secondary', function () {
           show('eltern-aendern', true);
           $('neue-eltern-email').focus();
         });
@@ -666,11 +689,54 @@
       row('Geburtsmonat und -jahr', (MONATE[a.geburtsmonat - 1] || '') + ' ' + a.geburtsjahr);
       row('Klasse', a.schule_abgeschlossen ? 'mit der Schule fertig' : String(a.klassenstufe));
       row('Schulform', SCHULFORMEN[a.schulform] || a.schulform);
+      var sz = a.schule_zuordnung;
+      if (sz && sz.schulname) row('Zugeordnete Schule', sz.schulname + (sz.ort ? ', ' + sz.ort : ''));
       row('Schule', a.schule_name || 'nicht angegeben');
       row('PLZ der Schule', a.plz || 'nicht angegeben');
       if (a.eltern && a.status !== 'aktiv' && a.eltern.eltern_email) row('E-Mail deiner Eltern', a.eltern.eltern_email);
       row('Konto angelegt am', datum(a.created_at));
+      renderSchulzuordnung();
     }
+
+    // ---------- S-015: Schulzuordnung anzeigen und entfernen ----------
+    function renderSchulzuordnung() {
+      var sz = account && account.schule_zuordnung;
+      var an = !!(sz && sz.schulname);
+      show('schulzuordnung', an);
+      show('schule-entfernen-confirm', false);
+      $('btn-schule-entfernen').setAttribute('aria-expanded', 'false');
+      if (an) $('schulzuordnung-text').textContent = 'Dein Konto ist der ' + sz.schulname + (sz.ort ? ' in ' + sz.ort : '') + ' zugeordnet, weil du dich über die Einladung ihres Fördervereins registriert hast.';
+    }
+    $('btn-schule-entfernen').addEventListener('click', function () {
+      show('schule-entfernen-confirm', true);
+      this.setAttribute('aria-expanded', 'true');
+      $('btn-schule-entfernen-ja').focus();
+    });
+    $('btn-schule-entfernen-nein').addEventListener('click', function () {
+      show('schule-entfernen-confirm', false);
+      $('btn-schule-entfernen').setAttribute('aria-expanded', 'false');
+      $('btn-schule-entfernen').focus();
+    });
+    $('btn-schule-entfernen-ja').addEventListener('click', async function () {
+      var btn = this;
+      btn.disabled = true;
+      var fb = $('schulzuordnung-feedback');
+      try {
+        var r = await db.rpc('schueler_schulzuordnung_entfernen');
+        if (r.error) throw r.error;
+        account.schule_zuordnung = null;
+        renderDaten();
+        setBox('schulzuordnung-feedback', 'ok', 'Erledigt: Dein Konto ist keiner Schule mehr zugeordnet.');
+        show('schulzuordnung', true);
+        $('schulzuordnung-text').textContent = '';
+        ['h-schulzuordnung', 'btn-schule-entfernen'].forEach(function (id) { $(id).hidden = true; });
+        Array.prototype.forEach.call($('schulzuordnung').querySelectorAll('p'), function (p) { p.hidden = true; });
+      } catch (e) {
+        setBox('schulzuordnung-feedback', 'error', translateError(e));
+      }
+      btn.disabled = false;
+      fb.focus();
+    });
 
     // ---------- Eltern-Mail senden ----------
     var sending = false;
