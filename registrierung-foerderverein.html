@@ -587,7 +587,7 @@
       l.textContent = label;
       var i = document.createElement('input');
       i.type = type; i.id = id; i.autocomplete = autocomplete; i.maxLength = type === 'email' ? 254 : 100;
-      i.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('btn-join').click(); } });
+      i.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); $('btn-join').click(); } });
       wrap.appendChild(l); wrap.appendChild(i);
       return wrap;
     }
