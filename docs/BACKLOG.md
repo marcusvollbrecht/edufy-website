@@ -70,7 +70,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [x] S-006 | S | P0 | Korrekturrunde Seiten: E-SC-1..E-SC-9, hinweis_oeffentlich anzeigen, vorläufige Werte (Schalter), Merken-Buttons, Suche mit Stichworten/Synonymen, Navigator (Klasse 9, Abitur→Ausbildung, Fachbegriffe), Selbstcheck kürzen/Zukunft, vergleich.html, Links zu Registrierung/Anmeldung, Förder-Anker, offizielle Links — Owner: edufy-dev-schueler „Seiten“ (+ Recht auf data/*.json für stichworte/Links/Selbstcheck)
 - [x] S-007 | S | P1 | Datenschutzerklärung Schülerbereich E-DS-9..E-DS-18, Nr. 12 neu, kindgerechte Kurzinfo verlinken — Owner: edufy-dev-landing
 - [ ] S-008 | S | P1 | Praktikums-/Kontaktanfrage an Pilotunternehmen (nur aktive Konten, U16 mit eigener Eltern-Freigabe + Info-Mail je Kontakt) — blockiert durch Anwalt (Briefing-Fragen 3–5, 19–30) und Unternehmensbereich U-001
-- [ ] S-009 | S | P1 | Löschroutinen: 24 Monate Inaktivität (Vorwarnung 30 Tage), abgelaufene Eltern-Anfragen, Nachweisdaten-Fristen (Legal 3.6) — Edge Function/Cron
+- [x] S-009 | S | P1 | Löschroutinen: 24 Monate Inaktivität (Vorwarnung 30 Tage), abgelaufene Eltern-Anfragen, Nachweisdaten-Fristen (Legal 3.6) — Edge Function/Cron
 
 ## Offene Entscheidungen für Marcus
 - [ ] GmbH gründen (nach internem Test) – danach Impressumsangaben ausfüllen, Datenschutzerklärung finalisieren (nach Legal-Vorprüfung, mit Anwalt)
@@ -83,6 +83,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] Hinweisblatt Steuern für Fördervereine (nach Steuerberater)
 - [ ] Vertragsentscheidungen E-V1..E-V10 (docs/legal/vertraege/README.md), u. a. 30 % in nicht öffentlichen Dokumenten nennen, festes Pilot-Enddatum, Stripe-Gebühren, Zuordnung mehrerer Schulen
 - [ ] Vertragsentwürfe docs/legal/vertraege/ als Anlagen 11–15 an den Anwalt, Jahresvereinbarung zusätzlich an den Steuerberater
+- [ ] Bestätigte Schülerkonten ohne abgeschlossene Registrierung (Metadaten inkl. Eltern-Adresse): Löschfrist festlegen – Vorschlag 7 Tage wie unbestätigte Konten
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
 ## Backlog
@@ -117,6 +118,8 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 
 - [x] L-004 | G | P0 | Vertrags- und Textentwürfe: Nutzungsbedingungen Schülerkonto, Pilotvereinbarung Förderverein, Pilotbedingungen Unternehmen, Infoschreiben Schulleitung — Owner: edufy-legal → docs/legal/vertraege/
 - [ ] F-012 | F | P1 | Förderverein-Dashboard (dashboard-foerderverein.html): Status, nächste Schritte, Ansprechpersonen, Einladungen — Owner: edufy-dev-foerderverein
+
+- [ ] S-014 | S | P2 | Nachzüge S-009: dashboard-schueler.html Zustand `adresse_geloescht` (Text + „andere Adresse angeben“ statt „erneut senden“); datenschutz.html Platzhalter „technische Umsetzung S-009“ entfernen — Quelle: Bericht S-009
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
