@@ -23,7 +23,7 @@
 
 Stand: [BITTE AUSFÜLLEN: Datum der Veröffentlichung] · Version `nb-schueler-2026-12-02-e1`
 
-**Das Wichtigste zuerst:** Edufy ist für dich kostenlos. Ein Konto kannst du ab 12 Jahren anlegen. Bist du jünger als 16, fragen wir deine Eltern. Unsere Infos sind eine Orientierung, keine Beratung. Du kannst dein Konto jederzeit löschen. Eine Kurzfassung in einfacher Sprache findest du [oben auf dieser Seite / unter Link].
+**Das Wichtigste zuerst:** Edufy ist für dich kostenlos. Ein Konto kannst du ab 12 Jahren anlegen. Bist du jünger als 16, fragen wir deine Eltern. Unsere Infos sind eine Orientierung, keine Beratung. Du kannst dein Konto jederzeit löschen. Eine Kurzfassung in einfacher Sprache findest du [BITTE AUSFÜLLEN: „oben auf dieser Seite“ oder Link].
 
 #### § 1 Wer wir sind und wofür diese Bedingungen gelten
 
@@ -47,7 +47,7 @@ Stand: [BITTE AUSFÜLLEN: Datum der Veröffentlichung] · Version `nb-schueler-2
 
 #### § 3 Kostenlos
 
-(1) Die Nutzung von Edufy und dein Konto sind für dich **kostenlos**. Du gehst keine Zahlungspflicht ein, auch nicht später oder durch die Hintertür.
+(1) Die Nutzung von Edufy und dein Konto sind für dich **kostenlos**. Du gehst mit diesem Vertrag keine Zahlungspflicht ein.
 
 (2) Edufy finanziert sich über Unternehmen. Sie zahlen dafür, dass sie sich und ihre Ausbildungs- und Praktikumsangebote auf Edufy vorstellen dürfen. Inhalte von Unternehmen kennzeichnen wir deutlich als solche. [BITTE AUSFÜLLEN: Kennzeichnung festlegen, sobald es Unternehmensinhalte gibt (U-002); Briefing-Frage 15]
 
@@ -73,7 +73,7 @@ Stand: [BITTE AUSFÜLLEN: Datum der Veröffentlichung] · Version `nb-schueler-2
 
 (4) **Lehnen deine Eltern ab oder nehmen sie ihre Freigabe zurück** (Widerruf), löschen wir dein Konto. Vorher schreiben wir dir eine E-Mail. Den Nachweis über eine früher erteilte Freigabe bewahren wir eine Zeit lang auf (siehe Datenschutzerklärung).
 
-(5) **Kontakt zu Unternehmen** (sobald es die Funktion gibt): Dafür brauchst du als unter 16-Jährige oder unter 16-Jähriger eine **eigene, zusätzliche Freigabe** deiner Eltern. Die Freigabe für das Konto reicht dafür nicht. Bei jeder Kontaktanfrage bekommen deine Eltern eine Info-Mail.
+(5) **Kontakt zu Unternehmen** (sobald es die Funktion gibt): Dafür brauchst du, solange du jünger als 16 bist, eine **eigene, zusätzliche Freigabe** deiner Eltern. Die Freigabe für das Konto reicht dafür nicht. Bei jeder Kontaktanfrage bekommen deine Eltern eine Info-Mail.
 
 #### § 6 Ab 16 entscheidest du selbst
 
@@ -104,7 +104,7 @@ Stand: [BITTE AUSFÜLLEN: Datum der Veröffentlichung] · Version `nb-schueler-2
 (1) Damit Edufy für alle sicher bleibt, bitten wir dich:
 - **Halte dein Passwort geheim** und gib dein Konto nicht an andere weiter.
 - **Nutze kein fremdes Konto** und gib dich nicht als jemand anderes aus.
-- **Mach kein falsches Alter** und gib keine eigene E-Mail-Adresse als Eltern-Adresse an, um die Freigabe deiner Eltern zu umgehen.
+- **Gib kein falsches Alter an** und keine eigene E-Mail-Adresse als Eltern-Adresse, um die Freigabe deiner Eltern zu umgehen.
 - **Schreib keine sensiblen Angaben** in deine Notizen, zum Beispiel über Gesundheit, Religion oder deine Familie.
 - **Greif Edufy nicht an:** keine Programme, die Edufy automatisch auslesen oder überlasten, keine Versuche, Sicherheitsvorkehrungen zu umgehen oder an Daten anderer zu kommen.
 - Sobald es Kontaktanfragen gibt: **Sei respektvoll.** Keine Beleidigungen, keine Belästigung, keine Inhalte, die gegen Gesetze verstoßen.
@@ -121,7 +121,7 @@ Du hast einen Fehler entdeckt, etwas wirkt falsch oder unangemessen, oder du has
 
 (1) Was du in deine Merkliste, deinen Plan und deine Notizen einträgst, gehört dir. Du räumst uns daran **keine Rechte** ein. Wir speichern es nur, damit wir es dir anzeigen können.
 
-(2) Merkliste, Plan und Notizen sieht nur du. Wir werten sie nicht aus und geben sie nicht an Unternehmen, Fördervereine oder Schulen weiter (siehe Datenschutzerklärung).
+(2) Merkliste, Plan und Notizen siehst nur du. Wir werten sie nicht aus und geben sie nicht an Unternehmen, Fördervereine oder Schulen weiter (siehe Datenschutzerklärung).
 
 #### § 11 Erreichbarkeit und Änderungen an Edufy
 
@@ -159,7 +159,7 @@ Edufy haftet nach den gesetzlichen Vorschriften.
 
 (1) Wir ändern diese Bedingungen nur, wenn es dafür einen guten Grund gibt, zum Beispiel neue Funktionen (etwa die Kontaktanfrage), neue Gesetze oder Gerichtsentscheidungen.
 
-(2) Über Änderungen informieren wir dich mindestens **4 Wochen vorher** per E-Mail und beim Anmelden. Neue Pflichten für dich führen wir nicht ein; eine Zahlungspflicht schon gar nicht.
+(2) Über Änderungen informieren wir dich mindestens **4 Wochen vorher** per E-Mail und beim Anmelden. Eine Zahlungspflicht führen wir nicht ein.
 
 (3) Geänderte Bedingungen gelten erst, wenn du ihnen **zustimmst**, zum Beispiel beim nächsten Anmelden. Bist du jünger als 16 und betrifft die Änderung die Freigabe deiner Eltern, fragen wir auch deine Eltern. Stimmst du nicht zu, kannst du dein Konto löschen. Wir können den Vertrag dann auch nach § 13 Abs. 4 mit 4 Wochen Frist beenden. Wir behandeln dein Schweigen **nicht** als Zustimmung.
 
@@ -167,7 +167,7 @@ Edufy haftet nach den gesetzlichen Vorschriften.
 
 (1) Es gilt deutsches Recht. Wenn du deinen gewöhnlichen Aufenthalt in einem anderen Staat hast, behältst du den Schutz der zwingenden Verbraucherschutzvorschriften dieses Staates.
 
-(2) Verbraucherstreitbeilegung: [BITTE AUSFÜLLEN nach Anwaltsantwort Briefing-Frage 13, z. B.: „Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.“] Einen Link auf die EU-Plattform zur Online-Streitbeilegung nehmen wir **nicht** auf; die Plattform wurde zum 20.07.2025 eingestellt.
+(2) Verbraucherstreitbeilegung: [BITTE AUSFÜLLEN nach Anwaltsantwort Briefing-Frage 13, z. B.: „Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.“] Einen Link auf die EU-Plattform zur Online-Streitbeilegung nehmen wir **nicht** auf; die Plattform wurde zum 20.07.2025 eingestellt (Verordnung (EU) 2024/3228; laut IHK-Meldungen, Verordnungstext zu prüfen).
 
 (3) Sind einzelne Regelungen unwirksam, bleibt der Vertrag im Übrigen wirksam. Es gelten dann die gesetzlichen Vorschriften (§ 306 BGB).
 
@@ -185,7 +185,7 @@ Edufy haftet nach den gesetzlichen Vorschriften.
 
 ## Kurzfassung in einfacher Sprache
 
-Version `nb-schueler-kurz-2026-12-02-e1` · 180 Wörter (gezählt ohne Überschrift: 175) · Zielniveau Klasse 7: kurze Hauptsätze, keine Fachwörter, direkte Ansprache. Die Kurzfassung steht **oben** auf der Seite der Nutzungsbedingungen und wird in der Registrierung neben „Datenschutz kurz erklärt“ verlinkt. Sie ersetzt die Langfassung nicht.
+Version `nb-schueler-kurz-2026-12-02-e1` · 179 Wörter einschließlich Überschrift (174 ohne) · Zielniveau Klasse 7: kurze Hauptsätze, keine Fachwörter, direkte Ansprache. Die Kurzfassung steht **oben** auf der Seite der Nutzungsbedingungen und wird in der Registrierung neben „Datenschutz kurz erklärt“ verlinkt. Sie ersetzt die Langfassung nicht.
 
 ```
 Edufy – die Regeln kurz erklärt
@@ -209,7 +209,7 @@ Du kannst dein Konto jederzeit selbst löschen. Meldest du dich 24 Monate nicht 
 Alles genau steht in den Nutzungsbedingungen. Fragen? Schreib uns: hallo@edufy.world
 ```
 
-Hinweis an den Entwickler: Wenn die Kontaktfunktion kommt, ändert sich der Satz „Wir verkaufen deine Daten nicht.“ nicht, aber es kommt ein Satz zur Kontaktanfrage hinzu. Dann neue Version anlegen.
+Hinweis an den Entwickler: Wenn die Kontaktfunktion kommt, bleibt der Satz „Wir verkaufen deine Daten nicht.“, es kommt aber ein Satz zur Kontaktanfrage hinzu. Dann neue Version anlegen.
 
 ---
 
@@ -225,13 +225,13 @@ Hinweis an den Entwickler: Wenn die Kontaktfunktion kommt, ändert sich der Satz
 
 ## Fragen an den Anwalt
 
-Verweise auf die Nummern im Anwalts-Briefing (`docs/legal/2026-11-25-anwalts-briefing.md`, Fragen 1–18) und dessen Fortsetzung (`docs/legal/2026-11-25-review-sprint3-schueler.md`, Fragen 19–30). Neue Fragen sind ab 31 fortlaufend nummeriert.
+Verweise auf die Nummern im Anwalts-Briefing (`docs/legal/2026-11-25-anwalts-briefing.md`, Fragen 1–18) und dessen Fortsetzung (`docs/legal/2026-11-25-review-sprint3-schueler.md`, Fragen 19–30). Neue Fragen sind ab 31 fortlaufend nummeriert (Übersicht in `README.md`).
 
 - **Zu Frage 4 und 22 (Geschäftsfähigkeit):** Ist dieser Entwurf (keine Zahlungspflicht, keine Rechteeinräumung, keine Haftung, Verhaltensregeln nur als Hausrecht, Haftung von Edufy nach Gesetz) „lediglich rechtlich vorteilhaft“ im Sinne des § 107 BGB? Wenn nein: Genügt die Eltern-Freigabe (§ 5 Abs. 3) als Genehmigung nach § 108 BGB, und was gilt für 16- und 17-Jährige ohne Eltern-Zustimmung (§ 6)?
 - **Zu Frage 20:** Trägt die Entscheidung M-2 (wartende U16-Konten bleiben ohne Frist eingeschränkt bestehen, Löschung nur bei Ablehnung, Widerruf oder 24 Monaten Inaktivität) datenschutzrechtlich?
 - **Zu Frage 15 (DSA):** Gilt Art. 14 Abs. 3 DSA (verständliche Bedingungen für Minderjährige)? Reichen § 8 Abs. 2 und § 9 für Art. 16, 17 und 20 DSA, oder gilt die Ausnahme nach Art. 19 DSA?
 - **Zu Frage 13 (VSBG):** Welche Erklärung gehört in § 15 Abs. 2?
-- **Frage 31 (neu) – Änderungsklausel:** Ist § 14 (Zustimmung statt Zustimmungsfiktion, Rechtsgedanke BGH, Urt. v. 27.04.2021 – XI ZR 26/20; zu prüfen) bei einem unentgeltlichen Dienst mit Minderjährigen die richtige Lösung? Braucht es bei U16 für jede Änderung eine erneute Eltern-Freigabe oder nur bei Änderungen, die den Umfang der Freigabe betreffen?
-- **Frage 32 (neu) – Sperre und Ausschluss:** Sind die Sanktionen in § 8 Abs. 2 und § 13 Abs. 4 (insbesondere Ausschluss von einer Neuanmeldung nach schwerem Verstoß) gegenüber Minderjährigen AGB-rechtlich und nach DSA zulässig?
-- **Frage 33 (neu) – Kurzfassung:** Ist eine Kurzfassung in einfacher Sprache neben der Langfassung sinnvoll, oder entsteht ein Auslegungsrisiko (§ 305c Abs. 2 BGB), wenn beide voneinander abweichen? Unser Vorschlag: Hinweis „Verbindlich ist die Langfassung“ **nicht** aufnehmen, sondern beide inhaltlich deckungsgleich halten.
+- **Frage 31 (neu) – Änderungsklausel:** Ist § 14 (Zustimmung statt Zustimmungsfiktion; Rechtsgedanke BGH, Urt. v. 27.04.2021 – XI ZR 26/20, Vorwissen, zu prüfen) bei einem unentgeltlichen Dienst mit Minderjährigen die richtige Lösung? Braucht es bei U16 für jede Änderung eine erneute Eltern-Freigabe oder nur bei Änderungen, die den Umfang der Freigabe betreffen?
+- **Frage 32 (neu) – Sperre und Ausschluss:** Sind die Sanktionen in § 8 Abs. 2 und § 13 Abs. 4 und 5 (insbesondere Ausschluss von einer Neuanmeldung nach schwerem Verstoß) gegenüber Minderjährigen AGB-rechtlich und nach DSA zulässig?
+- **Frage 33 (neu) – Kurzfassung:** Ist eine Kurzfassung in einfacher Sprache neben der Langfassung sinnvoll, oder entsteht ein Auslegungsrisiko (§ 305c Abs. 2 BGB), wenn beide voneinander abweichen? Unser Vorschlag: keinen Satz „Verbindlich ist nur die Langfassung“ aufnehmen, sondern beide inhaltlich deckungsgleich halten.
 - **Frage 34 (neu) – Kündigungsfrist von Edufy:** Reichen 4 Wochen für die ordentliche Kündigung durch Edufy bei einem unentgeltlichen Dienst?
