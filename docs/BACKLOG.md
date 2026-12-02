@@ -31,6 +31,7 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 
 ## Entschiedene Punkte (Marcus, 2026-11-25, Runde 2)
 - Rechtsträger: **GmbH**, Gründung erst, wenn alles steht und getestet ist.
+- PM 2026-12-02: `.vercelignore` schließt docs/, feedback/, sql/, supabase/, .claude/ aus; `vercel.json` setzt `X-Robots-Tag: noindex` für alle Seiten – **beim öffentlichen Start entfernen**.
 - Bis zur Gründung: **komplett intern testen** – keine echten Nutzer, kein öffentlicher Livegang, keine echten Daten (nur lokale/Agenten-Tests, ggf. Supabase-Testprojekt mit Testdaten).
 - Pilotphase Unternehmen: **6 Monate kostenlos, max. 20 Pilotunternehmen** (Website angepasst).
 - Jahresvereinbarung Förderverein: **beginnt erst nach der Pilotphase** (mit dem ersten zahlenden Unternehmen); in der Pilotphase nur kurze, jederzeit kündbare Pilotvereinbarung.
@@ -90,8 +91,8 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] G-001 | G | P1 | Gemeinsame Navigation mit Rollen-Login (Schüler/Förderverein/Unternehmen) — Quelle: Marcus
 
 - [x] G-003 | G | P1 | Landingpage-Texte überarbeiten: Rechtschreibung/Typografie, Pitch-Deck-Ton raus, einheitliche CTAs/Begriffe, „Sechs Zielgruppen“ vs. 4 Karten — Quelle: Lektorats-Audit 2026-11-25 (blockiert durch Marcus-Entscheidungen zu Werbeaussagen)
-- [ ] G-004 | G | P2 | SEO: JSON-LD, robots.txt, sitemap.xml, og-image.jpg, Title/Description mit Suchbegriffen — Quelle: SEO-Audit 2026-11-25
-- [ ] G-005 | G | P2 | Datenschutz Warteliste: Double-Opt-In und Abmeldeweg — Quelle: SEO-Audit 2026-11-25
+- [x] G-004 | G | P2 | SEO: JSON-LD, robots.txt, sitemap.xml, og-image.jpg, Title/Description mit Suchbegriffen — Quelle: SEO-Audit 2026-11-25
+- [x] G-005 | G | P2 | Datenschutz Warteliste: Double-Opt-In und Abmeldeweg — Quelle: SEO-Audit 2026-11-25
 - [ ] F-003 | F | P1 | Mehrere Ansprechpersonen pro Förderverein (Einladung in bestehenden Verein statt Fehlermeldung bei zweiter Registrierung) — Quelle: Bericht edufy-dev-foerderverein 2026-11-25
 - [ ] F-004 | F | P2 | Aufräumen unbestätigter/verwaister Konten und Metadaten (Edge-/Cron-Function mit Service-Role, Frist laut Datenschutz) — Quelle: Bericht F-001b
 - [ ] F-005 | F | P2 | Schulauswahl über amtliche Schulnummer statt Freitext (robuste Dublettenerkennung) + Rate-Limit für check_school_registered — Quelle: Bericht F-001b

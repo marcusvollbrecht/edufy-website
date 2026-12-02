@@ -1,0 +1,10 @@
+# Interne Projektdateien – nie mit der Website ausliefern
+.claude/
+CLAUDE.md
+README.md
+docs/
+feedback/
+sql/
+supabase/
+supabase_*.sql
+data/_beispiel/

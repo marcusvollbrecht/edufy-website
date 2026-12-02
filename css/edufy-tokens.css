@@ -1,0 +1,131 @@
+/*
+ * Edufy Designsystem – Tokens (D-001, Stand 2026-12-02)
+ * Basis: helle, leicht warme Grautöne · Gelb als Marken-/Markierungsfarbe · Lila und Pink als Akzente.
+ * Kontrastwerte (WCAG 2.1, berechnet) siehe docs/design/README.md.
+ *
+ * Regeln:
+ *  - Seiten verwenden nur die semantischen Tokens (--ed-bg, --ed-text, --ed-primary …),
+ *    die Paletten-Tokens (--ed-grau-*, --ed-gelb-* …) nur in Ausnahmefällen.
+ *  - Gelb ist NIE Textfarbe auf hellem Grund. Auf Gelb steht immer --ed-text (dunkel).
+ *  - --ed-grau-500, --ed-lila-500, --ed-pink-500 sind nur für Grafik/Ränder (≥ 3:1), nicht für Fließtext.
+ *  - Dark Mode bewusst nicht enthalten (siehe README, „Später“).
+ */
+:root {
+  /* ---------- Palette: warme Grautöne ---------- */
+  --ed-weiss:     #FFFFFF;
+  --ed-grau-50:   #FAF8F5;  /* Seitenhintergrund */
+  --ed-grau-100:  #F3F0EB;  /* Flächen, Sektionswechsel */
+  --ed-grau-200:  #E7E3DC;  /* feine Linien, Trenner */
+  --ed-grau-300:  #D3CEC5;  /* dekorative Ränder (kein Bedienelement) */
+  --ed-grau-500:  #7E776D;  /* Ränder von Bedienelementen (≥ 3:1), kein Text */
+  --ed-grau-600:  #5C564E;  /* Nebentext (≥ 5,6:1 auf allen hellen Flächen) */
+  --ed-grau-800:  #36322D;
+  --ed-grau-900:  #1F1C19;  /* Haupttext */
+
+  /* ---------- Palette: Gelb ---------- */
+  --ed-gelb-100:  #FFF5D1;  /* Fläche, Hinweis */
+  --ed-gelb-300:  #FFE27A;  /* Akzentfläche, Markierung (<mark>), sekundärer Button */
+  --ed-gelb-500:  #F7C21B;  /* Markenpunkt, Icon-Akzent – nur Grafik */
+
+  /* ---------- Palette: Lila ---------- */
+  --ed-lila-100:  #F1EAFB;  /* Tint */
+  --ed-lila-500:  #8C5BD6;  /* Basis – Grafik, Ränder */
+  --ed-lila-700:  #5B2E9E;  /* Text, Primär-Button, Fokus */
+  --ed-lila-800:  #4A2484;  /* Hover/aktiv */
+
+  /* ---------- Palette: Pink ---------- */
+  --ed-pink-100:  #FDE7F0;  /* Tint */
+  --ed-pink-500:  #E0428C;  /* Basis – Grafik, Icon-Akzent */
+  --ed-pink-700:  #A3175A;  /* Text */
+
+  /* ---------- Palette: Status & Ergänzung ---------- */
+  --ed-gruen-100: #E5F3EA;  --ed-gruen-700: #1D6B43;
+  --ed-rot-100:   #FCEAE8;  --ed-rot-700:   #AE2318;
+  --ed-braun-700: #6E4A00;  /* Warntext auf Gelb */
+  --ed-apri-100:  #FCE6D7;  --ed-apri-700:  #8A3A0E;
+  --ed-schiefer-100: #E6E8EB; --ed-schiefer-700: #3B4552;
+
+  /* ---------- Semantisch: Flächen & Text ---------- */
+  --ed-bg:            var(--ed-grau-50);
+  --ed-surface:       var(--ed-weiss);
+  --ed-surface-alt:   var(--ed-grau-100);
+  --ed-surface-gelb:  var(--ed-gelb-100);
+  --ed-line:          var(--ed-grau-200);
+  --ed-line-strong:   var(--ed-grau-300);
+  --ed-control-border:var(--ed-grau-500);
+  --ed-text:          var(--ed-grau-900);
+  --ed-text-muted:    var(--ed-grau-600);
+  --ed-heading:       var(--ed-grau-900);
+
+  /* ---------- Semantisch: Marke & Interaktion ---------- */
+  --ed-primary:        var(--ed-lila-700);   /* Primär-Button-Fläche */
+  --ed-primary-hover:  var(--ed-lila-800);
+  --ed-primary-text:   var(--ed-weiss);      /* Text auf --ed-primary: 9,02:1 */
+  --ed-primary-tint:   var(--ed-lila-100);
+  --ed-link:           var(--ed-lila-700);
+  --ed-link-hover:     var(--ed-pink-700);
+  --ed-accent:         var(--ed-pink-700);   /* Akzent-Text (Kicker, Zahlen) */
+  --ed-accent-fill:    var(--ed-pink-500);   /* Akzent-Grafik */
+  --ed-accent-tint:    var(--ed-pink-100);
+  --ed-highlight:      var(--ed-gelb-300);   /* Markierung, sekundärer Button */
+  --ed-highlight-hover:#FFD84D;
+  --ed-highlight-text: var(--ed-grau-900);
+  --ed-brand-dot:      var(--ed-gelb-500);
+  --ed-focus:          var(--ed-lila-700);   /* Fokusring ≥ 7:1 auf allen hellen Flächen */
+  --ed-focus-on-dark:  var(--ed-gelb-300);
+  --ed-icon-accent:    var(--ed-gelb-500);   /* Akzentfläche der Icons */
+
+  /* ---------- Semantisch: Status ---------- */
+  --ed-ok:        var(--ed-gruen-700); --ed-ok-bg:   var(--ed-gruen-100);
+  --ed-warn:      var(--ed-braun-700); --ed-warn-bg: var(--ed-gelb-100);
+  --ed-bad:       var(--ed-rot-700);   --ed-bad-bg:  var(--ed-rot-100);
+  --ed-info:      var(--ed-lila-700);  --ed-info-bg: var(--ed-lila-100);
+
+  /* ---------- Kategorien (Bereiche) – je Fläche, Text, Grafik ---------- */
+  --ed-cat-ausbildung-bg: var(--ed-gelb-100);     --ed-cat-ausbildung-text: var(--ed-braun-700);    --ed-cat-ausbildung-fill: var(--ed-gelb-500);
+  --ed-cat-studium-bg:    var(--ed-lila-100);     --ed-cat-studium-text:    var(--ed-lila-700);     --ed-cat-studium-fill:    var(--ed-lila-500);
+  --ed-cat-foerderung-bg: var(--ed-pink-100);     --ed-cat-foerderung-text: var(--ed-pink-700);     --ed-cat-foerderung-fill: var(--ed-pink-500);
+  --ed-cat-verein-bg:     var(--ed-apri-100);     --ed-cat-verein-text:     var(--ed-apri-700);     --ed-cat-verein-fill:     #E8834A;
+  --ed-cat-unternehmen-bg:var(--ed-schiefer-100); --ed-cat-unternehmen-text:var(--ed-schiefer-700); --ed-cat-unternehmen-fill:#7A8696;
+
+  /* ---------- Dunkle Fläche (nur Footer / einzelne Bänder) ---------- */
+  --ed-dark-bg:     var(--ed-grau-900);
+  --ed-dark-text:   var(--ed-grau-200);
+  --ed-dark-muted:  #B5AEA4;
+  --ed-dark-link:   var(--ed-gelb-300);
+
+  /* ---------- Typografie ---------- */
+  --ed-font:      'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ed-font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --ed-fs-xs:   0.8125rem; /* 13px – nur Kleingedrucktes/Quellen */
+  --ed-fs-sm:   0.9375rem; /* 15px */
+  --ed-fs-base: 1.0625rem; /* 17px – Fließtext, gut lesbar für Petra und am Handy */
+  --ed-fs-lg:   1.25rem;   /* 20px */
+  --ed-fs-xl:   1.5rem;    /* 24px – h3 */
+  --ed-fs-2xl:  clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);  /* h2 */
+  --ed-fs-3xl:  clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);   /* h1 / Hero */
+  --ed-lh-tight: 1.15;
+  --ed-lh-head:  1.25;
+  --ed-lh-body:  1.6;
+  --ed-fw-regular: 400; --ed-fw-medium: 500; --ed-fw-semibold: 600; --ed-fw-bold: 700;
+
+  /* ---------- Abstände (4er-Raster) ---------- */
+  --ed-space-1: 0.25rem; --ed-space-2: 0.5rem;  --ed-space-3: 0.75rem; --ed-space-4: 1rem;
+  --ed-space-5: 1.5rem;  --ed-space-6: 2rem;    --ed-space-7: 3rem;    --ed-space-8: 4rem;
+  --ed-gutter:  1rem;    /* Seitenrand mobil */
+  --ed-maxw:    72rem;   /* Inhaltsbreite */
+  --ed-maxw-text: 42rem; /* Lesebreite */
+  --ed-tap:     44px;    /* Mindestgröße Bedienelemente */
+
+  /* ---------- Radien ---------- */
+  --ed-radius-sm: 8px; --ed-radius: 14px; --ed-radius-lg: 22px; --ed-radius-pill: 999px;
+
+  /* ---------- Schatten (warm, dezent) ---------- */
+  --ed-shadow-sm: 0 1px 2px rgba(54, 50, 45, .08);
+  --ed-shadow:    0 2px 4px rgba(54, 50, 45, .06), 0 8px 20px rgba(54, 50, 45, .08);
+  --ed-shadow-lg: 0 4px 8px rgba(54, 50, 45, .06), 0 18px 40px rgba(54, 50, 45, .12);
+
+  /* ---------- Bewegung ---------- */
+  --ed-ease: cubic-bezier(.2, .7, .2, 1);
+  --ed-dur:  160ms;
+}

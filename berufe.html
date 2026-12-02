@@ -208,6 +208,22 @@
     .card-facts span.vorl, .card-facts span.wrap { white-space:normal; }
     #compare-slot { display:contents; }
     /* == Ende gemeinsame Optik == */
+    @media (min-width:640px) { .detail .facts { grid-template-columns:repeat(2,1fr); } }
+    @media (min-width:960px) { .detail .facts { grid-template-columns:repeat(4,1fr); } }
+    /* S-011: Filter auf dem Handy einklappbar (Suche bleibt sichtbar) */
+    .filter-toggle { display:none; }
+    .filter-more .hint { grid-column:1 / -1; margin:0; }
+    @media (min-width:760px) { .filter-more { display:contents; } }
+    @media (max-width:759px) {
+      .filter-more { display:grid; gap:.875rem; }
+      .js .filter-toggle { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:100%; min-height:48px; padding:.5rem .875rem; background:var(--off); border:1.5px solid #64748B; border-radius:10px; font:inherit; font-weight:600; color:var(--dark); cursor:pointer; text-align:left; }
+      .js .filter-toggle::after { content:'▾'; font-size:1.1em; }
+      .js .filter-toggle[aria-expanded="true"]::after { content:'▴'; }
+      .js .filter-more:not(.open) { display:none; }
+      .page-hero { padding:1.25rem 1rem 1.375rem; }
+      .page-hero p { font-size:1rem; }
+      .filters { padding:.75rem; gap:.625rem; margin-bottom:.5rem; }
+    }
   </style>
 </head>
 <body>
@@ -245,20 +261,23 @@
         <label for="q">Suche nach Beruf, Tätigkeit oder Interesse</label>
         <input type="search" id="q" name="q" placeholder="z. B. Tiere, Autos, kreativ, draußen" autocomplete="off" enterkeyhint="search" />
       </div>
-      <div class="field">
-        <label for="f-bereich">Bereich</label>
-        <select id="f-bereich" name="bereich" autocomplete="off"><option value="">Alle Bereiche</option></select>
-      </div>
-      <div class="field">
-        <label for="f-abschluss">Dein (geplanter) Schulabschluss</label>
-        <select id="f-abschluss" name="abschluss" autocomplete="off" aria-describedby="abschluss-hint"><option value="">Egal / weiß nicht</option></select>
-      </div>
-      <div class="field">
-        <label for="f-dauer">Dauer</label>
-        <select id="f-dauer" name="dauer" autocomplete="off"><option value="">Jede Dauer</option></select>
+      <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-more">Filter: Bereich, Abschluss, Dauer</button>
+      <div class="filter-more" id="filter-more">
+        <div class="field">
+          <label for="f-bereich">Bereich</label>
+          <select id="f-bereich" name="bereich" autocomplete="off"><option value="">Alle Bereiche</option></select>
+        </div>
+        <div class="field">
+          <label for="f-abschluss">Dein (geplanter) Schulabschluss</label>
+          <select id="f-abschluss" name="abschluss" autocomplete="off" aria-describedby="abschluss-hint"><option value="">Egal / weiß nicht</option></select>
+        </div>
+        <div class="field">
+          <label for="f-dauer">Dauer</label>
+          <select id="f-dauer" name="dauer" autocomplete="off"><option value="">Jede Dauer</option></select>
+        </div>
+        <p class="small hint" id="abschluss-hint">Beim Schulabschluss zeigen wir Berufe, für die Betriebe oft diesen oder einen niedrigeren Abschluss erwarten. Vorgeschrieben ist meist keiner.</p>
       </div>
     </form>
-    <p class="small hint" id="abschluss-hint">Beim Schulabschluss zeigen wir Berufe, für die Betriebe oft diesen oder einen niedrigeren Abschluss erwarten. Vorgeschrieben ist meist keiner.</p>
     <div class="filter-bar">
       <p class="result-count" id="count" aria-live="polite"></p>
       <button type="button" class="btn btn-link" id="reset" hidden>Filter zurücksetzen</button>
@@ -861,7 +880,7 @@ var Edufy = (function () {
   function $(id) { return document.getElementById(id); }
   var hero = $('hero'), listView = $('list-view'), detailView = $('detail-view'), list = $('list'), count = $('count');
   var form = $('filters'), fQ = $('q'), fBereich = $('f-bereich'), fAbschluss = $('f-abschluss'), fDauer = $('f-dauer');
-  var resetBtn = $('reset'), notfound = $('notfound'), cross = $('cross'), missing = $('missing');
+  var resetBtn = $('reset'), notfound = $('notfound'), cross = $('cross'), missing = $('missing'), filterToggle = $('filter-toggle');
   var DAUER = [
     { v: 'bis24', label: 'bis 2 Jahre', test: function (m) { return m <= 24; } },
     { v: 'bis36', label: 'mehr als 2 bis 3 Jahre', test: function (m) { return m > 24 && m <= 36; } },
@@ -875,9 +894,7 @@ var Edufy = (function () {
   ];
   /* Berufe, die (noch) nicht in der Liste sind – Hinweis statt leerer Trefferliste */
   var FEHLT = [
-    { w: ['erzieher', 'kita', 'kindergarten', 'kinder'], t: 'Erzieher/-in ist meist eine schulische Ausbildung an einer Fachschule. Die haben wir noch nicht in der Liste. Passende Studiengänge findest du unten oder bei Studium.' },
-    { w: ['pflegefach', 'krankenpfleg', 'altenpfleg', 'pflegekraft', 'pflege'], t: 'Pflegefachmann/-frau ist eine eigene Ausbildung nach dem Pflegeberufegesetz und steht noch nicht in unserer Liste. Das Pflegestudium findest du bei Studium.' },
-    { w: ['polizei', 'polizist'], t: 'Zur Polizei kommst du über eine Ausbildung oder ein duales Studium bei der Polizei deines Bundeslands oder des Bundes. Das haben wir noch nicht in der Liste.' }
+    { w: ['heilerzieh', 'ergotherap', 'logopad', 'pflegehelf', 'pflegeassist'], t: 'Diese schulische Ausbildung haben wir noch nicht in der Liste. Ähnliche Ausbildungen findest du im Bereich „Gesundheit/Soziales“, z. B. Pflegefachmann/-frau oder Physiotherapeut/-in.' }
   ];
   function levelOf(b) {
     var t = E.norm(b.schulabschluss_typisch), lvl = 0;
@@ -940,6 +957,11 @@ var Edufy = (function () {
     $('compare-slot').appendChild(leiste.bar);
 
     form.addEventListener('submit', function (e) { e.preventDefault(); fQ.blur(); });
+    filterToggle.addEventListener('click', function () {
+      var open = filterToggle.getAttribute('aria-expanded') !== 'true';
+      filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      $('filter-more').classList.toggle('open', open);
+    });
     fQ.addEventListener('input', render);
     [fBereich, fAbschluss, fDauer].forEach(function (s) { s.addEventListener('change', render); });
     resetBtn.addEventListener('click', function () {
@@ -975,6 +997,8 @@ var Edufy = (function () {
     }
     count.textContent = res.length === 1 ? '1 Beruf gefunden' : res.length + ' Berufe gefunden';
     resetBtn.hidden = !(hasQ || fBereich.value || fAbschluss.value || fDauer.value);
+    var aktiv = [fBereich, fAbschluss, fDauer].filter(function (s) { return !!s.value; }).length;
+    filterToggle.textContent = 'Filter: Bereich, Abschluss, Dauer' + (aktiv ? ' (' + aktiv + ' aktiv)' : '');
     renderMissing(q);
     renderCross(q);
   }
@@ -1005,17 +1029,25 @@ var Edufy = (function () {
     cross.hidden = false;
   }
 
+  /* Kurzangabe zur Vergütung ohne Betrag (Karte und Detail) */
+  function payOhneWert(b) {
+    var v = b.verguetung || {};
+    if (E.isNum(v.jahr1)) { return 'wird noch geprüft'; }
+    if (E.istBBiG(b)) { return E.mindestKurz(); }
+    return E.str(v.kurz_text) || 'noch keine Angabe';
+  }
   function card(b) {
     var pay = payFirst(b);
     var v = b.verguetung || {};
     var facts = [
       E.isNum(b.dauer_monate) ? el('span', { text: 'Dauer: ' + E.yearsText(b.dauer_monate) }) : null,
       pay ? el('span', null, ['1. Jahr: ' + pay + ' im Monat', payVorl(b) ? el('span', { class: 'vorl', text: ' (vorläufig)' }) : null])
-        : el('span', { text: E.isNum(v.jahr1) ? 'Vergütung: wird noch geprüft' : 'Vergütung: keine Angabe' })
+        : el('span', { class: 'wrap', text: 'Vergütung: ' + payOhneWert(b) })
     ];
     if (pay && E.unterMindest(v)) { facts.push(el('span', { class: 'vorl', text: 'Achtung: unter der Mindestvergütung – siehe Details' })); }
+    var art = E.artKurz(b);
     return el('li', { class: 'card' }, [
-      b.bereich ? el('div', { class: 'card-meta' }, [el('span', { class: 'chip', text: b.bereich })]) : null,
+      b.bereich || art ? el('div', { class: 'card-meta' }, [b.bereich ? el('span', { class: 'chip', text: b.bereich }) : null, art ? el('span', { class: 'chip chip-alt', text: art }) : null]) : null,
       el('h2', null, [el('a', { href: '#' + b.id, id: 'card-' + b.id, text: b.name })]),
       b.kurz ? el('p', { text: b.kurz }) : null,
       el('div', { class: 'card-facts' }, facts),
@@ -1104,9 +1136,14 @@ var Edufy = (function () {
     var out = [];
     var src = E.sourceNode(v.quelle);
     if (!n) {
-      /* Kein Wert vorhanden: Hinweis aus den Daten statt leerer Tabelle */
-      out.push(el('p', { text: 'Dazu haben wir noch keine Durchschnittswerte.' }));
-      if (v.hinweis_oeffentlich) { out.push(el('p', { class: 'small', text: v.hinweis_oeffentlich })); }
+      /* Kein Tarifwert: bei BBiG/HwO-Berufen das gesetzliche Minimum als Untergrenze, sonst Hinweis aus den Daten */
+      if (E.istBBiG(b)) {
+        out = out.concat(E.mindestNodes(b.dauer_monate));
+        if (v.hinweis_oeffentlich) { out.push(el('p', { class: 'small', text: v.hinweis_oeffentlich })); }
+        return out;
+      }
+      if (v.kurz_text) { out.push(el('p', null, [el('strong', { text: E.str(v.kurz_text).charAt(0).toUpperCase() + E.str(v.kurz_text).slice(1) + '.' })])); }
+      if (v.hinweis_oeffentlich) { out.push(el('p', { text: v.hinweis_oeffentlich })); }
       if (src) { out.push(src); }
       return out;
     }
@@ -1131,11 +1168,14 @@ var Edufy = (function () {
       el('thead', null, [el('tr', null, [el('th', { scope: 'col', text: 'Lehrjahr' }), el('th', { scope: 'col', text: 'Betrag' })])]),
       el('tbody', null, rows)
     ])]));
-    if (vorl) { out.push(el('p', { class: 'fn vorl', text: '* ' + E.VORLAEUFIG_TEXT + '. Die Zahlen können sich nach der Prüfung noch ändern.' })); }
+    /* S-013: jeder Hinweis nur einmal – Kennzeichnung, ggf. Mindestvergütung, Tarif-Hinweis (E-SC-2), Quelle; Zusatzinfos eingeklappt */
+    if (vorl) { out.push(el('p', { class: 'fn vorl', text: '* ' + E.VORLAEUFIG_TEXT + '.' })); }
     if (E.unterMindest(v)) { out.push(E.mindestBox()); }
     out.push(el('p', { class: 'small', text: E.tarifText(v.tarifbereich) }));
-    if (v.hinweis_oeffentlich) { out.push(el('p', { class: 'small', text: v.hinweis_oeffentlich })); }
     if (src) { out.push(src); }
+    if (v.hinweis_oeffentlich) {
+      out.push(el('details', { class: 'begriffe' }, [el('summary', { text: 'Mehr zu diesen Zahlen' }), el('p', { class: 'small', text: v.hinweis_oeffentlich })]));
+    }
     return out;
   }
 
@@ -1148,18 +1188,21 @@ var Edufy = (function () {
       b.kurz ? el('p', { class: 'lead', text: b.kurz }) : null,
       el('div', { class: 'detail-actions' }, [E.merkButton('beruf', b.id, b.name)]),
       el('div', { class: 'facts' }, [
+        fact('Art', E.artText(b)),
         fact('Dauer', E.durationText(b.dauer_monate) || 'keine Angabe'),
-        fact('Schulabschluss (typisch)', E.str(b.schulabschluss_typisch) || 'keine Angabe'),
-        fact('Vergütung im 1. Jahr', pay ? pay + ' im Monat' : (E.isNum(v.jahr1) ? 'wird noch geprüft' : 'keine Angabe'),
+        fact(E.istBBiG(b) ? 'Schulabschluss (typisch)' : 'Schulabschluss', E.str(b.schulabschluss_typisch) || 'keine Angabe'),
+        fact('Vergütung im 1. Jahr', pay ? pay + ' im Monat' : payOhneWert(b),
           pay && payVorl(b) ? el('span', { class: 'vorl', text: ' (vorläufig)' }) : null)
       ]),
-      E.norm(b.schulabschluss_typisch).indexOf('rechtlich') === -1
+      E.istBBiG(b) && E.norm(b.schulabschluss_typisch).indexOf('rechtlich') === -1
         ? el('p', { class: 'small', text: 'Für die meisten Ausbildungen schreibt das Gesetz keinen bestimmten Schulabschluss vor. Angegeben ist, was Betriebe häufig erwarten.' }) : null,
+      b.abschluss ? el('p', { class: 'small', text: 'Abschluss: ' + E.str(b.abschluss) }) : null,
       b.hinweis_oeffentlich ? el('p', { class: 'small', text: E.str(b.hinweis_oeffentlich) }) : null
     ];
     if (E.arr(b.taetigkeiten).length) { parts.push(section('Das machst du', [bullets(b.taetigkeiten)])); }
     if (E.arr(b.staerken).length) { parts.push(section('Das hilft dir', [bullets(b.staerken)])); }
-    parts.push(section('Ausbildungsvergütung', payTable(b)));
+    if (b.bewerbung) { parts.push(section('Bewerbung', [el('p', { text: E.str(b.bewerbung) })])); }
+    parts.push(section(E.str(b.art) === 'beamtenausbildung' ? 'Geld während der Ausbildung' : 'Ausbildungsvergütung', payTable(b)));
     var auf = E.arr(b.aufstieg).filter(function (a) { return a && a.abschluss; });
     if (auf.length) {
       parts.push(section('Aufstieg: So kann es weitergehen', [
@@ -1182,7 +1225,8 @@ var Edufy = (function () {
       el('li', null, [el('a', { href: E.pageUrl('navigator.html'), text: 'Welcher Weg passt zu mir?' })]),
       el('li', null, [el('a', { href: E.pageUrl('foerderungen.html'), text: 'Förderungen für Azubis' })])
     ])]));
-    parts.push(E.hinweisBox(headData));
+    /* Allgemeiner Hinweis einmal; der Vergütungs-Kopfhinweis steht schon unter der Tabelle (E-SC-2) */
+    parts.push(E.hinweisBox(null));
     parts.push(shareBox(b.name));
     return el('article', { class: 'detail', 'aria-labelledby': 'detail-title' }, parts);
   }

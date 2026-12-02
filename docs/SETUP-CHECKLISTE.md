@@ -81,6 +81,8 @@ Nur wenn du auf echten Geräten testen willst. Die Preview bleibt passwortgesch�
 - [ ] Die Zahlen in `docs/ZAHLEN-PRUEFEN.md` an amtlichen Quellen prüfen und dokumentieren.
 - [ ] Double-Opt-In für die Warteliste umsetzen (Backlog G-005), bevor die erste Mail an die Warteliste rausgeht.
 - [ ] Pull Request `claude/friendly-hamilton-rqw23h` → `main` mergen und in Vercel die Domain edufy.world verbinden.
+- [ ] In `vercel.json` den Header `X-Robots-Tag: noindex, nofollow` entfernen (bis zum öffentlichen Start bewusst gesetzt).
+- [ ] Nach dem ersten Deploy prüfen, dass z. B. `https://edufy.world/docs/BACKLOG.md` und `/feedback/` mit 404 antworten (`.vercelignore`).
 - [ ] Nach dem Deploy je einen echten Testeintrag in der Warteliste und in der Förderverein-Registrierung machen.
 
 ### B4. Vor dem ersten aktiven Förderverein

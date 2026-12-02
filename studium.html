@@ -208,6 +208,20 @@
     .card-facts span.vorl, .card-facts span.wrap { white-space:normal; }
     #compare-slot { display:contents; }
     /* == Ende gemeinsame Optik == */
+    /* S-011: Filter auf dem Handy einklappbar (Suche bleibt sichtbar) */
+    .filter-toggle { display:none; }
+    .filter-more .hint { grid-column:1 / -1; margin:0; }
+    @media (min-width:760px) { .filter-more { display:contents; } }
+    @media (max-width:759px) {
+      .filter-more { display:grid; gap:.875rem; }
+      .js .filter-toggle { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:100%; min-height:48px; padding:.5rem .875rem; background:var(--off); border:1.5px solid #64748B; border-radius:10px; font:inherit; font-weight:600; color:var(--dark); cursor:pointer; text-align:left; }
+      .js .filter-toggle::after { content:'▾'; font-size:1.1em; }
+      .js .filter-toggle[aria-expanded="true"]::after { content:'▴'; }
+      .js .filter-more:not(.open) { display:none; }
+      .page-hero { padding:1.25rem 1rem 1.375rem; }
+      .page-hero p { font-size:1rem; }
+      .filters { padding:.75rem; gap:.625rem; margin-bottom:.5rem; }
+    }
   </style>
 </head>
 <body>
@@ -245,13 +259,16 @@
         <label for="q">Suche nach Studiengang, Thema oder Interesse</label>
         <input type="search" id="q" name="q" placeholder="z. B. Informatik, Kinder, Menschen helfen" autocomplete="off" enterkeyhint="search" />
       </div>
-      <div class="field">
-        <label for="f-art">Art</label>
-        <select id="f-art" name="art" autocomplete="off"><option value="">Studium und duales Studium</option></select>
-      </div>
-      <div class="field">
-        <label for="f-bereich">Bereich</label>
-        <select id="f-bereich" name="bereich" autocomplete="off"><option value="">Alle Bereiche</option></select>
+      <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-more">Filter: Art, Bereich</button>
+      <div class="filter-more" id="filter-more">
+        <div class="field">
+          <label for="f-art">Art</label>
+          <select id="f-art" name="art" autocomplete="off"><option value="">Studium und duales Studium</option></select>
+        </div>
+        <div class="field">
+          <label for="f-bereich">Bereich</label>
+          <select id="f-bereich" name="bereich" autocomplete="off"><option value="">Alle Bereiche</option></select>
+        </div>
       </div>
     </form>
     <div class="filter-bar">
@@ -850,7 +867,7 @@ var Edufy = (function () {
   function $(id) { return document.getElementById(id); }
   var hero = $('hero'), listView = $('list-view'), detailView = $('detail-view'), list = $('list'), count = $('count');
   var form = $('filters'), fQ = $('q'), fArt = $('f-art'), fBereich = $('f-bereich');
-  var resetBtn = $('reset'), notfound = $('notfound'), cross = $('cross');
+  var resetBtn = $('reset'), notfound = $('notfound'), cross = $('cross'), filterToggle = $('filter-toggle');
   var ARTEN = ['Studium', 'Duales Studium'];
   var items = [], byId = {}, index = {}, berufe = [], berufIndex = {}, lastScroll = 0, lastId = '';
   var baseTitle = document.title, headData = null;
@@ -899,6 +916,11 @@ var Edufy = (function () {
     $('compare-slot').appendChild(newLeiste());
 
     form.addEventListener('submit', function (e) { e.preventDefault(); fQ.blur(); });
+    filterToggle.addEventListener('click', function () {
+      var open = filterToggle.getAttribute('aria-expanded') !== 'true';
+      filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      $('filter-more').classList.toggle('open', open);
+    });
     fQ.addEventListener('input', render);
     [fArt, fBereich].forEach(function (s) { s.addEventListener('change', render); });
     resetBtn.addEventListener('click', function () { fQ.value = ''; fArt.value = ''; fBereich.value = ''; render(); fQ.focus(); });
@@ -927,6 +949,8 @@ var Edufy = (function () {
     }
     count.textContent = res.length === 1 ? '1 Studiengang gefunden' : res.length + ' Studiengänge gefunden';
     resetBtn.hidden = !(hasQ || fArt.value || fBereich.value);
+    var aktiv = [fArt, fBereich].filter(function (s) { return !!s.value; }).length;
+    filterToggle.textContent = 'Filter: Art, Bereich' + (aktiv ? ' (' + aktiv + ' aktiv)' : '');
     renderCross(q);
   }
 
@@ -1040,7 +1064,7 @@ var Edufy = (function () {
     if (s.zugang) { parts.push(section('Wer kann das studieren?', [el('p', { text: s.zugang })])); }
     parts.push(section('Zulassung und NC', [
       s.nc_hinweis ? el('p', { text: s.nc_hinweis }) : null,
-      el('p', { class: 'small', text: 'Ob es einen NC gibt und wie hoch er ist, hängt von Hochschule und Semester ab. Schau auf der Seite der Hochschule nach.' })
+      s.art === 'Duales Studium' ? null : el('p', { class: 'small', text: 'Ob es einen NC gibt und wie hoch er ist, hängt von Hochschule und Semester ab. Schau auf der Seite der Hochschule nach.' })
     ]));
     parts.push(section('Geld während des Studiums', E.studiumGeld(s)));
     var persp = E.arr(s.perspektiven).filter(Boolean);
