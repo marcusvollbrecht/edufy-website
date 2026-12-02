@@ -67,6 +67,7 @@
     .field label { display: block; font-weight: 600; margin-bottom: .3rem; }
     input[type="email"], input[type="password"], input[type="text"], input[type="tel"], select { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #94A3B8; border-radius: 8px; }
     input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    input[readonly] { background: var(--off); }
     .err { display: block; color: var(--error); font-size: .9375rem; margin-top: .25rem; font-weight: 600; }
     .err:empty { display: none; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
@@ -168,9 +169,9 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
           <p>Wir melden uns per E-Mail oder Telefon. Im Gespräch erklären wir, wie die Beteiligung des Vereins funktioniert, wie die Zustimmung der Schulleitung abläuft und was in der Pilotvereinbarung und der späteren Jahresvereinbarung steht.</p>
         </li>
         <li id="step-schulleitung">
-          <h3>Zustimmung der Schulleitung einholen <span class="badge">Infoschreiben kommt bald</span></h3>
+          <h3>Zustimmung der Schulleitung einholen</h3>
           <!-- ANWALT: Frage 1 und 2 (Inhalt der Zustimmung, Gremien je Bundesland) -->
-          <p>Bevor Ihr Verein aktiv wird, muss Ihre Schulleitung formal zustimmen. Sie bestätigt damit, dass sie Edufy kennt, dass sie weiß, dass Ihr Verein an den Einnahmen von Edufy beteiligt wird, und dass sie einverstanden ist, dass Ihr Verein Edufy bekannt macht. Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Je nach Bundesland müssen außerdem weitere Gremien zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger – das klären wir vorab mit Ihnen. Für das Gespräch mit Ihrer Schulleitung stellen wir Ihnen ein Infoschreiben bereit – es kommt in Kürze. Die Anfrage an Ihre Schulleitung schicken Sie nach dem Gespräch aus Ihrem <a href="dashboard-foerderverein.html#schulleitung">Förderverein-Dashboard</a>.</p>
+          <p>Bevor Ihr Verein aktiv wird, muss Ihre Schulleitung formal zustimmen. Sie bestätigt damit, dass sie Edufy kennt, dass sie weiß, dass Ihr Verein an den Einnahmen von Edufy beteiligt wird, und dass sie einverstanden ist, dass Ihr Verein Edufy bekannt macht. Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Je nach Bundesland müssen außerdem weitere Gremien zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger – das klären wir mit Ihrer Schulleitung, für die Schule entstehen daraus keine Pflichten gegenüber Edufy. Was Ihre Schulleitung bekommt, können Sie sich im Dashboard vorab ansehen und für das Gespräch ausdrucken; ein ausführliches Infoschreiben folgt. Die Anfrage an Ihre Schulleitung schicken Sie nach dem Gespräch aus Ihrem <a href="dashboard-foerderverein.html#schulleitung">Förderverein-Dashboard</a>.</p>
         </li>
         <li>
           <h3>Pilotvereinbarung abschließen</h3>
@@ -234,7 +235,8 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
         <div id="ei-konto">
           <div class="field">
             <label for="ei-mail">E-Mail-Adresse</label>
-            <input type="email" id="ei-mail" autocomplete="email" maxlength="254" required aria-describedby="ei-mail-err" />
+            <span class="hint" id="ei-mail-hint" hidden>Die Einladung gilt für diese Adresse. Sie ist deshalb schon eingetragen.</span>
+            <input type="email" id="ei-mail" autocomplete="email" maxlength="254" required aria-describedby="ei-mail-hint ei-mail-err" />
             <span class="err" id="ei-mail-err"></span>
           </div>
           <div class="field">
@@ -243,6 +245,10 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
             <input type="password" id="ei-passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="ei-passwort-hint ei-passwort-err" />
             <span class="err" id="ei-passwort-err"></span>
           </div>
+          <!-- F-014: Supabase verlangt für jedes neue Konto eine Bestätigung der Adresse (Projekteinstellung „Confirm email“).
+               Eine Anlage ohne diese Mail ginge nur über die Admin-API mit Passwort in der Edge Function – bewusst nicht
+               (CLAUDE.md Auth-Muster signUp). Deshalb erklären wir die zweite Mail vor dem Absenden. -->
+          <p class="notice notice-info" id="ei-zweite-mail" style="margin-bottom:1rem">Gut zu wissen: Nach dem Absenden schicken wir Ihnen noch eine kurze E-Mail an dieselbe Adresse. Unser Anmeldesystem verlangt diese Bestätigung einmalig für jedes neue Konto. Ein Klick auf den Link darin genügt – danach ist die Einladung angenommen.</p>
         </div>
         <label class="choice"><input type="checkbox" id="ei-vertretung" aria-describedby="ei-vertretung-err" /> <span>Ich gehöre zum Vorstand dieses Vereins oder bin vom Vorstand beauftragt, Edufy für den Verein zu betreuen.</span></label>
         <span class="err" id="ei-vertretung-err"></span>
@@ -560,6 +566,12 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
       $('ei-email').textContent = invite.email_maskiert || '';
       $('ei-ablauf').textContent = new Date(invite.ablauf_am).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
       $('ei-konto').hidden = !!user;
+      // F-014: eingeladene Adresse vorausfüllen (kommt nur bei offener Einladung mit gültigem Token)
+      if (!user && invite.email) {
+        $('ei-mail').value = invite.email;
+        $('ei-mail').readOnly = true;
+        $('ei-mail-hint').hidden = false;
+      }
       $('ei-login-hinweis').hidden = !!user;
       $('btn-einladung').textContent = user ? 'Einladung annehmen' : 'Konto anlegen und Einladung annehmen';
       var meta = (user && user.user_metadata) || {};
@@ -659,7 +671,7 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
         showAwaitingEmail(email);
         setHeading('Bitte bestätigen Sie Ihre E-Mail-Adresse', 'Wir haben Ihnen eine E-Mail an ' + email + ' geschickt. Bitte schauen Sie auch im Spam-Ordner nach.');
         setStatus('info', 'Fast geschafft: Bitte bestätigen Sie Ihre E-Mail-Adresse.',
-          ' Nach dem Klick auf den Link in unserer E-Mail ist die Einladung angenommen.');
+          ' Das ist die zweite, kurze E-Mail von uns (Betreff zur Bestätigung Ihrer Adresse). Nach dem Klick auf den Link darin ist die Einladung angenommen.');
         showCards(['erneut-senden']);
       } catch (e) {
         box.textContent = translateError(e);

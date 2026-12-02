@@ -77,12 +77,39 @@
     footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
     footer a:hover { color: var(--white); }
     footer :focus-visible { outline-color: var(--teall); }
+    fieldset { border: 0; }
+    fieldset.nur-zustimmung { border: 2px solid #CBD5E1; border-radius: 10px; padding: .25rem 1rem 1rem; margin: 1rem 0 .5rem; }
+    fieldset.nur-zustimmung > legend { font-weight: 700; color: var(--navy); padding: 0 .4rem; font-size: 1.0625rem; }
+    fieldset.gremien { margin: .5rem 0 .25rem; }
+    fieldset.gremien > legend { font-weight: 600; margin-bottom: .25rem; }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+    .choice input[type="radio"] { border-radius: 50%; }
+    textarea { width: 100%; min-height: 72px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #94A3B8; border-radius: 8px; resize: vertical; }
+    textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    .frage-hinweis { margin-top: .5rem; }
+    #druck { display: none; }
     @media (max-width: 560px) {
       main { padding-top: 1.25rem; }
       .card { padding: 1.1rem; }
       .btn-row .btn { flex: 1 1 100%; }
       dl.daten { grid-template-columns: 1fr; gap: 0; }
       dl.daten dd { margin-bottom: .5rem; }
+      fieldset.nur-zustimmung { padding: .25rem .75rem .75rem; }
+    }
+    /* Druckansicht: nur die Erklärung (#druck) – „Als PDF speichern“ über den Druckdialog des Browsers */
+    @media print {
+      body { background: #FFFFFF; display: block; font-size: 11pt; line-height: 1.45; }
+      .skip, .site-header, footer, main > *:not(#druck) { display: none !important; }
+      main { max-width: none; padding: 0; }
+      #druck { display: block !important; color: #000000; }
+      #druck h1 { font-size: 18pt; margin-bottom: .3rem; }
+      #druck h2 { font-size: 12.5pt; margin: 1rem 0 .3rem; page-break-after: avoid; }
+      #druck .druck-meta { font-size: 9pt; color: #333333; }
+      #druck ul { margin: .25rem 0 0 1.25rem; }
+      #druck li { margin-bottom: .25rem; }
+      #druck dl.daten { grid-template-columns: 11rem 1fr; }
+      a { color: #000000; }
+      @page { size: A4; margin: 15mm; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
@@ -103,6 +130,17 @@
       <strong>Einen Moment bitte …</strong>
     </div>
 
+    <!-- Nach der Entscheidung: Nachweis (Bestätigungsmail, Druckansicht) -->
+    <section class="card" id="nachweis" aria-labelledby="h-nachweis" hidden>
+      <h2 id="h-nachweis">Ihr Nachweis</h2>
+      <p>Ihre Erklärung können Sie drucken oder im Druckdialog als PDF speichern – zum Beispiel für Ihre Akte, die Schulkonferenz oder den Schulträger.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="btn-druck-nachweis">Erklärung drucken oder als PDF speichern</button>
+        <button type="button" class="btn btn-secondary" id="btn-mail" hidden>Bestätigung per E-Mail senden</button>
+      </div>
+      <p id="mail-info" class="klein" role="status" aria-live="polite" style="margin-top:.75rem"></p>
+    </section>
+
     <div id="anfrage" hidden>
       <section class="card" aria-labelledby="h-wer">
         <h2 id="h-wer">Die Anfrage</h2>
@@ -112,36 +150,29 @@
           <dt>Angefragt von</dt><dd id="a-von"></dd>
           <dt>Link gültig bis</dt><dd id="a-ablauf"></dd>
         </dl>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-druck-anfrage">Anfrage drucken oder als PDF speichern</button>
+        </div>
       </section>
 
       <section class="card" aria-labelledby="h-edufy">
         <h2 id="h-edufy">Was ist Edufy?</h2>
-        <p>Edufy ist eine Online-Plattform zur Berufs- und Studienorientierung. Schülerinnen und Schüler finden dort kostenlos Berufe mit Ausbildungsvergütungen, Studiengänge, Förderungen und einen Bildungsweg-Navigator. Unternehmen zahlen dafür, sich und ihre Ausbildungs- und Praktikumsangebote zu präsentieren. In der aktuellen Pilotphase ist das auch für Unternehmen kostenlos.</p>
-        <p>Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben einzelner Schülerinnen und Schüler erhalten sie nur, wenn diese selbst Kontakt zu einem Unternehmen aufnehmen – bei unter 16-Jährigen nur mit Freigabe der Eltern. Der Förderverein sieht keine Daten von Schülerinnen und Schülern.</p>
+        <div id="t-edufy"></div>
       </section>
 
-      <!-- Erklärungstext: Version SL_TEXT_VERSION / edufy_fv_textversion('schulleitung'). Bei jeder inhaltlichen Änderung beide hochzählen. -->
+      <!-- Erklärungstext: SL_TEXTE (Version = edufy_fv_textversion('schulleitung')). Bei jeder inhaltlichen Änderung beide hochzählen. -->
       <!-- ANWALT: Frage 1 (§§ 331, 333 StGB – genügt dieser Inhalt als Transparenzgrundlage oder braucht es eine Genehmigung von Schulträger/Schulaufsicht nach § 331 Abs. 3 StGB?) und A16 aus docs/legal/2026-11-25-review-sprint2.md -->
       <section class="card" aria-labelledby="h-inhalt">
         <h2 id="h-inhalt">Worum wir Sie bitten</h2>
-        <p>Mit Ihrer Zustimmung bestätigen Sie als Schulleitung:</p>
-        <ul class="liste">
-          <li>Sie kennen Edufy.</li>
-          <li>Sie wissen, dass der Förderverein <strong id="t-verein1"></strong> an den Einnahmen beteiligt wird, die Edufy mit Unternehmen über Ihre Schule erzielt. Die Beteiligung ist eine Vergütung für den Verein, keine Spende. Während der Pilotphase gibt es keine Einnahmen und deshalb auch keine Auszahlung an den Verein.</li>
-          <li>Sie sind einverstanden, dass der Förderverein Edufy an Ihrer Schule bekannt macht.</li>
-        </ul>
+        <p id="t-bitte-intro"></p>
+        <ul class="liste" id="t-bitte"></ul>
         <!-- ANWALT: Frage 1 / Frage 36 (Prozentsatz der Beteiligung gegenüber der Schulleitung offenlegen?) -->
-        <p style="margin-top:1rem">Die Einzelheiten der Beteiligung erläutern wir Ihnen gern persönlich: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.</p>
-        <h2 style="margin-top:1.25rem">Was das für Ihre Schule bedeutet</h2>
-        <ul class="liste">
-          <li>Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht.</li>
-          <li>Edufy zahlt kein Geld an die Schule, die Schulleitung, Lehrkräfte oder andere Einzelpersonen und gewährt ihnen keine sonstigen Vorteile. Geld fließt – nach der Pilotphase – nur an den Förderverein.</li>
-          <li>Die Schule gibt keine Daten an Edufy weiter.</li>
-          <li>Sie können Ihre Zustimmung jederzeit widerrufen – über diese Seite oder per E-Mail an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.</li>
-        </ul>
+        <p style="margin-top:1rem" id="t-beteiligung"></p>
+        <h2 style="margin-top:1.25rem" id="h-bedeutet">Was das für Ihre Schule bedeutet</h2>
+        <ul class="liste" id="t-bedeutet"></ul>
         <!-- ANWALT: Frage 2 (Schulrecht der Länder: Gremien, Bayern Art. 84 BayEUG, NRW § 99 SchulG) – Ländertexte sind vorläufig -->
         <h2 style="margin-top:1.25rem">Weitere Gremien</h2>
-        <p>Je nach Bundesland müssen außerdem weitere Gremien zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger.</p>
+        <p id="t-gremien"></p>
         <p id="t-land"></p>
       </section>
 
@@ -164,29 +195,49 @@
             </select>
             <span class="err" id="funktion-err"></span>
           </div>
-          <label class="choice"><input type="checkbox" id="befugnis" aria-describedby="befugnis-err" /> <span>Ich bin befugt, diese Erklärung für die Schulleitung unserer Schule abzugeben.</span></label>
+          <label class="choice"><input type="checkbox" id="befugnis" aria-describedby="befugnis-err" /> <span id="befugnis-text"></span></label>
           <span class="err" id="befugnis-err"></span>
-          <p class="klein" style="margin:.75rem 0 .25rem">Nur für die Zustimmung:</p>
-          <label class="choice"><input type="checkbox" id="kenntnis" aria-describedby="kenntnis-err" /> <span id="kenntnis-text">Ich weiß, dass der Förderverein an den Einnahmen von Edufy beteiligt wird, und bin einverstanden, dass er Edufy an unserer Schule bekannt macht.</span></label>
-          <span class="err" id="kenntnis-err"></span>
-          <!-- ANWALT: Frage 2 (wer muss je Land zustimmen; reicht diese Zusicherung der Schulleitung?) -->
-          <label class="choice"><input type="checkbox" id="gremien" aria-describedby="gremien-err" /> <span>Soweit in unserem Bundesland weitere Gremien oder Stellen zustimmen müssen (z. B. Schulkonferenz, Schulträger), liegt deren Zustimmung vor oder ich hole sie ein, bevor der Förderverein Edufy an unserer Schule bekannt macht.</span></label>
-          <span class="err" id="gremien-err"></span>
-          <!-- ANWALT: Frage 2 c (zulässige Verteilwege über die Schule) -->
-          <div class="optional">
-            <label class="choice"><input type="checkbox" id="kanaele" /> <span>Freiwillig: Der Förderverein darf seinen Einladungslink auch über Kanäle der Schule verteilen (z. B. Elternbrief, Schul-Messenger, Aushang) – nicht im Unterricht. Ohne dieses Häkchen nutzt er nur eigene Kanäle des Vereins.</span></label>
-          </div>
+
+          <fieldset class="nur-zustimmung">
+            <legend>Nur wenn Sie zustimmen</legend>
+            <p class="klein">Zum Ablehnen brauchen Sie diese Angaben nicht.</p>
+            <label class="choice"><input type="checkbox" id="kenntnis" aria-describedby="kenntnis-err" /> <span id="kenntnis-text"></span></label>
+            <span class="err" id="kenntnis-err"></span>
+            <!-- ANWALT: Frage 2 (wer muss je Land zustimmen; genügt die Abfrage + Klärung durch Edufy? Muster B.6 Infoschreiben) -->
+            <fieldset class="gremien" id="gremien" role="radiogroup" aria-describedby="gremien-hinweis gremien-err">
+              <legend id="gremien-frage"></legend>
+              <div class="radio-row">
+                <label class="choice"><input type="radio" name="gremien" id="gremien-nein" value="nein" /> <span id="gremien-nein-text"></span></label>
+                <label class="choice"><input type="radio" name="gremien" id="gremien-ja" value="ja" /> <span id="gremien-ja-text"></span></label>
+                <label class="choice"><input type="radio" name="gremien" id="gremien-weiss" value="weiss_nicht" /> <span id="gremien-weiss-text"></span></label>
+              </div>
+              <span class="hint" id="gremien-hinweis"></span>
+              <span class="err" id="gremien-err"></span>
+            </fieldset>
+            <div class="field" id="gremien-details-feld" hidden>
+              <label for="gremien-details" id="gremien-details-label"></label>
+              <textarea id="gremien-details" maxlength="300" autocomplete="off"></textarea>
+            </div>
+            <!-- ANWALT: Frage 2 c (zulässige Verteilwege über die Schule) -->
+            <div class="optional">
+              <label class="choice"><input type="checkbox" id="kanaele" /> <span id="kanaele-text"></span></label>
+            </div>
+          </fieldset>
+
+          <p class="klein" id="t-nicht-sofort" style="margin-top:.75rem"></p>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" id="btn-zustimmen">Zustimmen</button>
             <button type="button" class="btn btn-secondary" id="btn-ablehnen">Ablehnen</button>
+            <a class="btn btn-secondary" id="frage-link" href="mailto:hallo@edufy.world">Ich habe eine Frage</a>
           </div>
+          <p class="klein frage-hinweis" id="t-frage"></p>
         </form>
       </section>
     </div>
 
     <section class="card" id="widerruf" aria-labelledby="h-widerruf" hidden>
       <h2 id="h-widerruf">Zustimmung widerrufen</h2>
-      <p>Sie können Ihre Zustimmung jederzeit widerrufen. Der Förderverein kann Edufy dann nicht mehr über Ihre Schule bekannt machen; sein Einladungslink funktioniert nicht mehr. Der Förderverein sieht den Widerruf in seinem Dashboard; bitte informieren Sie ihn trotzdem kurz persönlich.</p>
+      <p>Sie können Ihre Zustimmung jederzeit ohne Begründung widerrufen. Der Förderverein kann Edufy dann nicht mehr über Ihre Schule bekannt machen; sein Einladungslink funktioniert nicht mehr. Die Konten der Schülerinnen und Schüler bleiben bestehen; sie gehören ihnen. Der Förderverein sieht den Widerruf in seinem Dashboard; bitte informieren Sie ihn trotzdem kurz persönlich.</p>
       <form id="widerruf-form" novalidate>
         <div id="widerruf-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
         <div class="field">
@@ -200,9 +251,12 @@
 
     <section class="card" aria-labelledby="h-ds">
       <h2 id="h-ds">Datenschutz</h2>
-      <p>Ihre E-Mail-Adresse hat uns der Förderverein für diese Anfrage angegeben. Wenn Sie entscheiden, speichern wir als Nachweis: Ihre Entscheidung, Ihren Namen, Ihre Funktion, Ihre Bestätigungen, den Zeitpunkt und die Version dieses Textes. IP-Adresse und Browserdaten speichern wir dafür nicht. Der Förderverein sieht Ihre Entscheidung mit Name und Funktion. Eine unbeantwortete Anfrage löschen wir spätestens 30 Tage nach Ablauf des Links. Mehr in unserer <a href="datenschutz.html#schulleitung">Datenschutzerklärung</a>.</p>
+      <p>Ihre E-Mail-Adresse hat uns der Förderverein für diese Anfrage angegeben. Wenn Sie entscheiden, speichern wir als Nachweis: Ihre Entscheidung, Ihren Namen, Ihre Funktion, Ihre Angaben in diesem Formular, den Zeitpunkt und die Version dieses Textes. Danach schicken wir Ihnen eine Bestätigung mit diesen Angaben an Ihre E-Mail-Adresse. IP-Adresse und Browserdaten speichern wir dafür nicht. Der Förderverein sieht Ihre Entscheidung mit Name, Funktion und Ihrer Antwort zu weiteren Gremien. Eine unbeantwortete Anfrage löschen wir spätestens 30 Tage nach Ablauf des Links. Damit Sie die Seite neu laden können, merkt sich Ihr Browser den Link, bis Sie diesen Tab schließen (Sitzungsspeicher). Mehr in unserer <a href="datenschutz.html#schulleitung">Datenschutzerklärung</a>.</p>
       <p>Fragen? <a href="mailto:hallo@edufy.world">hallo@edufy.world</a></p>
     </section>
+
+    <!-- Druckansicht (nur im Druck sichtbar; wird aus SL_TEXTE und der Anfrage erzeugt) -->
+    <article id="druck" aria-hidden="true"></article>
   </main>
 
   <footer>
@@ -223,43 +277,107 @@
   (function () {
     'use strict';
     var KONTAKT = 'hallo@edufy.world';
+    var FUNCTION_NAME = 'foerderverein-mails';
+    var TOKEN_KEY = 'edufy_sl_token';
+    // SL-TEXTE-BEGINN – identisch in schulleitung-zustimmung.html und dashboard-foerderverein.html
+    // (Vorschau „So sieht die Schulleitung die Anfrage“). Bei jeder inhaltlichen Änderung:
+    // version hochzählen, Block in BEIDEN Seiten gleich halten, edufy_fv_textversion('schulleitung')
+    // in supabase_schulen_foerdervereine.sql und SL_ERKLAERUNG in supabase/functions/foerderverein-mails/logik.ts anpassen.
+    // ANWALT: Frage 1 (§§ 331, 333 StGB – Inhalt als Transparenzgrundlage), Frage 2 (Gremien/Länder), Frage 2 c (Verteilwege)
+    var SL_TEXTE = {
+      version: 'schulleitung-zustimmung-v2-2026-12-02',
+      edufy: [
+        'Edufy ist eine Online-Plattform zur Berufs- und Studienorientierung. Schülerinnen und Schüler finden dort kostenlos Berufe mit Ausbildungsvergütungen, Studiengänge, Förderungen und einen Bildungsweg-Navigator. Unternehmen zahlen dafür, sich und ihre Ausbildungs- und Praktikumsangebote zu präsentieren. In der aktuellen Pilotphase ist das auch für Unternehmen kostenlos.',
+        'Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben einzelner Schülerinnen und Schüler erhalten sie nur, wenn diese selbst Kontakt zu einem Unternehmen aufnehmen – bei unter 16-Jährigen nur mit Freigabe der Eltern. Der Förderverein sieht keine Daten von Schülerinnen und Schülern.'
+      ],
+      bitteIntro: 'Mit Ihrer Zustimmung bestätigen Sie als Schulleitung:',
+      bitte: [
+        'Sie kennen Edufy.',
+        'Sie wissen, dass der Förderverein {verein} an den Einnahmen beteiligt wird, die Edufy mit Unternehmen über Ihre Schule erzielt. Die Beteiligung ist eine Vergütung für den Verein, keine Spende. Während der Pilotphase gibt es keine Einnahmen und deshalb auch keine Auszahlung an den Verein.',
+        'Sie sind einverstanden, dass der Förderverein Edufy an Ihrer Schule bekannt macht.'
+      ],
+      beteiligung: 'Die Einzelheiten der Beteiligung erläutern wir Ihnen gern persönlich: hallo@edufy.world.',
+      bedeutet: [
+        'Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Ihre Pflichten nach dem Schulrecht Ihres Landes bleiben unberührt.',
+        'Edufy zahlt kein Geld an die Schule, die Schulleitung, Lehrkräfte oder andere Einzelpersonen und gewährt ihnen keine sonstigen Vorteile. Geld fließt – nach der Pilotphase – nur an den Förderverein.',
+        'Die Schule gibt keine Daten an Edufy weiter.',
+        'Sie können Ihre Zustimmung jederzeit ohne Begründung widerrufen. Der Förderverein macht Edufy dann nicht mehr bekannt, und sein Einladungslink funktioniert nicht mehr. Die Konten der Schülerinnen und Schüler bleiben bestehen; sie gehören ihnen.'
+      ],
+      gremien: 'Je nach Bundesland müssen außerdem weitere Gremien oder Stellen zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger. Deshalb fragen wir Sie unten, ob das nach Ihrer Kenntnis nötig ist. Edufy klärt das dann mit Ihnen – für die Schule entstehen daraus keine Pflichten gegenüber Edufy. Der Förderverein wird erst aktiv, wenn Edufy bestätigt hat, dass alle nötigen Zustimmungen vorliegen.',
+      land: {
+        NW: 'Nordrhein-Westfalen: Nach unserem vorläufigen Kenntnisstand wirken bei Sponsoring und Werbung an Schulen die Schulkonferenz und der Schulträger mit (§ 99 SchulG NRW). Das wird derzeit rechtlich geprüft. Wenn Sie unsicher sind, antworten Sie unten mit „Weiß ich nicht“ – Ihre Zustimmung wird gespeichert, und wir klären den Rest mit Ihnen, auch wenn die Schulkonferenz erst später tagt.',
+        BY: 'Bayern: Für Werbung und Sponsoring an Schulen gelten besonders strenge Regeln (Art. 84 BayEUG). Ob und mit wessen Beteiligung eine Zusammenarbeit an Ihrer Schule zulässig ist, wird derzeit rechtlich geprüft. Bitte antworten Sie unten im Zweifel mit „Weiß ich nicht“ – dann klären wir das mit Ihnen, bevor der Förderverein aktiv wird.',
+        HE: 'Hessen: Nach unserem vorläufigen Kenntnisstand ist die Schulkonferenz zu beteiligen. Das wird derzeit rechtlich geprüft.',
+        SN: 'Sachsen: Für Werbung und Sponsoring an Schulen gelten nach unserem vorläufigen Kenntnisstand strenge Regeln. Das wird derzeit rechtlich geprüft. Bitte antworten Sie unten im Zweifel mit „Weiß ich nicht“ – dann klären wir das mit Ihnen, bevor der Förderverein aktiv wird.'
+      },
+      landSonst: 'Welche Gremien oder Stellen in Ihrem Bundesland beteiligt werden müssen (z. B. Schulkonferenz, Schulträger, Schulaufsicht), klären wir gern mit Ihnen und dem Förderverein.',
+      befugnis: 'Ich bin befugt, diese Erklärung für die Schulleitung unserer Schule abzugeben.',
+      kenntnis: 'Ich weiß, dass der Förderverein {verein} an den Einnahmen beteiligt wird, die Edufy mit Unternehmen über unsere Schule erzielt (Vergütung, keine Spende), und bin einverstanden, dass er Edufy an unserer Schule bekannt macht.',
+      gremienFrage: 'Müssen nach Ihrer Kenntnis weitere Gremien oder Stellen zustimmen (z. B. Schulkonferenz, Schulträger, Schulaufsicht)?',
+      gremienOptionen: { nein: 'Nein', ja: 'Ja', weiss_nicht: 'Weiß ich nicht' },
+      gremienHinweis: 'Edufy klärt das mit Ihnen, für die Schule entstehen keine Pflichten. Bei „Ja“ oder „Weiß ich nicht“ wird der Förderverein erst aktiv, wenn Edufy bestätigt hat, dass alle nötigen Zustimmungen vorliegen.',
+      gremienDetails: 'Welche Gremien oder Stellen? (freiwillig)',
+      kanaele: 'Freiwillig: Der Förderverein darf seinen Einladungslink auch über Kanäle der Schule verteilen (z. B. Elternbrief, Schul-Messenger, Aushang, Elternabend der Schule) – nicht im Unterricht. Ohne dieses Häkchen nutzt er nur eigene Kanäle des Vereins.',
+      kanaeleJa: 'Der Förderverein darf den Einladungslink auch über Kanäle der Schule verteilen (nicht im Unterricht).',
+      kanaeleNein: 'Der Förderverein verteilt den Einladungslink nur über eigene Kanäle des Vereins.',
+      widerrufWeg: 'Sie können Ihre Zustimmung jederzeit ohne Begründung widerrufen: über Ihren persönlichen Link oder per E-Mail an hallo@edufy.world.',
+      nichtSofort: 'Sie müssen nicht sofort entscheiden. Der Link gilt bis {ablauf}.',
+      frage: 'Ihre Frage geht per E-Mail an hallo@edufy.world. Die Anfrage bleibt offen; Sie können danach weiterhin zustimmen oder ablehnen.'
+    };
+    // Platzhalter ersetzen (ohne Regex)
+    function slText(text, werte) {
+      var t = String(text);
+      Object.keys(werte || {}).forEach(function (k) { t = t.split('{' + k + '}').join(werte[k]); });
+      return t;
+    }
+    // SL-TEXTE-ENDE
     // Muss zu edufy_fv_textversion('schulleitung') in supabase_schulen_foerdervereine.sql passen
-    var SL_TEXT_VERSION = 'schulleitung-zustimmung-v1-2026-12-02';
+    var SL_TEXT_VERSION = SL_TEXTE.version;
     var db = window.edufyDbReady ? window.edufyDb : null;
     var statusEl = document.getElementById('status');
     var token = '';
     var info = null;
 
     var LAND = { BW: 'Baden-Württemberg', BY: 'Bayern', BE: 'Berlin', BB: 'Brandenburg', HB: 'Bremen', HH: 'Hamburg', HE: 'Hessen', MV: 'Mecklenburg-Vorpommern', NI: 'Niedersachsen', NW: 'Nordrhein-Westfalen', RP: 'Rheinland-Pfalz', SL: 'Saarland', SN: 'Sachsen', ST: 'Sachsen-Anhalt', SH: 'Schleswig-Holstein', TH: 'Thüringen' };
-    // ANWALT: Frage 2 – vorläufige Ländertexte (Quelle: interne Vorprüfung, nicht abschließend geprüft)
-    var LAND_TEXT = {
-      NW: 'Nordrhein-Westfalen: Nach unserem vorläufigen Kenntnisstand wirken bei Sponsoring und Werbung an Schulen die Schulkonferenz und der Schulträger mit (§ 99 SchulG NRW). Das wird derzeit rechtlich geprüft.',
-      BY: 'Bayern: Für Werbung und Sponsoring an Schulen gelten besonders strenge Regeln (Art. 84 BayEUG). Bitte stimmen Sie erst zu, wenn Sie geklärt haben, ob und mit wessen Beteiligung das an Ihrer Schule zulässig ist. Das wird derzeit rechtlich geprüft.',
-      HE: 'Hessen: Nach unserem vorläufigen Kenntnisstand ist die Schulkonferenz zu beteiligen. Das wird derzeit rechtlich geprüft.',
-      SN: 'Sachsen: Für Werbung und Sponsoring an Schulen gelten nach unserem vorläufigen Kenntnisstand strenge Regeln. Bitte klären Sie vorab, wer an Ihrer Schule zustimmen muss. Das wird derzeit rechtlich geprüft.'
-    };
+    var FUNKTION_VEREIN = { vorsitz: 'Vorsitz', stellv_vorsitz: 'stellvertretender Vorsitz', kassenwart: 'Kassenwart/Kassenwartin', schriftfuehrung: 'Schriftführung', beisitz: 'Beisitz', sonstiges: 'Vorstand/Beauftragte' };
+    var FUNKTION_SL = { schulleitung: 'Schulleiterin / Schulleiter', stellv_schulleitung: 'Stellvertretende Schulleitung', sonstige_zeichnungsbefugt: 'Andere zeichnungsbefugte Person' };
 
     function $(id) { return document.getElementById(id); }
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined && text !== null) e.textContent = text;
+      return e;
+    }
     function datum(iso) {
       if (!iso) return '';
       try { return new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' }); }
       catch (e) { return ''; }
+    }
+    function zeit(iso) {
+      if (!iso) return '';
+      try { return new Date(iso).toLocaleString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) + ' Uhr'; }
+      catch (e) { return ''; }
+    }
+    function liste(ul, items) {
+      ul.textContent = '';
+      items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
     }
     function setStatus(type, title, text, focus) {
       statusEl.hidden = false;
       statusEl.className = 'notice notice-' + type;
       statusEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
       statusEl.textContent = '';
-      var s = document.createElement('strong');
-      s.textContent = title;
-      statusEl.appendChild(s);
+      statusEl.appendChild(el('strong', '', title));
       if (text) statusEl.appendChild(document.createTextNode(text));
       if (focus) statusEl.focus();
     }
     function setErr(id, text) {
       $(id + '-err').textContent = text || '';
       var i = $(id);
-      if (i.tagName !== 'INPUT' || i.type !== 'checkbox') {
+      if (i.tagName === 'FIELDSET') {
+        if (text) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
+      } else if (i.tagName !== 'INPUT' || i.type !== 'checkbox') {
         if (text) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
       }
     }
@@ -274,46 +392,216 @@
       if (m.indexOf('edufy:text_veraltet') !== -1) return 'Der Text auf dieser Seite wurde inzwischen aktualisiert. Bitte laden Sie die Seite über den Link aus der E-Mail neu.';
       if (m.indexOf('edufy:verein_beendet') !== -1) return 'Der Förderverein nimmt nicht mehr an Edufy teil. Es ist nichts weiter zu tun.';
       if (m.indexOf('edufy:token_ungueltig') !== -1) return 'Dieser Link ist ungültig.';
+      if (m.indexOf('edufy:gremien_fehlt') !== -1) return 'Bitte beantworten Sie die Frage zu weiteren Gremien.';
       if (m.indexOf('edufy:') !== -1) return 'Bitte prüfen Sie Ihre Angaben.';
       if (m.indexOf('failed to fetch') !== -1 || m.indexOf('network') !== -1) return 'Es konnte keine Verbindung hergestellt werden. Bitte prüfen Sie Ihre Internetverbindung.';
       return 'Leider hat etwas nicht geklappt. Bitte versuchen Sie es später erneut oder schreiben Sie uns an ' + KONTAKT + '.';
     }
+    function vereinZitat() { return '„' + info.vereinsname + '“'; }
+    function schuleText() { return info.schulname + ', ' + info.ort + ' (' + (LAND[info.bundesland] || info.bundesland) + ')'; }
+    function vonText() {
+      var f = FUNKTION_VEREIN[info.angefragt_von_funktion];
+      return info.angefragt_von + (f ? ' (' + f + ')' : '') + ' am ' + datum(info.angefragt_am);
+    }
+    function landText() { return SL_TEXTE.land[info.bundesland] || SL_TEXTE.landSonst; }
+    function gremienWert() {
+      var r = document.querySelector('input[name="gremien"]:checked');
+      return r ? r.value : '';
+    }
 
-    // Token aus dem Fragment lesen und aus der Adresszeile entfernen
+    // Token aus dem Fragment lesen und aus der Adresszeile entfernen; im Sitzungsspeicher
+    // des Tabs merken, damit ein Neuladen funktioniert (wird beim Schließen des Tabs gelöscht)
     function leseToken() {
       var h = window.location.hash || '';
-      if (h.indexOf('token=') === -1) return '';
-      var t = new URLSearchParams(h.substring(1)).get('token') || '';
-      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* egal */ }
+      var t = '';
+      if (h.indexOf('token=') !== -1) {
+        t = new URLSearchParams(h.substring(1)).get('token') || '';
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* egal */ }
+        try { if (t) sessionStorage.setItem(TOKEN_KEY, t); } catch (e) { /* egal */ }
+        return t;
+      }
+      try { t = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { t = ''; }
       return t;
+    }
+    function vergissToken() { try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) { /* egal */ } }
+
+    // ---------- Texte (aus SL_TEXTE) ----------
+    function texteSetzen() {
+      var w = { verein: vereinZitat(), ablauf: datum(info.ablauf_am) };
+      var t = $('t-edufy');
+      t.textContent = '';
+      SL_TEXTE.edufy.forEach(function (x) { t.appendChild(el('p', '', x)); });
+      $('t-bitte-intro').textContent = SL_TEXTE.bitteIntro;
+      liste($('t-bitte'), SL_TEXTE.bitte.map(function (x) { return slText(x, w); }));
+      $('t-beteiligung').textContent = '';
+      var bt = SL_TEXTE.beteiligung.split(KONTAKT);
+      $('t-beteiligung').appendChild(document.createTextNode(bt[0]));
+      var ma = el('a', '', KONTAKT); ma.href = 'mailto:' + KONTAKT;
+      $('t-beteiligung').appendChild(ma);
+      $('t-beteiligung').appendChild(document.createTextNode(bt.slice(1).join(KONTAKT)));
+      liste($('t-bedeutet'), SL_TEXTE.bedeutet);
+      $('t-gremien').textContent = SL_TEXTE.gremien;
+      $('t-land').textContent = landText();
+      $('befugnis-text').textContent = SL_TEXTE.befugnis;
+      $('kenntnis-text').textContent = slText(SL_TEXTE.kenntnis, w);
+      $('gremien-frage').textContent = SL_TEXTE.gremienFrage;
+      $('gremien-nein-text').textContent = SL_TEXTE.gremienOptionen.nein;
+      $('gremien-ja-text').textContent = SL_TEXTE.gremienOptionen.ja;
+      $('gremien-weiss-text').textContent = SL_TEXTE.gremienOptionen.weiss_nicht;
+      $('gremien-hinweis').textContent = SL_TEXTE.gremienHinweis;
+      $('gremien-details-label').textContent = SL_TEXTE.gremienDetails;
+      $('kanaele-text').textContent = SL_TEXTE.kanaele;
+      $('t-nicht-sofort').textContent = slText(SL_TEXTE.nichtSofort, w);
+      $('t-frage').textContent = SL_TEXTE.frage;
+      $('frage-link').href = 'mailto:' + KONTAKT +
+        '?subject=' + encodeURIComponent('Rückfrage Schulleitung: Förderverein ' + vereinZitat() + ' – ' + info.schulname + ', ' + info.ort) +
+        '&body=' + encodeURIComponent('Guten Tag,\n\nich habe eine Frage zur Anfrage des Fördervereins ' + vereinZitat() + ' (' + info.schulname + ', ' + info.ort + '), angefragt am ' + datum(info.angefragt_am) + ':\n\n\nSie erreichen mich telefonisch unter (freiwillig): \n\nMit freundlichen Grüßen\n');
     }
 
     function zeigeAnfrage() {
-      $('a-schule').textContent = info.schulname + ', ' + info.ort + ' (' + (LAND[info.bundesland] || info.bundesland) + ')';
+      $('a-schule').textContent = schuleText();
       $('a-verein').textContent = info.vereinsname;
-      $('a-von').textContent = info.angefragt_von + ' am ' + datum(info.angefragt_am);
+      $('a-von').textContent = vonText();
       $('a-ablauf').textContent = datum(info.ablauf_am);
-      $('t-verein1').textContent = '„' + info.vereinsname + '“';
-      $('kenntnis-text').textContent = 'Ich weiß, dass der Förderverein „' + info.vereinsname + '“ an den Einnahmen beteiligt wird, die Edufy mit Unternehmen über unsere Schule erzielt (Vergütung, keine Spende), und bin einverstanden, dass er Edufy an unserer Schule bekannt macht.';
-      $('t-land').textContent = LAND_TEXT[info.bundesland] || 'Welche Gremien oder Stellen in Ihrem Bundesland beteiligt werden müssen (z. B. Schulkonferenz, Schulträger, Schulaufsicht), klären wir gern mit Ihnen und dem Förderverein. Bitte prüfen Sie das auch nach den Vorschriften Ihres Landes.';
+      texteSetzen();
       $('anfrage').hidden = false;
     }
 
-    function zeigeZustand(focus) {
+    // ---------- Druckansicht ----------
+    function druckAufbauen() {
+      var d = $('druck');
+      d.textContent = '';
+      var entschieden = info.zustand === 'zugestimmt' || info.zustand === 'abgelehnt' || info.zustand === 'widerrufen';
+      var zust = info.zustand === 'zugestimmt' || info.zustand === 'widerrufen';
+      var w = { verein: vereinZitat(), ablauf: datum(info.ablauf_am) };
+      d.appendChild(el('h1', '', entschieden ? (zust ? 'Zustimmungserklärung der Schulleitung' : 'Ablehnung der Anfrage') : 'Anfrage zur Zustimmung der Schulleitung'));
+      d.appendChild(el('p', 'druck-meta', 'Edufy – Förderverein-Anfrage · Textversion ' + (info.entschieden_text_version || SL_TEXT_VERSION) + ' · gedruckt am ' + zeit(new Date().toISOString())));
+      var dl = el('dl', 'daten');
+      function zeile(k, v) { dl.appendChild(el('dt', '', k)); dl.appendChild(el('dd', '', v)); }
+      zeile('Schule', schuleText());
+      zeile('Förderverein', info.vereinsname);
+      zeile('Angefragt von', vonText());
+      if (entschieden) {
+        zeile('Entscheidung', zust ? 'Zustimmung' : 'Ablehnung');
+        zeile('Zeitpunkt', zeit(info.entschieden_am));
+        zeile('Erklärt durch', info.name + (FUNKTION_SL[info.funktion] ? ' (' + FUNKTION_SL[info.funktion] + ')' : ''));
+        if (info.widerrufen_am) zeile('Widerrufen', zeit(info.widerrufen_am) + (info.widerruf_name ? ' durch ' + info.widerruf_name : ''));
+      } else {
+        zeile('Link gültig bis', datum(info.ablauf_am));
+      }
+      d.appendChild(dl);
+      if (zust) {
+        d.appendChild(el('h2', '', 'Inhalt der Erklärung'));
+        var ul = el('ul');
+        [SL_TEXTE.befugnis, slText(SL_TEXTE.kenntnis, w),
+         SL_TEXTE.gremienFrage + ' Antwort: ' + (SL_TEXTE.gremienOptionen[info.gremien_antwort] || 'keine Angabe (frühere Textversion)') + (info.gremien_details ? ' – ' + info.gremien_details : ''),
+         info.schulkanaele_erlaubt ? SL_TEXTE.kanaeleJa : SL_TEXTE.kanaeleNein
+        ].forEach(function (t) { ul.appendChild(el('li', '', t)); });
+        d.appendChild(ul);
+        if (info.gremien_antwort === 'ja' || info.gremien_antwort === 'weiss_nicht') {
+          d.appendChild(el('p', '', info.gremien_geklaert_am ? 'Weitere Gremien/Stellen: von Edufy als geklärt bestätigt am ' + datum(info.gremien_geklaert_am) + '.' : SL_TEXTE.gremienHinweis));
+        }
+      } else if (entschieden) {
+        d.appendChild(el('p', '', SL_TEXTE.befugnis));
+      }
+      d.appendChild(el('h2', '', 'Was ist Edufy?'));
+      SL_TEXTE.edufy.forEach(function (x) { d.appendChild(el('p', '', x)); });
+      d.appendChild(el('h2', '', zust ? 'Bestätigt wurde' : 'Worum gebeten wird'));
+      d.appendChild(el('p', '', SL_TEXTE.bitteIntro));
+      var ub = el('ul');
+      SL_TEXTE.bitte.forEach(function (x) { ub.appendChild(el('li', '', slText(x, w))); });
+      d.appendChild(ub);
+      d.appendChild(el('p', '', SL_TEXTE.beteiligung));
+      d.appendChild(el('h2', '', 'Was das für die Schule bedeutet'));
+      var ud = el('ul');
+      SL_TEXTE.bedeutet.forEach(function (x) { ud.appendChild(el('li', '', x)); });
+      d.appendChild(ud);
+      d.appendChild(el('h2', '', 'Weitere Gremien'));
+      d.appendChild(el('p', '', SL_TEXTE.gremien));
+      d.appendChild(el('p', '', landText()));
+      if (!entschieden) {
+        d.appendChild(el('h2', '', 'Die Erklärung (online über den persönlichen Link)'));
+        var ue = el('ul');
+        [SL_TEXTE.befugnis, slText(SL_TEXTE.kenntnis, w), SL_TEXTE.gremienFrage + ' (Ja / Nein / Weiß ich nicht)', SL_TEXTE.kanaele].forEach(function (x) { ue.appendChild(el('li', '', x)); });
+        d.appendChild(ue);
+      }
+      d.appendChild(el('h2', '', 'Widerruf und Kontakt'));
+      d.appendChild(el('p', '', SL_TEXTE.widerrufWeg + ' Fragen: ' + KONTAKT + '.'));
+      if (info.entschieden_text_version && info.entschieden_text_version !== SL_TEXT_VERSION) {
+        d.appendChild(el('p', 'druck-meta', 'Hinweis: Entschieden wurde über die Textversion ' + info.entschieden_text_version + '. Der abgedruckte Text entspricht der aktuellen Version ' + SL_TEXT_VERSION + '.'));
+      }
+    }
+    function drucken() { druckAufbauen(); window.print(); }
+    $('btn-druck-anfrage').addEventListener('click', drucken);
+    $('btn-druck-nachweis').addEventListener('click', drucken);
+    window.addEventListener('beforeprint', function () { if (info && info.schulname) druckAufbauen(); });
+
+    // ---------- Bestätigungsmail an die Schulleitung (Edge Function) ----------
+    async function bestaetigungSenden(art) {
+      var infoEl = $('mail-info');
+      if (!db || !db.functions) return;
+      $('btn-mail').hidden = true;
+      infoEl.textContent = 'Wir schicken Ihnen eine Bestätigung per E-Mail …';
+      var ok = false, code = '';
+      try {
+        var r = await db.functions.invoke(FUNCTION_NAME, { body: { aktion: 'schulleitung_bestaetigung', token: token, art: art }, region: 'eu-central-1' });
+        ok = !r.error;
+        if (r.error && r.error.context && typeof r.error.context.json === 'function') {
+          try { var j = await r.error.context.json(); code = (j && j.error) || ''; } catch (e2) { code = ''; }
+        }
+      } catch (e) { ok = false; }
+      if (ok) {
+        infoEl.textContent = art === 'widerruf'
+          ? 'Wir haben Ihnen eine Bestätigung Ihres Widerrufs per E-Mail geschickt.'
+          : 'Wir haben Ihnen eine Bestätigung mit dem Inhalt Ihrer Erklärung, der Textversion und dem Weg zum Widerruf per E-Mail geschickt.';
+      } else {
+        infoEl.textContent = 'Die Bestätigung per E-Mail konnte gerade nicht verschickt werden' +
+          (code === 'EDUFY:MAIL_NICHT_KONFIGURIERT' ? ' (E-Mail-Versand noch nicht eingerichtet)' : '') +
+          '. Ihre Entscheidung ist trotzdem gespeichert. Bitte nutzen Sie „Erklärung drucken“ oder versuchen Sie es später erneut.';
+        $('btn-mail').hidden = false;
+        $('btn-mail').dataset.art = art;
+      }
+    }
+    $('btn-mail').addEventListener('click', function () { bestaetigungSenden($('btn-mail').dataset.art || 'entscheidung'); });
+
+    function zeigeNachweis(neuEntschieden) {
+      var z = info.zustand;
+      var nachweis = z === 'zugestimmt' || z === 'abgelehnt' || z === 'widerrufen';
+      $('nachweis').hidden = !nachweis;
+      if (!nachweis) return;
+      $('btn-druck-nachweis').textContent = z === 'abgelehnt' ? 'Ablehnung drucken oder als PDF speichern' : 'Erklärung drucken oder als PDF speichern';
+      var art = z === 'widerrufen' ? 'widerruf' : 'entscheidung';
+      var gesendet = art === 'widerruf' ? info.widerruf_mail_am : info.bestaetigung_mail_am;
+      if (neuEntschieden === art) { bestaetigungSenden(art); return; }
+      if (gesendet) {
+        $('mail-info').textContent = 'Eine Bestätigung per E-Mail haben wir Ihnen am ' + datum(gesendet) + ' geschickt.';
+        $('btn-mail').hidden = true;
+      } else {
+        $('mail-info').textContent = 'Eine Bestätigung per E-Mail haben wir Ihnen noch nicht geschickt.';
+        $('btn-mail').hidden = false;
+        $('btn-mail').dataset.art = art;
+      }
+    }
+
+    function zeigeZustand(focus, neuEntschieden) {
       var z = info.zustand;
       $('anfrage').hidden = true;
       $('widerruf').hidden = true;
+      $('nachweis').hidden = true;
       if (z === 'offen') {
         $('title').textContent = 'Zustimmung der Schulleitung';
-        $('lead').textContent = 'Der Förderverein Ihrer Schule möchte bei Edufy mitmachen und bittet Sie um Ihre Zustimmung. Bitte lesen Sie den Text und entscheiden Sie unten.';
+        $('lead').textContent = 'Der Förderverein Ihrer Schule möchte bei Edufy mitmachen und bittet Sie um Ihre Zustimmung. Bitte lesen Sie den Text und entscheiden Sie unten – oder stellen Sie uns zuerst Ihre Fragen.';
         statusEl.hidden = true;
         zeigeAnfrage();
         return;
       }
+      var gremienOffen = (info.gremien_antwort === 'ja' || info.gremien_antwort === 'weiss_nicht') && !info.gremien_geklaert_am;
       var texte = {
-        zugestimmt: ['ok', 'Vielen Dank – Sie haben zugestimmt.', ' Zugestimmt am ' + datum(info.entschieden_am) + (info.name ? ' durch ' + info.name : '') + '. Der Förderverein sieht das in seinem Dashboard. Sie können Ihre Zustimmung jederzeit widerrufen.'],
+        zugestimmt: ['ok', 'Vielen Dank – Sie haben zugestimmt.', ' Zugestimmt am ' + datum(info.entschieden_am) + (info.name ? ' durch ' + info.name : '') + '. ' +
+          (gremienOffen ? 'Sie haben angegeben, dass weitere Gremien oder Stellen zustimmen müssen bzw. dass Sie das nicht wissen. Edufy meldet sich dazu bei Ihnen; der Förderverein wird erst aktiv, wenn Edufy die Klärung bestätigt hat. Für die Schule entstehen daraus keine Pflichten. '
+            : '') + 'Der Förderverein sieht Ihre Entscheidung in seinem Dashboard. Sie können Ihre Zustimmung jederzeit widerrufen.'],
         abgelehnt: ['info', 'Sie haben die Anfrage abgelehnt.', ' Abgelehnt am ' + datum(info.entschieden_am) + '. Der Förderverein sieht das in seinem Dashboard. Es ist nichts weiter zu tun.'],
-        widerrufen: ['info', 'Ihre Zustimmung ist widerrufen.', ' Widerrufen am ' + datum(info.widerrufen_am) + '. Der Förderverein kann Edufy nicht mehr über Ihre Schule bekannt machen.'],
+        widerrufen: ['info', 'Ihre Zustimmung ist widerrufen.', ' Widerrufen am ' + datum(info.widerrufen_am) + '. Der Förderverein kann Edufy nicht mehr über Ihre Schule bekannt machen. Die Konten der Schülerinnen und Schüler bleiben bestehen.'],
         abgelaufen: ['warn', 'Dieser Link ist abgelaufen.', ' Wenn Sie zustimmen möchten, bitten Sie den Förderverein, Ihnen eine neue Anfrage zu schicken.'],
         ersetzt: ['warn', 'Es gibt eine neuere Anfrage.', ' Der Förderverein hat Ihnen inzwischen eine neue E-Mail geschickt. Bitte nutzen Sie den Link aus der neuesten E-Mail.'],
         verein_beendet: ['info', 'Die Anfrage ist erledigt.', ' Der Förderverein nimmt nicht mehr an Edufy teil. Es ist nichts weiter zu tun.']
@@ -323,18 +611,25 @@
       $('lead').textContent = info.schulname ? info.schulname + ' – Förderverein „' + info.vereinsname + '“' : '';
       setStatus(t[0], t[1], t[2], focus);
       if (z === 'zugestimmt') $('widerruf').hidden = false;
+      if (!texte[z] || z === 'ersetzt') vergissToken();
+      zeigeNachweis(neuEntschieden);
     }
 
-    async function laden() {
+    async function laden(neuEntschieden) {
       try {
         var r = await db.rpc('fv_schulleitung_info', { p_token: token });
         if (r.error) throw r.error;
         info = r.data || { zustand: 'ungueltig' };
-        zeigeZustand(false);
+        zeigeZustand(false, neuEntschieden);
       } catch (e) {
         setStatus('error', 'Die Anfrage konnte nicht geladen werden.', ' ' + translateError(e), true);
       }
     }
+
+    // Detailfeld nur bei „Ja“
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="gremien"]'), function (r) {
+      r.addEventListener('change', function () { $('gremien-details-feld').hidden = gremienWert() !== 'ja'; });
+    });
 
     var busy = false;
     async function entscheiden(art) {
@@ -349,7 +644,7 @@
       if (!$('befugnis').checked) { setErr('befugnis', 'Bitte bestätigen Sie, dass Sie diese Erklärung abgeben dürfen.'); fehler.push('befugnis'); }
       if (art === 'zustimmung') {
         if (!$('kenntnis').checked) { setErr('kenntnis', 'Für die Zustimmung bitte bestätigen.'); fehler.push('kenntnis'); }
-        if (!$('gremien').checked) { setErr('gremien', 'Für die Zustimmung bitte bestätigen.'); fehler.push('gremien'); }
+        if (!gremienWert()) { setErr('gremien', 'Für die Zustimmung bitte eine Antwort auswählen – „Weiß ich nicht“ ist auch in Ordnung.'); fehler.push('gremien-nein'); }
       }
       if (fehler.length) { $(fehler[0]).focus(); return; }
       busy = true;
@@ -357,6 +652,7 @@
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Wird gespeichert …';
       try {
+        var gw = art === 'zustimmung' ? gremienWert() : null;
         var r = await db.rpc('fv_schulleitung_entscheiden', {
           p_token: token,
           p_entscheidung: art,
@@ -364,12 +660,13 @@
           p_funktion: $('funktion').value,
           p_zeichnungsbefugnis: $('befugnis').checked,
           p_kenntnis_beteiligung: art === 'zustimmung' ? $('kenntnis').checked : false,
-          p_gremien: art === 'zustimmung' ? $('gremien').checked : false,
+          p_gremien_antwort: gw,
+          p_gremien_details: gw === 'ja' ? ($('gremien-details').value.trim() || null) : null,
           p_text_version: SL_TEXT_VERSION,
           p_schulkanaele: art === 'zustimmung' ? $('kanaele').checked : false
         });
         if (r.error) throw r.error;
-        await laden();
+        await laden('entscheidung');
         statusEl.focus();
       } catch (e) {
         box.textContent = translateError(e);
@@ -394,7 +691,7 @@
       try {
         var r = await db.rpc('fv_schulleitung_widerrufen', { p_token: token, p_name: name });
         if (r.error) throw r.error;
-        await laden();
+        await laden('widerruf');
         statusEl.focus();
       } catch (e) {
         box.textContent = translateError(e);
@@ -413,7 +710,7 @@
       }
       if (!token) {
         $('lead').textContent = '';
-        setStatus('error', 'Es fehlt der Link aus der E-Mail.', ' Bitte öffnen Sie diese Seite direkt über den Link in der E-Mail, die Sie von Edufy erhalten haben. Aus Sicherheitsgründen funktioniert ein Neuladen der Seite nicht – öffnen Sie dann bitte den Link erneut.');
+        setStatus('error', 'Es fehlt der Link aus der E-Mail.', ' Bitte öffnen Sie diese Seite direkt über den Link in der E-Mail, die Sie von Edufy erhalten haben. Fragen? Schreiben Sie uns an ' + KONTAKT + '.');
         return;
       }
       laden();

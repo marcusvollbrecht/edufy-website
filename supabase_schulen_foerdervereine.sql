@@ -1873,6 +1873,10 @@ begin
     'ort', v_s.ort,
     'eingeladen_von', v_von,
     'email_maskiert', public.edufy_fv_email_maskieren(v_e.email),
+    -- F-014: volle Adresse nur bei offener Einladung zum Vorausfüllen des Formulars.
+    -- Wer das Token (256 Bit, nur per Mail an genau diese Adresse verschickt) hat,
+    -- kennt die Adresse ohnehin; die Annahme prüft sie zusätzlich gegen das Konto.
+    'email', case when v_zustand = 'offen' then v_e.email end,
     'ablauf_am', v_e.ablauf_am);
 end;
 $$;

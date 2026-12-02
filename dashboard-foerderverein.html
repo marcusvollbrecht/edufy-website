@@ -120,6 +120,19 @@
     .qr-bild svg { width: 200px; height: 200px; }
     details { margin-top: 1rem; }
     summary { cursor: pointer; font-weight: 600; color: var(--navy); min-height: 44px; display: flex; align-items: center; }
+    details.abschnitt { margin-top: .5rem; }
+    details.abschnitt > summary { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
+    details.abschnitt[open] > summary { margin-bottom: .5rem; }
+    .card > h2:last-child, .card > details:last-child { margin-bottom: 0; }
+    .vorschau { border: 1px solid #CBD5E1; border-radius: 10px; padding: 1rem; background: var(--off); margin-top: .5rem; }
+    .vorschau h3 { margin-top: 1rem; }
+    .vorschau h3:first-child { margin-top: 0; }
+    .vorschau ul { margin: .25rem 0 .5rem 1.25rem; }
+    .vorschau li { margin-bottom: .35rem; }
+    .vorschau p { margin-bottom: .5rem; }
+    .kurzcode { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 1.375rem; font-weight: 700; letter-spacing: .12em; color: var(--navy); }
+    #druckvorlage { display: none; }
+    #einladen-aktiv > p { margin-bottom: .75rem; }
     .gesperrt { color: var(--muted); }
     .klein { font-size: .9375rem; color: var(--muted); }
 
@@ -142,6 +155,21 @@
       .site-header, footer, .card:not(#einladen), #status, .no-print, .skip { display: none !important; }
       body { background: #FFFFFF; }
       .card { box-shadow: none; border: 0; }
+      /* Druckmodus (Knöpfe „Vorlage drucken“, „Vorschau drucken“): nur das Ziel */
+      body.druckmodus main > *, body.druckmodus #dashboard > * { display: none !important; }
+      body.druckmodus #dashboard, body.druckmodus #druckvorlage.druck-ziel, body.druckmodus #schulleitung.druck-ziel { display: block !important; }
+      body.druckmodus #schulleitung.druck-ziel > *:not(#sl-vorschau), body.druckmodus #sl-vorschau > *:not(.vorschau) { display: none !important; }
+      body.druckmodus #sl-vorschau .vorschau { border: 0; background: #FFFFFF; padding: 0; }
+      body.druckmodus, body.druckmodus main { min-height: 0; padding: 0; }
+      #druckvorlage.druck-ziel { color: #000000; text-align: center; font-size: 13pt; line-height: 1.4; page-break-inside: avoid; }
+      #druckvorlage .dv-verein { font-size: 12pt; font-weight: 700; margin-bottom: 6mm; }
+      #druckvorlage h1 { font-size: 26pt; margin-bottom: 5mm; color: #000000; }
+      #druckvorlage p { max-width: 160mm; margin: 0 auto 3mm; }
+      #druckvorlage .dv-qr svg { width: 85mm; height: 85mm; }
+      #druckvorlage .dv-qr { margin: 5mm auto; line-height: 0; }
+      #druckvorlage .dv-code { font-family: ui-monospace, Consolas, monospace; font-size: 26pt; font-weight: 700; letter-spacing: .15em; margin: 2mm auto 6mm; }
+      #druckvorlage .dv-klein { font-size: 10pt; }
+      @page { size: A4; margin: 15mm; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
   </style>
@@ -188,6 +216,8 @@
         <h2 id="h-stand">Stand Ihres Vereins <span class="badge" id="status-badge"></span></h2>
         <p id="stand-verein"></p>
         <div id="stand-hinweis" class="notice" hidden></div>
+        <details class="abschnitt" id="fs-details" open>
+        <summary id="fs-summary">Fortschritt bis zur Aktivierung</summary>
         <ol class="fortschritt" id="fortschritt" aria-label="Fortschritt bis zur Aktivierung">
           <li data-nr="1" id="fs-registriert"><span class="schritt-titel">Registriert</span><span class="schritt-text" id="fs-registriert-text"></span></li>
           <li data-nr="2" id="fs-schulleitung"><span class="schritt-titel">Zustimmung der Schulleitung</span><span class="schritt-text" id="fs-schulleitung-text"></span></li>
@@ -195,6 +225,7 @@
           <li data-nr="4" id="fs-aktiv"><span class="schritt-titel">Aktiv: Schülerinnen und Schüler einladen</span><span class="schritt-text" id="fs-aktiv-text"></span></li>
           <li data-nr="5" id="fs-jahr"><span class="schritt-titel">Jahresvereinbarung nach der Pilotphase</span><span class="schritt-text">Erst wenn die Pilotphase endet und das erste Unternehmen zahlt. Erst ab dann wird Ihr Verein an den Einnahmen beteiligt.</span></li>
         </ol>
+        </details>
       </section>
 
       <!-- 2. Nächste Schritte -->
@@ -207,9 +238,11 @@
       <section class="card" id="schulleitung" aria-labelledby="h-schulleitung">
         <h2 id="h-schulleitung">Zustimmung der Schulleitung</h2>
         <div id="sl-stand" class="notice notice-info" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <details class="abschnitt" id="sl-details" open>
+        <summary id="sl-summary">Was die Schulleitung bestätigt und wie Sie anfragen</summary>
         <!-- ANWALT: Frage 1 (§ 331 StGB – Inhalt der Zustimmung), Frage 2 (Gremien je Bundesland) -->
-        <p>Bevor Ihr Verein aktiv wird, muss Ihre Schulleitung formal zustimmen. Sie bestätigt damit, dass sie Edufy kennt, dass sie weiß, dass Ihr Verein an den Einnahmen von Edufy beteiligt wird, und dass sie einverstanden ist, dass Ihr Verein Edufy bekannt macht. Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Je nach Bundesland müssen außerdem weitere Gremien zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger – das klären wir vorab mit Ihnen.</p>
-        <p>Am besten sprechen Sie zuerst persönlich mit Ihrer Schulleitung. Danach schicken wir ihr von hier aus eine E-Mail mit einem Link. Auf der Seite hinter dem Link kann sie zustimmen oder ablehnen. Ein Infoschreiben für das Gespräch stellen wir Ihnen bereit – es kommt in Kürze.</p>
+        <p>Bevor Ihr Verein aktiv wird, muss Ihre Schulleitung formal zustimmen. Sie bestätigt damit, dass sie Edufy kennt, dass sie weiß, dass Ihr Verein an den Einnahmen von Edufy beteiligt wird, und dass sie einverstanden ist, dass Ihr Verein Edufy bekannt macht. Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Je nach Bundesland müssen außerdem weitere Gremien zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger. Wir fragen Ihre Schulleitung danach; Edufy klärt das dann mit ihr, und Ihr Verein wird erst aktiv, wenn Edufy das bestätigt hat.</p>
+        <p>Am besten sprechen Sie zuerst persönlich mit Ihrer Schulleitung. Was sie bekommt, sehen Sie unten unter „So sieht die Schulleitung die Anfrage“ – das können Sie auch ausdrucken und zum Gespräch mitnehmen. Danach schicken wir ihr von hier aus eine E-Mail mit einem Link. Auf der Seite hinter dem Link kann sie zustimmen, ablehnen oder uns zuerst Fragen stellen. Ein ausführliches Infoschreiben folgt.</p>
         <form id="sl-form" novalidate>
           <div class="field">
             <label for="sl-email">E-Mail-Adresse der Schulleitung</label>
@@ -222,19 +255,28 @@
           <div class="btn-row" style="margin-top:.75rem"><button type="submit" class="btn btn-primary" id="btn-sl">Anfrage an die Schulleitung senden</button></div>
           <div id="sl-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        </details>
+        <details class="abschnitt" id="sl-vorschau">
+          <summary>So sieht die Schulleitung die Anfrage</summary>
+          <p class="klein">Vorschau mit den Daten Ihres Vereins – dieselben Texte wie auf der Seite für Ihre Schulleitung, ohne Formular.</p>
+          <div class="vorschau" id="vorschau-inhalt"></div>
+          <div class="btn-row no-print" style="margin-top:.75rem"><button type="button" class="btn btn-secondary" id="btn-vorschau-drucken">Vorschau drucken</button></div>
+        </details>
       </section>
 
       <!-- 4. Pilotvereinbarung -->
       <section class="card" id="pilot" aria-labelledby="h-pilot">
         <h2 id="h-pilot">Pilotvereinbarung</h2>
         <div id="pilot-stand" class="notice notice-ok" role="status" tabindex="-1" hidden></div>
+        <details class="abschnitt" id="pilot-details" open>
+        <summary id="pilot-summary">Das Wichtigste und Annahme</summary>
         <p>In der Pilotphase schließt Ihr Vorstand eine kurze Pilotvereinbarung mit Edufy. Das Wichtigste:</p>
         <!-- ANWALT: Frage 6 (Vertragsarchitektur Pilot/Jahresvereinbarung, Informationen vor Abschluss nach § 5a UWG) -->
         <ul class="naechste" style="margin-bottom:1rem">
           <li>Die Pilotvereinbarung ist kostenlos und jederzeit kündbar.</li>
           <li>Unternehmen testen Edufy zunächst kostenlos. In dieser Zeit gibt es noch keine Einnahmen und deshalb auch noch keine Auszahlung an Ihren Verein.</li>
           <li>Ihr Verein muss kein eigenes Geld für Edufy ausgeben. Material stellen wir.</li>
-          <li>Ihr Verein wird aktiv, sobald die Zustimmung der Schulleitung und die Pilotvereinbarung vorliegen.</li>
+          <li>Ihr Verein wird aktiv, sobald die Zustimmung der Schulleitung und die Pilotvereinbarung vorliegen. Müssen weitere Gremien zustimmen, wartet er außerdem auf die Bestätigung durch Edufy.</li>
           <li>Die Jahresvereinbarung folgt erst nach der Pilotphase und nur, wenn Ihr Vorstand sie ausdrücklich abschließt. Die Beteiligung ist keine Spende, sondern eine Vergütung und kann für Ihren Verein steuerliche Folgen haben. Bitte stimmen Sie das vor der Jahresvereinbarung mit Ihrer Steuerberatung oder Ihrem Finanzamt ab.</li>
         </ul>
         <!-- ANWALT: Frage 6 und 8 – Vertragstext der Pilotvereinbarung (Entwurf edufy-legal, L-004) einsetzen, Version in edufy_fv_textversion('pilot') und PILOT_VERSION hochzählen -->
@@ -254,6 +296,7 @@
           <div class="btn-row" style="margin-top:.75rem"><button type="submit" class="btn btn-primary" id="btn-pilot">Pilotvereinbarung annehmen</button></div>
           <div id="pilot-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        </details>
         <details id="pilot-kuendigen" hidden>
           <summary>Pilotvereinbarung kündigen</summary>
           <p style="margin:.5rem 0">Sie können die Pilotvereinbarung jederzeit ohne Frist kündigen. Ist Ihr Verein aktiv, endet damit die Zusammenarbeit: Der Einladungslink für Schülerinnen und Schüler funktioniert dann nicht mehr. Ein Neustart ist nur über uns möglich (<a href="mailto:hallo@edufy.world">hallo@edufy.world</a>).</p>
@@ -263,17 +306,18 @@
         </details>
       </section>
 
-      <!-- 5. Einladungslink / QR-Code -->
+      <!-- 5. Einladungslink / QR-Code (bei „aktiv“ rückt der Abschnitt nach oben) -->
       <section class="card" id="einladen" aria-labelledby="h-einladen">
         <h2 id="h-einladen">Schülerinnen und Schüler einladen</h2>
-        <p id="einladen-gesperrt" class="gesperrt">Sobald Ihr Verein aktiv ist, finden Sie hier einen Einladungslink und einen QR-Code für Ihre Schule. Den können Sie an Schülerinnen, Schüler und Eltern weitergeben.</p>
+        <p id="einladen-gesperrt" class="gesperrt">Sobald Ihr Verein aktiv ist, finden Sie hier einen Einladungslink, einen QR-Code und eine Druckvorlage. Die können Sie an Schülerinnen, Schüler und Eltern weitergeben.</p>
         <div id="einladen-aktiv" hidden>
-          <p>Über diesen Link kommen Schülerinnen und Schüler zu einer Seite, die Edufy erklärt. Dort können sie sich kostenlos registrieren – die Schule ist dann schon vorausgewählt. Sie selbst sehen keine Daten der Schülerinnen und Schüler.</p>
+          <p>Über diesen Link kommen Schülerinnen, Schüler und Eltern zu einer Seite, die Edufy erklärt. Dort können sich Schülerinnen und Schüler kostenlos registrieren – die Schule ist dann schon vorausgewählt. Sie selbst sehen keine Daten der Schülerinnen und Schüler.</p>
           <div class="field">
             <label for="einladungslink">Ihr Einladungslink</label>
             <input type="url" id="einladungslink" readonly />
           </div>
-          <div class="btn-row no-print">
+          <p>Code zum Abtippen: <span class="kurzcode" id="kurzcode"></span><br /><span class="klein" id="kurzcode-hinweis"></span></p>
+          <div class="btn-row no-print" style="margin-top:.75rem">
             <button type="button" class="btn btn-primary" id="btn-link-kopieren">Link kopieren</button>
             <a class="btn btn-secondary" id="link-oeffnen" href="#" target="_blank" rel="noopener">Seite ansehen</a>
           </div>
@@ -281,25 +325,42 @@
           <div class="qr-wrap">
             <div class="qr-bild" id="qr-bild" role="img" aria-label="QR-Code mit Ihrem Einladungslink"></div>
             <div class="no-print">
-              <p style="margin-bottom:.75rem">Den QR-Code können Sie herunterladen und zum Beispiel auf einen Aushang oder in einen Elternbrief setzen.</p>
+              <!-- ANWALT: Frage 2 c (Elternabend der Schule = Kanal der Schule; Veranstaltung des Vereins = Vereinskanal) -->
+              <p style="margin-bottom:.75rem" id="qr-text"></p>
               <div class="btn-row">
-                <a class="btn btn-secondary" id="qr-download" href="#" download="edufy-einladung-qr.svg">QR-Code herunterladen (SVG)</a>
-                <button type="button" class="btn btn-secondary" id="btn-drucken">Drucken</button>
+                <button type="button" class="btn btn-secondary" id="btn-vorlage">Druckvorlage (A4)</button>
+                <a class="btn btn-secondary" id="qr-download" href="#" download="edufy-einladung-qr.svg">QR-Code als SVG</a>
+                <a class="btn btn-secondary" id="qr-png" href="#" download="edufy-einladung-qr.png">QR-Code als PNG</a>
               </div>
             </div>
           </div>
-          <!-- ANWALT: Frage 2 c (zulässige Verteilwege: Elternbrief über die Schule, Aushang, Schul-Messenger, Unterricht, Vereins-Newsletter) -->
+          <!-- ANWALT: Frage 2 c (zulässige Verteilwege: Elternbrief über die Schule, Aushang, Schul-Messenger, Elternabend der Schule, Unterricht, Vereins-Newsletter) -->
           <div class="notice notice-info no-print" id="kanaele-hinweis"></div>
-          <h3>Text zum Weitergeben</h3>
-          <p class="vorlage" id="einladung-text"></p>
-          <div class="btn-row no-print"><button type="button" class="btn btn-secondary" id="btn-text-kopieren">Text kopieren</button></div>
+          <details class="abschnitt no-print" id="text-details">
+            <summary>Text zum Weitergeben (z. B. für E-Mail oder Newsletter)</summary>
+            <p class="vorlage" id="einladung-text"></p>
+            <div class="btn-row"><button type="button" class="btn btn-secondary" id="btn-text-kopieren">Text kopieren</button></div>
+          </details>
           <details class="no-print">
             <summary>Link erneuern</summary>
-            <p style="margin:.5rem 0">Wenn der Link an falscher Stelle gelandet ist, können Sie einen neuen erzeugen. Der bisherige Link und der bisherige QR-Code funktionieren dann nicht mehr.</p>
+            <p style="margin:.5rem 0">Wenn der Link an falscher Stelle gelandet ist, können Sie einen neuen erzeugen. Der bisherige Link, der Code und der bisherige QR-Code funktionieren dann nicht mehr.</p>
             <button type="button" class="btn btn-secondary" id="btn-code-erneuern">Neuen Link erzeugen</button>
             <div id="code-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
           </details>
         </div>
+      </section>
+
+      <!-- Druckvorlage A4 (Aushang/Elternbrief bzw. Handzettel), nur im Druck sichtbar -->
+      <section id="druckvorlage" aria-hidden="true">
+        <p class="dv-verein" id="dv-verein"></p>
+        <h1>Berufe und Studium entdecken – kostenlos mit Edufy</h1>
+        <p>Edufy hilft Schülerinnen und Schülern kostenlos bei der Berufs- und Studienorientierung: Berufe mit Ausbildungsvergütungen, Studiengänge, Förderungen und ein Bildungsweg-Navigator.</p>
+        <p>Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben einzelner Schülerinnen und Schüler erhalten sie nur, wenn diese selbst Kontakt zu einem Unternehmen aufnehmen – bei unter 16-Jährigen nur mit Freigabe der Eltern.</p>
+        <p>Wer jünger als 16 ist, braucht für ein Konto die Freigabe eines Elternteils per E-Mail.</p>
+        <div class="dv-qr" id="dv-qr"></div>
+        <p>QR-Code scannen – oder <strong id="dv-adresse"></strong> öffnen und diesen Code eingeben:</p>
+        <p class="dv-code" id="dv-code"></p>
+        <p class="dv-klein">Informationen für Eltern und zum Datenschutz finden Sie auf derselben Seite. Edufy ist für Schülerinnen und Schüler kostenlos.</p>
       </section>
 
       <!-- 6. Ansprechpersonen -->
@@ -309,6 +370,8 @@
         <ul class="personen" id="personen-liste"></ul>
         <h3 id="h-offen" hidden>Offene Einladungen</h3>
         <ul class="personen" id="einladungen-liste" aria-labelledby="h-offen" hidden></ul>
+        <details class="abschnitt" id="einladen-details">
+        <summary id="einladen-summary">Weiteres Vorstandsmitglied einladen</summary>
         <form id="einladen-form" novalidate>
           <div class="field">
             <label for="einladen-email">E-Mail-Adresse eines Vorstandsmitglieds</label>
@@ -317,13 +380,16 @@
             <span class="err" id="einladen-email-err"></span>
           </div>
           <button type="submit" class="btn btn-secondary" id="btn-einladen">Einladung senden</button>
-          <div id="einladen-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        </details>
+        <div id="einladen-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </section>
 
       <!-- 7. Daten -->
       <section class="card" id="daten" aria-labelledby="h-daten">
         <h2 id="h-daten">Vereins- und Schuldaten</h2>
+        <details class="abschnitt" id="daten-details">
+        <summary>Anzeigen und ändern</summary>
         <h3>Schule</h3>
         <dl class="daten" id="schule-daten"></dl>
         <p class="klein" style="margin-bottom:1.25rem">Angaben zur Schule ändern wir für Sie: <a id="schule-aendern" href="mailto:hallo@edufy.world">E-Mail an hallo@edufy.world</a>.</p>
@@ -391,14 +457,15 @@
           <button type="submit" class="btn btn-secondary" id="btn-ich">Meine Angaben speichern</button>
           <div id="ich-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        </details>
       </section>
 
       <!-- 8. Konto löschen -->
       <section class="card" id="konto" aria-labelledby="h-konto">
         <h2 id="h-konto">Konto oder Verein löschen</h2>
-        <p id="konto-text"></p>
-        <details>
+        <details class="abschnitt">
           <summary>Löschen</summary>
+          <p id="konto-text"></p>
           <label class="choice"><input type="checkbox" id="loeschen-bestaetigt" /> <span id="loeschen-label">Ja, ich möchte mein Konto endgültig löschen.</span></label>
           <button type="button" class="btn btn-danger" id="btn-loeschen">Endgültig löschen</button>
           <div id="loeschen-box" class="box" role="alert" tabindex="-1" hidden></div>
@@ -697,7 +764,60 @@
     var data = null;
     var userId = null;
 
-    var STATUS_LABEL = { registriert: 'Registriert', wartet_auf_schulleitung: 'Wartet auf die Schulleitung', aktiv: 'Aktiv', pausiert: 'Pausiert', beendet: 'Beendet' };
+    // SL-TEXTE-BEGINN – identisch in schulleitung-zustimmung.html und dashboard-foerderverein.html
+    // (Vorschau „So sieht die Schulleitung die Anfrage“). Bei jeder inhaltlichen Änderung:
+    // version hochzählen, Block in BEIDEN Seiten gleich halten, edufy_fv_textversion('schulleitung')
+    // in supabase_schulen_foerdervereine.sql und SL_ERKLAERUNG in supabase/functions/foerderverein-mails/logik.ts anpassen.
+    // ANWALT: Frage 1 (§§ 331, 333 StGB – Inhalt als Transparenzgrundlage), Frage 2 (Gremien/Länder), Frage 2 c (Verteilwege)
+    var SL_TEXTE = {
+      version: 'schulleitung-zustimmung-v2-2026-12-02',
+      edufy: [
+        'Edufy ist eine Online-Plattform zur Berufs- und Studienorientierung. Schülerinnen und Schüler finden dort kostenlos Berufe mit Ausbildungsvergütungen, Studiengänge, Förderungen und einen Bildungsweg-Navigator. Unternehmen zahlen dafür, sich und ihre Ausbildungs- und Praktikumsangebote zu präsentieren. In der aktuellen Pilotphase ist das auch für Unternehmen kostenlos.',
+        'Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben einzelner Schülerinnen und Schüler erhalten sie nur, wenn diese selbst Kontakt zu einem Unternehmen aufnehmen – bei unter 16-Jährigen nur mit Freigabe der Eltern. Der Förderverein sieht keine Daten von Schülerinnen und Schülern.'
+      ],
+      bitteIntro: 'Mit Ihrer Zustimmung bestätigen Sie als Schulleitung:',
+      bitte: [
+        'Sie kennen Edufy.',
+        'Sie wissen, dass der Förderverein {verein} an den Einnahmen beteiligt wird, die Edufy mit Unternehmen über Ihre Schule erzielt. Die Beteiligung ist eine Vergütung für den Verein, keine Spende. Während der Pilotphase gibt es keine Einnahmen und deshalb auch keine Auszahlung an den Verein.',
+        'Sie sind einverstanden, dass der Förderverein Edufy an Ihrer Schule bekannt macht.'
+      ],
+      beteiligung: 'Die Einzelheiten der Beteiligung erläutern wir Ihnen gern persönlich: hallo@edufy.world.',
+      bedeutet: [
+        'Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Ihre Pflichten nach dem Schulrecht Ihres Landes bleiben unberührt.',
+        'Edufy zahlt kein Geld an die Schule, die Schulleitung, Lehrkräfte oder andere Einzelpersonen und gewährt ihnen keine sonstigen Vorteile. Geld fließt – nach der Pilotphase – nur an den Förderverein.',
+        'Die Schule gibt keine Daten an Edufy weiter.',
+        'Sie können Ihre Zustimmung jederzeit ohne Begründung widerrufen. Der Förderverein macht Edufy dann nicht mehr bekannt, und sein Einladungslink funktioniert nicht mehr. Die Konten der Schülerinnen und Schüler bleiben bestehen; sie gehören ihnen.'
+      ],
+      gremien: 'Je nach Bundesland müssen außerdem weitere Gremien oder Stellen zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger. Deshalb fragen wir Sie unten, ob das nach Ihrer Kenntnis nötig ist. Edufy klärt das dann mit Ihnen – für die Schule entstehen daraus keine Pflichten gegenüber Edufy. Der Förderverein wird erst aktiv, wenn Edufy bestätigt hat, dass alle nötigen Zustimmungen vorliegen.',
+      land: {
+        NW: 'Nordrhein-Westfalen: Nach unserem vorläufigen Kenntnisstand wirken bei Sponsoring und Werbung an Schulen die Schulkonferenz und der Schulträger mit (§ 99 SchulG NRW). Das wird derzeit rechtlich geprüft. Wenn Sie unsicher sind, antworten Sie unten mit „Weiß ich nicht“ – Ihre Zustimmung wird gespeichert, und wir klären den Rest mit Ihnen, auch wenn die Schulkonferenz erst später tagt.',
+        BY: 'Bayern: Für Werbung und Sponsoring an Schulen gelten besonders strenge Regeln (Art. 84 BayEUG). Ob und mit wessen Beteiligung eine Zusammenarbeit an Ihrer Schule zulässig ist, wird derzeit rechtlich geprüft. Bitte antworten Sie unten im Zweifel mit „Weiß ich nicht“ – dann klären wir das mit Ihnen, bevor der Förderverein aktiv wird.',
+        HE: 'Hessen: Nach unserem vorläufigen Kenntnisstand ist die Schulkonferenz zu beteiligen. Das wird derzeit rechtlich geprüft.',
+        SN: 'Sachsen: Für Werbung und Sponsoring an Schulen gelten nach unserem vorläufigen Kenntnisstand strenge Regeln. Das wird derzeit rechtlich geprüft. Bitte antworten Sie unten im Zweifel mit „Weiß ich nicht“ – dann klären wir das mit Ihnen, bevor der Förderverein aktiv wird.'
+      },
+      landSonst: 'Welche Gremien oder Stellen in Ihrem Bundesland beteiligt werden müssen (z. B. Schulkonferenz, Schulträger, Schulaufsicht), klären wir gern mit Ihnen und dem Förderverein.',
+      befugnis: 'Ich bin befugt, diese Erklärung für die Schulleitung unserer Schule abzugeben.',
+      kenntnis: 'Ich weiß, dass der Förderverein {verein} an den Einnahmen beteiligt wird, die Edufy mit Unternehmen über unsere Schule erzielt (Vergütung, keine Spende), und bin einverstanden, dass er Edufy an unserer Schule bekannt macht.',
+      gremienFrage: 'Müssen nach Ihrer Kenntnis weitere Gremien oder Stellen zustimmen (z. B. Schulkonferenz, Schulträger, Schulaufsicht)?',
+      gremienOptionen: { nein: 'Nein', ja: 'Ja', weiss_nicht: 'Weiß ich nicht' },
+      gremienHinweis: 'Edufy klärt das mit Ihnen, für die Schule entstehen keine Pflichten. Bei „Ja“ oder „Weiß ich nicht“ wird der Förderverein erst aktiv, wenn Edufy bestätigt hat, dass alle nötigen Zustimmungen vorliegen.',
+      gremienDetails: 'Welche Gremien oder Stellen? (freiwillig)',
+      kanaele: 'Freiwillig: Der Förderverein darf seinen Einladungslink auch über Kanäle der Schule verteilen (z. B. Elternbrief, Schul-Messenger, Aushang, Elternabend der Schule) – nicht im Unterricht. Ohne dieses Häkchen nutzt er nur eigene Kanäle des Vereins.',
+      kanaeleJa: 'Der Förderverein darf den Einladungslink auch über Kanäle der Schule verteilen (nicht im Unterricht).',
+      kanaeleNein: 'Der Förderverein verteilt den Einladungslink nur über eigene Kanäle des Vereins.',
+      widerrufWeg: 'Sie können Ihre Zustimmung jederzeit ohne Begründung widerrufen: über Ihren persönlichen Link oder per E-Mail an hallo@edufy.world.',
+      nichtSofort: 'Sie müssen nicht sofort entscheiden. Der Link gilt bis {ablauf}.',
+      frage: 'Ihre Frage geht per E-Mail an hallo@edufy.world. Die Anfrage bleibt offen; Sie können danach weiterhin zustimmen oder ablehnen.'
+    };
+    // Platzhalter ersetzen (ohne Regex)
+    function slText(text, werte) {
+      var t = String(text);
+      Object.keys(werte || {}).forEach(function (k) { t = t.split('{' + k + '}').join(werte[k]); });
+      return t;
+    }
+    // SL-TEXTE-ENDE
+
+    var STATUS_LABEL = { registriert: 'Registriert', wartet_auf_schulleitung: 'Wartet auf die Schulleitung', zustimmung_liegt_vor: 'Zustimmung liegt vor – Pilotvereinbarung fehlt', gremien_in_klaerung: 'Zustimmung liegt vor – Gremien in Klärung', aktiv: 'Aktiv', pausiert: 'Pausiert', beendet: 'Beendet' };
     var FUNKTION = { vorsitz: 'Vorsitz', stellv_vorsitz: 'Stellvertretender Vorsitz', kassenwart: 'Kassenwart / Kassenwartin', schriftfuehrung: 'Schriftführung', beisitz: 'Beisitz', sonstiges: 'Andere Funktion' };
     var SL_FUNKTION = { schulleitung: 'Schulleiterin / Schulleiter', stellv_schulleitung: 'Stellvertretende Schulleitung', sonstige_zeichnungsbefugt: 'Andere zeichnungsbefugte Person' };
     var SCHULFORM = { grundschule: 'Grundschule', hauptschule: 'Hauptschule / Mittelschule', realschule: 'Realschule', gymnasium: 'Gymnasium', gesamtschule: 'Gesamtschule', oberschule: 'Oberschule / Sekundarschule', gemeinschaftsschule: 'Gemeinschaftsschule / Stadtteilschule', foerderschule: 'Förderschule', berufsbildende_schule: 'Berufsbildende Schule / Berufskolleg', sonstige: 'Andere Schulform' };
@@ -816,6 +936,19 @@
     // ---------- Darstellung ----------
     function slZustand() { return data.schulleitung ? data.schulleitung.zustand : 'keine'; }
     function pilotLaeuft() { return !!(data.pilot && !data.pilot.gekuendigt_am); }
+    // Zustimmung liegt vor, aber weitere Gremien klärt Edufy noch (F-014)
+    function gremienOffen() {
+      var sl = data.schulleitung;
+      return slZustand() === 'zugestimmt' && !!sl && (sl.gremien_antwort === 'ja' || sl.gremien_antwort === 'weiss_nicht') && !sl.gremien_geklaert_am;
+    }
+    function slErledigt() { return slZustand() === 'zugestimmt' && !gremienOffen(); }
+    // Abschnitt einklappen, wenn erledigt (nur beim Statuswechsel, damit ein vom Nutzer geöffneter Abschnitt offen bleibt)
+    var einklappStand = {};
+    function einklappen(id, erledigt, summaryId, offenText, zuText) {
+      var d = $(id);
+      if (einklappStand[id] !== erledigt) { d.open = !erledigt; einklappStand[id] = erledigt; }
+      if (summaryId) $(summaryId).textContent = erledigt ? zuText : offenText;
+    }
 
     function renderStand() {
       var v = data.verein, s = data.schule;
@@ -828,7 +961,19 @@
 
       var hinweis = $('stand-hinweis');
       hinweis.hidden = true;
-      if (v.status === 'pausiert') {
+      if (v.status === 'zustimmung_liegt_vor') {
+        hinweis.className = 'notice notice-info';
+        hinweis.textContent = '';
+        hinweis.appendChild(el('strong', '', 'Ihre Schulleitung hat zugestimmt.'));
+        hinweis.appendChild(document.createTextNode('Jetzt fehlt nur noch die Pilotvereinbarung. Danach ist Ihr Verein aktiv.'));
+        hinweis.hidden = false;
+      } else if (v.status === 'gremien_in_klaerung') {
+        hinweis.className = 'notice notice-info';
+        hinweis.textContent = '';
+        hinweis.appendChild(el('strong', '', 'Ihre Schulleitung hat zugestimmt – weitere Gremien werden geklärt.'));
+        hinweis.appendChild(document.createTextNode('Ihre Schulleitung hat angegeben, dass weitere Gremien oder Stellen zustimmen müssen bzw. dass sie das nicht weiß. Edufy klärt das mit ihr. Ihr Verein wird aktiv, sobald Edufy das bestätigt hat' + (pilotLaeuft() ? '.' : ' und die Pilotvereinbarung vorliegt.') + ' Sie müssen dafür nichts tun.'));
+        hinweis.hidden = false;
+      } else if (v.status === 'pausiert') {
         hinweis.className = 'notice notice-error';
         hinweis.textContent = '';
         hinweis.appendChild(el('strong', '', 'Ihr Verein ist pausiert.'));
@@ -847,10 +992,11 @@
       var z = slZustand();
       var schritte = {
         registriert: { done: true, text: 'Seit ' + datum(v.registriert_am) + '.' },
-        schulleitung: { done: z === 'zugestimmt', text: slKurztext() },
+        schulleitung: { done: slErledigt(), text: slKurztext() },
         pilot: { done: pilotLaeuft(), text: pilotLaeuft() ? 'Angenommen am ' + datum(data.pilot.angenommen_am) + ' von ' + data.pilot.angenommen_name + '.' : (data.pilot && data.pilot.gekuendigt_am ? 'Gekündigt am ' + datum(data.pilot.gekuendigt_am) + '.' : 'Noch nicht angenommen.') },
         aktiv: { done: v.status === 'aktiv', text: v.status === 'aktiv' ? 'Ihr Einladungslink ist freigeschaltet.' : 'Sobald die Zustimmung der Schulleitung und die Pilotvereinbarung vorliegen.' }
       };
+      einklappen('fs-details', v.status === 'aktiv', 'fs-summary', 'Fortschritt bis zur Aktivierung', 'Fortschritt anzeigen (alle Schritte bis zur Aktivierung erledigt)');
       var aktuellGesetzt = false;
       ['registriert', 'schulleitung', 'pilot', 'aktiv'].forEach(function (k) {
         var li = $('fs-' + k);
@@ -865,7 +1011,9 @@
     function slKurztext() {
       var sl = data.schulleitung;
       switch (slZustand()) {
-        case 'zugestimmt': return 'Zugestimmt am ' + datum(sl.entschieden_am) + ' durch ' + sl.name + ' (' + (SL_FUNKTION[sl.funktion] || '') + ').';
+        case 'zugestimmt': return 'Zugestimmt am ' + datum(sl.entschieden_am) + ' durch ' + sl.name + ' (' + (SL_FUNKTION[sl.funktion] || '') + ').' +
+          (gremienOffen() ? ' Weitere Gremien: „' + (SL_TEXTE.gremienOptionen[sl.gremien_antwort] || '') + '“ – Edufy klärt das mit Ihrer Schulleitung.' : '') +
+          (sl.gremien_geklaert_am ? ' Weitere Gremien: von Edufy als geklärt bestätigt am ' + datum(sl.gremien_geklaert_am) + '.' : '');
         case 'offen': return 'Anfrage an ' + sl.email + ' gesendet am ' + datum(sl.angefragt_am) + ', Link gültig bis ' + datum(sl.ablauf_am) + '.';
         case 'abgelehnt': return 'Die Schulleitung hat am ' + datum(sl.entschieden_am) + ' abgelehnt.';
         case 'widerrufen': return 'Die Zustimmung wurde am ' + datum(sl.widerrufen_am) + ' widerrufen.';
@@ -881,7 +1029,16 @@
       var v = data.verein;
       function add(text, href, linkText) {
         var li = el('li', '', text + ' ');
-        if (href) { var a = el('a', '', linkText); a.href = href; li.appendChild(a); }
+        if (href) {
+          var a = el('a', '', linkText); a.href = href;
+          // Sprunglink öffnet den eingeklappten Abschnitt am Ziel
+          a.addEventListener('click', function () {
+            var ziel = $(href.substring(1));
+            var d = ziel && ziel.querySelector('details.abschnitt');
+            if (d) d.open = true;
+          });
+          li.appendChild(a);
+        }
         ul.appendChild(li);
       }
       if (v.status === 'beendet') {
@@ -889,12 +1046,14 @@
         return;
       }
       var z = slZustand();
+      if (v.status === 'aktiv') add('Geben Sie Ihren Einladungslink, den Code oder die Druckvorlage an Schülerinnen, Schüler und Eltern weiter.', '#einladen', 'Zum Einladungslink');
       if (z !== 'zugestimmt') {
         if (z === 'offen') add('Warten Sie auf die Antwort Ihrer Schulleitung. Sie hat bis ' + datum(data.schulleitung.ablauf_am) + ' Zeit. Erinnern Sie sie gern persönlich.', '#schulleitung', 'Zur Anfrage');
         else add('Sprechen Sie mit Ihrer Schulleitung und schicken Sie ihr danach die Anfrage zur Zustimmung.', '#schulleitung', 'Schulleitung anfragen');
+      } else if (gremienOffen()) {
+        add('Edufy klärt mit Ihrer Schulleitung, ob weitere Gremien zustimmen müssen. Sie müssen dafür nichts tun – wir melden uns.');
       }
-      if (!pilotLaeuft() && v.status !== 'pausiert') add('Lesen Sie die Pilotvereinbarung und nehmen Sie sie für Ihren Verein an.', '#pilot', 'Zur Pilotvereinbarung');
-      if (v.status === 'aktiv') add('Geben Sie Ihren Einladungslink oder den QR-Code an Schülerinnen, Schüler und Eltern weiter.', '#einladen', 'Zum Einladungslink');
+      if (!pilotLaeuft() && v.status !== 'pausiert') add('Lassen Sie die Pilotvereinbarung durch ein vertretungsberechtigtes Vorstandsmitglied (§ 26 BGB oder vom Vorstand beauftragt) lesen und annehmen.', '#pilot', 'Zur Pilotvereinbarung');
       if (data.ansprechpersonen.length < 2) add('Laden Sie mindestens ein weiteres Vorstandsmitglied als Ansprechperson ein.', '#ansprechpersonen', 'Jemanden einladen');
       if (!ul.children.length) add('Im Moment ist nichts zu tun. Wir melden uns, wenn es Neuigkeiten gibt.');
     }
@@ -907,17 +1066,20 @@
       if (!box.hidden) {
         box.className = 'notice ' + (z === 'zugestimmt' ? 'notice-ok' : (z === 'offen' ? 'notice-info' : 'notice-warn'));
         box.textContent = '';
-        var titel = { zugestimmt: 'Ihre Schulleitung hat zugestimmt.', offen: 'Die Anfrage ist unterwegs.', abgelehnt: 'Ihre Schulleitung hat abgelehnt.', widerrufen: 'Ihre Schulleitung hat ihre Zustimmung widerrufen.', abgelaufen: 'Der Link ist abgelaufen.', versand_fehlgeschlagen: 'Die E-Mail konnte nicht verschickt werden.' }[z] || '';
+        var titel = { zugestimmt: gremienOffen() ? 'Ihre Schulleitung hat zugestimmt – weitere Gremien werden durch Edufy geklärt.' : 'Ihre Schulleitung hat zugestimmt.', offen: 'Die Anfrage ist unterwegs.', abgelehnt: 'Ihre Schulleitung hat abgelehnt.', widerrufen: 'Ihre Schulleitung hat ihre Zustimmung widerrufen.', abgelaufen: 'Der Link ist abgelaufen.', versand_fehlgeschlagen: 'Die E-Mail konnte nicht verschickt werden.' }[z] || '';
         box.appendChild(el('strong', '', titel));
         box.appendChild(document.createTextNode(slKurztext()));
         if (z === 'zugestimmt') {
           box.appendChild(el('p', '', sl.schulkanaele_erlaubt
-            ? 'Die Schulleitung erlaubt, den Einladungslink auch über Kanäle der Schule zu verteilen (z. B. Elternbrief, Schul-Messenger, Aushang).'
-            : 'Den Einladungslink verteilen Sie bitte nur über Kanäle Ihres Vereins. Für Kanäle der Schule (z. B. Elternbrief, Schul-Messenger) hat die Schulleitung nicht zugestimmt.'));
+            ? 'Die Schulleitung erlaubt, den Einladungslink auch über Kanäle der Schule zu verteilen (z. B. Elternbrief, Schul-Messenger, Aushang, Elternabend der Schule).'
+            : 'Den Einladungslink verteilen Sie bitte nur über Kanäle und Veranstaltungen Ihres Vereins. Für Kanäle der Schule (z. B. Elternbrief, Schul-Messenger, Aushang, Elternabend der Schule) hat die Schulleitung nicht zugestimmt.'));
         }
         if (z === 'abgelehnt') box.appendChild(el('p', '', 'Sprechen Sie am besten noch einmal mit Ihrer Schulleitung. Wenn sich etwas geändert hat, können Sie die Anfrage erneut senden.'));
       }
       $('sl-form').hidden = !formNoetig;
+      einklappen('sl-details', !formNoetig || z === 'offen', 'sl-summary', 'Was die Schulleitung bestätigt und wie Sie anfragen',
+        z === 'offen' ? 'Anfrage erneut senden (z. B. an eine andere Adresse)' : 'Was die Schulleitung bestätigt hat');
+      renderVorschau();
       $('btn-sl').textContent = (z === 'keine') ? 'Anfrage an die Schulleitung senden' : 'Anfrage erneut senden';
       if (z === 'offen' && !$('sl-email').value) $('sl-email').value = sl.email;
     }
@@ -935,8 +1097,11 @@
           ? 'Am ' + datum(data.pilot.angenommen_am) + ' von ' + data.pilot.angenommen_name + ' (Version ' + data.pilot.version + ').'
           : 'Am ' + datum(data.pilot.gekuendigt_am) + (data.pilot.gekuendigt_name ? ' von ' + data.pilot.gekuendigt_name : '') + '.'));
       }
-      var annehmbar = !laeuft && (v.status === 'registriert' || v.status === 'wartet_auf_schulleitung' || (v.status === 'pausiert' && v.status_grund === 'schulleitung_widerruf'));
+      var annehmbar = !laeuft && (v.status === 'registriert' || v.status === 'wartet_auf_schulleitung' || v.status === 'zustimmung_liegt_vor' || v.status === 'gremien_in_klaerung' || (v.status === 'pausiert' && v.status_grund === 'schulleitung_widerruf'));
       $('pilot-form').hidden = !annehmbar;
+      // Nächste Aufgabe oben: solange die Schulleitung nicht zugestimmt hat, ist der Pilot eingeklappt (Annahme geht trotzdem)
+      einklappen('pilot-details', !annehmbar || slZustand() !== 'zugestimmt', 'pilot-summary', 'Das Wichtigste und Annahme',
+        annehmbar ? 'Das Wichtigste lesen und annehmen (geht auch schon vor der Zustimmung der Schulleitung)' : 'Das Wichtigste zur Pilotvereinbarung');
       $('pilot-test-hinweis').hidden = !annehmbar;
       $('pilot-kuendigen').hidden = !laeuft;
     }
@@ -944,40 +1109,126 @@
     function einladungsLink() {
       return new URL('einladung.html', window.location.href).href.split('#')[0] + '#code=' + encodeURIComponent(data.einladungscode);
     }
+    function einladungsAdresse() {
+      var u = new URL('einladung.html', window.location.href);
+      return u.host + u.pathname;
+    }
+    // Kurzcode lesbar: ACDE-FHJK (alte 12-stellige Codes unverändert)
+    function codeLesbar(c) {
+      c = String(c || '');
+      return c.length === 8 ? c.substring(0, 4) + '-' + c.substring(4) : c;
+    }
+    function qrPng(qr, px) {
+      var q = 4, n = qr.size + q * 2, scale = Math.max(1, Math.floor(px / n));
+      var c = document.createElement('canvas');
+      c.width = c.height = n * scale;
+      var ctx = c.getContext('2d');
+      if (!ctx) return '';
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#000000';
+      for (var y = 0; y < qr.size; y++) {
+        for (var x = 0; x < qr.size; x++) {
+          if (qr.modules[y][x]) ctx.fillRect((x + q) * scale, (y + q) * scale, scale, scale);
+        }
+      }
+      return c.toDataURL('image/png');
+    }
 
     function renderEinladen() {
       var aktiv = data.verein.status === 'aktiv' && !!data.einladungscode;
       $('einladen-gesperrt').hidden = aktiv;
       $('einladen-aktiv').hidden = !aktiv;
+      // Bei „aktiv“ ist das Einladen die Hauptaufgabe → direkt unter „Ihre nächsten Schritte“
+      var naechste = $('naechste'), einladen = $('einladen'), pilot = $('schulleitung');
+      if (aktiv && naechste.nextElementSibling !== einladen) naechste.parentNode.insertBefore(einladen, naechste.nextElementSibling);
+      if (!aktiv && $('pilot').nextElementSibling !== einladen) pilot.parentNode.insertBefore(einladen, $('pilot').nextElementSibling);
       if (!aktiv) return;
       var link = einladungsLink();
+      var code = codeLesbar(data.einladungscode);
       $('einladungslink').value = link;
       $('link-oeffnen').href = link;
+      $('kurzcode').textContent = code;
+      $('kurzcode-hinweis').textContent = 'Wer den QR-Code nicht scannen kann, öffnet ' + einladungsAdresse() + ' und gibt diesen Code ein. Er enthält keine leicht verwechselbaren Zeichen.';
       var qrBox = $('qr-bild');
       qrBox.textContent = '';
+      $('dv-qr').textContent = '';
       try {
-        var svg = window.edufyQr.toSvg(window.edufyQr.encode(link), 200);
+        var qr = window.edufyQr.encode(link);
+        var svg = window.edufyQr.toSvg(qr, 200);
         qrBox.innerHTML = svg;   // selbst erzeugtes SVG, enthält keine Nutzereingaben
+        $('dv-qr').innerHTML = window.edufyQr.toSvg(qr, 340);
         var a = $('qr-download');
         a.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         a.hidden = false;
+        var png = qrPng(qr, 1200);
+        $('qr-png').hidden = !png;
+        if (png) $('qr-png').href = png;
       } catch (e) {
-        qrBox.textContent = 'Der QR-Code konnte nicht erzeugt werden. Bitte nutzen Sie den Link.';
+        qrBox.textContent = 'Der QR-Code konnte nicht erzeugt werden. Bitte nutzen Sie den Link oder den Code.';
         $('qr-download').hidden = true;
+        $('qr-png').hidden = true;
       }
-      var erlaubt = data.schulleitung && data.schulleitung.schulkanaele_erlaubt;
+      $('dv-verein').textContent = data.verein.vereinsname + ' · ' + data.schule.name + ', ' + data.schule.ort;
+      $('dv-adresse').textContent = einladungsAdresse();
+      $('dv-code').textContent = code;
+
+      // Texte widerspruchsfrei nach Erlaubnis der Schulleitung (schulkanaele_erlaubt)
+      // ANWALT: Frage 2 c – Elternabend der Schule = Kanal der Schule; Veranstaltung des Vereins = Vereinskanal
+      var erlaubt = !!(data.schulleitung && data.schulleitung.schulkanaele_erlaubt);
+      $('qr-text').textContent = erlaubt
+        ? 'Den QR-Code können Sie herunterladen oder als fertige A4-Vorlage drucken – zum Beispiel für einen Aushang in der Schule, einen Elternbrief über die Schule oder einen Elternabend der Schule. Das hat Ihre Schulleitung erlaubt.'
+        : 'Den QR-Code können Sie herunterladen oder als fertige A4-Vorlage drucken – für Kanäle und Veranstaltungen Ihres Vereins, zum Beispiel Vereins-Newsletter, Website, Mitgliederversammlung oder einen Infoabend des Vereins.';
+      $('btn-vorlage').textContent = erlaubt ? 'Aushang/Elternbrief drucken (A4)' : 'Handzettel für Vereinsveranstaltungen drucken (A4)';
       var k = $('kanaele-hinweis');
       k.textContent = '';
       k.appendChild(el('strong', '', 'Wo Sie den Link verteilen dürfen'));
       k.appendChild(document.createTextNode(erlaubt
-        ? 'Über Kanäle Ihres Vereins (z. B. Vereins-Newsletter, Website, Elternabend des Vereins) und – wie von Ihrer Schulleitung erlaubt – über Kanäle der Schule (z. B. Elternbrief, Schul-Messenger, Aushang). Bitte nicht im Unterricht.'
-        : 'Über Kanäle Ihres Vereins, z. B. Vereins-Newsletter, Website oder Veranstaltungen des Vereins. Für Kanäle der Schule (Elternbrief, Schul-Messenger, Aushang) braucht es die Erlaubnis der Schulleitung. Bitte nicht im Unterricht.'));
+        ? 'Über Kanäle Ihres Vereins (z. B. Vereins-Newsletter, Website, Veranstaltungen des Vereins) und – wie von Ihrer Schulleitung erlaubt – über Kanäle der Schule (z. B. Elternbrief, Schul-Messenger, Aushang, Elternabend der Schule). Bitte nicht im Unterricht.'
+        : 'Nur über Kanäle und Veranstaltungen Ihres Vereins, z. B. Vereins-Newsletter, Website, Mitgliederversammlung oder Infoabend des Vereins. Kanäle der Schule – Elternbrief, Schul-Messenger, Aushang in der Schule oder ein Elternabend der Schule – hat Ihre Schulleitung nicht freigegeben. Wenn Sie diese nutzen möchten, sprechen Sie bitte zuerst mit ihr und schreiben Sie uns. Bitte nicht im Unterricht.'));
       $('einladung-text').textContent =
         'Liebe Schülerinnen und Schüler, liebe Eltern,\n' +
         'unser Förderverein macht bei Edufy mit. Edufy hilft kostenlos bei der Berufs- und Studienorientierung: Berufe mit Ausbildungsvergütungen, Studiengänge, Förderungen und ein Bildungsweg-Navigator. ' +
-        'Unternehmen sehen dort nur anonyme Statistiken je Schule, keine persönlichen Daten. Wer jünger als 16 ist, braucht für ein Konto die Freigabe eines Elternteils.\n' +
+        'Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben einzelner Schülerinnen und Schüler erhalten sie nur, wenn diese selbst Kontakt zu einem Unternehmen aufnehmen – bei unter 16-Jährigen nur mit Freigabe der Eltern. Wer jünger als 16 ist, braucht für ein Konto die Freigabe eines Elternteils.\n' +
         'Hier geht es los: ' + link + '\n' +
+        '(oder ' + einladungsAdresse() + ' öffnen und den Code ' + code + ' eingeben)\n' +
         'Viele Grüße\n' + data.verein.vereinsname;
+    }
+
+    // Vorschau „So sieht die Schulleitung die Anfrage“ – dieselben Texte (SL_TEXTE) wie schulleitung-zustimmung.html
+    function renderVorschau() {
+      var c = $('vorschau-inhalt');
+      c.textContent = '';
+      var v = data.verein, s = data.schule, ich = data.ich;
+      var w = { verein: '„' + v.vereinsname + '“', ablauf: '(30 Tage nach dem Versand)' };
+      function h(t) { c.appendChild(el('h3', '', t)); }
+      function p(t, cls) { c.appendChild(el('p', cls || '', t)); }
+      function ul(items) { var u = el('ul'); items.forEach(function (t) { u.appendChild(el('li', '', t)); }); c.appendChild(u); }
+      h('Zustimmung der Schulleitung');
+      p('Der Förderverein Ihrer Schule möchte bei Edufy mitmachen und bittet Sie um Ihre Zustimmung.');
+      var dl = el('dl', 'daten');
+      [['Schule', s.name + ', ' + s.ort + ' (' + (LAND[s.bundesland] || s.bundesland) + ')'], ['Förderverein', v.vereinsname],
+       ['Angefragt von', ich.vorname + ' ' + ich.nachname + ' (' + (FUNKTION[ich.funktion] || ich.funktion) + ')'], ['Link gültig bis', '30 Tage nach dem Versand']].forEach(function (r) {
+        dl.appendChild(el('dt', '', r[0])); dl.appendChild(el('dd', '', r[1]));
+      });
+      c.appendChild(dl);
+      h('Was ist Edufy?');
+      SL_TEXTE.edufy.forEach(function (t) { p(t); });
+      h('Worum wir Sie bitten');
+      p(SL_TEXTE.bitteIntro);
+      ul(SL_TEXTE.bitte.map(function (t) { return slText(t, w); }));
+      p(SL_TEXTE.beteiligung);
+      h('Was das für Ihre Schule bedeutet');
+      ul(SL_TEXTE.bedeutet);
+      h('Weitere Gremien');
+      p(SL_TEXTE.gremien);
+      p(SL_TEXTE.land[s.bundesland] || SL_TEXTE.landSonst);
+      h('Ihre Entscheidung');
+      p('Die Schulleitung gibt ihren Namen und ihre Funktion an und bestätigt:');
+      ul([SL_TEXTE.befugnis, slText(SL_TEXTE.kenntnis, w),
+          SL_TEXTE.gremienFrage + ' (' + [SL_TEXTE.gremienOptionen.nein, SL_TEXTE.gremienOptionen.ja, SL_TEXTE.gremienOptionen.weiss_nicht].join(' / ') + ') – ' + SL_TEXTE.gremienHinweis,
+          SL_TEXTE.kanaele]);
+      p(slText(SL_TEXTE.nichtSofort, w) + ' Dann wählt sie „Zustimmen“, „Ablehnen“ oder „Ich habe eine Frage“ (E-Mail an uns, die Anfrage bleibt offen). Nach der Entscheidung bekommt sie eine Bestätigung per E-Mail und kann ihre Erklärung drucken.');
+      p('Textversion ' + (data.schulleitung_version_aktuell || SL_TEXTE.version) + (data.schulleitung_version_aktuell && data.schulleitung_version_aktuell !== SL_TEXTE.version ? ' – bitte laden Sie die Seite neu, die Vorschau ist veraltet.' : ''), 'klein');
     }
 
     function renderPersonen() {
@@ -1005,14 +1256,24 @@
           : 'gültig bis ' + datum(e.ablauf_am);
         d.appendChild(el('span', 'person-meta', ' · ' + info));
         li.appendChild(d);
+        var aktionen = el('div');
+        if (e.zustand === 'abgelaufen' || e.zustand === 'versand_fehlgeschlagen') {
+          var n = el('button', 'btn-link', 'Erneut einladen');
+          n.type = 'button';
+          n.setAttribute('aria-label', 'Erneut einladen: ' + e.email);
+          n.addEventListener('click', function () { einladungSenden(e.email, n); });
+          aktionen.appendChild(n);
+        }
         var b = el('button', 'btn-link', 'Zurückziehen');
         b.type = 'button';
-        b.setAttribute('aria-label', 'Einladung an ' + e.email + ' zurückziehen');
+        b.setAttribute('aria-label', 'Zurückziehen: Einladung an ' + e.email);
         b.addEventListener('click', function () { einladungZurueckziehen(e.id, e.email); });
-        li.appendChild(b);
+        aktionen.appendChild(b);
+        li.appendChild(aktionen);
         eu.appendChild(li);
       });
-      $('einladen-form').hidden = data.verein.status === 'beendet';
+      $('einladen-details').hidden = data.verein.status === 'beendet';
+      einklappen('einladen-details', data.ansprechpersonen.length >= 2, null);
     }
 
     function renderDaten() {
@@ -1141,7 +1402,10 @@
         var r = await db.rpc('fv_pilot_annehmen', { p_version: PILOT_VERSION, p_vertretung_bestaetigt: true });
         if (r.error) throw r.error;
         await laden(false);
-        setStatus('ok', 'Pilotvereinbarung angenommen.', r.data && r.data.verein_status === 'aktiv' ? ' Ihr Verein ist jetzt aktiv. Ihren Einladungslink finden Sie unten.' : ' Sobald Ihre Schulleitung zugestimmt hat, wird Ihr Verein aktiv.', true);
+        var vs = r.data && r.data.verein_status;
+        setStatus('ok', 'Pilotvereinbarung angenommen.', vs === 'aktiv' ? ' Ihr Verein ist jetzt aktiv. Ihren Einladungslink finden Sie unten.'
+          : vs === 'gremien_in_klaerung' ? ' Ihr Verein wird aktiv, sobald Edufy die Klärung der weiteren Gremien bestätigt hat.'
+          : ' Sobald Ihre Schulleitung zugestimmt hat, wird Ihr Verein aktiv.', true);
       } catch (e) {
         setBox('pilot-box', 'error', translateError(e), true);
       } finally {
@@ -1171,7 +1435,24 @@
     }
     $('btn-link-kopieren').addEventListener('click', function () { kopieren($('einladungslink').value, 'link-status', 'Der Link wurde kopiert.'); });
     $('btn-text-kopieren').addEventListener('click', function () { kopieren($('einladung-text').textContent, 'link-status', 'Der Text wurde kopiert.'); });
-    $('btn-drucken').addEventListener('click', function () { window.print(); });
+    // Druckmodus: nur das Ziel drucken (Druckvorlage A4 bzw. Vorschau für das Gespräch mit der Schulleitung)
+    function druckeNur(ziel) {
+      document.body.classList.add('druckmodus');
+      ziel.classList.add('druck-ziel');
+      var vorschauWarOffen = $('sl-vorschau').open;
+      if (ziel.id === 'schulleitung') $('sl-vorschau').open = true;
+      function aufraeumen() {
+        document.body.classList.remove('druckmodus');
+        ziel.classList.remove('druck-ziel');
+        $('sl-vorschau').open = vorschauWarOffen;
+        window.removeEventListener('afterprint', aufraeumen);
+      }
+      window.addEventListener('afterprint', aufraeumen);
+      window.print();
+      setTimeout(function () { if (document.body.classList.contains('druckmodus')) aufraeumen(); }, 1000);
+    }
+    $('btn-vorlage').addEventListener('click', function () { druckeNur($('druckvorlage')); });
+    $('btn-vorschau-drucken').addEventListener('click', function () { druckeNur($('schulleitung')); });
 
     $('btn-code-erneuern').addEventListener('click', async function () {
       busy('btn-code-erneuern', true, 'Wird erzeugt …');
@@ -1196,9 +1477,15 @@
       setErr('einladen-email', '');
       if (!isEmail(email)) { setErr('einladen-email', 'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de'); $('einladen-email').focus(); return; }
       if (data.ansprechpersonen.some(function (p) { return String(p.email).toLowerCase() === email; })) { setErr('einladen-email', 'Diese Person ist schon Ansprechperson Ihres Vereins.'); $('einladen-email').focus(); return; }
-      einladenBusy = true; busy('btn-einladen', true, 'Wird gesendet …');
+      await einladungSenden(email, $('btn-einladen'));
+    });
+    async function einladungSenden(email, knopf) {
+      if (einladenBusy) return;
+      einladenBusy = true;
+      var label = knopf.textContent;
+      knopf.disabled = true; knopf.textContent = 'Wird gesendet …';
       var r = await invoke({ aktion: 'ansprechperson_einladen', email: email });
-      einladenBusy = false; busy('btn-einladen', false);
+      einladenBusy = false; knopf.disabled = false; knopf.textContent = label;
       if (r.ok) {
         $('einladen-email').value = '';
         await laden(false);
@@ -1206,7 +1493,7 @@
       } else {
         setBox('einladen-box', 'error', translateError(r.code), true);
       }
-    });
+    }
 
     async function einladungZurueckziehen(id, email) {
       try {
@@ -1337,7 +1624,11 @@
       await laden(focus);
       // Sprungmarke aus E-Mails (#ansprechpersonen, #schulleitung …)
       var h = window.location.hash ? window.location.hash.substring(1) : '';
-      if (h && data && $(h) && $(h).classList.contains('card')) $(h).scrollIntoView();
+      if (h && data && $(h) && $(h).classList.contains('card')) {
+        var d = $(h).querySelector('details.abschnitt');
+        if (d && h !== 'konto') d.open = true;
+        $(h).scrollIntoView();
+      }
     }
 
     async function init() {
