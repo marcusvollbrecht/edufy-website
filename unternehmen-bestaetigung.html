@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Stand Ihrer Registrierung – Unternehmen – Edufy</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
+      --white: #FFFFFF; --off: #F8FAFC;
+      --text: #1E293B; --muted: #475569; --on-dark: #CBD5E1;
+      --error: #B91C1C; --error-bg: #FEF2F2; --ok-bg: #ECFDF5; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
+      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    .site-header { background: var(--navy); padding: 0 1rem; }
+    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .logo span { color: var(--teall); }
+    .header-btn { background: transparent; color: var(--on-dark); border: 1px solid rgba(255,255,255,.4); border-radius: 8px; font: inherit; font-size: .9375rem; min-height: 44px; padding: 0 1rem; cursor: pointer; }
+    .header-btn:hover { color: var(--white); border-color: var(--white); }
+    .site-header :focus-visible { outline-color: var(--teall); }
+
+    main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 5vw, 2.3rem); line-height: 1.15; color: var(--navy); margin-bottom: .75rem; }
+    h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: .6rem; line-height: 1.3; }
+    h3 { font-size: 1.0625rem; color: var(--navy); line-height: 1.35; }
+    .lead { color: var(--muted); margin-bottom: 1.25rem; }
+
+    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
+    .notice:focus { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .notice-ok { background: var(--ok-bg); border-color: #6EE7B7; color: #064E3B; }
+    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
+    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
+    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
+    .notice strong { display: block; margin-bottom: .25rem; }
+    .notice a:not(.btn) { color: inherit; font-weight: 600; }
+
+    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); }
+    .subbox { border-top: 1px solid #E2E8F0; margin-top: 1rem; padding-top: 1rem; }
+    .subbox h3 { margin-bottom: .35rem; }
+    ol.steps { list-style: none; counter-reset: s; }
+    ol.steps > li { counter-increment: s; position: relative; padding: 0 0 1.1rem 2.9rem; }
+    ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: #E2E8F0; color: var(--navy); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    ol.steps > li.done::before { content: '✓'; background: var(--teal); color: var(--white); }
+    ol.steps > li.current::before { background: var(--navy); color: var(--white); }
+    ol.steps p { color: var(--muted); margin-top: .2rem; }
+    .badge { display: inline-block; font-size: .8125rem; font-weight: 700; border-radius: 100px; padding: .1rem .6rem; margin-left: .35rem; vertical-align: middle; background: #E2E8F0; color: #334155; }
+    .badge-ok { background: #D1FAE5; color: #065F46; }
+    .badge-wait { background: #FEF3C7; color: #78350F; }
+
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-weight: 600; margin-bottom: .3rem; }
+    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
+    input[type="email"], input[type="password"], input[type="text"] { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #64748B; border-radius: 8px; }
+    input:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    input[aria-invalid="true"] { border-color: var(--error); }
+    .choice { display: flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; font-weight: 400 !important; }
+    .choice input { width: 22px; height: 22px; accent-color: var(--teal); }
+    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.4rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn-primary { background: var(--teal); color: var(--white); }
+    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
+    .btn-secondary { background: var(--white); color: var(--navy); border-color: #64748B; }
+    .btn-secondary:hover { border-color: var(--navy); }
+    .btn[disabled] { opacity: .75; cursor: wait; }
+    .btn-link { background: none; border: 0; color: var(--teal); text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 .25rem; }
+    .status-actions { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+
+    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
+    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
+    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
+    footer a:hover { color: var(--white); }
+    footer :focus-visible { outline-color: var(--teall); }
+    @media (max-width: 560px) {
+      main { padding-top: 1.25rem; }
+      .card { padding: 1.1rem; }
+      .status-actions .btn, form .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo" aria-label="Edufy – zur Startseite">Edu<span>fy</span></a>
+      <button type="button" class="header-btn" id="btn-logout" hidden>Abmelden</button>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <h1 id="title">Stand Ihrer Registrierung</h1>
+    <p class="lead" id="lead">Einen Moment bitte – wir prüfen den Stand Ihrer Registrierung.</p>
+
+    <div id="status" class="notice notice-info" role="status" aria-live="polite" tabindex="-1">
+      <strong>Einen Moment bitte …</strong>
+      Wir prüfen den Stand Ihrer Registrierung.
+    </div>
+
+    <!-- Neues Passwort festlegen (Link aus „Passwort vergessen?“) -->
+    <section class="card" id="neues-passwort" aria-labelledby="h-neues-passwort" hidden>
+      <h2 id="h-neues-passwort">Neues Passwort festlegen</h2>
+      <form id="recovery-form" novalidate>
+        <div id="recovery-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="neues-passwort-feld">Neues Passwort</label>
+          <span class="hint" id="neues-passwort-hint">Mindestens 8 Zeichen.</span>
+          <input type="password" id="neues-passwort-feld" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="neues-passwort-hint" />
+          <label class="choice"><input type="checkbox" id="neues-passwort-zeigen" /> Passwort anzeigen</label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-recovery">Passwort speichern</button>
+      </form>
+    </section>
+
+    <!-- Nächste Schritte -->
+    <section class="card" id="schritte" aria-labelledby="h-next" hidden>
+      <h2 id="h-next">So geht es weiter</h2>
+      <ol class="steps">
+        <li id="step-email">
+          <h3>E-Mail-Adresse bestätigen <span class="badge" id="badge-email">offen</span></h3>
+          <p id="step-email-text">Wir haben Ihnen eine E-Mail mit einem Bestätigungslink geschickt<span id="email-target"></span>. Bitte klicken Sie auf den Link. Keine E-Mail bekommen? Schauen Sie bitte auch im Spam-Ordner nach oder <a href="#erneut-senden">lassen Sie sich die E-Mail erneut schicken</a>.</p>
+        </li>
+        <li id="step-pruefung">
+          <h3>Prüfung durch Edufy <span class="badge" id="badge-pruefung">offen</span></h3>
+          <p id="step-pruefung-text">Wir prüfen Ihre Angaben und melden uns per E-Mail oder Telefon. Die Pilotphase ist auf 20 Unternehmen begrenzt – die Aufnahme ist deshalb nicht garantiert.</p>
+        </li>
+        <li id="step-bedingungen">
+          <h3>Pilotbedingungen</h3>
+          <p>Vor dem Start erhalten Sie die Pilotbedingungen. Darin steht alles Wichtige: 6 Monate kostenlos, keine automatische Verlängerung, keine Zusage zu Bewerberzahlen, Ihre Pflichten beim Jugend- und Datenschutz.</p>
+        </li>
+        <li id="step-pilot">
+          <h3>Pilotphase: Angebote veröffentlichen <span class="badge" id="badge-pilot">noch nicht</span></h3>
+          <p id="step-pilot-text">Im Unternehmensbereich legen Sie Praktika, Ausbildungsplätze, duale Studiengänge und Schnuppertage an. Entwürfe können Sie schon jetzt vorbereiten. Veröffentlichen und anonyme Schulstatistiken gibt es ab der Aufnahme in den Pilot.</p>
+        </li>
+      </ol>
+      <p class="status-actions" id="dashboard-link-wrap" hidden><a class="btn btn-primary" href="dashboard-unternehmen.html">Zum Unternehmensbereich</a></p>
+    </section>
+
+    <!-- Anmeldung -->
+    <section class="card" id="anmelden" aria-labelledby="h-login" hidden>
+      <h2 id="h-login">Anmelden</h2>
+      <p style="margin-bottom:1rem">Sie haben Ihre E-Mail-Adresse bestätigt? Dann melden Sie sich hier an – auch von einem anderen Gerät aus. Eine noch offene Registrierung schließen wir dabei automatisch ab.</p>
+      <form id="login-form" novalidate>
+        <div id="login-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="login-email">E-Mail-Adresse</label>
+          <input type="email" id="login-email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="login-passwort">Passwort</label>
+          <input type="password" id="login-passwort" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-login">Anmelden</button>
+      </form>
+      <p style="margin-top:.75rem"><button type="button" class="btn-link" id="btn-forgot-toggle" aria-expanded="false" aria-controls="passwort-vergessen">Passwort vergessen?</button></p>
+      <div id="passwort-vergessen" class="subbox" hidden>
+        <h3>Passwort zurücksetzen</h3>
+        <p style="margin-bottom:.75rem">Geben Sie Ihre E-Mail-Adresse ein. Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.</p>
+        <form id="reset-form" novalidate>
+          <div class="field">
+            <label for="reset-email">E-Mail-Adresse</label>
+            <input type="email" id="reset-email" autocomplete="email" required />
+          </div>
+          <button type="submit" class="btn btn-secondary" id="btn-reset">Link zum Zurücksetzen senden</button>
+          <div id="reset-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
+        </form>
+      </div>
+      <p style="margin-top:.75rem">Noch nicht registriert? <a href="registrierung-unternehmen.html">Unternehmen registrieren</a></p>
+    </section>
+
+    <!-- Bestätigungs-E-Mail erneut senden (ohne Anmeldung) -->
+    <section class="card" id="erneut-senden" aria-labelledby="h-resend" hidden>
+      <h2 id="h-resend">Keine Bestätigungs-E-Mail bekommen?</h2>
+      <p style="margin-bottom:1rem">Geben Sie die E-Mail-Adresse ein, mit der Sie sich registriert haben. Wir schicken Ihnen den Bestätigungslink noch einmal. Bitte schauen Sie auch im Spam-Ordner nach.</p>
+      <form id="resend-form" novalidate>
+        <div class="field">
+          <label for="resend-email">E-Mail-Adresse</label>
+          <input type="email" id="resend-email" autocomplete="email" required />
+        </div>
+        <button type="submit" class="btn btn-secondary" id="btn-resend">Bestätigungs-E-Mail erneut senden</button>
+        <div id="resend-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="h-kontakt">
+      <h2 id="h-kontakt">Fragen? Wir helfen gerne.</h2>
+      <p>Schreiben Sie uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. Wir antworten persönlich. Eine E-Mail genügt auch, wenn wir Ihre Registrierung löschen sollen.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Edufy</span>
+      <nav aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="mailto:hallo@edufy.world">Kontakt</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase-js-2.45.4.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var KONTAKT = 'hallo@edufy.world';
+    var db = window.edufyDbReady ? window.edufyDb : null;
+    var statusEl = document.getElementById('status');
+    var params = new URLSearchParams(window.location.search);
+    var hashParams = new URLSearchParams(window.location.hash.length > 1 ? window.location.hash.substring(1) : '');
+    var urlStatus = params.get('status') || '';
+    var wantsLogin = window.location.hash === '#anmelden';
+    var wantsReset = window.location.hash === '#passwort-vergessen';
+    var recoveryMode = params.get('modus') === 'passwort' || hashParams.get('type') === 'recovery';
+    var PAGE_URL = new URL('unternehmen-bestaetigung.html', window.location.href).href;
+
+    function $(id) { return document.getElementById(id); }
+    function show(id, on) { $(id).hidden = !on; }
+    function storedEmail() {
+      try { return sessionStorage.getItem('edufy_u_email') || ''; } catch (e) { return ''; }
+    }
+    function isEmail(s) {
+      if (!s || s.indexOf(' ') !== -1) return false;
+      var at = s.indexOf('@');
+      if (at < 1 || at !== s.lastIndexOf('@')) return false;
+      var domain = s.slice(at + 1);
+      var dot = domain.lastIndexOf('.');
+      return dot > 0 && dot < domain.length - 2;
+    }
+    function formatDate(iso) {
+      if (!iso) return '';
+      var p = String(iso).slice(0, 10).split('-');
+      return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : String(iso);
+    }
+    function setHeading(title, lead) { $('title').textContent = title; $('lead').textContent = lead; }
+
+    function setStatus(type, title, text, focus) {
+      statusEl.hidden = false;
+      statusEl.className = 'notice notice-' + type;
+      statusEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      statusEl.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = title;
+      statusEl.appendChild(strong);
+      if (text) statusEl.appendChild(document.createTextNode(text));
+      if (focus) statusEl.focus();
+    }
+    function hideStatus() { statusEl.hidden = true; }
+    function addStatusLink(href, label, asButton) {
+      var p = document.createElement('p');
+      p.className = 'status-actions';
+      var a = document.createElement('a');
+      a.href = href; a.textContent = label;
+      if (asButton) a.className = 'btn btn-primary';
+      p.appendChild(a);
+      statusEl.appendChild(p);
+    }
+    function addStatusText(text) {
+      var p = document.createElement('p');
+      p.style.marginTop = '.5rem';
+      p.textContent = text;
+      statusEl.appendChild(p);
+    }
+    function mailtoHref(subject, body) {
+      return 'mailto:' + KONTAKT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+    function setBox(id, type, text) {
+      var box = $(id);
+      box.className = 'notice notice-' + type;
+      box.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      box.textContent = text;
+      box.hidden = false;
+    }
+    function showCards(list) {
+      ['schritte', 'anmelden', 'erneut-senden', 'neues-passwort'].forEach(function (id) { show(id, list.indexOf(id) !== -1); });
+    }
+    function prefillEmail(email) {
+      if (!email) return;
+      ['login-email', 'resend-email', 'reset-email'].forEach(function (id) { if (!$(id).value) $(id).value = email; });
+    }
+    function setBadge(id, text, cls) { var b = $(id); b.textContent = text; b.className = 'badge' + (cls ? ' ' + cls : ''); }
+    function markStep(id, state) {
+      var li = $(id);
+      li.classList.toggle('done', state === 'done');
+      li.classList.toggle('current', state === 'current');
+    }
+
+    // Identisch zur Registrierungsseite: explizite Feldzuordnung, kein Spread
+    function buildRpcParams(r) {
+      return {
+        p_name: r.name,
+        p_rechtsform: r.rechtsform,
+        p_branche: r.branche,
+        p_groesse: r.groesse,
+        p_strasse: r.strasse,
+        p_plz: r.plz,
+        p_ort: r.ort,
+        p_website: r.website || null,
+        p_kurzbeschreibung: r.kurzbeschreibung || null,
+        p_vorname: r.vorname,
+        p_nachname: r.nachname,
+        p_funktion: r.funktion,
+        p_telefon: r.telefon || null,
+        p_vertretung_bestaetigt: r.vertretung_bestaetigt === true
+      };
+    }
+
+    function errText(err) { return String((err && (err.message || err.error_description || err.msg)) || err || '').toLowerCase(); }
+    function isFinalError(err) { var m = errText(err); return m.indexOf('edufy:') !== -1 && m.indexOf('edufy:nicht_angemeldet') === -1; }
+    function translateError(err) {
+      var m = errText(err);
+      if (m.indexOf('edufy:nicht_angemeldet') !== -1) return 'Sie sind nicht mehr angemeldet. Bitte melden Sie sich erneut an.';
+      if (m.indexOf('edufy:firma_bereits_registriert') !== -1) return 'Ein Unternehmen mit diesem Namen und dieser Postleitzahl ist bereits bei Edufy registriert.';
+      if (m.indexOf('edufy:andere_rolle') !== -1) return 'Dieses Konto ist bereits ein Schüler- oder Förderverein-Konto. Bitte registrieren Sie Ihr Unternehmen mit einer anderen E-Mail-Adresse.';
+      if (m.indexOf('edufy:') !== -1) return 'Einige Angaben aus Ihrer Registrierung sind unvollständig. Bitte schreiben Sie uns an ' + KONTAKT + '.';
+      if (m.indexOf('invalid login credentials') !== -1) return 'E-Mail-Adresse oder Passwort stimmen nicht. Bitte prüfen Sie Ihre Eingabe.';
+      if (m.indexOf('email not confirmed') !== -1) return 'Ihre E-Mail-Adresse ist noch nicht bestätigt. Bitte klicken Sie zuerst auf den Link in unserer E-Mail – oder lassen Sie sich die E-Mail erneut schicken.';
+      if (m.indexOf('should be different') !== -1) return 'Das neue Passwort muss sich vom bisherigen unterscheiden.';
+      if (m.indexOf('password') !== -1 && (m.indexOf('at least') !== -1 || m.indexOf('short') !== -1 || m.indexOf('weak') !== -1)) return 'Das Passwort ist zu kurz oder zu einfach. Bitte wählen Sie mindestens 8 Zeichen.';
+      if (m.indexOf('rate limit') !== -1 || m.indexOf('security purposes') !== -1 || m.indexOf('too many') !== -1) return 'Zu viele Versuche in kurzer Zeit. Bitte warten Sie ein paar Minuten und versuchen Sie es dann erneut.';
+      if (m.indexOf('could not find the function') !== -1 || m.indexOf('does not exist') !== -1 || m.indexOf('schema cache') !== -1) return 'Die Registrierung ist auf unserer Seite noch nicht vollständig eingerichtet. Ihre Angaben sind gespeichert – bitte versuchen Sie es später erneut oder schreiben Sie uns an ' + KONTAKT + '.';
+      if (m.indexOf('failed to fetch') !== -1 || m.indexOf('network') !== -1 || m.indexOf('load failed') !== -1) return 'Es konnte keine Verbindung hergestellt werden. Bitte prüfen Sie Ihre Internetverbindung und laden Sie die Seite neu.';
+      return 'Leider hat etwas nicht geklappt. Bitte laden Sie die Seite neu oder schreiben Sie uns an ' + KONTAKT + '.';
+    }
+
+    // ---------- Ansichten ----------
+    function showAwaitingEmail(email) {
+      setHeading('Vielen Dank! Bitte bestätigen Sie jetzt Ihre E-Mail-Adresse.',
+        'Die Registrierung ist kostenlos und verpflichtet Sie zu nichts. Hier sehen Sie, was als Nächstes passiert.');
+      $('email-target').textContent = ' an ' + email;
+      prefillEmail(email);
+      markStep('step-email', 'current');
+      showCards(['schritte', 'anmelden', 'erneut-senden']);
+      setStatus('info', 'Fast geschafft: Bitte bestätigen Sie Ihre E-Mail-Adresse.',
+        'Erst nach dem Klick auf den Link in unserer E-Mail ist Ihre Registrierung abgeschlossen.');
+    }
+
+    function showLoginView(title, lead) {
+      setHeading(title || 'Anmelden oder Registrierung abschließen',
+        lead || 'Melden Sie sich mit der E-Mail-Adresse und dem Passwort an, die Sie bei der Registrierung gewählt haben. Noch nicht bestätigt? Dann lassen Sie sich den Bestätigungslink unten erneut schicken.');
+      prefillEmail(storedEmail());
+      showCards(['anmelden', 'erneut-senden']);
+      hideStatus();
+    }
+
+    // Stand nach abgeschlossener Registrierung – je nach Status des Unternehmens
+    function showDone(info) {
+      var c = (info && info.company) || {};
+      markStep('step-email', 'done');
+      setBadge('badge-email', 'erledigt', 'badge-ok');
+      $('step-email-text').textContent = 'Ihre E-Mail-Adresse ist bestätigt.';
+      $('dashboard-link-wrap').hidden = false;
+      showCards(['schritte']);
+      var name = c.name ? '„' + c.name + '“' : 'Ihr Unternehmen';
+      if (c.status === 'pilot_aktiv' && info.pilot_laeuft) {
+        markStep('step-pruefung', 'done'); markStep('step-bedingungen', 'done'); markStep('step-pilot', 'current');
+        setBadge('badge-pruefung', 'aufgenommen', 'badge-ok');
+        setBadge('badge-pilot', 'läuft bis ' + formatDate(c.pilot_ende), 'badge-ok');
+        setHeading('Sie sind im Pilot!', name + ' ist in die kostenlose Pilotphase aufgenommen.');
+        setStatus('ok', 'Pilotphase läuft bis ' + formatDate(c.pilot_ende) + '.',
+          'Im Unternehmensbereich können Sie jetzt Angebote veröffentlichen und anonyme Statistiken Ihrer Partnerschulen ansehen. Die Pilotphase endet automatisch – sie verlängert sich nicht.', true);
+      } else if (c.status === 'abgelehnt') {
+        markStep('step-pruefung', 'current');
+        setBadge('badge-pruefung', 'nicht aufgenommen', 'badge-wait');
+        setHeading('Leider kein Pilotplatz', name + ' wurde nicht in die Pilotphase aufgenommen.');
+        setStatus('warn', 'Ihr Unternehmen wurde nicht in den Pilot aufgenommen.',
+          'Die Plätze sind begrenzt. Fragen dazu beantworten wir gerne per E-Mail. Wenn Sie möchten, löschen wir Ihre Registrierung.', true);
+        addStatusLink(mailtoHref('Frage zur Pilotphase: ' + (c.name || ''), 'Guten Tag,\n\nich habe eine Frage zur Pilotphase.\n\nViele Grüße'), 'E-Mail an ' + KONTAKT + ' schreiben', false);
+      } else if (c.status === 'beendet' || (c.status === 'pilot_aktiv' && !info.pilot_laeuft)) {
+        markStep('step-pruefung', 'done'); markStep('step-bedingungen', 'done'); markStep('step-pilot', 'done');
+        setBadge('badge-pruefung', 'aufgenommen', 'badge-ok');
+        setBadge('badge-pilot', 'beendet', '');
+        setHeading('Ihre Pilotphase ist beendet', 'Vielen Dank, dass Sie Edufy getestet haben.');
+        setStatus('info', 'Die Pilotphase ist beendet.',
+          'Ihre Angebote sind nicht mehr öffentlich sichtbar. Es entstehen keine Kosten – es gibt keine automatische Verlängerung. Wie es weitergeht, besprechen wir gerne mit Ihnen.', true);
+      } else {
+        markStep('step-pruefung', 'current');
+        setBadge('badge-pruefung', 'wartet auf Freigabe durch Edufy', 'badge-wait');
+        setHeading('Ihr Unternehmen ist registriert!', 'Vielen Dank. Die Registrierung ist kostenlos und verpflichtet Sie zu nichts.');
+        setStatus('ok', 'Registrierung abgeschlossen – wartet auf Freigabe durch Edufy.',
+          name + ' ist bei Edufy registriert. Wir prüfen Ihre Angaben und melden uns in Kürze. Entwürfe für Ihre Angebote können Sie schon jetzt im Unternehmensbereich vorbereiten.', true);
+      }
+    }
+
+    function showDuplicate(reg, email, cleaned) {
+      var name = (reg && reg.name) || '';
+      var plz = (reg && reg.plz) || '';
+      setHeading('Ihr Unternehmen ist schon registriert', 'Ihr Konto wurde angelegt, ist aber keinem Unternehmen zugeordnet.');
+      showCards([]);
+      setStatus('warn', 'Ein Unternehmen mit diesem Namen und dieser Postleitzahl gibt es bei Edufy schon.',
+        'Vielleicht hat eine Kollegin oder ein Kollege es bereits registriert. Schreiben Sie uns – wir klären das und melden uns.', true);
+      addStatusLink(mailtoHref('Unternehmen bereits registriert' + (name ? ': ' + name : '') + (plz ? ', ' + plz : ''),
+        'Guten Tag,\n\nich wollte ' + (name ? '„' + name + '“ ' : 'unser Unternehmen ') + (plz ? '(PLZ ' + plz + ') ' : '') +
+        'bei Edufy registrieren. Laut Edufy ist es bereits registriert.\nMein Konto: ' + (email || '') + '\n\nViele Grüße'),
+        'E-Mail an ' + KONTAKT + ' schreiben', true);
+      if (cleaned) addStatusText('Ihre Registrierungsangaben haben wir aus Ihrem Konto wieder gelöscht.');
+    }
+
+    function showRegError(err, final, cleaned) {
+      setHeading('Ihre Registrierung ist noch nicht abgeschlossen',
+        final ? 'Leider konnten wir Ihr Unternehmen mit diesen Angaben nicht anlegen.' : 'Das liegt an einem vorübergehenden Problem. Ihre Angaben sind noch gespeichert.');
+      showCards([]);
+      setStatus('error', 'Die Registrierung konnte nicht abgeschlossen werden.', ' ' + translateError(err), true);
+      if (!final) addStatusLink(window.location.pathname, 'Seite neu laden und erneut versuchen', true);
+      addStatusLink(mailtoHref('Registrierung Unternehmen nicht abgeschlossen', 'Guten Tag,\n\nmeine Registrierung als Unternehmen bei Edufy konnte nicht abgeschlossen werden.\n\nViele Grüße'), 'E-Mail an ' + KONTAKT + ' schreiben', false);
+      if (cleaned) addStatusText('Ihre Registrierungsangaben haben wir aus Ihrem Konto wieder gelöscht.');
+    }
+
+    function showNoData() {
+      setHeading('Ihr Konto ist keinem Unternehmen zugeordnet', 'Für dieses Konto liegen keine Unternehmensdaten vor.');
+      showCards([]);
+      setStatus('warn', 'Bitte registrieren Sie Ihr Unternehmen oder schreiben Sie uns.',
+        'Vielleicht haben Sie sich mit einem anderen Konto angemeldet (zum Beispiel als Förderverein oder Schülerin/Schüler).', true);
+      addStatusLink('registrierung-unternehmen.html', 'Unternehmen registrieren', true);
+      addStatusLink(mailtoHref('Konto ohne Unternehmen', 'Guten Tag,\n\nmein Edufy-Konto ist keinem Unternehmen zugeordnet.\n\nViele Grüße'), 'E-Mail an ' + KONTAKT + ' schreiben', false);
+    }
+
+    function showRecovery() {
+      setHeading('Neues Passwort festlegen', 'Wählen Sie ein neues Passwort für Ihr Edufy-Konto.');
+      showCards(['neues-passwort']);
+      hideStatus();
+      $('neues-passwort-feld').focus();
+    }
+
+    // Datensparsamkeit: Registrierungsdaten aus den Konto-Metadaten löschen
+    async function clearRegistrationMetadata(all) {
+      var data = all ? { registrierung: null, vorname: null, nachname: null } : { registrierung: null };
+      try { var r = await db.auth.updateUser({ data: data }); return !r.error; } catch (e) { return false; }
+    }
+
+    async function loadCompany() {
+      var r = await db.rpc('get_my_company');
+      if (r.error) throw r.error;
+      return r.data || null;
+    }
+
+    // Prüft, ob das Unternehmen schon angelegt ist, und holt die Registrierung sonst nach
+    var finishing = false;
+    async function finishRegistration(user) {
+      if (finishing) return;
+      finishing = true;
+      $('btn-logout').hidden = false;
+      showCards([]);
+      setHeading('Stand Ihrer Registrierung', 'Einen Moment bitte – wir schließen Ihre Registrierung ab.');
+      setStatus('info', 'Einen Moment bitte …', 'Wir schließen Ihre Registrierung ab.');
+      var reg = null;
+      try {
+        var info = await loadCompany();
+        if (info) {
+          var m0 = user.user_metadata || {};
+          if (m0.registrierung) await clearRegistrationMetadata(false);
+          showDone(info);
+          return;
+        }
+        var meta = user.user_metadata || {};
+        reg = meta.registrierung && typeof meta.registrierung === 'object' ? meta.registrierung : null;
+        if (!reg || meta.rolle !== 'unternehmen') { showNoData(); return; }
+        var rpc = await db.rpc('register_company', buildRpcParams(reg));
+        if (rpc.error) throw rpc.error;
+        await clearRegistrationMetadata(false);
+        showDone(await loadCompany());
+      } catch (e) {
+        if (reg && isFinalError(e)) {
+          var cleaned = await clearRegistrationMetadata(true);
+          if (errText(e).indexOf('edufy:firma_bereits_registriert') !== -1) showDuplicate(reg, user.email, cleaned);
+          else showRegError(e, true, cleaned);
+        } else {
+          showRegError(e, false, false);
+        }
+      } finally {
+        finishing = false;
+      }
+    }
+
+    // ---------- Bestätigungs-E-Mail erneut senden ----------
+    var resendBusy = false;
+    async function doResend(email) {
+      if (resendBusy) return;
+      var input = $('resend-email');
+      input.removeAttribute('aria-invalid');
+      if (!isEmail(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        setBox('resend-status', 'error', 'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de');
+        input.focus();
+        return;
+      }
+      if (!db) { setBox('resend-status', 'error', 'Das ist technisch gerade noch nicht möglich. Bitte schreiben Sie uns an ' + KONTAKT + '.'); return; }
+      resendBusy = true; $('btn-resend').disabled = true; $('btn-resend').textContent = 'Wird gesendet …';
+      try {
+        var r = await db.auth.resend({ type: 'signup', email: email, options: { emailRedirectTo: PAGE_URL } });
+        if (r.error) throw r.error;
+        setBox('resend-status', 'ok', 'Wir haben den Bestätigungslink erneut an ' + email + ' geschickt (falls zu dieser Adresse eine unbestätigte Registrierung besteht). Bitte schauen Sie in Ihr Postfach und in den Spam-Ordner.');
+      } catch (e) {
+        setBox('resend-status', 'error', 'Die E-Mail konnte nicht gesendet werden. ' + translateError(e));
+      } finally {
+        resendBusy = false; $('btn-resend').disabled = false; $('btn-resend').textContent = 'Bestätigungs-E-Mail erneut senden';
+        $('resend-status').focus();
+      }
+    }
+    $('resend-form').addEventListener('submit', function (ev) { ev.preventDefault(); doResend($('resend-email').value.trim().toLowerCase()); });
+
+    // ---------- Passwort vergessen ----------
+    function openForgot(focus) {
+      show('passwort-vergessen', true);
+      $('btn-forgot-toggle').setAttribute('aria-expanded', 'true');
+      var login = $('login-email').value.trim();
+      if (login && !$('reset-email').value) $('reset-email').value = login;
+      if (focus) $('reset-email').focus();
+    }
+    $('btn-forgot-toggle').addEventListener('click', function () {
+      if ($('passwort-vergessen').hidden) openForgot(true);
+      else { show('passwort-vergessen', false); this.setAttribute('aria-expanded', 'false'); }
+    });
+    var resetBusy = false;
+    $('reset-form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (resetBusy) return;
+      var input = $('reset-email');
+      var email = input.value.trim().toLowerCase();
+      input.removeAttribute('aria-invalid');
+      if (!isEmail(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        setBox('reset-status', 'error', 'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de');
+        input.focus();
+        return;
+      }
+      if (!db) { setBox('reset-status', 'error', 'Das ist technisch gerade noch nicht möglich. Bitte schreiben Sie uns an ' + KONTAKT + '.'); return; }
+      resetBusy = true; $('btn-reset').disabled = true; $('btn-reset').textContent = 'Wird gesendet …';
+      try {
+        var r = await db.auth.resetPasswordForEmail(email, { redirectTo: PAGE_URL + '?modus=passwort' });
+        if (r.error) throw r.error;
+        setBox('reset-status', 'ok', 'Falls zu ' + email + ' ein Konto besteht, haben wir Ihnen einen Link zum Zurücksetzen geschickt. Bitte schauen Sie in Ihr Postfach und in den Spam-Ordner.');
+      } catch (e) {
+        setBox('reset-status', 'error', 'Der Link konnte nicht gesendet werden. ' + translateError(e));
+      } finally {
+        resetBusy = false; $('btn-reset').disabled = false; $('btn-reset').textContent = 'Link zum Zurücksetzen senden';
+        $('reset-status').focus();
+      }
+    });
+
+    // ---------- Neues Passwort speichern ----------
+    $('neues-passwort-zeigen').addEventListener('change', function () { $('neues-passwort-feld').type = this.checked ? 'text' : 'password'; });
+    var recoveryBusy = false;
+    $('recovery-form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (recoveryBusy) return;
+      var box = $('recovery-error');
+      var input = $('neues-passwort-feld');
+      box.hidden = true;
+      input.removeAttribute('aria-invalid');
+      var pw = input.value || '';
+      if (pw.length < 8) {
+        box.textContent = pw ? 'Das Passwort ist zu kurz – bitte mindestens 8 Zeichen.' : 'Bitte geben Sie ein neues Passwort ein (mindestens 8 Zeichen).';
+        input.setAttribute('aria-invalid', 'true');
+        box.hidden = false; box.focus();
+        return;
+      }
+      recoveryBusy = true; $('btn-recovery').disabled = true; $('btn-recovery').textContent = 'Wird gespeichert …';
+      try {
+        var r = await db.auth.updateUser({ password: pw });
+        if (r.error) throw r.error;
+        recoveryMode = false;
+        input.value = '';
+        await finishRegistration(r.data.user);
+        addStatusText('Ihr neues Passwort ist gespeichert.');
+      } catch (e) {
+        box.textContent = translateError(e);
+        box.hidden = false; box.focus();
+      } finally {
+        recoveryBusy = false; $('btn-recovery').disabled = false; $('btn-recovery').textContent = 'Passwort speichern';
+      }
+    });
+
+    // ---------- Anmelden ----------
+    var loginBusy = false;
+    $('login-form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (loginBusy) return;
+      var errBox = $('login-error');
+      errBox.hidden = true;
+      var email = $('login-email').value.trim();
+      var pw = $('login-passwort').value;
+      $('login-email').removeAttribute('aria-invalid');
+      $('login-passwort').removeAttribute('aria-invalid');
+      if (!email || !pw) {
+        errBox.textContent = 'Bitte geben Sie E-Mail-Adresse und Passwort ein.';
+        if (!email) $('login-email').setAttribute('aria-invalid', 'true');
+        if (!pw) $('login-passwort').setAttribute('aria-invalid', 'true');
+        errBox.hidden = false; errBox.focus();
+        return;
+      }
+      if (!db) {
+        errBox.textContent = 'Die Anmeldung ist technisch noch nicht freigeschaltet. Bitte schreiben Sie uns an ' + KONTAKT + '.';
+        errBox.hidden = false; errBox.focus();
+        return;
+      }
+      loginBusy = true; $('btn-login').disabled = true; $('btn-login').textContent = 'Anmeldung läuft …';
+      try {
+        var r = await db.auth.signInWithPassword({ email: email, password: pw });
+        if (r.error) throw r.error;
+        if (params.get('weiter') === 'dashboard') {
+          var info = await loadCompany().catch(function () { return null; });
+          if (info) { window.location.href = 'dashboard-unternehmen.html'; return; }
+        }
+        await finishRegistration(r.data.user);
+      } catch (e) {
+        errBox.textContent = translateError(e);
+        if (errText(e).indexOf('email not confirmed') !== -1) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn btn-secondary';
+          b.textContent = 'Bestätigungs-E-Mail erneut senden';
+          b.addEventListener('click', function () {
+            show('erneut-senden', true);
+            $('resend-email').value = email.toLowerCase();
+            doResend(email.toLowerCase());
+          });
+          var p = document.createElement('p'); p.style.marginTop = '.5rem'; p.appendChild(b); errBox.appendChild(p);
+        } else if (errText(e).indexOf('invalid login credentials') !== -1) {
+          var a = document.createElement('button');
+          a.type = 'button'; a.className = 'btn-link';
+          a.textContent = 'Passwort vergessen?';
+          a.addEventListener('click', function () { openForgot(true); });
+          var p2 = document.createElement('p'); p2.appendChild(a); errBox.appendChild(p2);
+        }
+        errBox.hidden = false; errBox.focus();
+      } finally {
+        loginBusy = false; $('btn-login').disabled = false; $('btn-login').textContent = 'Anmelden';
+      }
+    });
+
+    $('btn-logout').addEventListener('click', async function () {
+      if (db) { try { await db.auth.signOut(); } catch (e) { /* ignorieren */ } }
+      window.location.href = 'index.html';
+    });
+
+    // ---------- Start ----------
+    async function init() {
+      if (!db) {
+        setHeading('Stand Ihrer Registrierung', 'Hier sehen Sie nach der Registrierung, wie es weitergeht.');
+        setStatus('warn', 'Hinweis: Die Online-Registrierung ist gerade noch nicht freigeschaltet.',
+          'Bitte schreiben Sie uns an ' + KONTAKT + ' – wir melden uns persönlich bei Ihnen.');
+        showCards(wantsLogin || wantsReset ? ['anmelden', 'erneut-senden'] : []);
+        if (wantsReset) openForgot(false);
+        return;
+      }
+      var linkError = hashParams.get('error_code') || hashParams.get('error') || params.get('error_code') || params.get('error');
+      if (linkError) {
+        var desc = (hashParams.get('error_description') || params.get('error_description') || '').toLowerCase();
+        var expired = linkError.indexOf('expired') !== -1 || desc.indexOf('expired') !== -1;
+        if (recoveryMode) {
+          recoveryMode = false;
+          showLoginView('Der Link zum Zurücksetzen ist nicht mehr gültig', 'Bitte fordern Sie unten einen neuen Link an.');
+          openForgot(false);
+          setStatus('error', expired ? 'Der Link ist abgelaufen oder wurde schon benutzt.' : 'Der Link hat nicht funktioniert.',
+            ' Unter „Passwort vergessen?“ können Sie einen neuen Link anfordern.', true);
+          return;
+        }
+        showLoginView(expired ? 'Der Bestätigungslink ist abgelaufen' : 'Der Bestätigungslink hat nicht funktioniert',
+          'Falls Sie Ihre E-Mail-Adresse schon bestätigt haben, melden Sie sich einfach an. Sonst lassen Sie sich den Link unten erneut schicken – das geht auch auf einem anderen Gerät.');
+        setStatus('error', expired ? 'Der Link ist abgelaufen oder wurde schon benutzt.' : 'Der Link hat nicht funktioniert.',
+          ' Bitte melden Sie sich an oder lassen Sie sich die Bestätigungs-E-Mail erneut schicken.', true);
+        return;
+      }
+      try {
+        var s = await db.auth.getSession();
+        var session = s.data && s.data.session;
+        if (session && session.user) {
+          $('btn-logout').hidden = false;
+          if (recoveryMode) { showRecovery(); return; }
+          await finishRegistration(session.user);
+          return;
+        }
+      } catch (e) {
+        showLoginView();
+        setStatus('error', 'Ihr Anmeldestatus konnte nicht geprüft werden.', ' ' + translateError(e), true);
+        return;
+      }
+      var email = storedEmail();
+      if (wantsReset) {
+        showLoginView('Passwort vergessen?', 'Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.');
+        openForgot(true);
+      } else if (wantsLogin) {
+        showLoginView('Anmelden', 'Melden Sie sich mit der E-Mail-Adresse und dem Passwort an, die Sie bei der Registrierung gewählt haben.');
+        $('login-email').focus();
+      } else if (urlStatus === 'email' && email) {
+        showAwaitingEmail(email);
+      } else {
+        showLoginView();
+      }
+    }
+    init();
+  })();
+  </script>
+</body>
+</html>

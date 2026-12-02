@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Unternehmensbereich – Edufy</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
+      --white: #FFFFFF; --off: #F8FAFC;
+      --text: #1E293B; --muted: #475569; --on-dark: #CBD5E1; --line: #E2E8F0;
+      --error: #B91C1C; --error-bg: #FEF2F2; --ok-bg: #ECFDF5; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
+      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .site-header { background: var(--navy); padding: 0 1rem; }
+    .site-header-inner { max-width: 1000px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
+    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .logo span { color: var(--teall); }
+    .header-actions { display: flex; gap: .5rem 1rem; align-items: center; flex-wrap: wrap; }
+    .header-link { color: var(--on-dark); text-decoration: none; font-size: .9375rem; display: inline-flex; align-items: center; min-height: 44px; }
+    .header-link:hover { color: var(--white); text-decoration: underline; }
+    .header-btn { background: transparent; color: var(--on-dark); border: 1px solid rgba(255,255,255,.4); border-radius: 8px; font: inherit; font-size: .9375rem; min-height: 44px; padding: 0 1rem; cursor: pointer; }
+    .header-btn:hover { color: var(--white); border-color: var(--white); }
+    .site-header :focus-visible { outline-color: var(--teall); }
+
+    main { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    main:focus { outline: none; }
+    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 5vw, 2.3rem); line-height: 1.15; color: var(--navy); margin-bottom: .35rem; }
+    h2 { font-size: 1.3rem; color: var(--navy); line-height: 1.3; margin-bottom: .5rem; }
+    h3 { font-size: 1.0625rem; color: var(--navy); line-height: 1.35; }
+    .lead { color: var(--muted); margin-bottom: 1.25rem; }
+    .muted { color: var(--muted); }
+    .small { font-size: .9375rem; }
+
+    .page-nav { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin: 0 0 1.25rem; list-style: none; }
+    .page-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; border: 1.5px solid #94A3B8; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: .9375rem; color: var(--navy); background: var(--white); }
+    .page-nav a:hover { border-color: var(--teal); }
+
+    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
+    .notice:focus { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .notice p + p, .notice p { margin-top: .4rem; }
+    .notice p:first-child { margin-top: 0; }
+    .notice-ok { background: var(--ok-bg); border-color: #6EE7B7; color: #064E3B; }
+    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
+    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
+    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
+    .notice strong { display: block; margin-bottom: .25rem; }
+    .notice ul { margin: .4rem 0 0 1.2rem; }
+    .notice a:not(.btn) { color: inherit; font-weight: 600; }
+
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); scroll-margin-top: 1rem; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
+    .badge { display: inline-block; font-size: .8125rem; font-weight: 700; border-radius: 100px; padding: .15rem .65rem; background: #E2E8F0; color: #334155; white-space: nowrap; }
+    .badge-ok { background: #D1FAE5; color: #065F46; }
+    .badge-wait { background: #FEF3C7; color: #78350F; }
+    .badge-off { background: #FEE2E2; color: #7F1D1D; }
+    .badge-info { background: #E0E7FF; color: #3730A3; }
+
+    .field { margin-bottom: 1.1rem; }
+    .field > label, .field legend { display: block; font-weight: 600; margin-bottom: .3rem; color: var(--text); }
+    .opt { font-weight: 400; color: var(--muted); }
+    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="date"], select, textarea {
+      width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text);
+      background: var(--white); border: 2px solid #64748B; border-radius: 8px;
+    }
+    input[readonly] { background: var(--off); }
+    textarea { min-height: 8rem; resize: vertical; }
+    select { appearance: auto; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    [aria-invalid="true"] { border-color: var(--error) !important; }
+    fieldset { border: 0; min-width: 0; }
+    .row { display: grid; grid-template-columns: 1fr 2fr; gap: 0 1rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    .choice { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .45rem 0; cursor: pointer; font-weight: 400; }
+    .choice input { width: 24px; height: 24px; margin-top: .1rem; flex: 0 0 auto; accent-color: var(--teal); cursor: pointer; }
+    .choice-sub { margin: 0 0 .5rem 2.2rem; }
+    .counter { display: block; font-size: .875rem; color: var(--muted); text-align: right; margin-top: .2rem; }
+    .err { display: block; color: var(--error); font-weight: 600; font-size: .9375rem; margin-top: .3rem; }
+    .err:empty { display: none; }
+    .err::before { content: '⚠ '; }
+    .err:empty::before { content: ''; }
+    .school-list { max-height: 16rem; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: .25rem .75rem; }
+
+    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .65rem 1.3rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn-primary { background: var(--teal); color: var(--white); }
+    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
+    .btn-secondary { background: var(--white); color: var(--navy); border-color: #64748B; }
+    .btn-secondary:hover { border-color: var(--navy); }
+    .btn-danger { background: var(--white); color: var(--error); border-color: var(--error); }
+    .btn-danger:hover { background: var(--error-bg); }
+    .btn-small { min-height: 44px; padding: .4rem .9rem; font-size: .9375rem; }
+    .btn[disabled] { opacity: .7; cursor: wait; }
+    .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+    ul.offers { list-style: none; display: grid; gap: .75rem; }
+    .offer { border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+    .offer-top { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center; margin-bottom: .25rem; }
+    .offer h3 { overflow-wrap: anywhere; }
+    .offer-meta { color: var(--muted); font-size: .9375rem; }
+    .offer-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+    .empty { border: 1px dashed #94A3B8; border-radius: 12px; padding: 1.25rem; text-align: center; color: var(--muted); }
+
+    dl.kv { display: grid; grid-template-columns: minmax(130px, 35%) 1fr; gap: .3rem 1rem; }
+    dl.kv dt { color: var(--muted); }
+    dl.kv dd { overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; max-width: 520px; font-size: .9875rem; margin-top: .5rem; }
+    caption { text-align: left; font-weight: 700; color: var(--navy); padding-bottom: .35rem; }
+    th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+    th { background: var(--off); font-weight: 600; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
+    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
+    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
+    footer a:hover { color: var(--white); }
+    footer :focus-visible { outline-color: var(--teall); }
+
+    @media (max-width: 600px) {
+      main { padding-top: 1.25rem; }
+      .card { padding: 1.1rem; }
+      .row, .row-2 { grid-template-columns: 1fr; }
+      dl.kv { grid-template-columns: 1fr; gap: 0; }
+      dl.kv dd { margin-bottom: .4rem; }
+      .actions .btn { flex: 1 1 100%; }
+      .offer-actions .btn { flex: 1 1 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo" aria-label="Edufy – zur Startseite">Edu<span>fy</span></a>
+      <div class="header-actions">
+        <a href="angebote.html" class="header-link">Öffentliche Angebote</a>
+        <button type="button" class="header-btn" id="btn-logout" hidden>Abmelden</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+    <h1 id="title">Unternehmensbereich</h1>
+    <p class="lead" id="lead">Einen Moment bitte – wir laden Ihre Daten.</p>
+
+    <div id="page-status" class="notice notice-info" role="status" aria-live="polite" tabindex="-1">
+      <strong>Einen Moment bitte …</strong> Wir laden Ihre Daten.
+    </div>
+
+    <div id="app" hidden>
+      <ul class="page-nav" aria-label="Bereiche dieser Seite">
+        <li><a href="#angebote">Angebote</a></li>
+        <li><a href="#statistik">Schulstatistik</a></li>
+        <li><a href="#profil">Firmenprofil</a></li>
+        <li><a href="#meine-daten">Ihre Daten</a></li>
+      </ul>
+
+      <!-- Status -->
+      <section class="card" id="status-card" aria-labelledby="h-status">
+        <div class="card-head">
+          <h2 id="h-status">Stand Ihrer Pilotphase</h2>
+          <span class="badge" id="status-badge"></span>
+        </div>
+        <div id="status-text"></div>
+      </section>
+
+      <!-- Angebote -->
+      <section class="card" id="angebote" aria-labelledby="h-angebote">
+        <div class="card-head">
+          <h2 id="h-angebote">Ihre Angebote</h2>
+          <button type="button" class="btn btn-primary btn-small" id="btn-new-offer">Neues Angebot</button>
+        </div>
+        <p class="muted small" id="angebote-intro"></p>
+        <div id="offers-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+        <form id="offer-form" class="card" style="box-shadow:none;margin-top:1rem" novalidate hidden aria-labelledby="h-offer-form">
+          <h3 id="h-offer-form" tabindex="-1">Neues Angebot</h3>
+          <p class="hint" style="margin:.25rem 0 1rem">Bitte keine Namen oder Kontaktdaten von Mitarbeitenden ins Angebot schreiben – die Kontaktfunktion für Schülerinnen und Schüler kommt später über Edufy. Formulieren Sie Angebote für alle Geschlechter (m/w/d) und achten Sie bei Minderjährigen auf das Jugendarbeitsschutzgesetz.</p>
+          <div id="offer-errors" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+          <div class="row-2">
+            <div class="field">
+              <label for="o-typ">Art des Angebots</label>
+              <select id="o-typ" required aria-describedby="o-typ-err">
+                <option value="">Bitte auswählen</option>
+                <option value="praktikum">Praktikum</option>
+                <option value="ausbildung">Ausbildung</option>
+                <option value="duales_studium">Duales Studium</option>
+                <option value="schnuppertag">Schnuppertag</option>
+              </select>
+              <span class="err" id="o-typ-err"></span>
+            </div>
+            <div class="field">
+              <label for="o-beruf">Passender Beruf <span class="opt">(freiwillig)</span></label>
+              <select id="o-beruf" aria-describedby="o-beruf-hint">
+                <option value="">Kein bestimmter Beruf</option>
+              </select>
+              <span class="hint" id="o-beruf-hint">Verlinkt Ihr Angebot mit der Berufsbeschreibung bei Edufy.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="o-titel">Titel</label>
+            <span class="hint" id="o-titel-hint">z. B. „Schülerpraktikum in der Elektrowerkstatt (m/w/d)“</span>
+            <input type="text" id="o-titel" maxlength="120" autocomplete="off" required aria-describedby="o-titel-hint o-titel-err" />
+            <span class="err" id="o-titel-err"></span>
+          </div>
+          <div class="field">
+            <label for="o-beschreibung">Beschreibung</label>
+            <span class="hint" id="o-beschreibung-hint">Was erwartet die Jugendlichen? Was lernen sie? Was sollten sie mitbringen? Mindestens 20 Zeichen.</span>
+            <textarea id="o-beschreibung" maxlength="3000" rows="6" autocomplete="off" required aria-describedby="o-beschreibung-hint o-beschreibung-count o-beschreibung-err"></textarea>
+            <span class="counter" id="o-beschreibung-count" aria-live="polite">0 von 3000 Zeichen</span>
+            <span class="err" id="o-beschreibung-err"></span>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="o-plz">PLZ des Einsatzorts</label>
+              <input type="text" id="o-plz" inputmode="numeric" maxlength="5" autocomplete="off" required aria-describedby="o-plz-err" />
+              <span class="err" id="o-plz-err"></span>
+            </div>
+            <div class="field">
+              <label for="o-ort">Einsatzort</label>
+              <input type="text" id="o-ort" maxlength="100" autocomplete="off" required aria-describedby="o-ort-err" />
+              <span class="err" id="o-ort-err"></span>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="o-beginn">Beginn <span class="opt">(freiwillig)</span></label>
+              <span class="hint" id="o-beginn-hint">Leer lassen = nach Absprache. Nach dem Beginn wird das Angebot nicht mehr öffentlich angezeigt.</span>
+              <input type="date" id="o-beginn" aria-describedby="o-beginn-hint o-beginn-err" />
+              <span class="err" id="o-beginn-err"></span>
+            </div>
+            <div class="field">
+              <label for="o-dauer">Dauer <span class="opt">(freiwillig)</span></label>
+              <span class="hint" id="o-dauer-hint">z. B. „2 Wochen“, „3 Jahre“, „1 Tag“</span>
+              <input type="text" id="o-dauer" maxlength="60" autocomplete="off" aria-describedby="o-dauer-hint" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="o-alter">Mindestalter <span class="opt">(freiwillig)</span></label>
+            <select id="o-alter">
+              <option value="">Kein Mindestalter</option>
+              <option value="12">ab 12 Jahren</option>
+              <option value="13">ab 13 Jahren</option>
+              <option value="14">ab 14 Jahren</option>
+              <option value="15">ab 15 Jahren</option>
+              <option value="16">ab 16 Jahren</option>
+              <option value="17">ab 17 Jahren</option>
+              <option value="18">ab 18 Jahren</option>
+            </select>
+          </div>
+          <fieldset class="field" aria-describedby="o-sicht-err">
+            <legend>Für wen ist das Angebot gedacht?</legend>
+            <label class="choice"><input type="radio" name="o-sicht" value="alle" checked /> <span>Für alle – öffentlich auf der Angebotsseite</span></label>
+            <label class="choice"><input type="radio" name="o-sicht" value="region" /> <span>Für eine Region – öffentlich, mit Hinweis auf Ihre Postleitzahl-Bereiche</span></label>
+            <div class="choice-sub" id="o-region-wrap" hidden>
+              <label for="o-plz-bereiche">Postleitzahl-Bereiche</label>
+              <span class="hint" id="o-plz-bereiche-hint">Anfang der Postleitzahl, 2 bis 5 Ziffern, durch Komma getrennt – z. B. „44, 45, 58“. Höchstens 20.</span>
+              <input type="text" id="o-plz-bereiche" inputmode="numeric" autocomplete="off" aria-describedby="o-plz-bereiche-hint o-plz-bereiche-err" />
+              <span class="err" id="o-plz-bereiche-err"></span>
+            </div>
+            <label class="choice"><input type="radio" name="o-sicht" value="schulen" id="o-sicht-schulen" /> <span>Nur für bestimmte Partnerschulen – nur angemeldete Schülerinnen und Schüler dieser Schulen sehen es</span></label>
+            <div class="choice-sub" id="o-schulen-wrap" hidden>
+              <p class="hint" id="o-schulen-hint">Partnerschulen sind Schulen, deren Förderverein bei Edufy aktiv ist.</p>
+              <div class="school-list" id="o-schulen" role="group" aria-labelledby="o-schulen-hint"></div>
+              <span class="err" id="o-schulen-err"></span>
+            </div>
+            <span class="err" id="o-sicht-err"></span>
+          </fieldset>
+          <div class="field" id="o-pub-wrap">
+            <label class="choice"><input type="checkbox" id="o-veroeffentlicht" aria-describedby="o-pub-hint" /> <span>Angebot veröffentlichen</span></label>
+            <span class="hint" id="o-pub-hint"></span>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="btn-offer-save">Angebot speichern</button>
+            <button type="button" class="btn btn-secondary" id="btn-offer-cancel">Abbrechen</button>
+          </div>
+        </form>
+
+        <div id="offers-list" style="margin-top:1rem"></div>
+      </section>
+
+      <!-- Schulstatistik -->
+      <section class="card" id="statistik" aria-labelledby="h-statistik">
+        <h2 id="h-statistik">Schulstatistik</h2>
+        <p class="muted small">Anonyme Zahlen je Partnerschule: wie viele Schülerinnen und Schüler Edufy nutzen und in welcher Klassenstufe. Werte unter 10 Personen zeigen wir nicht – auch keine, aus denen man sie zurückrechnen könnte. Namen oder Kontaktdaten gibt es hier nie.</p>
+        <div id="stats-locked" class="notice notice-info" style="margin-top:1rem" hidden>
+          <strong>Ab der Aufnahme in den Pilot verfügbar.</strong>
+          Sobald Ihr Unternehmen in die Pilotphase aufgenommen ist, können Sie hier eine Partnerschule auswählen.
+        </div>
+        <form id="stats-form" novalidate hidden style="margin-top:1rem">
+          <div class="field">
+            <label for="stats-school">Partnerschule</label>
+            <select id="stats-school" aria-describedby="stats-school-hint">
+              <option value="">Bitte auswählen</option>
+            </select>
+            <span class="hint" id="stats-school-hint">Nur Schulen, deren Förderverein bei Edufy aktiv ist. Angezeigt werden Name und Ort.</span>
+          </div>
+          <button type="submit" class="btn btn-secondary" id="btn-stats">Statistik anzeigen</button>
+        </form>
+        <div id="stats-result" aria-live="polite" style="margin-top:1rem"></div>
+      </section>
+
+      <!-- Firmenprofil -->
+      <section class="card" id="profil" aria-labelledby="h-profil">
+        <h2 id="h-profil">Firmenprofil</h2>
+        <p class="muted small">Name, Ort, Branche, Größe, Website und Kurzbeschreibung erscheinen öffentlich bei Ihren veröffentlichten Angeboten. Die Straße nicht.</p>
+        <form id="profil-form" novalidate style="margin-top:1rem">
+          <div id="profil-errors" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+          <div class="field">
+            <label for="p-name">Name des Unternehmens</label>
+            <input type="text" id="p-name" autocomplete="organization" maxlength="200" required aria-describedby="p-name-err" />
+            <span class="err" id="p-name-err"></span>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="p-rechtsform">Rechtsform</label>
+              <select id="p-rechtsform" required>
+                <option value="einzelunternehmen">Einzelunternehmen / e. K.</option>
+                <option value="gbr">GbR</option>
+                <option value="ohg">OHG</option>
+                <option value="kg">KG</option>
+                <option value="gmbh">GmbH</option>
+                <option value="gmbh_co_kg">GmbH &amp; Co. KG</option>
+                <option value="ug">UG (haftungsbeschränkt)</option>
+                <option value="ag">AG</option>
+                <option value="eg">eG (Genossenschaft)</option>
+                <option value="ev">e. V. (Verein)</option>
+                <option value="oeffentlich">Öffentlicher Arbeitgeber</option>
+                <option value="sonstige">Andere Rechtsform</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p-groesse">Anzahl Beschäftigte</label>
+              <select id="p-groesse" required>
+                <option value="1-9">1 bis 9</option>
+                <option value="10-49">10 bis 49</option>
+                <option value="50-249">50 bis 249</option>
+                <option value="250+">250 und mehr</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-branche">Branche</label>
+            <select id="p-branche" required>
+              <option value="handwerk">Handwerk</option>
+              <option value="industrie">Industrie / Technik</option>
+              <option value="bau">Bau</option>
+              <option value="handel">Handel</option>
+              <option value="it">IT</option>
+              <option value="gesundheit_pflege">Gesundheit / Pflege</option>
+              <option value="soziales">Soziales / Erziehung</option>
+              <option value="gastronomie_tourismus">Gastronomie / Tourismus</option>
+              <option value="logistik">Logistik / Verkehr</option>
+              <option value="finanzen_versicherung">Banken / Versicherungen</option>
+              <option value="oeffentlicher_dienst">Öffentlicher Dienst</option>
+              <option value="landwirtschaft_umwelt">Landwirtschaft / Umwelt</option>
+              <option value="medien_gestaltung">Medien / Gestaltung</option>
+              <option value="dienstleistung">Dienstleistung</option>
+              <option value="sonstige">Andere Branche</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-strasse">Straße und Hausnummer</label>
+            <input type="text" id="p-strasse" autocomplete="address-line1" maxlength="200" required aria-describedby="p-strasse-err" />
+            <span class="err" id="p-strasse-err"></span>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="p-plz">Postleitzahl</label>
+              <input type="text" id="p-plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="p-plz-err" />
+              <span class="err" id="p-plz-err"></span>
+            </div>
+            <div class="field">
+              <label for="p-ort">Ort</label>
+              <input type="text" id="p-ort" autocomplete="address-level2" maxlength="100" required aria-describedby="p-ort-err" />
+              <span class="err" id="p-ort-err"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-website">Website <span class="opt">(freiwillig)</span></label>
+            <input type="url" id="p-website" inputmode="url" autocomplete="url" maxlength="200" aria-describedby="p-website-err" />
+            <span class="err" id="p-website-err"></span>
+          </div>
+          <div class="field">
+            <label for="p-kurz">Kurzbeschreibung <span class="opt">(freiwillig)</span></label>
+            <textarea id="p-kurz" maxlength="1000" rows="4" autocomplete="off" aria-describedby="p-kurz-count"></textarea>
+            <span class="counter" id="p-kurz-count" aria-live="polite">0 von 1000 Zeichen</span>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="btn-profil">Firmenprofil speichern</button>
+          </div>
+          <div id="profil-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
+        </form>
+      </section>
+
+      <!-- Ihre Daten -->
+      <section class="card" id="meine-daten" aria-labelledby="h-daten">
+        <h2 id="h-daten">Ihre Daten als Ansprechperson</h2>
+        <p class="muted small">Diese Angaben sind nicht öffentlich. Wir nutzen sie nur, um Sie zur Pilotphase zu kontaktieren.</p>
+        <form id="daten-form" novalidate style="margin-top:1rem">
+          <div id="daten-errors" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+          <div class="row-2">
+            <div class="field">
+              <label for="m-vorname">Vorname</label>
+              <input type="text" id="m-vorname" autocomplete="given-name" maxlength="100" required aria-describedby="m-vorname-err" />
+              <span class="err" id="m-vorname-err"></span>
+            </div>
+            <div class="field">
+              <label for="m-nachname">Nachname</label>
+              <input type="text" id="m-nachname" autocomplete="family-name" maxlength="100" required aria-describedby="m-nachname-err" />
+              <span class="err" id="m-nachname-err"></span>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="m-funktion">Funktion</label>
+              <select id="m-funktion" autocomplete="organization-title" required>
+                <option value="inhaber">Inhaber/-in</option>
+                <option value="geschaeftsfuehrung">Geschäftsführung</option>
+                <option value="ausbildungsleitung">Ausbildungsleitung</option>
+                <option value="personal">Personalabteilung</option>
+                <option value="sonstiges">Andere Funktion</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-telefon">Telefon <span class="opt">(freiwillig)</span></label>
+              <input type="tel" id="m-telefon" autocomplete="tel" maxlength="40" aria-describedby="m-telefon-err" />
+              <span class="err" id="m-telefon-err"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="m-email">E-Mail-Adresse</label>
+            <span class="hint" id="m-email-hint">Ändern Sie Ihre Anmelde-Adresse bitte per E-Mail an hallo@edufy.world.</span>
+            <input type="email" id="m-email" autocomplete="email" readonly aria-describedby="m-email-hint" />
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="btn-daten">Ihre Daten speichern</button>
+            <a class="btn btn-secondary" href="unternehmen-bestaetigung.html#passwort-vergessen">Passwort ändern</a>
+          </div>
+          <div id="daten-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
+        </form>
+        <h3 style="margin-top:1.5rem">Registrierung löschen</h3>
+        <p class="small muted">Eine E-Mail genügt: Wir löschen Ihr Konto, Ihr Firmenprofil und alle Angebote. <a href="mailto:hallo@edufy.world?subject=Unternehmenskonto%20l%C3%B6schen" id="mail-loeschen">E-Mail an hallo@edufy.world schreiben</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Edufy</span>
+      <nav aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="mailto:hallo@edufy.world">Kontakt</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase-js-2.45.4.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var KONTAKT = 'hallo@edufy.world';
+    var db = window.edufyDbReady ? window.edufyDb : null;
+    var TYP = { praktikum: 'Praktikum', ausbildung: 'Ausbildung', duales_studium: 'Duales Studium', schnuppertag: 'Schnuppertag' };
+    var GRUPPE = { '5-7': 'Klasse 5 bis 7', '8': 'Klasse 8', '9': 'Klasse 9', '10': 'Klasse 10', '11-13': 'Klasse 11 bis 13', 'fertig': 'Schule abgeschlossen' };
+    var OFFER_COLS = 'id, typ, titel, beschreibung, beruf_id, plz, ort, beginn, dauer, mindestalter, veroeffentlicht, veroeffentlicht_am, sichtbarkeit, sichtbar_plz_bereiche, sichtbar_fuer_schulen, updated_at';
+
+    var state = { user: null, info: null, pilot: false, offers: [], schools: null, berufe: {}, studium: {}, editId: null };
+
+    // ---------- Hilfsfunktionen (ohne Regex, CLAUDE.md Regel 3) ----------
+    function $(id) { return document.getElementById(id); }
+    function val(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = String(text);
+      return n;
+    }
+    function isDigits(s) {
+      if (!s) return false;
+      for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (c < 48 || c > 57) return false; }
+      return true;
+    }
+    function isPhone(s) {
+      var allowed = '0123456789+ /-()';
+      var digits = 0;
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        if (allowed.indexOf(ch) === -1) return false;
+        if (isDigits(ch)) digits++;
+      }
+      return digits >= 6;
+    }
+    function normalizeWebsite(s) {
+      var v = String(s || '').trim();
+      if (!v) return '';
+      var low = v.toLowerCase();
+      if (low.indexOf('http://') !== 0 && low.indexOf('https://') !== 0) v = 'https://' + v;
+      return v;
+    }
+    function isWebsite(s) {
+      if (!s) return true;
+      if (s.length > 200 || s.indexOf(' ') !== -1) return false;
+      var rest = s.slice(s.indexOf('://') + 3);
+      var end = rest.length;
+      ['/', '?', '#', ':'].forEach(function (c) { var p = rest.indexOf(c); if (p !== -1 && p < end) end = p; });
+      var host = rest.slice(0, end).toLowerCase();
+      if (host.length < 4 || host.indexOf('.') < 1 || host.charAt(host.length - 1) === '.' || host.indexOf('..') !== -1) return false;
+      var ok = 'abcdefghijklmnopqrstuvwxyz0123456789-.äöü';
+      for (var i = 0; i < host.length; i++) { if (ok.indexOf(host.charAt(i)) === -1) return false; }
+      var tld = host.slice(host.lastIndexOf('.') + 1);
+      if (tld.length < 2) return false;
+      for (var j = 0; j < tld.length; j++) { var c = tld.charCodeAt(j); if (c < 97 || c > 122) return false; }
+      return true;
+    }
+    // „44, 45 58“ → ['44','45','58'] (nur Ziffernfolgen, ohne Regex)
+    function parsePlzBereiche(s) {
+      var out = [], cur = '';
+      var str = String(s || '');
+      for (var i = 0; i <= str.length; i++) {
+        var ch = i < str.length ? str.charAt(i) : ' ';
+        if (isDigits(ch)) { cur += ch; continue; }
+        if (ch !== ' ' && ch !== ',' && ch !== ';') return null;   // unerlaubtes Zeichen
+        if (cur) { if (out.indexOf(cur) === -1) out.push(cur); cur = ''; }
+      }
+      return out;
+    }
+    function formatDate(iso) {
+      if (!iso) return '';
+      var p = String(iso).slice(0, 10).split('-');
+      return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : String(iso);
+    }
+    function daysUntil(iso, todayIso) {
+      var a = Date.parse(String(todayIso).slice(0, 10) + 'T00:00:00Z');
+      var b = Date.parse(String(iso).slice(0, 10) + 'T00:00:00Z');
+      if (isNaN(a) || isNaN(b)) return null;
+      return Math.round((b - a) / 86400000);
+    }
+    function errText(err) { return String((err && (err.message || err.error_description || err.msg || err.details)) || err || '').toLowerCase(); }
+    function translateError(err) {
+      var m = errText(err);
+      if (m.indexOf('edufy:nicht_angemeldet') !== -1 || m.indexOf('jwt') !== -1) return 'Sie sind nicht mehr angemeldet. Bitte melden Sie sich erneut an.';
+      if (m.indexOf('edufy:pilot_nicht_aktiv') !== -1) return 'Das geht erst, wenn Ihr Unternehmen in die Pilotphase aufgenommen ist und der Pilot läuft.';
+      if (m.indexOf('edufy:ungueltige_schule') !== -1) return 'Mindestens eine ausgewählte Schule ist keine aktive Partnerschule mehr. Bitte laden Sie die Seite neu und wählen Sie erneut.';
+      if (m.indexOf('edufy:zu_viele_angebote') !== -1) return 'Sie haben die Höchstzahl von 50 Angeboten erreicht. Bitte löschen Sie alte Angebote.';
+      if (m.indexOf('edufy:zu_viele_abfragen') !== -1) return 'Sie haben heute schon sehr viele Statistiken abgerufen. Bitte versuchen Sie es morgen wieder.';
+      if (m.indexOf('edufy:schule_nicht_verfuegbar') !== -1) return 'Für diese Schule gibt es keine Statistik (mehr). Bitte wählen Sie eine andere Schule.';
+      if (m.indexOf('edufy:kein_unternehmen') !== -1) return 'Ihr Konto ist keinem Unternehmen zugeordnet.';
+      if (m.indexOf('row-level security') !== -1) return 'Ihr Unternehmen kann gerade keine Angebote anlegen oder ändern (Pilot beendet oder nicht aufgenommen).';
+      if (m.indexOf('companies_name_plz_uniq') !== -1 || m.indexOf('duplicate key') !== -1) return 'Ein Unternehmen mit diesem Namen und dieser Postleitzahl gibt es bei Edufy schon.';
+      if (m.indexOf('website') !== -1) return 'Die Website-Adresse wurde nicht akzeptiert. Beispiel: www.ihre-firma.de';
+      if (m.indexOf('check constraint') !== -1 || m.indexOf('violates') !== -1) return 'Einige Angaben passen nicht. Bitte prüfen Sie Ihre Eingaben.';
+      if (m.indexOf('failed to fetch') !== -1 || m.indexOf('network') !== -1 || m.indexOf('load failed') !== -1) return 'Es konnte keine Verbindung hergestellt werden. Bitte prüfen Sie Ihre Internetverbindung.';
+      return 'Leider hat etwas nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns an ' + KONTAKT + '.';
+    }
+    function isAuthError(err) { var m = errText(err); return m.indexOf('edufy:nicht_angemeldet') !== -1 || m.indexOf('jwt') !== -1; }
+
+    function setNotice(id, type, title, text, focus) {
+      var box = $(id);
+      box.className = 'notice notice-' + type;
+      box.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      box.textContent = '';
+      if (title) box.appendChild(el('strong', null, title));
+      if (text) box.appendChild(document.createTextNode(text));
+      box.hidden = false;
+      if (focus) box.focus();
+      return box;
+    }
+    function setFieldError(id, msg) {
+      var input = $(id), err = $(id + '-err');
+      if (err) err.textContent = msg || '';
+      if (input) { if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+    }
+    function showErrorList(boxId, errors) {
+      var box = $(boxId);
+      box.textContent = '';
+      if (!errors.length) { box.hidden = true; return; }
+      box.className = 'notice notice-error';
+      box.appendChild(el('strong', null, errors.length === 1 ? 'Bitte prüfen Sie eine Angabe:' : 'Bitte prüfen Sie ' + errors.length + ' Angaben:'));
+      var ul = el('ul');
+      errors.forEach(function (e) {
+        var li = el('li'), a = el('a', null, e.msg);
+        a.href = '#' + e.id;
+        a.addEventListener('click', function (ev) { ev.preventDefault(); var t = $(e.id); if (t) t.focus(); });
+        li.appendChild(a); ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      box.hidden = false;
+      box.focus();
+    }
+    function busy(btn, on, label) {
+      btn.disabled = on;
+      btn.setAttribute('aria-busy', on ? 'true' : 'false');
+      if (on) { btn.setAttribute('data-label', btn.textContent); btn.textContent = label || 'Wird gespeichert …'; }
+      else if (btn.getAttribute('data-label')) btn.textContent = btn.getAttribute('data-label');
+    }
+
+    // ---------- Inhalte (Berufs-/Studiennamen) ----------
+    function loadJson(name) {
+      return fetch('data/' + name + '.json', { cache: 'no-cache', credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .catch(function () { return null; });
+    }
+    async function loadContent() {
+      var b = await loadJson('berufe');
+      var s = await loadJson('studium');
+      var list = (b && Array.isArray(b.berufe)) ? b.berufe : [];
+      list.forEach(function (x) { if (x && x.id) state.berufe[x.id] = x.name || x.id; });
+      var sl = (s && Array.isArray(s.studiengaenge)) ? s.studiengaenge : [];
+      sl.forEach(function (x) { if (x && x.id) state.studium[x.id] = x.name || x.id; });
+      var sel = $('o-beruf');
+      list.slice().sort(function (x, y) { return String(x.name).localeCompare(String(y.name), 'de'); }).forEach(function (x) {
+        if (!x || !x.id) return;
+        var o = el('option', null, x.name || x.id); o.value = x.id; sel.appendChild(o);
+      });
+    }
+
+    // ---------- Status ----------
+    function renderStatus() {
+      var info = state.info, c = info.company;
+      $('title').textContent = 'Unternehmensbereich';
+      $('lead').textContent = c.name + ' · ' + c.plz + ' ' + c.ort;
+      var badge = $('status-badge'), box = $('status-text');
+      box.textContent = '';
+      function p(text) { box.appendChild(el('p', null, text)); }
+      if (state.pilot) {
+        var d = daysUntil(c.pilot_ende, info.heute);
+        badge.textContent = 'Pilot läuft'; badge.className = 'badge badge-ok';
+        p('Ihre kostenlose Pilotphase läuft vom ' + formatDate(c.pilot_start) + ' bis ' + formatDate(c.pilot_ende) + (d !== null ? ' (noch ' + (d + 1) + (d === 0 ? ' Tag' : ' Tage') + ').' : '.'));
+        p('Sie können Angebote veröffentlichen und anonyme Statistiken Ihrer Partnerschulen ansehen. Die Pilotphase endet automatisch und verlängert sich nicht. Rechtzeitig vor dem Ende sprechen wir mit Ihnen über das Danach.');
+      } else if (c.status === 'registriert') {
+        badge.textContent = 'Wartet auf Freigabe durch Edufy'; badge.className = 'badge badge-wait';
+        p('Vielen Dank für Ihre Registrierung. Wir prüfen Ihre Angaben und melden uns bei Ihnen. Die Pilotphase ist auf 20 Unternehmen begrenzt.');
+        p('Bis dahin können Sie Ihr Firmenprofil vervollständigen und Angebote als Entwurf vorbereiten. Veröffentlichen und Schulstatistiken sind ab der Aufnahme in den Pilot möglich.');
+      } else if (c.status === 'abgelehnt') {
+        badge.textContent = 'Nicht aufgenommen'; badge.className = 'badge badge-off';
+        p('Ihr Unternehmen wurde nicht in die Pilotphase aufgenommen. Fragen beantworten wir gerne unter ' + KONTAKT + '. Auf Wunsch löschen wir Ihre Registrierung.');
+      } else {
+        badge.textContent = 'Pilot beendet'; badge.className = 'badge';
+        p('Ihre Pilotphase ist beendet' + (c.pilot_ende ? ' (letzter Tag: ' + formatDate(c.pilot_ende) + ')' : '') + '. Ihre Angebote sind nicht mehr öffentlich. Es entstehen keine Kosten – es gibt keine automatische Verlängerung.');
+      }
+      $('angebote-intro').textContent = state.pilot
+        ? 'Veröffentlichte Angebote erscheinen auf der öffentlichen Angebotsseite – ohne Ihre Kontaktdaten. Schülerinnen und Schüler können Sie darüber noch nicht direkt kontaktieren; diese Funktion kommt später.'
+        : 'Entwürfe sehen nur Sie. Veröffentlichen können Sie ab der Aufnahme in den Pilot.';
+      var canEdit = c.status === 'registriert' || c.status === 'pilot_aktiv';
+      $('btn-new-offer').hidden = !canEdit;
+      $('stats-locked').hidden = state.pilot;
+      $('stats-form').hidden = !state.pilot;
+    }
+
+    // ---------- Angebote ----------
+    async function loadOffers() {
+      var r = await db.from('offers').select(OFFER_COLS).order('updated_at', { ascending: false });
+      if (r.error) throw r.error;
+      state.offers = r.data || [];
+    }
+    function offerById(id) { for (var i = 0; i < state.offers.length; i++) { if (state.offers[i].id === id) return state.offers[i]; } return null; }
+    function sichtText(o) {
+      if (o.sichtbarkeit === 'region') return 'Region: PLZ ' + (o.sichtbar_plz_bereiche || []).join(', ');
+      if (o.sichtbarkeit === 'schulen') {
+        var n = (o.sichtbar_fuer_schulen || []).length;
+        return 'Nur ' + n + (n === 1 ? ' Partnerschule' : ' Partnerschulen');
+      }
+      return 'Für alle';
+    }
+    function renderOffers() {
+      var wrap = $('offers-list');
+      wrap.textContent = '';
+      var c = state.info.company;
+      var canEdit = c.status === 'registriert' || c.status === 'pilot_aktiv';
+      if (!state.offers.length) {
+        wrap.appendChild(el('p', 'empty', canEdit ? 'Noch keine Angebote. Legen Sie mit „Neues Angebot“ Ihr erstes Angebot an.' : 'Keine Angebote vorhanden.'));
+        return;
+      }
+      var ul = el('ul', 'offers');
+      state.offers.forEach(function (o) {
+        var li = el('li', 'offer');
+        var top = el('div', 'offer-top');
+        top.appendChild(el('span', 'badge badge-info', TYP[o.typ] || o.typ));
+        var st = o.veroeffentlicht ? (state.pilot ? el('span', 'badge badge-ok', 'Veröffentlicht') : el('span', 'badge badge-off', 'Nicht sichtbar (Pilot läuft nicht)')) : el('span', 'badge', 'Entwurf');
+        top.appendChild(st);
+        li.appendChild(top);
+        li.appendChild(el('h3', null, o.titel));
+        var meta = [o.plz + ' ' + o.ort, o.beginn ? 'Beginn ' + formatDate(o.beginn) : 'Beginn nach Absprache'];
+        if (o.dauer) meta.push(o.dauer);
+        if (o.mindestalter) meta.push('ab ' + o.mindestalter + ' Jahren');
+        meta.push(sichtText(o));
+        if (o.beruf_id) meta.push('Beruf: ' + (state.berufe[o.beruf_id] || o.beruf_id));
+        li.appendChild(el('p', 'offer-meta', meta.join(' · ')));
+        if (canEdit) {
+          var act = el('div', 'offer-actions');
+          var bEdit = el('button', 'btn btn-secondary btn-small', 'Bearbeiten');
+          bEdit.type = 'button';
+          bEdit.appendChild(el('span', 'visually-hidden', ': ' + o.titel));
+          bEdit.addEventListener('click', function () { openOfferForm(o.id); });
+          act.appendChild(bEdit);
+          if (state.pilot) {
+            var bPub = el('button', 'btn btn-secondary btn-small', o.veroeffentlicht ? 'Zurückziehen' : 'Veröffentlichen');
+            bPub.type = 'button';
+            bPub.appendChild(el('span', 'visually-hidden', ': ' + o.titel));
+            bPub.addEventListener('click', function () { togglePublish(o, bPub); });
+            act.appendChild(bPub);
+          }
+          var bDel = el('button', 'btn btn-danger btn-small', 'Löschen');
+          bDel.type = 'button';
+          bDel.appendChild(el('span', 'visually-hidden', ': ' + o.titel));
+          bDel.addEventListener('click', function () { deleteOffer(o, bDel); });
+          act.appendChild(bDel);
+          li.appendChild(act);
+        } else {
+          var act2 = el('div', 'offer-actions');
+          var bDel2 = el('button', 'btn btn-danger btn-small', 'Löschen');
+          bDel2.type = 'button';
+          bDel2.appendChild(el('span', 'visually-hidden', ': ' + o.titel));
+          bDel2.addEventListener('click', function () { deleteOffer(o, bDel2); });
+          act2.appendChild(bDel2);
+          li.appendChild(act2);
+        }
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+    }
+
+    async function refreshOffers() {
+      try { await loadOffers(); renderOffers(); }
+      catch (e) { setNotice('offers-status', 'error', 'Die Angebote konnten nicht geladen werden.', ' ' + translateError(e), true); }
+    }
+
+    async function togglePublish(o, btn) {
+      busy(btn, true, 'Einen Moment …');
+      try {
+        var r = await db.from('offers').update({ veroeffentlicht: !o.veroeffentlicht }).eq('id', o.id);
+        if (r.error) throw r.error;
+        await loadOffers(); renderOffers();
+        setNotice('offers-status', 'ok', o.veroeffentlicht ? 'Angebot zurückgezogen.' : 'Angebot veröffentlicht.',
+          o.veroeffentlicht ? ' „' + o.titel + '“ ist nicht mehr öffentlich.' : ' „' + o.titel + '“ ist jetzt auf der Angebotsseite sichtbar.', true);
+      } catch (e) {
+        busy(btn, false);
+        setNotice('offers-status', 'error', 'Das hat nicht geklappt.', ' ' + translateError(e), true);
+      }
+    }
+
+    async function deleteOffer(o, btn) {
+      if (!window.confirm('Angebot „' + o.titel + '“ wirklich löschen? Das lässt sich nicht rückgängig machen.')) return;
+      busy(btn, true, 'Wird gelöscht …');
+      try {
+        var r = await db.from('offers').delete().eq('id', o.id);
+        if (r.error) throw r.error;
+        if (state.editId === o.id) closeOfferForm(false);
+        await loadOffers(); renderOffers();
+        setNotice('offers-status', 'ok', 'Angebot gelöscht.', ' „' + o.titel + '“ wurde gelöscht.', true);
+      } catch (e) {
+        busy(btn, false);
+        setNotice('offers-status', 'error', 'Das Angebot konnte nicht gelöscht werden.', ' ' + translateError(e), true);
+      }
+    }
+
+    // ---------- Formular Angebot ----------
+    function sichtValue() { var r = document.querySelector('input[name="o-sicht"]:checked'); return r ? r.value : 'alle'; }
+    function updateSichtUi() {
+      var v = sichtValue();
+      $('o-region-wrap').hidden = v !== 'region';
+      $('o-schulen-wrap').hidden = v !== 'schulen';
+    }
+    function renderSchoolCheckboxes(selected) {
+      var box = $('o-schulen');
+      box.textContent = '';
+      var list = state.schools || [];
+      if (!list.length) { box.appendChild(el('p', 'hint', 'Zurzeit gibt es noch keine aktiven Partnerschulen.')); return; }
+      list.forEach(function (s, i) {
+        var lab = el('label', 'choice');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = s.id; cb.id = 'o-schule-' + i; cb.name = 'o-schule';
+        cb.checked = selected.indexOf(s.id) !== -1;
+        lab.appendChild(cb);
+        lab.appendChild(el('span', null, s.name + ', ' + s.ort));
+        box.appendChild(lab);
+      });
+    }
+    async function ensureSchools() {
+      if (state.schools || !state.pilot) return;
+      var r = await db.rpc('list_partner_schools');
+      if (r.error) throw r.error;
+      state.schools = r.data || [];
+      var sel = $('stats-school');
+      state.schools.forEach(function (s) { var o = el('option', null, s.name + ', ' + s.ort); o.value = s.id; sel.appendChild(o); });
+    }
+
+    async function openOfferForm(id) {
+      var o = id ? offerById(id) : null;
+      var c = state.info.company;
+      state.editId = o ? o.id : null;
+      $('h-offer-form').textContent = o ? 'Angebot bearbeiten' : 'Neues Angebot';
+      $('offer-errors').hidden = true;
+      ['o-typ', 'o-titel', 'o-beschreibung', 'o-plz', 'o-ort', 'o-beginn', 'o-plz-bereiche', 'o-schulen', 'o-sicht'].forEach(function (f) { setFieldError(f, ''); });
+      $('o-typ').value = o ? o.typ : '';
+      $('o-beruf').value = o && o.beruf_id ? o.beruf_id : '';
+      if (o && o.beruf_id && $('o-beruf').value !== o.beruf_id) {
+        var extra = el('option', null, o.beruf_id); extra.value = o.beruf_id; $('o-beruf').appendChild(extra); $('o-beruf').value = o.beruf_id;
+      }
+      $('o-titel').value = o ? o.titel : '';
+      $('o-beschreibung').value = o ? o.beschreibung : '';
+      $('o-beschreibung-count').textContent = $('o-beschreibung').value.length + ' von 3000 Zeichen';
+      $('o-plz').value = o ? o.plz : c.plz;
+      $('o-ort').value = o ? o.ort : c.ort;
+      $('o-beginn').value = o && o.beginn ? String(o.beginn).slice(0, 10) : '';
+      $('o-dauer').value = o && o.dauer ? o.dauer : '';
+      $('o-alter').value = o && o.mindestalter ? String(o.mindestalter) : '';
+      var sicht = o ? o.sichtbarkeit : 'alle';
+      var radios = document.querySelectorAll('input[name="o-sicht"]');
+      for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === sicht;
+      $('o-plz-bereiche').value = o && o.sichtbar_plz_bereiche ? o.sichtbar_plz_bereiche.join(', ') : '';
+      // Schulauswahl nur im laufenden Pilot (Liste der Partnerschulen)
+      var schoolLabel = $('o-sicht-schulen').closest('label');
+      schoolLabel.hidden = !state.pilot;
+      if (state.pilot) {
+        try { await ensureSchools(); } catch (e) { state.schools = []; }
+        renderSchoolCheckboxes(o && o.sichtbar_fuer_schulen ? o.sichtbar_fuer_schulen : []);
+      }
+      updateSichtUi();
+      $('o-veroeffentlicht').checked = !!(o && o.veroeffentlicht);
+      $('o-veroeffentlicht').disabled = !state.pilot;
+      $('o-pub-hint').textContent = state.pilot
+        ? 'Veröffentlichte Angebote erscheinen sofort auf der öffentlichen Angebotsseite (bei „Nur für bestimmte Partnerschulen“ nur für deren angemeldete Schülerinnen und Schüler).'
+        : 'Veröffentlichen ist ab der Aufnahme in den Pilot möglich. Bis dahin wird das Angebot als Entwurf gespeichert.';
+      $('offer-form').hidden = false;
+      $('btn-new-offer').setAttribute('aria-expanded', 'true');
+      $('h-offer-form').focus();
+    }
+    function closeOfferForm(focusBack) {
+      $('offer-form').hidden = true;
+      state.editId = null;
+      $('btn-new-offer').setAttribute('aria-expanded', 'false');
+      if (focusBack) $('btn-new-offer').focus();
+    }
+
+    function validateOffer() {
+      var errors = [];
+      function check(id, ok, msg, focusId) { setFieldError(id, ok ? '' : msg); if (!ok) errors.push({ id: focusId || id, msg: msg }); }
+      check('o-typ', val('o-typ') !== '', 'Bitte wählen Sie die Art des Angebots aus.');
+      var t = val('o-titel');
+      check('o-titel', t.length >= 3, 'Bitte geben Sie einen Titel ein (mindestens 3 Zeichen).');
+      check('o-beschreibung', val('o-beschreibung').length >= 20, 'Bitte beschreiben Sie das Angebot (mindestens 20 Zeichen).');
+      var plz = val('o-plz');
+      check('o-plz', plz.length === 5 && isDigits(plz), 'Die Postleitzahl muss aus genau 5 Ziffern bestehen.');
+      check('o-ort', val('o-ort').length >= 2, 'Bitte geben Sie den Einsatzort ein.');
+      var sicht = sichtValue();
+      if (sicht === 'region') {
+        var pb = parsePlzBereiche(val('o-plz-bereiche'));
+        var okPb = pb !== null && pb.length >= 1 && pb.length <= 20 && pb.every(function (x) { return x.length >= 2 && x.length <= 5; });
+        check('o-plz-bereiche', okPb, 'Bitte geben Sie 1 bis 20 Postleitzahl-Bereiche mit 2 bis 5 Ziffern an, z. B. „44, 45“.');
+      } else setFieldError('o-plz-bereiche', '');
+      if (sicht === 'schulen') {
+        var n = document.querySelectorAll('input[name="o-schule"]:checked').length;
+        setFieldError('o-schulen', n >= 1 ? '' : 'Bitte wählen Sie mindestens eine Partnerschule aus.');
+        if (n < 1) {
+          var first = document.querySelector('input[name="o-schule"]');
+          errors.push({ id: first ? first.id : 'o-sicht-schulen', msg: 'Bitte wählen Sie mindestens eine Partnerschule aus.' });
+        }
+      } else setFieldError('o-schulen', '');
+      return errors;
+    }
+
+    // Explizite Feldzuordnung (kein Spread); company_id setzt die Datenbank
+    function collectOffer() {
+      var sicht = sichtValue();
+      var schulen = [];
+      if (sicht === 'schulen') {
+        var cbs = document.querySelectorAll('input[name="o-schule"]:checked');
+        for (var i = 0; i < cbs.length; i++) schulen.push(cbs[i].value);
+      }
+      var alter = val('o-alter');
+      return {
+        typ: val('o-typ'),
+        titel: val('o-titel'),
+        beschreibung: val('o-beschreibung'),
+        beruf_id: val('o-beruf') || null,
+        plz: val('o-plz'),
+        ort: val('o-ort'),
+        beginn: val('o-beginn') || null,
+        dauer: val('o-dauer') || null,
+        mindestalter: alter ? Number(alter) : null,
+        veroeffentlicht: state.pilot && $('o-veroeffentlicht').checked,
+        sichtbarkeit: sicht,
+        sichtbar_plz_bereiche: sicht === 'region' ? (parsePlzBereiche(val('o-plz-bereiche')) || []) : [],
+        sichtbar_fuer_schulen: schulen
+      };
+    }
+
+    $('offer-form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var errors = validateOffer();
+      if (errors.length) { showErrorList('offer-errors', errors); return; }
+      $('offer-errors').hidden = true;
+      var btn = $('btn-offer-save');
+      var data = collectOffer();
+      var wasEdit = !!state.editId;
+      busy(btn, true);
+      try {
+        var r = wasEdit
+          ? await db.from('offers').update(data).eq('id', state.editId)
+          : await db.from('offers').insert(data);
+        if (r.error) throw r.error;
+        busy(btn, false);
+        closeOfferForm(false);
+        await loadOffers(); renderOffers();
+        setNotice('offers-status', 'ok', wasEdit ? 'Änderungen gespeichert.' : 'Angebot gespeichert.',
+          ' „' + data.titel + '“ ' + (data.veroeffentlicht ? 'ist veröffentlicht.' : 'ist als Entwurf gespeichert.'), true);
+      } catch (e) {
+        busy(btn, false);
+        var box = setNotice('offer-errors', 'error', 'Das Angebot wurde nicht gespeichert.', ' ' + translateError(e), true);
+        box.hidden = false;
+      }
+    });
+    $('btn-new-offer').setAttribute('aria-controls', 'offer-form');
+    $('btn-new-offer').setAttribute('aria-expanded', 'false');
+    $('btn-new-offer').addEventListener('click', function () { openOfferForm(null); });
+    $('btn-offer-cancel').addEventListener('click', function () { closeOfferForm(true); });
+    var sichtRadios = document.querySelectorAll('input[name="o-sicht"]');
+    for (var sr = 0; sr < sichtRadios.length; sr++) sichtRadios[sr].addEventListener('change', updateSichtUi);
+    $('o-beschreibung').addEventListener('input', function () { $('o-beschreibung-count').textContent = this.value.length + ' von 3000 Zeichen'; });
+    $('offer-form').addEventListener('input', function (ev) { var e2 = $(ev.target.id + '-err'); if (e2 && e2.textContent) setFieldError(ev.target.id, ''); });
+
+    // ---------- Schulstatistik ----------
+    function statCell(row) {
+      if (row.unterdrueckt) return 'ausgeblendet (weniger als 10 oder rückrechenbar)';
+      return String(row.anzahl);
+    }
+    function renderStats(data) {
+      var out = $('stats-result');
+      out.textContent = '';
+      var school = data.schule ? data.schule.name + ', ' + data.schule.ort : '';
+      var h = el('h3', null, 'Statistik: ' + school);
+      h.tabIndex = -1;
+      out.appendChild(h);
+      if (data.status === 'zu_wenige') {
+        out.appendChild(el('p', 'notice notice-info', 'An dieser Schule nutzen noch weniger als ' + data.k + ' Schülerinnen und Schüler Edufy mit aktivem Konto. Damit niemand erkennbar wird, zeigen wir noch keine Zahlen.'));
+        h.focus();
+        return;
+      }
+      var kv = el('dl', 'kv');
+      kv.appendChild(el('dt', null, 'Aktive Schülerkonten'));
+      kv.appendChild(el('dd', null, data.schueler_aktiv === null || data.schueler_aktiv === undefined ? 'ausgeblendet' : String(data.schueler_aktiv)));
+      kv.appendChild(el('dt', null, 'Stand'));
+      kv.appendChild(el('dd', null, data.stand ? formatDate(data.stand) : '–'));
+      out.appendChild(kv);
+      var wrap = el('div', 'table-wrap');
+      var table = el('table');
+      table.appendChild(el('caption', null, 'Verteilung nach Klassenstufe'));
+      var thead = el('thead'), trh = el('tr');
+      var th1 = el('th', null, 'Klassenstufe'); th1.scope = 'col';
+      var th2 = el('th', null, 'Anzahl'); th2.scope = 'col';
+      trh.appendChild(th1); trh.appendChild(th2); thead.appendChild(trh); table.appendChild(thead);
+      var tb = el('tbody');
+      (data.klassenstufen || []).forEach(function (row) {
+        var tr = el('tr');
+        var th = el('th', null, GRUPPE[row.gruppe] || row.gruppe); th.scope = 'row';
+        tr.appendChild(th);
+        tr.appendChild(el('td', row.unterdrueckt ? '' : 'num', statCell(row)));
+        tb.appendChild(tr);
+      });
+      table.appendChild(tb);
+      wrap.appendChild(table);
+      out.appendChild(wrap);
+      if (data.interessen_freigegeben && Array.isArray(data.interessen)) {
+        out.appendChild(el('h3', null, 'Häufig gemerkte Berufe und Studiengänge'));
+        if (!data.interessen.length) {
+          out.appendChild(el('p', 'muted small', 'Noch kein Beruf und kein Studiengang wurde von mindestens ' + data.k + ' Personen gemerkt.'));
+        } else {
+          var ul = el('ul');
+          ul.style.margin = '.4rem 0 0 1.2rem';
+          data.interessen.forEach(function (it) {
+            var name = it.typ === 'studium' ? (state.studium[it.ref_id] || it.ref_id) : (state.berufe[it.ref_id] || it.ref_id);
+            ul.appendChild(el('li', null, name + (it.typ === 'studium' ? ' (Studium)' : '') + ': ' + it.anzahl));
+          });
+          out.appendChild(ul);
+        }
+        if (data.interessen_weitere_unterdrueckt) out.appendChild(el('p', 'muted small', 'Weitere Einträge mit weniger als ' + data.k + ' Personen sind ausgeblendet.'));
+      }
+      out.appendChild(el('p', 'muted small', 'Gezählt werden nur Konten, die dieser Schule zugeordnet und freigeschaltet sind. Zahlen unter ' + data.k + ' und Zahlen, aus denen man sie zurückrechnen könnte, sind ausgeblendet.'));
+      h.focus();
+    }
+    $('stats-form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var id = val('stats-school');
+      var out = $('stats-result');
+      if (!id) {
+        $('stats-school').setAttribute('aria-invalid', 'true');
+        out.textContent = '';
+        out.appendChild(el('p', 'notice notice-error', 'Bitte wählen Sie zuerst eine Partnerschule aus.'));
+        $('stats-school').focus();
+        return;
+      }
+      $('stats-school').removeAttribute('aria-invalid');
+      var btn = $('btn-stats');
+      busy(btn, true, 'Wird geladen …');
+      try {
+        var r = await db.rpc('school_stats', { p_school_id: id });
+        if (r.error) throw r.error;
+        renderStats(r.data || {});
+      } catch (e) {
+        out.textContent = '';
+        out.appendChild(el('p', 'notice notice-error', translateError(e)));
+      } finally { busy(btn, false); }
+    });
+
+    // ---------- Firmenprofil ----------
+    function fillProfile() {
+      var c = state.info.company;
+      $('p-name').value = c.name || '';
+      $('p-rechtsform').value = c.rechtsform || 'sonstige';
+      $('p-groesse').value = c.groesse || '1-9';
+      $('p-branche').value = c.branche || 'sonstige';
+      $('p-strasse').value = c.strasse || '';
+      $('p-plz').value = c.plz || '';
+      $('p-ort').value = c.ort || '';
+      $('p-website').value = c.website || '';
+      $('p-kurz').value = c.kurzbeschreibung || '';
+      $('p-kurz-count').textContent = $('p-kurz').value.length + ' von 1000 Zeichen';
+      var m = state.info.member;
+      $('m-vorname').value = m.vorname || '';
+      $('m-nachname').value = m.nachname || '';
+      $('m-funktion').value = m.funktion || 'sonstiges';
+      $('m-telefon').value = m.telefon || '';
+      $('m-email').value = m.email || '';
+      var admin = m.rolle === 'admin';
+      $('btn-profil').hidden = !admin;
+    }
+    $('p-kurz').addEventListener('input', function () { $('p-kurz-count').textContent = this.value.length + ' von 1000 Zeichen'; });
+    $('profil-form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var errors = [];
+      function check(id, ok, msg) { setFieldError(id, ok ? '' : msg); if (!ok) errors.push({ id: id, msg: msg }); }
+      check('p-name', val('p-name').length >= 2, 'Bitte geben Sie den Namen des Unternehmens ein.');
+      check('p-strasse', val('p-strasse').length >= 2, 'Bitte geben Sie Straße und Hausnummer ein.');
+      var plz = val('p-plz');
+      check('p-plz', plz.length === 5 && isDigits(plz), 'Die Postleitzahl muss aus genau 5 Ziffern bestehen.');
+      check('p-ort', val('p-ort').length >= 2, 'Bitte geben Sie den Ort ein.');
+      var web = normalizeWebsite(val('p-website'));
+      check('p-website', isWebsite(web), 'Die Website-Adresse sieht unvollständig aus. Beispiel: www.ihre-firma.de');
+      if (errors.length) { showErrorList('profil-errors', errors); return; }
+      $('profil-errors').hidden = true;
+      var data = {
+        name: val('p-name'),
+        rechtsform: val('p-rechtsform'),
+        branche: val('p-branche'),
+        groesse: val('p-groesse'),
+        strasse: val('p-strasse'),
+        plz: plz,
+        ort: val('p-ort'),
+        website: web || null,
+        kurzbeschreibung: val('p-kurz') || null
+      };
+      var btn = $('btn-profil');
+      busy(btn, true);
+      try {
+        var r = await db.from('companies').update(data).eq('id', state.info.company.id);
+        if (r.error) throw r.error;
+        state.info.company.name = data.name; state.info.company.rechtsform = data.rechtsform; state.info.company.branche = data.branche;
+        state.info.company.groesse = data.groesse; state.info.company.strasse = data.strasse; state.info.company.plz = data.plz;
+        state.info.company.ort = data.ort; state.info.company.website = data.website; state.info.company.kurzbeschreibung = data.kurzbeschreibung;
+        $('p-website').value = data.website || '';
+        $('lead').textContent = data.name + ' · ' + data.plz + ' ' + data.ort;
+        setNotice('profil-status', 'ok', 'Firmenprofil gespeichert.', '', true);
+      } catch (e) {
+        setNotice('profil-status', 'error', 'Das Firmenprofil wurde nicht gespeichert.', ' ' + translateError(e), true);
+      } finally { busy(btn, false); }
+    });
+
+    // ---------- Ihre Daten ----------
+    $('daten-form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var errors = [];
+      function check(id, ok, msg) { setFieldError(id, ok ? '' : msg); if (!ok) errors.push({ id: id, msg: msg }); }
+      check('m-vorname', val('m-vorname').length >= 1, 'Bitte geben Sie Ihren Vornamen ein.');
+      check('m-nachname', val('m-nachname').length >= 1, 'Bitte geben Sie Ihren Nachnamen ein.');
+      var tel = val('m-telefon');
+      check('m-telefon', tel === '' || isPhone(tel), 'Die Telefonnummer darf nur Ziffern, Leerzeichen und + / - ( ) enthalten.');
+      if (errors.length) { showErrorList('daten-errors', errors); return; }
+      $('daten-errors').hidden = true;
+      var data = { vorname: val('m-vorname'), nachname: val('m-nachname'), funktion: val('m-funktion'), telefon: tel || null };
+      var btn = $('btn-daten');
+      busy(btn, true);
+      try {
+        var r = await db.from('company_members').update(data).eq('user_id', state.user.id);
+        if (r.error) throw r.error;
+        setNotice('daten-status', 'ok', 'Ihre Daten sind gespeichert.', '', true);
+      } catch (e) {
+        setNotice('daten-status', 'error', 'Ihre Daten wurden nicht gespeichert.', ' ' + translateError(e), true);
+      } finally { busy(btn, false); }
+    });
+
+    $('btn-logout').addEventListener('click', async function () {
+      if (db) { try { await db.auth.signOut(); } catch (e) { /* ignorieren */ } }
+      window.location.href = 'index.html';
+    });
+
+    // ---------- Start ----------
+    function pageNotice(type, title, text, linkHref, linkLabel) {
+      var box = setNotice('page-status', type, title, text, true);
+      if (linkHref) {
+        var p = el('p'); var a = el('a', 'btn btn-primary', linkLabel); a.href = linkHref; p.appendChild(a); box.appendChild(p);
+      }
+    }
+    async function init() {
+      if (!db) {
+        $('lead').textContent = 'Hier verwalten Sie später Ihr Firmenprofil und Ihre Angebote.';
+        pageNotice('warn', 'Der Unternehmensbereich ist technisch noch nicht freigeschaltet.', 'Bitte schreiben Sie uns an ' + KONTAKT + '.');
+        return;
+      }
+      try {
+        var s = await db.auth.getSession();
+        var session = s.data && s.data.session;
+        if (!session || !session.user) {
+          $('lead').textContent = 'Bitte melden Sie sich an, um Ihr Firmenprofil und Ihre Angebote zu verwalten.';
+          pageNotice('info', 'Sie sind nicht angemeldet.', '', 'unternehmen-bestaetigung.html?weiter=dashboard#anmelden', 'Anmelden');
+          return;
+        }
+        state.user = session.user;
+        $('btn-logout').hidden = false;
+        var r = await db.rpc('get_my_company');
+        if (r.error) throw r.error;
+        if (!r.data) {
+          $('lead').textContent = 'Ihr Konto ist noch keinem Unternehmen zugeordnet.';
+          pageNotice('warn', 'Registrierung noch nicht abgeschlossen.', 'Auf der nächsten Seite schließen wir Ihre Registrierung ab – oder erklären, was fehlt.', 'unternehmen-bestaetigung.html', 'Registrierung abschließen');
+          return;
+        }
+        state.info = r.data;
+        state.pilot = r.data.pilot_laeuft === true;
+        await loadContent();
+        renderStatus();
+        fillProfile();
+        await loadOffers();
+        renderOffers();
+        if (state.pilot) { try { await ensureSchools(); } catch (e) { /* Schulliste optional */ } }
+        $('page-status').hidden = true;
+        $('app').hidden = false;
+      } catch (e) {
+        if (isAuthError(e)) {
+          pageNotice('info', 'Bitte melden Sie sich erneut an.', '', 'unternehmen-bestaetigung.html?weiter=dashboard#anmelden', 'Anmelden');
+        } else {
+          pageNotice('error', 'Ihre Daten konnten nicht geladen werden.', ' ' + translateError(e), window.location.pathname, 'Seite neu laden');
+        }
+      }
+    }
+    init();
+  })();
+  </script>
+</body>
+</html>
