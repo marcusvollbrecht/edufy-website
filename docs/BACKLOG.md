@@ -45,10 +45,17 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 - Kontonutzen im Pilot: **Merkliste + Vergleich, persönlicher Plan, Praktikums-/Kontaktanfrage** (Kontakt erst nach Anwaltsantwort und eigener Eltern-Freigabe).
 - M-1 Mindestalter **12**. M-2 Wartende U16-Konten bleiben eingeschränkt; **Löschung nur bei Ablehnung/Widerruf der Eltern** (Kind vorher informiert). M-3 Eltern geben **jetzt nur das Konto frei**, Kontaktfunktion braucht später eigene Freigabe + Info-Mail je Kontakt. M-4 **Ab 16 entscheidet das Kind selbst** (Eltern-Link wirkungslos, Eltern vorab informiert). M-5 **Keine Eltern-Info bei 16/17**. M-6 **EU-Mail-Anbieter** mit AV-Vertrag, kein Tracking. M-7 **Löschung nach 24 Monaten Inaktivität**, Vorwarnung 30 Tage.
 
-## Design-Wunsch Marcus (2026-12-02)
+## Design-Entscheidung Marcus (2026-12-02, ersetzt den ersten Wunsch)
+- Richtung **„Edufy 2.0“**: Dunkelblau #0B2D5C (Primär, Vertrauen), Orange #FF7A00 (Akzent, Dynamik), Blau #2563EB (Links/Aktionen), Hellgrau #F3F5F8 (Flächen), Anthrazit #374151 (Text), Weiß. Montserrat (Headlines, Bold/SemiBold) + Inter (Text, Regular/Medium) – **lokal ausliefern**.
+- Logo: Kompass, links dunkelblau mit Dokument + Mauszeiger (White-Collar), rechts orange mit Schraubenschlüssel + Zahnrad (Blue-Collar), Wortmarke „Edufy.“ mit orangem Punkt, Claim „BILDUNG · BERUF · PERSPEKTIVE“. App-Icon und Logo hell/dunkel.
+- Icons: Linien-Icons in Dunkelblau mit orangen Akzenten (Orientierung, Bildung, Beruf, White-Collar, Blue-Collar, Praxis, Unternehmen, Perspektive …).
+- Website: Navigation Entdecken / Orientieren / Lernen / Jobs & Ausbildung, Suche, „Login“ (Rahmen) + „Registrieren“ (orange); Hero dunkelblau „Dein Kompass für Bildung und Beruf.“ mit orangen Schlüsselwörtern, orange Primär-CTA; Leiste „Berufe entdecken · Stärken erkennen · Weg finden · Durchstarten“.
+- Vorschlag A (Grau/Gelb/Pink) ist verworfen; css/edufy-*.css und assets/icons/ werden auf B umgebaut.
+
+## Design-Wunsch Marcus (2026-12-02, verworfen)
 - Neues Farbschema: **helle Grautöne, Gelbtöne, Pink/Lila-Akzente**. **Eigene Icons im neuen CI** statt Standard-Icons/Emojis.
 - [ ] D-001 | G | P1 | Designsystem: css/edufy-tokens.css, css/edufy-base.css, assets/icons/*.svg, docs/design/README.md, Vorschau docs/design/vorschau.html — Owner: edufy-design
-- [ ] D-003 | G | P1 | Design-Richtung entscheiden: Vorschlag A (D-001: warme Grautöne, Gelb, Pink/Lila, eigene Icons – docs/design/vorschau.html) vs. Vorschlag B „Edufy 2.0“ von Marcus (Navy/Orange/Blau, Montserrat/Inter, Kompass-Logo, Dark Mode – docs/design/vorschlag-b-edufy-2.html). Bei B: Schriften lokal ausliefern (kein Google-Request), Icons im B-Stil neu zeichnen — Entscheidung Marcus
+- [x] D-003 | G | P1 | ENTSCHIEDEN 2026-12-02: **Vorschlag B „Edufy 2.0“** (Moodboard von Marcus). Vorher offen: Vorschlag A (D-001: warme Grautöne, Gelb, Pink/Lila, eigene Icons – docs/design/vorschau.html) vs. Vorschlag B „Edufy 2.0“ von Marcus (Navy/Orange/Blau, Montserrat/Inter, Kompass-Logo, Dark Mode – docs/design/vorschlag-b-edufy-2.html). Bei B: Schriften lokal ausliefern (kein Google-Request), Icons im B-Stil neu zeichnen — Entscheidung Marcus
 - [ ] D-002 | G | P1 | Rollout des Designsystems auf alle Seiten (nach Freigabe D-001 durch Marcus und nach Abschluss Sprint 4) — Owner: edufy-design + Bereichsentwickler
 
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
