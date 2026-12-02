@@ -89,7 +89,8 @@
     .err::before { content: '⚠ '; }
     .err:empty::before { content: ''; }
     .einladung-feld { background: var(--info-bg); border: 1px solid #99F6E4; border-radius: 10px; padding: .9rem 1rem; margin-bottom: 1.1rem; color: #134E4A; }
-    .einladung-feld legend { font-weight: 700; color: #134E4A; padding: 0; margin-bottom: .25rem; }
+    .einladung-feld legend { float: left; width: 100%; font-weight: 700; color: #134E4A; padding: 0; margin-bottom: .25rem; }
+    .einladung-feld legend + * { clear: both; }
     .einladung-feld .hint { color: #134E4A; margin: .35rem 0 0; }
     .einladung-feld .choice { font-weight: 600; }
     .ds-hinweis { background: var(--off); border: 1px solid #E2E8F0; border-radius: 10px; padding: .9rem 1rem; font-size: .9375rem; }
@@ -641,10 +642,10 @@
           return;
         }
         einladung = { school_id: String(info.school_id || id).toLowerCase(), schulname: String(info.schulname), ort: info.ort ? String(info.ort) : '' };
-        var name = einladung.schulname + (einladung.ort ? ' in ' + einladung.ort : '');
-        einladungHinweis('info', 'Einladung von deiner Schule', 'Du registrierst dich über die Einladung der ' + name + '. Im Schritt „Deine Schule“ kannst du festlegen, ob dein Konto dieser Schule zugeordnet wird.');
-        $('einladung-frage').textContent = 'Du registrierst dich über die Einladung der ' + name + '. Ist das deine Schule?';
-        $('einladung-label').textContent = 'Ja, das ist meine Schule. Ordne mein Konto der ' + einladung.schulname + ' zu.';
+        var name = 'die Schule „' + einladung.schulname + '“' + (einladung.ort ? ' in ' + einladung.ort : '');
+        einladungHinweis('info', 'Einladung von deiner Schule', 'Du registrierst dich über eine Einladung für ' + name + '. Im Schritt „Deine Schule“ kannst du festlegen, ob dein Konto dieser Schule zugeordnet wird.');
+        $('einladung-frage').textContent = 'Du registrierst dich über eine Einladung für ' + name + '. Ist das deine Schule?';
+        $('einladung-label').textContent = 'Ja, das ist meine Schule. Ordne mein Konto dieser Schule zu.';
         $('schule_zuordnen').checked = true;
         $('einladung-feld').hidden = false;
         zuordnungAnzeigen();

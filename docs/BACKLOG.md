@@ -122,18 +122,20 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [x] L-004 | G | P0 | Vertrags- und Textentwürfe: Nutzungsbedingungen Schülerkonto, Pilotvereinbarung Förderverein, Pilotbedingungen Unternehmen, Infoschreiben Schulleitung — Owner: edufy-legal → docs/legal/vertraege/
 - [x] F-012 | F | P1 | Förderverein-Dashboard (dashboard-foerderverein.html): Status, nächste Schritte, Ansprechpersonen, Einladungen — Owner: edufy-dev-foerderverein
 
-- [ ] S-014 | S | P2 | Nachzüge S-009: dashboard-schueler.html Zustand `adresse_geloescht` (Text + „andere Adresse angeben“ statt „erneut senden“); datenschutz.html Platzhalter „technische Umsetzung S-009“ entfernen — Quelle: Bericht S-009
+- [x] S-014 | S | P2 | Nachzüge S-009: dashboard-schueler.html Zustand `adresse_geloescht` (Text + „andere Adresse angeben“ statt „erneut senden“); datenschutz.html Platzhalter „technische Umsetzung S-009“ entfernen — Quelle: Bericht S-009
 
 - [x] U-004 | U | P1 | Datenschutzerklärung: Abschnitt #registrierung-unternehmen, Schulstatistik (k=10, Abrufprotokoll), Angebotsliste; Links der Unternehmensseiten darauf umstellen — Owner: edufy-dev-landing (+ Freigabe 4 Unternehmensseiten nur für Links)
 - [ ] U-005 | U | P2 | Unternehmen: Konto löschen per Knopf, weitere Mitglieder einladen, Löschroutine Abrufprotokoll 90 Tage — Quelle: Bericht U-001
 
-- [ ] S-015 | S | P1 | Schüler-Registrierung wertet Einladungslink aus: `#schule=<uuid>` → Schulname via rpc fv_schule_kurzinfo, register_student setzt school_id nur nach edufy_schule_einladbar() — Owner: edufy-dev-schueler „Konto“
+- [x] S-015 | S | P1 | Schüler-Registrierung wertet Einladungslink aus: `#schule=<uuid>` → Schulname via rpc fv_schule_kurzinfo, register_student setzt school_id nur nach edufy_schule_einladbar() — Owner: edufy-dev-schueler „Konto“
 - [ ] F-013 | F | P2 | Benachrichtigungsmails an Verein nach Entscheidung/Widerruf der Schulleitung, Bestätigung bei Kündigung; Plausibilitätsprüfung der Schulleitungs-Adresse (bis F-005) — Quelle: Bericht Sprint 4 FV
 
 - [ ] U-006 | U | P1 | Nachbesserung Unternehmen (Testrunde 1): optionales Feld „So bewirbst du dich“ (Link zur Karriereseite, Schalter, ANWALT-Frage 4 markiert) statt totem Kontakt-Knopf, Zeitangabe zur Kontaktfunktion, Pilotbedingungen vor Absenden verlinken, Infos „nach dem Pilot“, Jugendarbeitsschutz-Hinweis bei Mindestalter < 15, Vergütungsfeld, Veröffentlichen klarer, Formular am Handy früher, abgelaufener Pilot ohne Bearbeiten, Beispiel-IDs korrigieren, Aufrufzähler je Angebot (anonym) — Quelle: feedback/unternehmen/2026-12-02-unternehmensbereich.md
 - [x] G-008 | G | P1 | Landingpage: Unternehmens-Karte ehrlich (keine Kontaktanfragen versprechen), „Pilot anfragen“ → registrierung-unternehmen.html, Links zu angebote.html, Förderverein-Registrierung und Schüler-Konto — Quelle: feedback/unternehmen/2026-12-02-unternehmensbereich.md
 
 - [ ] F-014 | F | P1 | Nachbesserung Testrunde 3: Status nach Schulleitungs-Zustimmung korrekt („Zustimmung liegt vor – Pilotvereinbarung fehlt“), Gremien-Checkbox ersetzen durch Abfrage (ja/nein/weiß nicht) + Status „Gremien in Klärung“ ohne Pflicht für die Schule, Nachweis für die Schulleitung (Bestätigungsmail + Druckansicht), Vorschau der Schulleitungsseite im Dashboard, QR-Texte widerspruchsfrei je Schulkanal-Erlaubnis, Druckvorlage Aushang/Elternbrief + Kurzcode, einladung.html auch für Eltern, Sätze zu Schülerdaten präzise (Rückfall), Dashboard mobil einklappbar, Einladungs-Annahme mit vorausgefüllter Adresse, Rückfrage-Option für die Schulleitung — Quelle: feedback/foerderverein/2026-12-02-dashboard-schulleitung.md
+
+- [ ] S-016 | S | P2 | Schulzuordnung: in datenschutz.html (Schülerkonto) erwähnen; Verhalten bei pausiertem/beendetem Verein (Zuordnung ausblenden/entfernen); nachträgliche Zuordnung bestehender Konten per Einladungslink; Playwright-Altskript test_all.py (15 Fehler Berufe/Navigator) an S-012-Stand anpassen — Quelle: Bericht S-015
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)

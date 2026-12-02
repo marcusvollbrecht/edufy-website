@@ -710,7 +710,7 @@
       show('schulzuordnung', an);
       show('schule-entfernen-confirm', false);
       $('btn-schule-entfernen').setAttribute('aria-expanded', 'false');
-      if (an) $('schulzuordnung-text').textContent = 'Dein Konto ist der ' + sz.schulname + (sz.ort ? ' in ' + sz.ort : '') + ' zugeordnet, weil du dich über die Einladung ihres Fördervereins registriert hast.';
+      if (an) $('schulzuordnung-text').textContent = 'Dein Konto ist der Schule „' + sz.schulname + '“' + (sz.ort ? ' in ' + sz.ort : '') + ' zugeordnet, weil du dich über die Einladung ihres Fördervereins registriert hast.';
     }
     $('btn-schule-entfernen').addEventListener('click', function () {
       show('schule-entfernen-confirm', true);
