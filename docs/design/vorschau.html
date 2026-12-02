@@ -1,416 +1,724 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- Edufy 2.0 – Designsystem-Vorschau (D-001). Erzeugt aus einer Vorlage; Sprite, Icon-Raster, Kontraste
+     und Berufsdaten (data/berufe.json) sind eingesetzt. Lädt nur lokale Dateien. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
-<title>Edufy Designsystem – Vorschau (Entwurf D-001)</title>
+<title>Edufy 2.0 – Designsystem-Vorschau</title>
+<link rel="icon" href="../../assets/logo/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('edufy-theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../css/edufy-tokens.css">
 <link rel="stylesheet" href="../../css/edufy-base.css">
 <style>
-  /* Nur für diese Vorschauseite (pv-) – Seiten nutzen ausschließlich ed-Klassen */
-  .pv-intro { padding-block: var(--ed-space-7) var(--ed-space-5); }
-  .pv-h2 { margin-bottom: var(--ed-space-2); }
-  code { white-space: nowrap; }
-  .pv-sub { margin: var(--ed-space-5) 0 var(--ed-space-3); font-size: var(--ed-fs-lg); }
-  .pv-swatches { display: grid; gap: var(--ed-space-3); grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); }
-  .pv-swatch { margin: 0; background: var(--ed-surface); border: 1px solid var(--ed-line); border-radius: var(--ed-radius); overflow: hidden; }
-  .pv-chip { height: 76px; display: flex; justify-content: space-between; align-items: flex-end; padding: var(--ed-space-2) var(--ed-space-3); font-weight: 700; border-bottom: 1px solid var(--ed-line); }
-  .pv-chip span:first-child { font-family: var(--ed-font-head); font-weight: 400; font-size: 1.6rem; line-height: 1; }
-  .pv-ratio { font-size: var(--ed-fs-sm); }
-  .pv-swatch figcaption { display: grid; gap: 2px; padding: var(--ed-space-2) var(--ed-space-3) var(--ed-space-3); font-size: var(--ed-fs-sm); }
-  .pv-swatch code { font-size: var(--ed-fs-sm); color: var(--ed-text-muted); }
-  .pv-v { font-size: var(--ed-fs-xs); color: var(--ed-text-muted); }
-  .pv-type > * + * { margin-top: var(--ed-space-3); }
-  .pv-panel { background: var(--ed-surface); border: 1px solid var(--ed-line); border-radius: var(--ed-radius-lg); padding: var(--ed-space-5); }
-  .pv-cols { display: grid; gap: var(--ed-space-5); }
-  .pv-cols > * { min-width: 0; }
-  @media (min-width: 60rem) { .pv-cols { grid-template-columns: 1fr 1fr; } }
-  .pv-icons { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ed-space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
-  .pv-icons .ed-icon-tile { background: var(--ed-surface); box-shadow: var(--ed-shadow-sm); }
-  .pv-icons li { display: flex; gap: var(--ed-space-3); align-items: center; font-size: var(--ed-fs-sm); line-height: 1.3; }
-  .pv-label { display: inline-block; margin-bottom: var(--ed-space-3); font-size: var(--ed-fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-text-muted); }
-  .pv-example { border: 2px dashed var(--ed-line-strong); border-radius: var(--ed-radius-lg); overflow: hidden; background: var(--ed-bg); }
-
-  /* Beispiel 1: Hero */
-  .x-hero { position: relative; overflow: hidden; padding: var(--ed-space-7) var(--ed-space-4); background: var(--ed-surface-alt); }
-  .x-hero .ed-blob.b1 { width: 340px; height: 340px; right: -120px; top: -120px; background: var(--ed-gelb-300); }
-  .x-hero .ed-blob.b2 { width: 160px; height: 160px; right: 120px; bottom: -70px; background: var(--ed-pink-100); }
-  .x-hero__inner { position: relative; z-index: 1; display: grid; gap: var(--ed-space-6); align-items: center; }
-  @media (min-width: 60rem) { .x-hero { padding: var(--ed-space-8) var(--ed-space-7); } .x-hero__inner { grid-template-columns: 1.25fr .75fr; } }
-  .x-hero__badge { display: inline-flex; align-items: center; gap: .5em; padding: .3em .9em .3em .5em; background: var(--ed-surface); border: 1px solid var(--ed-line); border-radius: var(--ed-radius-pill); font-size: var(--ed-fs-sm); font-weight: 600; margin-bottom: var(--ed-space-4); }
-  .x-hero__badge .ed-icon { width: 1.25em; height: 1.25em; }
-  .x-hero h1 { margin-bottom: var(--ed-space-4); }
-  .x-hero__sub { font-size: var(--ed-fs-lg); color: var(--ed-text-muted); margin-bottom: var(--ed-space-5); }
-  .x-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ed-space-3); margin-top: var(--ed-space-6); }
-  
-  .x-stat { background: var(--ed-surface); border-radius: var(--ed-radius); padding: var(--ed-space-3) var(--ed-space-4); border: 1px solid var(--ed-line); }
-  .x-stat strong { display: block; font-family: var(--ed-font-head); font-weight: 400; font-size: 1.6rem; line-height: 1.15; }
-  .x-stat span { font-size: var(--ed-fs-sm); color: var(--ed-text-muted); line-height: 1.35; display: block; }
-  .x-stat--hl { background: var(--ed-highlight); border-color: transparent; }
-  .x-stat--hl span { color: var(--ed-text); }
-  .x-phone { justify-self: center; width: 100%; max-width: 290px; background: var(--ed-surface); border-radius: 34px; padding: var(--ed-space-5) var(--ed-space-4); box-shadow: var(--ed-shadow-lg); border: 6px solid var(--ed-grau-900); }
-  .x-phone__hi { font-weight: 700; font-size: var(--ed-fs-lg); }
-  .x-phone .ed-card { padding: var(--ed-space-4); gap: var(--ed-space-2); border-radius: var(--ed-radius); }
-  .x-steps { list-style: none; padding: 0; margin: var(--ed-space-3) 0 0; display: grid; gap: var(--ed-space-2); }
-  .x-steps li { display: flex; gap: var(--ed-space-2); align-items: center; padding: var(--ed-space-2) var(--ed-space-3); border-radius: var(--ed-radius-sm); font-size: var(--ed-fs-sm); font-weight: 600; }
-
-  /* Beispiel 2: Berufe-Karte */
-  .x-beruf { max-width: 40rem; margin: var(--ed-space-5) auto; }
-  .x-facts { display: grid; gap: var(--ed-space-2); grid-template-columns: 1fr; margin: 0; }
-  @media (min-width: 30rem) { .x-facts { grid-template-columns: 1fr 1fr; } }
-  .x-facts div { display: flex; gap: var(--ed-space-2); align-items: flex-start; font-size: var(--ed-fs-sm); }
-  .x-facts dt { font-weight: 700; }
-  .x-facts dd { margin: 0; color: var(--ed-text-muted); }
-  .x-facts .ed-icon { width: 1.4rem; height: 1.4rem; margin-top: 1px; }
-
-  /* Beispiel 3: Förderverein-Schritt */
-  .x-wizard { max-width: 40rem; margin: var(--ed-space-5) auto; }
-  .x-wizard .ed-steps { margin-bottom: var(--ed-space-5); }
-  .x-row2 { display: grid; gap: 0 var(--ed-space-4); }
-  @media (min-width: 36rem) { .x-row2 { grid-template-columns: 1fr 1fr; } }
-  .x-actions { display: flex; justify-content: space-between; gap: var(--ed-space-3); flex-wrap: wrap; margin-top: var(--ed-space-2); }
+/* Nur für die Vorschau (Showcase-Layout). Farben ausschließlich über Tokens. */
+.pv-bar { background: var(--ed-surface-alt); border-bottom: 1px solid var(--ed-line); font-size: var(--ed-fs-sm); }
+.pv-bar__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ed-space-2) var(--ed-space-4); padding-block: var(--ed-space-2); }
+.pv-bar nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--ed-space-1); margin: 0; padding: 0; list-style: none; }
+.pv-bar nav a { display: inline-flex; align-items: center; min-height: var(--ed-tap); padding-inline: .5rem; }
+.pv-theme { display: flex; align-items: center; gap: var(--ed-space-2); }
+.pv-theme .ed-select { width: auto; min-height: var(--ed-tap); }
+.pv-chapter { scroll-margin-top: 5.5rem; }
+.pv-logo-tile { display: grid; place-items: center; min-height: 9rem; padding: var(--ed-space-5); border-radius: var(--ed-radius-sm); }
+.pv-logo-tile--light { background: var(--ed-white); border: 1px solid var(--ed-line-light); }
+.pv-logo-tile--navy { background: var(--ed-navy); }
+.pv-logo-tile--mist { background: var(--ed-mist); }
+.pv-logo-tile img { width: 100%; height: auto; }
+.pv-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ed-space-4); }
+.pv-sizes figure { display: grid; gap: var(--ed-space-1); justify-items: center; margin: 0; font-size: var(--ed-fs-xs); color: var(--ed-text-muted); }
+.pv-swatches { display: grid; gap: var(--ed-space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.pv-swatch { overflow: hidden; background: var(--ed-surface); border: 1px solid var(--ed-line); border-radius: var(--ed-radius); max-width: none; }
+.pv-swatch__color { height: 4.5rem; background: var(--pv-c); border-bottom: 1px solid var(--ed-line); }
+.pv-swatch__body { display: grid; gap: .1rem; padding: .7rem .8rem; font-size: var(--ed-fs-sm); }
+.pv-swatch__body small { color: var(--ed-text-muted); }
+.pv-icons { display: grid; gap: var(--ed-space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.pv-icons li { display: grid; justify-items: center; gap: .3rem; padding: var(--ed-space-3) var(--ed-space-2); border: 1px solid var(--ed-line); border-radius: var(--ed-radius-sm); background: var(--ed-surface); text-align: center; max-width: none; }
+.pv-icons .pv-icons__sizes { display: flex; align-items: flex-end; gap: var(--ed-space-3); color: var(--ed-heading); }
+.pv-icons code { font-size: var(--ed-fs-xs); font-weight: var(--ed-fw-semibold); }
+.pv-icons span { font-size: var(--ed-fs-xs); color: var(--ed-text-muted); line-height: 1.3; }
+.pv-type-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--ed-space-1) var(--ed-space-4); padding-block: var(--ed-space-2); border-top: 1px solid var(--ed-line); }
+.pv-type-row code { color: var(--ed-text-muted); font-size: var(--ed-fs-xs); }
+.pv-contrast td:nth-child(n+2) { white-space: nowrap; }
+.pv-art .art-ring { fill: none; stroke: var(--ed-dark-deco); }
+.pv-art .art-ring--dash { stroke-dasharray: 2 8; }
+.pv-art .art-ring--soft { stroke-opacity: .45; }
+.pv-art .art-road { fill: none; stroke: var(--ed-dark-deco); stroke-opacity: .32; stroke-linecap: round; }
+.pv-art .art-lane { fill: none; stroke: var(--ed-dark-text); stroke-opacity: .7; stroke-width: 3; stroke-dasharray: 9 11; stroke-linecap: round; }
+.pv-art .art-lane--accent { stroke: var(--ed-orange); stroke-opacity: 1; }
+.pv-art .art-spot { fill: var(--ed-white); }
+.pv-art .art-spot--accent { fill: var(--ed-orange); }
+.pv-art .art-glyph { color: var(--ed-navy); --ed-icon-accent: var(--ed-orange); }
+.pv-art .art-glyph--on-accent { --ed-icon-accent: var(--ed-white); }
+.pv-art .art-label rect { fill: var(--ed-white); fill-opacity: .12; stroke: var(--ed-dark-deco); }
+.pv-art .art-label text { fill: var(--ed-dark-text); font: 600 19px var(--ed-font); letter-spacing: .02em; }
+.pv-art .art-dot { fill: var(--ed-orange); }
+.pv-demo-page { border: 1px solid var(--ed-line); border-radius: var(--ed-radius-lg); overflow: clip; background: var(--ed-bg); }
+.pv-wizard { max-width: 40rem; }
+.pv-stack-lg > * + * { margin-top: var(--ed-space-5); }
+.pv-verg { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--ed-space-2); margin: 0; }
+.pv-verg div { padding: .45rem .6rem; border-radius: var(--ed-radius-sm); background: var(--ed-surface-alt); }
+.pv-verg dt { font-size: var(--ed-fs-xs); color: var(--ed-text-muted); }
+.pv-verg dd { font-weight: var(--ed-fw-semibold); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body class="ed-root">
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  
-  <symbol id="ed-i-beruf" viewBox="0 0 24 24"><title>Beruf / Werkzeug</title><g><rect x="9.5" y="12" width="5" height="4" rx="1.2" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="12" rx="3"/><path d="M9 8.5V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 14h6.5M14.5 14H21"/><rect x="9.5" y="12" width="5" height="4" rx="1.2"/></g></symbol>
-  <symbol id="ed-i-studium" viewBox="0 0 24 24"><title>Studium</title><g><path d="M2.5 9.2 12 4.5l9.5 4.7L12 14Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.2 12 4.5l9.5 4.7L12 14Z"/><path d="M6.5 11.5v4.2c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.2"/><path d="M21.5 9.2v5.3"/></g></symbol>
-  <symbol id="ed-i-foerderung" viewBox="0 0 24 24"><title>Förderung / Geld</title><g><circle cx="15.5" cy="14.5" r="6" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M12.6 7.6a3.4 3.4 0 1 0 0 4.8"/><path d="M6.4 9.2h4M6.4 10.8h4"/><path d="M18.4 9.3a7 7 0 0 1-9 9.3"/></g></symbol>
-  <symbol id="ed-i-navigator" viewBox="0 0 24 24"><title>Navigator / Wegweiser</title><g><path d="M12 4.5h6.2l2.8 2.8-2.8 2.8H12Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19"/><path d="M12 4.5h6.2l2.8 2.8-2.8 2.8H12"/><path d="M12 12.5H5.8L3 15.3l2.8 2.8H12"/><path d="M8.5 21.5h7"/></g></symbol>
-  <symbol id="ed-i-vergleich" viewBox="0 0 24 24"><title>Vergleich</title><g><rect x="14" y="4" width="7" height="16" rx="2" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M5.5 9h2M5.5 12.5h2M16.5 9h2M16.5 12.5h2"/><path d="m11 15 1 1 1-1"/></g></symbol>
-  <symbol id="ed-i-merken" viewBox="0 0 24 24"><title>Merken / Lesezeichen</title><g><path d="M7.5 5.2h10.3V21l-5.1-3.4L7.5 21Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"/></g></symbol>
-  <symbol id="ed-i-plan" viewBox="0 0 24 24"><title>Plan / Checkliste</title><g><rect x="8.5" y="2" width="7" height="4" rx="1.5" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.5"/><rect x="8.5" y="2" width="7" height="4" rx="1.5"/><path d="m8 11 1.4 1.4L12 9.8"/><path d="M13.8 11.5H16"/><path d="M8.5 16.5h1M13.8 16.5H16"/></g></symbol>
-  <symbol id="ed-i-schule" viewBox="0 0 24 24"><title>Schule</title><g><path d="M5 10.2 12 6l7 4.2Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11 12 5.2l9.5 5.8"/><path d="M5 9.6V20h14V9.6"/><path d="M10 20v-3.5a2 2 0 0 1 4 0V20"/><path d="M12 5.2V2.5h3.2"/><path d="M2.5 20h19"/><path d="M8 13.5h.01M16 13.5h.01"/></g></symbol>
-  <symbol id="ed-i-foerderverein" viewBox="0 0 24 24"><title>Förderverein / Hände</title><g><path d="M13 12s-4-2.3-4-5a2 2 0 0 1 4-.9 2 2 0 0 1 4 .9c0 2.7-4 5-4 5Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 12s-4-2.3-4-5a2 2 0 0 1 4-.9 2 2 0 0 1 4 .9c0 2.7-4 5-4 5Z"/><path d="M2.5 13.5H6V21H2.5"/><path d="M6 14.5h2.8l2.4 1.6h3.3a1.5 1.5 0 0 1 0 3H10.8"/><path d="M14.5 19.1h1.3l4.3-2.7a1.5 1.5 0 0 0-1.6-2.5l-2.9 1.6"/><path d="M6 20h9.2"/></g></symbol>
-  <symbol id="ed-i-unternehmen" viewBox="0 0 24 24"><title>Unternehmen</title><g><rect x="14" y="3.5" width="6" height="17" rx="1" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5V11l5 3v-3l5 3V4.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v16"/><path d="M2 20.5h20"/><path d="M6.5 17.5h1.5M10.5 17.5H12M16.5 8h1M16.5 12h1M16.5 16h1"/></g></symbol>
-  <symbol id="ed-i-eltern" viewBox="0 0 24 24"><title>Eltern / Familie</title><g><circle cx="17" cy="10.5" r="2.4" style="fill:var(--ed-icon-accent,#F7C21B)"/><path d="M14 20.5v-1.3a3 3 0 0 1 6 0v1.3Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3.2"/><path d="M3 20.5v-1.8A4.7 4.7 0 0 1 7.7 14h.6a4.7 4.7 0 0 1 4.7 4.7v1.8"/><circle cx="17" cy="10.5" r="2.4"/><path d="M14.5 20.5v-1.3a2.5 2.5 0 0 1 5 0v1.3"/></g></symbol>
-  <symbol id="ed-i-datenschutz" viewBox="0 0 24 24"><title>Datenschutz / Schloss</title><g><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></g></symbol>
-  <symbol id="ed-i-mail" viewBox="0 0 24 24"><title>E-Mail</title><g><circle cx="19" cy="6" r="3.3" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 5.5H5.5A2.5 2.5 0 0 0 3 8v9a2.5 2.5 0 0 0 2.5 2.5h13A2.5 2.5 0 0 0 21 17v-6.5"/><path d="m3.6 7.4 8.4 5.8 4.4-3"/></g></symbol>
-  <symbol id="ed-i-suche" viewBox="0 0 24 24"><title>Suche</title><g><circle cx="10.5" cy="10.5" r="6.5" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/><path d="M7.6 9.6a3 3 0 0 1 2.2-2.1"/></g></symbol>
-  <symbol id="ed-i-filter" viewBox="0 0 24 24"><title>Filter</title><g><path d="M4 4.5h16l-3.2 4H7.2Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16l-6 7.5v6.5l-4 2.5V12Z"/></g></symbol>
-  <symbol id="ed-i-info" viewBox="0 0 24 24"><title>Info</title><g><circle cx="12" cy="12" r="9" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.7v.1"/></g></symbol>
-  <symbol id="ed-i-warnung" viewBox="0 0 24 24"><title>Warnung</title><g><path d="M10.3 4 2.6 17.6A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-2.9L13.7 4a2 2 0 0 0-3.4 0Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4 2.6 17.6A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-2.9L13.7 4a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.5"/><path d="M12 17.2v.1"/></g></symbol>
-  <symbol id="ed-i-haken" viewBox="0 0 24 24"><title>Häkchen</title><g><circle cx="12" cy="12" r="9" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></g></symbol>
-  <symbol id="ed-i-schliessen" viewBox="0 0 24 24"><title>Schließen</title><g><circle cx="18" cy="18" r="2.6" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
-  <symbol id="ed-i-menue" viewBox="0 0 24 24"><title>Menü</title><g><circle cx="19" cy="18" r="2.6" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></g></symbol>
-  <symbol id="ed-i-pfeil-rechts" viewBox="0 0 24 24"><title>Pfeil rechts</title><g><circle cx="5" cy="12" r="2.6" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14.5"/><path d="m13.5 6 6 6-6 6"/></g></symbol>
-  <symbol id="ed-i-pfeil-links" viewBox="0 0 24 24"><title>Pfeil links</title><g><circle cx="19" cy="12" r="2.6" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H4.5"/><path d="m10.5 6-6 6 6 6"/></g></symbol>
-  <symbol id="ed-i-kalender" viewBox="0 0 24 24"><title>Kalender</title><g><rect x="12.5" y="13" width="5" height="4.5" rx="1" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><rect x="12.5" y="13" width="5" height="4.5" rx="1"/></g></symbol>
-  <symbol id="ed-i-ort" viewBox="0 0 24 24"><title>Ort</title><g><path d="M12 21.5s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10.3" r="2.4"/></g></symbol>
-  <symbol id="ed-i-dauer" viewBox="0 0 24 24"><title>Uhr / Dauer</title><g><path d="M12 13V5a8 8 0 0 1 8 8Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2"/><path d="M10 2.5h4"/></g></symbol>
-  <symbol id="ed-i-abschluss" viewBox="0 0 24 24"><title>Abschluss / Zertifikat</title><g><circle cx="16" cy="15" r="3.2" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6.5"/><path d="M7 8.5h10M7 12h4.5"/><circle cx="16" cy="15" r="3.2"/><path d="M14.4 17.8v3.7l1.6-1 1.6 1v-3.7"/></g></symbol>
-  <symbol id="ed-i-interesse" viewBox="0 0 24 24"><title>Interesse / Herz</title><g><path d="M12 20s-8-4.8-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.2 12 20 12 20Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.8-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.2 12 20 12 20Z"/></g></symbol>
-  <symbol id="ed-i-stern" viewBox="0 0 24 24"><title>Stern</title><g><path d="M12.00 3.40 L14.41 9.28 L20.75 9.76 L15.90 13.87 L17.41 20.04 L12.00 16.70 L6.59 20.04 L8.10 13.87 L3.25 9.76 L9.59 9.28Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.00 3.40 L14.41 9.28 L20.75 9.76 L15.90 13.87 L17.41 20.04 L12.00 16.70 L6.59 20.04 L8.10 13.87 L3.25 9.76 L9.59 9.28Z"/></g></symbol>
-  <symbol id="ed-i-nutzer" viewBox="0 0 24 24"><title>Nutzer/-in</title><g><circle cx="12" cy="8" r="4" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></g></symbol>
-  <symbol id="ed-i-abmelden" viewBox="0 0 24 24"><title>Abmelden</title><g><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10Z" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"/><path d="M10 12h10.5"/><path d="m17 8.5 3.5 3.5-3.5 3.5"/></g></symbol>
-  <symbol id="ed-i-teilen" viewBox="0 0 24 24"><title>Teilen</title><g><circle cx="6" cy="12" r="2.8" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.8"/><circle cx="17.5" cy="5.8" r="2.8"/><circle cx="17.5" cy="18.2" r="2.8"/><path d="m8.5 10.7 6.5-3.6M8.5 13.3l6.5 3.6"/></g></symbol>
-  <symbol id="ed-i-qr" viewBox="0 0 24 24"><title>QR-Code</title><g><rect x="5" y="5" width="3" height="3" rx=".6" style="fill:var(--ed-icon-accent,#F7C21B)"/><rect x="16" y="5" width="3" height="3" rx=".6" style="fill:var(--ed-icon-accent,#F7C21B)"/><rect x="5" y="16" width="3" height="3" rx=".6" style="fill:var(--ed-icon-accent,#F7C21B)"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><path d="M14 14h3v3M20.5 14v.1M14 20.5h.1M17.5 20.5h3v-3"/></g></symbol>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="ed-i-orientierung" viewBox="0 0 24 24"><title>Orientierung / Kompass</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M16.2 7.8 13.4 13.4 10.6 10.6Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5"/><path d="M16.2 7.8 13.4 13.4 7.8 16.2 10.6 10.6Z"/></g><g fill="currentColor"><path d="M7.8 16.2 10.6 10.6 13.4 13.4Z"/></g></symbol>
+  <symbol id="ed-i-bildung" viewBox="0 0 24 24"><title>Bildung / Doktorhut</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z"/><path d="M6.5 11v4.4c0 1.7 2.5 3.1 5.5 3.1s5.5-1.4 5.5-3.1V11"/></g><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ed-icon-accent,#FF7A00)"><path d="M21.5 9v5.5"/><circle cx="21.5" cy="16.2" r=".9"/></g></symbol>
+  <symbol id="ed-i-beruf" viewBox="0 0 24 24"><title>Beruf / Koffer</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><rect x="10.3" y="11.3" width="3.4" height="3.4" rx=".8"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5"/><path d="M3 13h7.3M13.7 13H21"/><rect x="10.3" y="11.3" width="3.4" height="3.4" rx=".8"/></g></symbol>
+  <symbol id="ed-i-white-collar" viewBox="0 0 24 24"><title>Büro &amp; Dienstleistungen / Laptop</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M10.6 7.6v5.6l1.5-1.4 1 2.2 1.2-.6-1-2.1 2.1-.1Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M2.5 19.5h19l-2-4h-15Z"/><path d="M10.6 7.6v5.6l1.5-1.4 1 2.2 1.2-.6-1-2.1 2.1-.1Z" stroke-width="1.2"/></g></symbol>
+  <symbol id="ed-i-blue-collar" viewBox="0 0 24 24"><title>Handwerk &amp; Technik / Werkzeug</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 10.2 4.8 19.2"/><path d="M17.8 3.9A3.8 3.8 0 1 0 20.1 6.2L17.3 6.7Z"/><path d="M6.2 6.2 13 13M4.6 7.8 7.8 4.6"/></g><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ed-icon-accent,#FF7A00)"><path d="M15.2 15.2 18.8 18.8" stroke-width="4"/></g></symbol>
+  <symbol id="ed-i-praxis" viewBox="0 0 24 24"><title>Praxis / Zahnrad</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="12" cy="12" r="3"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.37 5.19L10.62 2.9L13.38 2.9L13.63 5.19L15.66 6.03L17.45 4.59L19.41 6.55L17.97 8.34L18.81 10.37L21.1 10.62L21.1 13.38L18.81 13.63L17.97 15.66L19.41 17.45L17.45 19.41L15.66 17.97L13.63 18.81L13.38 21.1L10.62 21.1L10.37 18.81L8.34 17.97L6.55 19.41L4.59 17.45L6.03 15.66L5.19 13.63L2.9 13.38L2.9 10.62L5.19 10.37L6.03 8.34L4.59 6.55L6.55 4.59L8.34 6.03Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="ed-i-unternehmen" viewBox="0 0 24 24"><title>Unternehmen / Team</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="12" cy="7.5" r="2.8"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="2.8"/><path d="M7 19.5v-1.2a5 5 0 0 1 10 0v1.2"/><circle cx="5.5" cy="10" r="2"/><path d="M2.5 18.5v-.4a3.5 3.5 0 0 1 3.9-3.5"/><circle cx="18.5" cy="10" r="2"/><path d="M21.5 18.5v-.4a3.5 3.5 0 0 0-3.9-3.5"/></g></symbol>
+  <symbol id="ed-i-perspektive" viewBox="0 0 24 24"><title>Perspektive / Diagramm</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><rect x="16" y="6" width="3.5" height="11.5" rx=".8"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5v17h17"/><rect x="7" y="12.5" width="3.5" height="5" rx=".8"/><rect x="11.5" y="9.5" width="3.5" height="8" rx=".8"/><rect x="16" y="6" width="3.5" height="11.5" rx=".8"/></g></symbol>
+  <symbol id="ed-i-staerken" viewBox="0 0 24 24"><title>Stärken erkennen / Zielscheibe</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.2"/></g><g fill="currentColor"><circle cx="11" cy="13" r="1.3"/></g><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ed-icon-accent,#FF7A00)"><path d="M11 13 19 5M17.2 2.8v4h4"/></g></symbol>
+  <symbol id="ed-i-weg" viewBox="0 0 24 24"><title>Weg finden / Route</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="18.5" cy="5.5" r="2.5"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="2.5"/><path d="M8 18.5h6.5a3.25 3.25 0 0 0 0-6.5h-5a3.25 3.25 0 0 1 0-6.5H16"/><circle cx="18.5" cy="5.5" r="2.5"/></g></symbol>
+  <symbol id="ed-i-durchstarten" viewBox="0 0 24 24"><title>Durchstarten / Rakete</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M10 18.5c0 1.5.8 2.7 2 3.5 1.2-.8 2-2 2-3.5Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 2.2 4.5 5.4 4.5 9.2V16h-9v-4.3c0-3.8 1.5-7 4.5-9.2Z"/><circle cx="12" cy="9.5" r="1.7"/><path d="M7.5 12.5 5 15v3.5l2.5-1.8M16.5 12.5 19 15v3.5l-2.5-1.8"/><path d="M10 18.5c0 1.5.8 2.7 2 3.5 1.2-.8 2-2 2-3.5"/></g></symbol>
+  <symbol id="ed-i-studium" viewBox="0 0 24 24"><title>Studium / Hochschule</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M3 9 12 4l9 5Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5Z"/><path d="M5.5 12v5.5M10 12v5.5M14 12v5.5M18.5 12v5.5M3 20.5h18"/></g></symbol>
+  <symbol id="ed-i-foerderung" viewBox="0 0 24 24"><title>Förderung / Geld</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="16.5" cy="15.5" r="4.5"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="9" rx="1.5"/><circle cx="10" cy="9.5" r="2"/><circle cx="16.5" cy="15.5" r="4.5"/><path d="M15.5 15.5h2.6"/></g></symbol>
+  <symbol id="ed-i-navigator" viewBox="0 0 24 24"><title>Navigator / Wegweiser</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M12 4.5h6.5l2 2.25-2 2.25H12Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v18.5M8.5 21h7"/><path d="M12 4.5h6.5l2 2.25-2 2.25H12Z"/><path d="M12 11.5H5.5l-2 2.25 2 2.25H12"/></g></symbol>
+  <symbol id="ed-i-vergleich" viewBox="0 0 24 24"><title>Vergleich</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><rect x="13.5" y="4" width="7" height="16" rx="1.5"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/><path d="M6 8.5h2M6 12h2M16 8.5h2M16 12h2"/></g></symbol>
+  <symbol id="ed-i-merken" viewBox="0 0 24 24"><title>Merken / Lesezeichen</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M10 3.5v6.5l2-1.4 2 1.4V3.5Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1Z"/></g></symbol>
+  <symbol id="ed-i-plan" viewBox="0 0 24 24"><title>Plan / Checkliste</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="8.5" cy="10.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M11.5 10.5h5M11.5 15.5h5"/></g></symbol>
+  <symbol id="ed-i-schule" viewBox="0 0 24 24"><title>Schule</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="12" cy="10.5" r="1.7"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 9v11.5h14V9"/><path d="M10 20.5V16h4v4.5"/><circle cx="12" cy="10.5" r="1.7"/></g></symbol>
+  <symbol id="ed-i-foerderverein" viewBox="0 0 24 24"><title>Förderverein / Hand mit Herz</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M12 11.2c-1.8-1.5-4-2.8-4-4.9a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 2.1-2.2 3.4-4 4.9Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11.2c-1.8-1.5-4-2.8-4-4.9a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 2.1-2.2 3.4-4 4.9Z"/><path d="M2.5 15h3.2l3.3-1.5h4.3a1.5 1.5 0 0 1 0 3H10.5"/><path d="M13.3 16.5h3.4l3.4-2.4a1.5 1.5 0 0 1 2 2.2L18.5 19.5H9.5l-3.8-1H2.5"/></g></symbol>
+  <symbol id="ed-i-eltern" viewBox="0 0 24 24"><title>Eltern / Familie</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="17.5" cy="10.5" r="2"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6.5" r="2.7"/><path d="M4 20v-2.5a5 5 0 0 1 10 0V20"/><circle cx="17.5" cy="10.5" r="2"/><path d="M14.5 20v-1.5a3 3 0 0 1 6 0V20"/></g></symbol>
+  <symbol id="ed-i-datenschutz" viewBox="0 0 24 24"><title>Datenschutz / Schild mit Schloss</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><rect x="9" y="11" width="6" height="5" rx="1"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6Z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></g></symbol>
+  <symbol id="ed-i-mail" viewBox="0 0 24 24"><title>E-Mail</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/></g><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ed-icon-accent,#FF7A00)"><path d="M3.8 7.5 12 13l8.2-5.5"/></g></symbol>
+  <symbol id="ed-i-suche" viewBox="0 0 24 24"><title>Suche</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/></g><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ed-icon-accent,#FF7A00)"><path d="M7.6 9.6a3 3 0 0 1 2.2-2.1"/></g></symbol>
+  <symbol id="ed-i-filter" viewBox="0 0 24 24"><title>Filter</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="7" cy="17" r="2.2"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h3.3M11.2 7h9.3M3.5 12h9.3M17.2 12h3.3M3.5 17h1.3M9.2 17h11.3"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="7" cy="17" r="2.2"/></g></symbol>
+  <symbol id="ed-i-info" viewBox="0 0 24 24"><title>Info</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/></g><g fill="currentColor"><circle cx="12" cy="7.8" r="1.2"/></g></symbol>
+  <symbol id="ed-i-warnung" viewBox="0 0 24 24"><title>Warnung</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M10.3 4.2a2 2 0 0 1 3.4 0l7.6 13.3a2 2 0 0 1-1.7 3H4.4a2 2 0 0 1-1.7-3Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2a2 2 0 0 1 3.4 0l7.6 13.3a2 2 0 0 1-1.7 3H4.4a2 2 0 0 1-1.7-3Z"/><path d="M12 9.5v4.5"/></g><g fill="currentColor"><circle cx="12" cy="17" r="1.2"/></g></symbol>
+  <symbol id="ed-i-haken" viewBox="0 0 24 24"><title>Häkchen</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.5 17 19 7.5"/></g></symbol>
+  <symbol id="ed-i-schliessen" viewBox="0 0 24 24"><title>Schließen</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+  <symbol id="ed-i-menue" viewBox="0 0 24 24"><title>Menü</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="18.6" cy="17" r="1.6"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></g></symbol>
+  <symbol id="ed-i-pfeil-rechts" viewBox="0 0 24 24"><title>Pfeil rechts</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></g></symbol>
+  <symbol id="ed-i-pfeil-links" viewBox="0 0 24 24"><title>Pfeil links</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12h-14M11 6.5 5.5 12l5.5 5.5"/></g></symbol>
+  <symbol id="ed-i-pfeil-unten" viewBox="0 0 24 24"><title>Aufklappen</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></g></symbol>
+  <symbol id="ed-i-extern" viewBox="0 0 24 24"><title>Externer Link</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g></symbol>
+  <symbol id="ed-i-kalender" viewBox="0 0 24 24"><title>Kalender</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><rect x="13" y="13" width="4" height="4" rx="1"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><rect x="13" y="13" width="4" height="4" rx="1"/></g></symbol>
+  <symbol id="ed-i-ort" viewBox="0 0 24 24"><title>Ort</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="12" cy="10" r="2.4"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+  <symbol id="ed-i-dauer" viewBox="0 0 24 24"><title>Dauer / Uhr</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M12 12V3a9 9 0 0 1 9 9Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol>
+  <symbol id="ed-i-abschluss" viewBox="0 0 24 24"><title>Abschluss / Urkunde</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="12" cy="9" r="2.4"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M9 13.6 7.5 21l4.5-2.5 4.5 2.5L15 13.6"/></g></symbol>
+  <symbol id="ed-i-interesse" viewBox="0 0 24 24"><title>Interesse / Herz</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></g></symbol>
+  <symbol id="ed-i-stern" viewBox="0 0 24 24"><title>Stern</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></g></symbol>
+  <symbol id="ed-i-nutzer" viewBox="0 0 24 24"><title>Nutzer/-in</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="12" cy="8" r="3.8"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5V20a7.5 7.5 0 0 1 15 0v.5"/></g></symbol>
+  <symbol id="ed-i-abmelden" viewBox="0 0 24 24"><title>Abmelden</title><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h4"/><path d="M10.5 12h10M16.5 8l4 4-4 4"/></g></symbol>
+  <symbol id="ed-i-teilen" viewBox="0 0 24 24"><title>Teilen</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="6" cy="12" r="2.5"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></g></symbol>
+  <symbol id="ed-i-qr" viewBox="0 0 24 24"><title>QR-Code</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><rect x="5.5" y="5.5" width="2.5" height="2.5" rx=".4"/><rect x="16" y="5.5" width="2.5" height="2.5" rx=".4"/><rect x="5.5" y="16" width="2.5" height="2.5" rx=".4"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5M20.5 14v.1M18 18h2.5v2.5M14 20.5h.1"/></g></symbol>
+  <symbol id="ed-i-sonne" viewBox="0 0 24 24"><title>Helle Darstellung</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="12" cy="12" r="4"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="ed-i-mond" viewBox="0 0 24 24"><title>Dunkle Darstellung</title><g style="fill:var(--ed-icon-accent,#FF7A00)"><circle cx="17.5" cy="5.5" r="1.3"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></g></symbol>
+  <symbol id="ed-logo-signet" viewBox="0 0 64 64"><title>Edufy</title><path d="M32 0.5 36.5 12 27.5 12ZM32 63.5 27.5 52 36.5 52ZM0.5 32 12 27.5 12 36.5Z" style="fill:var(--ed-logo-ink,#0B2D5C)"/>
+<path d="M63.5 32 52 36.5 52 27.5Z" fill="#FF7A00"/>
+<circle cx="32" cy="32" r="21.5" fill="#FFFFFF"/>
+<circle cx="32" cy="32" r="23" fill="none" stroke-width="3.5" style="stroke:var(--ed-logo-ink,#0B2D5C)"/>
+<path d="M31.4 14.51 A17.5 17.5 0 0 0 31.4 49.49 Z" fill="#0B2D5C"/>
+<path d="M32.6 14.51 A17.5 17.5 0 0 1 32.6 49.49 Z" fill="#FF7A00"/>
+<rect x="19.6" y="19.4" width="9" height="11.2" rx="1.2" fill="#FFFFFF"/>
+<path d="M21.6 22.6h5M21.6 25h5M21.6 27.4h3.2" fill="none" stroke="#0B2D5C" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M22.2 32.6v10.2l2.5-2.4 1.8 3.7 1.9-.9-1.8-3.6h3.4Z" fill="#FFFFFF" stroke="#0B2D5C" stroke-width=".6" stroke-linejoin="round"/>
+<path d="M38.53 20.33L38.68 18.77L40.52 18.77L40.67 20.33L41.86 20.83L43.07 19.83L44.37 21.13L43.37 22.34L43.87 23.53L45.43 23.68L45.43 25.52L43.87 25.67L43.37 26.86L44.37 28.07L43.07 29.37L41.86 28.37L40.67 28.87L40.52 30.43L38.68 30.43L38.53 28.87L37.34 28.37L36.13 29.37L34.83 28.07L35.83 26.86L35.33 25.67L33.77 25.52L33.77 23.68L35.33 23.53L35.83 22.34L34.83 21.13L36.13 19.83L37.34 20.83Z" fill="#FFFFFF"/>
+<circle cx="39.6" cy="24.6" r="1.8" fill="#FF7A00"/>
+<path d="M36.3 43.2 41.6 37.9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<circle cx="43.6" cy="35.9" r="3.7" fill="#FFFFFF"/>
+<path d="M44.1 32.1 46.3 34.3 44.6 36 42.5 33.8Z" fill="#FF7A00"/></symbol>
+  <symbol id="ed-logo" viewBox="0 0 206 64"><title>Edufy</title><path d="M32 0.5 36.5 12 27.5 12ZM32 63.5 27.5 52 36.5 52ZM0.5 32 12 27.5 12 36.5Z" style="fill:var(--ed-logo-ink,#0B2D5C)"/>
+<path d="M63.5 32 52 36.5 52 27.5Z" fill="#FF7A00"/>
+<circle cx="32" cy="32" r="21.5" fill="#FFFFFF"/>
+<circle cx="32" cy="32" r="23" fill="none" stroke-width="3.5" style="stroke:var(--ed-logo-ink,#0B2D5C)"/>
+<path d="M31.4 14.51 A17.5 17.5 0 0 0 31.4 49.49 Z" fill="#0B2D5C"/>
+<path d="M32.6 14.51 A17.5 17.5 0 0 1 32.6 49.49 Z" fill="#FF7A00"/>
+<rect x="19.6" y="19.4" width="9" height="11.2" rx="1.2" fill="#FFFFFF"/>
+<path d="M21.6 22.6h5M21.6 25h5M21.6 27.4h3.2" fill="none" stroke="#0B2D5C" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M22.2 32.6v10.2l2.5-2.4 1.8 3.7 1.9-.9-1.8-3.6h3.4Z" fill="#FFFFFF" stroke="#0B2D5C" stroke-width=".6" stroke-linejoin="round"/>
+<path d="M38.53 20.33L38.68 18.77L40.52 18.77L40.67 20.33L41.86 20.83L43.07 19.83L44.37 21.13L43.37 22.34L43.87 23.53L45.43 23.68L45.43 25.52L43.87 25.67L43.37 26.86L44.37 28.07L43.07 29.37L41.86 28.37L40.67 28.87L40.52 30.43L38.68 30.43L38.53 28.87L37.34 28.37L36.13 29.37L34.83 28.07L35.83 26.86L35.33 25.67L33.77 25.52L33.77 23.68L35.33 23.53L35.83 22.34L34.83 21.13L36.13 19.83L37.34 20.83Z" fill="#FFFFFF"/>
+<circle cx="39.6" cy="24.6" r="1.8" fill="#FF7A00"/>
+<path d="M36.3 43.2 41.6 37.9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<circle cx="43.6" cy="35.9" r="3.7" fill="#FFFFFF"/>
+<path d="M44.1 32.1 46.3 34.3 44.6 36 42.5 33.8Z" fill="#FF7A00"/><path style="fill:var(--ed-logo-word,#0B2D5C)" d="M76 46V18H97.93V24.14H83.82V39.86H98.46V46ZM83.26 34.74V28.85H96.26V34.74ZM111.33 46.35Q108.4 46.35 105.97 44.98Q103.54 43.6 102.11 41.09Q100.68 38.58 100.68 35.14Q100.68 31.69 102.11 29.18Q103.54 26.68 105.97 25.32Q108.4 23.96 111.33 23.96Q114.13 23.96 116.07 25.16Q118.01 26.37 119.02 28.84Q120.03 31.31 120.03 35.14Q120.03 38.98 119.08 41.47Q118.12 43.96 116.19 45.16Q114.27 46.35 111.33 46.35ZM112.93 40.3Q114.21 40.3 115.24 39.71Q116.26 39.11 116.87 37.94Q117.48 36.76 117.48 35.14Q117.48 33.48 116.87 32.34Q116.26 31.2 115.24 30.6Q114.21 30 112.93 30Q111.64 30 110.62 30.6Q109.6 31.2 108.99 32.34Q108.38 33.48 108.38 35.14Q108.38 36.76 108.99 37.94Q109.6 39.11 110.62 39.71Q111.64 40.3 112.93 40.3ZM117.71 46V42.3L117.75 35.13L117.35 27.96V16.32H124.95V46ZM138.34 46.35Q135.69 46.35 133.6 45.31Q131.5 44.27 130.32 42.06Q129.13 39.86 129.13 36.42V24.31H136.73V35.19Q136.73 37.7 137.69 38.8Q138.65 39.89 140.35 39.89Q141.49 39.89 142.4 39.37Q143.32 38.84 143.87 37.7Q144.41 36.56 144.41 34.77V24.31H152.01V46H144.78V39.88L146.19 41.61Q145.05 44 142.94 45.17Q140.82 46.35 138.34 46.35ZM157.2 46V24.58Q157.2 20.65 159.54 18.31Q161.88 15.97 166.22 15.97Q167.61 15.97 168.97 16.24Q170.33 16.5 171.27 17.07L169.38 22.45Q168.9 22.17 168.31 21.99Q167.73 21.8 167.09 21.8Q165.92 21.8 165.25 22.5Q164.57 23.19 164.57 24.65V26.18L164.8 29.37V46ZM154.03 30.8V25.13H169.73V30.8ZM175.69 54.11Q173.96 54.11 172.21 53.58Q170.46 53.06 169.37 52.15L172.01 46.86Q172.71 47.44 173.61 47.78Q174.51 48.13 175.38 48.13Q176.63 48.13 177.35 47.57Q178.06 47 178.57 45.78L179.6 43.3L180.17 42.52L187.54 24.31H194.77L185.41 46.9Q184.29 49.69 182.83 51.26Q181.38 52.84 179.6 53.47Q177.82 54.11 175.69 54.11ZM178.61 46.91 169.06 24.31H176.87L183.89 41.84Z"/><path fill="#FF7A00" d="M199.56 46.35Q197.63 46.35 196.31 45.08Q194.99 43.8 194.99 41.82Q194.99 39.8 196.31 38.57Q197.63 37.35 199.56 37.35Q201.48 37.35 202.8 38.57Q204.12 39.8 204.12 41.82Q204.12 43.8 202.8 45.08Q201.48 46.35 199.56 46.35Z"/></symbol>
 </svg>
-<a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
+<a class="ed-skip" href="#inhalt">Zum Inhalt</a>
 
-<header class="ed-header">
+<div class="pv-bar">
+  <div class="ed-container pv-bar__inner">
+    <nav aria-label="Kapitel der Vorschau"><ul>
+      <li><a href="#beispiel">Startseite</a></li><li><a href="#logo">Logo</a></li><li><a href="#farben">Farben</a></li>
+      <li><a href="#typo">Typografie</a></li><li><a href="#icons">Icons</a></li><li><a href="#komponenten">Komponenten</a></li>
+      <li><a href="#berufe">Berufe-Karte</a></li><li><a href="#wizard">Förderverein</a></li>
+    </ul></nav>
+    <div class="pv-theme">
+      <label for="pv-theme">Darstellung</label>
+      <select id="pv-theme" class="ed-select">
+        <option value="system">wie System</option><option value="light">Hell</option><option value="dark">Dunkel</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Beispiel-Startseite ===================== -->
+<header class="ed-header" data-ed-header id="beispiel">
   <div class="ed-container ed-header__inner">
-    <a class="ed-logo" href="../../index.html" aria-label="Edufy – zur Startseite">Edufy</a>
-    <nav class="ed-nav" aria-label="Hauptnavigation (Beispiel)">
-      <button type="button" class="ed-nav__toggle" aria-expanded="false" aria-controls="pv-nav"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-menue"/></svg><span class="ed-visually-hidden">Menü</span></button>
-      <ul class="ed-nav__list" id="pv-nav">
-        <li><a class="ed-nav__link" href="#beispiele" aria-current="page"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-beruf"/></svg>Berufe</a></li>
-        <li><a class="ed-nav__link" href="#beispiele"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-studium"/></svg>Studium</a></li>
-        <li><a class="ed-nav__link" href="#beispiele"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-foerderung"/></svg>Förderungen</a></li>
-        <li><a class="ed-nav__link" href="#beispiele"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-navigator"/></svg>Navigator</a></li>
-        <li><a class="ed-btn ed-btn--sm" href="#beispiele">Konto anlegen</a></li>
+    <a class="ed-logo" href="#beispiel" aria-label="Edufy – Startseite">
+      <svg viewBox="0 0 206 64" aria-hidden="true" focusable="false"><use href="#ed-logo"/></svg>
+    </a>
+    <nav class="ed-nav" id="ed-nav" aria-label="Hauptnavigation">
+      <ul class="ed-nav__list">
+        <li class="ed-nav__item">
+          <button class="ed-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-entdecken">Entdecken<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-unten"/></svg></button>
+          <ul class="ed-nav__panel" id="nav-entdecken" hidden>
+            <li><a href="#berufe">Berufe<small>50 Ausbildungsberufe im Überblick</small></a></li>
+            <li><a href="#berufe">Studium<small>Studiengänge und Hochschularten</small></a></li>
+            <li><a href="#berufe">Förderungen<small>BAföG, Stipendien, Zuschüsse</small></a></li>
+          </ul>
+        </li>
+        <li class="ed-nav__item">
+          <button class="ed-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-orientieren">Orientieren<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-unten"/></svg></button>
+          <ul class="ed-nav__panel" id="nav-orientieren" hidden>
+            <li><a href="#beispiel">Bildungsweg-Navigator<small>Welcher Weg passt zu deinem Abschluss?</small></a></li>
+            <li><a href="#beispiel">Selbstcheck<small>Interessen und Stärken sortieren</small></a></li>
+            <li><a href="#beispiel">Vergleich<small>Bis zu drei Wege nebeneinander</small></a></li>
+          </ul>
+        </li>
+        <li class="ed-nav__item">
+          <button class="ed-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-lernen">Lernen<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-unten"/></svg></button>
+          <ul class="ed-nav__panel" id="nav-lernen" hidden>
+            <li><a href="#beispiel">Bewerbung<small>Anschreiben, Lebenslauf, Gespräch</small></a></li>
+            <li><a href="#beispiel">Praktikum<small>Suchen, vorbereiten, auswerten</small></a></li>
+          </ul>
+        </li>
+        <li class="ed-nav__item"><a class="ed-nav__link" href="#berufe">Jobs &amp; Ausbildung</a></li>
       </ul>
+      <div class="ed-nav__cta">
+        <a class="ed-btn ed-btn--secondary" href="#wizard">Login</a>
+        <a class="ed-btn ed-btn--accent" href="#wizard">Registrieren</a>
+      </div>
     </nav>
+    <div class="ed-header__actions">
+      <button class="ed-btn ed-btn--ghost ed-btn--icon" type="button" aria-label="Suche"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-suche"/></svg></button>
+      <a class="ed-btn ed-btn--secondary ed-hide-mobile" href="#wizard">Login</a>
+      <a class="ed-btn ed-btn--accent ed-hide-mobile" href="#wizard">Registrieren</a>
+    </div>
+    <button class="ed-btn ed-btn--secondary ed-header__menu" type="button" aria-expanded="false" aria-controls="ed-nav">
+      <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-menue"/></svg><span>Menü</span>
+    </button>
   </div>
 </header>
 
-<main id="inhalt">
-<section class="ed-container pv-intro">
-  <p class="ed-kicker">Entwurf D-001 · nur intern</p>
-  <h1>Edufy Designsystem</h1>
-  <p class="ed-lead">Helle, warme Grautöne als Basis, <mark>Gelb</mark> als Markenfarbe, Lila und Pink als Akzente – mit eigenem Icon-Set. Alle Text-Kombinationen erfüllen WCAG 2.1 AA (berechnet).</p>
-</section>
-
-<section class="ed-container ed-section" style="padding-top:0" aria-labelledby="h-farben">
-  <h2 class="pv-h2" id="h-farben">1 · Farben</h2>
-  <p class="ed-muted">Auf jeder Farbfläche: empfohlene Schriftfarbe mit Kontrast. Darunter: Eignung als Textfarbe auf Weiß.</p>
-  <h3 class="pv-sub">Grautöne (Basis)</h3><div class="pv-swatches"><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-weiss);color:#1F1C19"><span>Aa</span><span class="pv-ratio">16,96:1</span></div><figcaption><strong>--ed-weiss</strong><code>#FFFFFF</code><span>Karten</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,00:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-grau-50);color:#1F1C19"><span>Aa</span><span class="pv-ratio">16,00:1</span></div><figcaption><strong>--ed-grau-50</strong><code>#FAF8F5</code><span>Seite</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,06:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-grau-100);color:#1F1C19"><span>Aa</span><span class="pv-ratio">14,92:1</span></div><figcaption><strong>--ed-grau-100</strong><code>#F3F0EB</code><span>Fläche</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,14:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-grau-200);color:#1F1C19"><span>Aa</span><span class="pv-ratio">13,26:1</span></div><figcaption><strong>--ed-grau-200</strong><code>#E7E3DC</code><span>Linie</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,28:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-grau-300);color:#1F1C19"><span>Aa</span><span class="pv-ratio">10,82:1</span></div><figcaption><strong>--ed-grau-300</strong><code>#D3CEC5</code><span>Rand dekorativ</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,57:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-grau-500);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">4,42:1</span></div><figcaption><strong>--ed-grau-500</strong><code>#7E776D</code><span>Feldrand</span><span class="pv-v">nur Grafik/Rand (4,42:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-grau-600);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">7,25:1</span></div><figcaption><strong>--ed-grau-600</strong><code>#5C564E</code><span>Nebentext</span><span class="pv-v">Text auf Weiß AA (7,25:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-grau-800);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">12,72:1</span></div><figcaption><strong>--ed-grau-800</strong><code>#36322D</code><span></span><span class="pv-v">Text auf Weiß AA (12,72:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-grau-900);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">16,96:1</span></div><figcaption><strong>--ed-grau-900</strong><code>#1F1C19</code><span>Text</span><span class="pv-v">Text auf Weiß AA (16,96:1)</span></figcaption></figure></div><h3 class="pv-sub">Gelb</h3><div class="pv-swatches"><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-gelb-100);color:#1F1C19"><span>Aa</span><span class="pv-ratio">15,53:1</span></div><figcaption><strong>--ed-gelb-100</strong><code>#FFF5D1</code><span>Hinweisfläche</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,09:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-gelb-300);color:#1F1C19"><span>Aa</span><span class="pv-ratio">13,25:1</span></div><figcaption><strong>--ed-gelb-300</strong><code>#FFE27A</code><span>Markierung</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,28:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-gelb-500);color:#1F1C19"><span>Aa</span><span class="pv-ratio">10,24:1</span></div><figcaption><strong>--ed-gelb-500</strong><code>#F7C21B</code><span>Markenpunkt</span><span class="pv-v">nur Grafik/Rand (1,66:1)</span></figcaption></figure></div><h3 class="pv-sub">Lila</h3><div class="pv-swatches"><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-lila-100);color:#1F1C19"><span>Aa</span><span class="pv-ratio">14,46:1</span></div><figcaption><strong>--ed-lila-100</strong><code>#F1EAFB</code><span>Tint</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,17:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-lila-500);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">4,58:1</span></div><figcaption><strong>--ed-lila-500</strong><code>#8C5BD6</code><span>Grafik</span><span class="pv-v">nur Grafik/Rand (4,58:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-lila-700);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">9,02:1</span></div><figcaption><strong>--ed-lila-700</strong><code>#5B2E9E</code><span>Primär, Link, Fokus</span><span class="pv-v">Text auf Weiß AA (9,02:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-lila-800);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">11,19:1</span></div><figcaption><strong>--ed-lila-800</strong><code>#4A2484</code><span>Hover</span><span class="pv-v">Text auf Weiß AA (11,19:1)</span></figcaption></figure></div><h3 class="pv-sub">Pink</h3><div class="pv-swatches"><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-pink-100);color:#1F1C19"><span>Aa</span><span class="pv-ratio">14,43:1</span></div><figcaption><strong>--ed-pink-100</strong><code>#FDE7F0</code><span>Tint</span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,18:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-pink-500);color:#1F1C19"><span>Aa</span><span class="pv-ratio">4,30:1</span></div><figcaption><strong>--ed-pink-500</strong><code>#E0428C</code><span>Grafik</span><span class="pv-v">nur Grafik/Rand (3,94:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-pink-700);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">7,43:1</span></div><figcaption><strong>--ed-pink-700</strong><code>#A3175A</code><span>Akzent-Text</span><span class="pv-v">Text auf Weiß AA (7,43:1)</span></figcaption></figure></div><h3 class="pv-sub">Status & Kategorien</h3><div class="pv-swatches"><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-gruen-100);color:#1F1C19"><span>Aa</span><span class="pv-ratio">14,81:1</span></div><figcaption><strong>--ed-gruen-100</strong><code>#E5F3EA</code><span></span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,15:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-gruen-700);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">6,49:1</span></div><figcaption><strong>--ed-gruen-700</strong><code>#1D6B43</code><span></span><span class="pv-v">Text auf Weiß AA (6,49:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-rot-100);color:#1F1C19"><span>Aa</span><span class="pv-ratio">14,59:1</span></div><figcaption><strong>--ed-rot-100</strong><code>#FCEAE8</code><span></span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,16:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-rot-700);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">6,88:1</span></div><figcaption><strong>--ed-rot-700</strong><code>#AE2318</code><span></span><span class="pv-v">Text auf Weiß AA (6,88:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-braun-700);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">7,95:1</span></div><figcaption><strong>--ed-braun-700</strong><code>#6E4A00</code><span></span><span class="pv-v">Text auf Weiß AA (7,95:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-apri-100);color:#1F1C19"><span>Aa</span><span class="pv-ratio">14,08:1</span></div><figcaption><strong>--ed-apri-100</strong><code>#FCE6D7</code><span></span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,20:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-apri-700);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">7,80:1</span></div><figcaption><strong>--ed-apri-700</strong><code>#8A3A0E</code><span></span><span class="pv-v">Text auf Weiß AA (7,80:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-schiefer-100);color:#1F1C19"><span>Aa</span><span class="pv-ratio">13,81:1</span></div><figcaption><strong>--ed-schiefer-100</strong><code>#E6E8EB</code><span></span><span class="pv-v">Text auf Weiß nein – nur Fläche (1,23:1)</span></figcaption></figure><figure class="pv-swatch"><div class="pv-chip" style="background:var(--ed-schiefer-700);color:#FFFFFF"><span>Aa</span><span class="pv-ratio">9,73:1</span></div><figcaption><strong>--ed-schiefer-700</strong><code>#3B4552</code><span></span><span class="pv-v">Text auf Weiß AA (9,73:1)</span></figcaption></figure></div>
-  <h3 class="pv-sub">Kontrast-Highlights</h3>
-  <div class="ed-table-wrap">
-    <table class="ed-table">
-      <caption class="ed-visually-hidden">Ausgewählte Kontrastwerte</caption>
-      <thead><tr><th scope="col">Kombination</th><th scope="col" class="ed-num">Kontrast</th><th scope="col">WCAG</th></tr></thead>
-      <tbody><tr><td>Haupttext --ed-text – schlechtester heller Grund</td><td class="ed-num">13,25:1</td><td><span class="ed-pill ed-pill--ok">AA</span></td></tr><tr><td>Nebentext --ed-text-muted – schlechtester heller Grund</td><td class="ed-num">5,67:1</td><td><span class="ed-pill ed-pill--ok">AA</span></td></tr><tr><td>Link/Primär-Text --ed-link – schlechtester heller Grund</td><td class="ed-num">7,05:1</td><td><span class="ed-pill ed-pill--ok">AA</span></td></tr><tr><td>Akzent-Text --ed-accent – schlechtester heller Grund</td><td class="ed-num">5,80:1</td><td><span class="ed-pill ed-pill--ok">AA</span></td></tr><tr><td>Primär-Button: Weiß auf --ed-primary</td><td class="ed-num">9,02:1</td><td><span class="ed-pill ed-pill--ok">AA</span></td></tr><tr><td>Sekundär-Button: Text auf --ed-highlight</td><td class="ed-num">13,25:1</td><td><span class="ed-pill ed-pill--ok">AA</span></td></tr><tr><td>Status warn: braun-700 auf gelb-100</td><td class="ed-num">7,28:1</td><td><span class="ed-pill ed-pill--ok">AA</span></td></tr><tr><td>Footer: Link gelb-300 auf grau-900</td><td class="ed-num">13,25:1</td><td><span class="ed-pill ed-pill--ok">AA</span></td></tr><tr><td>Fokusring lila-700 auf gelb-300</td><td class="ed-num">7,05:1</td><td><span class="ed-pill ed-pill--ok">≥ 3:1</span></td></tr><tr><td>Feldrand grau-500 auf grau-100</td><td class="ed-num">3,89:1</td><td><span class="ed-pill ed-pill--ok">≥ 3:1</span></td></tr><tr><td>gelb-500 auf Weiß – NUR Dekoration</td><td class="ed-num">1,66:1</td><td><span class="ed-pill ed-pill--bad">nie als Text/Info</span></td></tr></tbody>
-    </table>
-  </div>
-  <p class="ed-fine" style="margin-top:var(--ed-space-2)">Vollständige Tabelle: docs/design/README.md.</p>
-</section>
-
-<section class="ed-section ed-section--alt" aria-labelledby="h-typo">
-  <div class="ed-container pv-cols">
-    <div class="pv-type">
-      <h2 class="pv-h2" id="h-typo">2 · Typografie</h2>
-      <p class="ed-muted">DM Serif Display für Überschriften (h1/h2), DM Sans für alles andere. Fließtext 17&nbsp;px, Zeilenhöhe 1,6.</p>
-      <p class="ed-h1">Vom Zeugnis zum <span class="ed-swash">Traumberuf.</span></p>
-      <p class="ed-h2">Überschrift 2 – Serif</p>
-      <p class="ed-h3">Überschrift 3 – DM Sans fett</p>
-      <p class="ed-h4">Überschrift 4</p>
-      <p class="ed-lead">Einleitung (lead) – etwas größer, Nebentext-Farbe.</p>
-      <p>Fließtext: Eine Ausbildung dauert meist drei Jahre. Du lernst im Betrieb und in der Berufsschule. <a href="#h-typo">Das ist ein Link</a> und das hier eine <mark>Markierung</mark>.</p>
-      <p class="ed-small ed-muted">Kleintext 15&nbsp;px · <span class="ed-fine">Quellenangabe 13&nbsp;px</span></p>
+<main id="inhalt" tabindex="-1">
+  <section class="ed-hero" aria-labelledby="hero-title">
+    <div class="ed-container ed-hero__grid">
+      <div>
+        <h1 class="ed-hero__title" id="hero-title">Dein Kompass für <span class="ed-hl">Bildung</span> und <span class="ed-hl">Beruf.</span></h1>
+        <p class="ed-hero__lead">Finde heraus, was zu dir passt – im Büro, im Handwerk, in der Technik oder in vielen weiteren Bereichen.</p>
+        <div class="ed-hero__actions">
+          <a class="ed-btn ed-btn--accent ed-btn--lg" href="#berufe">Jetzt Orientierung starten<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-rechts"/></svg></a>
+          <a class="ed-btn ed-btn--secondary ed-btn--lg" href="#komponenten">So funktioniert Edufy</a>
+        </div>
+      </div>
+      <svg class="ed-hero__art pv-art" viewBox="0 0 480 440" aria-hidden="true" focusable="false">
+        <circle class="art-ring art-ring--dash" cx="240" cy="150" r="146"/>
+        <circle class="art-ring art-ring--soft" cx="240" cy="150" r="118"/>
+        <circle class="art-dot" cx="240" cy="4" r="4"/><circle class="art-dot" cx="386" cy="150" r="4"/><circle class="art-dot" cx="94" cy="150" r="4"/>
+        <path class="art-road" stroke-width="44" d="M240 452V372"/>
+        <path class="art-road" stroke-width="30" d="M240 380C240 336 160 340 92 304"/>
+        <path class="art-road" stroke-width="30" d="M240 380C240 336 320 340 388 304"/>
+        <path class="art-lane" d="M240 446V380C240 340 166 342 110 314"/>
+        <path class="art-lane art-lane--accent" d="M240 380C240 340 314 342 370 314"/>
+        <use href="#ed-logo-signet" x="140" y="50" width="200" height="200"/>
+        <circle class="art-spot" cx="84" cy="298" r="34"/>
+        <svg class="art-glyph" x="62" y="276" width="44" height="44" viewBox="0 0 24 24"><use href="#ed-i-white-collar"/></svg>
+        <circle class="art-spot art-spot--accent" cx="396" cy="298" r="34"/>
+        <svg class="art-glyph art-glyph--on-accent" x="374" y="276" width="44" height="44" viewBox="0 0 24 24"><use href="#ed-i-blue-collar"/></svg>
+        <g class="art-label"><rect x="34" y="344" width="100" height="38" rx="19"/><text x="84" y="370" text-anchor="middle">Büro</text></g>
+        <g class="art-label"><rect x="332" y="344" width="128" height="38" rx="19"/><text x="396" y="370" text-anchor="middle">Handwerk</text></g>
+      </svg>
     </div>
-    <div class="pv-panel ed-stack">
-      <h3>3 · Bedienelemente</h3>
-      <div class="ed-row">
-        <a class="ed-btn" href="#h-typo">Jetzt vorregistrieren <svg class="ed-icon ed-icon--plain" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-rechts"/></svg></a>
-        <button class="ed-btn ed-btn--secondary" type="button"><svg class="ed-icon ed-icon--pink" aria-hidden="true" focusable="false"><use href="#ed-i-merken"/></svg>Merken</button>
-        <button class="ed-btn ed-btn--ghost" type="button">Mehr erfahren</button>
+  </section>
+
+  <div class="ed-container">
+    <ul class="ed-features" aria-label="So hilft dir Edufy">
+      <li class="ed-feature"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-beruf"/></svg></span><span><span class="ed-feature__title">Berufe entdecken</span><span class="ed-feature__text">Vielfalt verstehen</span></span></li>
+      <li class="ed-feature"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-staerken"/></svg></span><span><span class="ed-feature__title">Stärken erkennen</span><span class="ed-feature__text">Talente nutzen</span></span></li>
+      <li class="ed-feature"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-weg"/></svg></span><span><span class="ed-feature__title">Weg finden</span><span class="ed-feature__text">Passende Bildung &amp; Ausbildung</span></span></li>
+      <li class="ed-feature"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-durchstarten"/></svg></span><span><span class="ed-feature__title">Durchstarten</span><span class="ed-feature__text">In deinen Beruf</span></span></li>
+    </ul>
+  </div>
+
+  <!-- ===================== Logo ===================== -->
+  <section class="ed-section pv-chapter" id="logo" aria-labelledby="logo-h">
+    <div class="ed-container">
+      <header class="ed-section__head"><span class="ed-eyebrow">Marke</span><h2 id="logo-h">Logo &amp; App-Icon</h2>
+        <p>Kompass mit vier Spitzen, die rechte in Orange. Links Büro &amp; Dienstleistungen (Dokument, Mauszeiger), rechts Handwerk &amp; Technik (Zahnrad, Schraubenschlüssel). Wortmarke und Claim sind Pfade aus Montserrat – unabhängig von installierten Schriften.</p></header>
+      <div class="ed-grid ed-grid--3">
+        <figure class="ed-card"><div class="pv-logo-tile pv-logo-tile--light"><img src="../../assets/logo/edufy-logo.svg" alt="Edufy-Logo mit Claim Bildung, Beruf, Perspektive" width="206" height="64"></div><figcaption><strong>Primär</strong> · <code>edufy-logo.svg</code><br><span class="ed-muted ed-small">Auf Weiß und Hellgrau. Mit Claim ab 200 px Breite.</span></figcaption></figure>
+        <figure class="ed-card"><div class="pv-logo-tile pv-logo-tile--navy"><img src="../../assets/logo/edufy-logo-invers.svg" alt="Edufy-Logo invers auf Dunkelblau" width="206" height="64"></div><figcaption><strong>Invers</strong> · <code>edufy-logo-invers.svg</code><br><span class="ed-muted ed-small">Schrift weiß, Punkt orange. Nur auf Navy oder dunkler.</span></figcaption></figure>
+        <figure class="ed-card"><div class="pv-logo-tile pv-logo-tile--mist"><img src="../../assets/logo/edufy-logo-kompakt.svg" alt="Edufy-Logo ohne Claim" width="206" height="64"></div><figcaption><strong>Kompakt</strong> · <code>edufy-logo-kompakt.svg</code><br><span class="ed-muted ed-small">Ohne Claim – Header, ab 112 px Breite. Im Sprite: <code>#ed-logo</code>.</span></figcaption></figure>
       </div>
-      <div class="ed-row">
-        <button class="ed-btn ed-btn--sm" type="button">Klein</button>
-        <button class="ed-btn ed-btn--text" type="button">Textbutton</button>
-        <button class="ed-btn" type="button" disabled>Deaktiviert</button>
+      <div class="ed-grid ed-grid--2" style="margin-top: var(--ed-space-4)">
+        <div class="ed-card">
+          <h3 class="ed-h4">Signet, App-Icon, Favicon</h3>
+          <div class="pv-sizes">
+            <figure><img src="../../assets/logo/edufy-signet.svg" alt="Edufy-Signet" width="96" height="96"><figcaption>Signet 96</figcaption></figure>
+            <figure><img src="../../assets/logo/edufy-signet.svg" alt="" width="40" height="40"><figcaption>40 (Minimum)</figcaption></figure>
+            <figure><img src="../../assets/logo/edufy-app-icon.svg" alt="Edufy-App-Icon" width="96" height="96"><figcaption>App-Icon 96</figcaption></figure>
+            <figure><img src="../../assets/logo/edufy-app-icon.svg" alt="" width="48" height="48"><figcaption>48</figcaption></figure>
+            <figure><img src="../../assets/logo/favicon.svg" alt="Edufy-Favicon" width="32" height="32"><figcaption>Favicon 32</figcaption></figure>
+            <figure><img src="../../assets/logo/favicon.svg" alt="" width="16" height="16"><figcaption>16</figcaption></figure>
+          </div>
+        </div>
+        <div class="ed-card">
+          <h3 class="ed-h4">Regeln</h3>
+          <ul class="ed-small">
+            <li>Schutzraum rundum: ½ Signetbreite (Kompakt-Logo: 32 px bei 64 px Höhe).</li>
+            <li>Mindestgrößen: Signet mit Innensymbolen 40 px, darunter <code>favicon.svg</code>; Kompakt-Logo 112 px breit; Logo mit Claim 200 px breit.</li>
+            <li>Nicht verzerren, nicht umfärben, keine Schatten, nicht auf unruhige Fotos – sonst ruhige Navy-Fläche darunter.</li>
+            <li>Orange Spitze immer rechts; Punkt der Wortmarke immer orange.</li>
+          </ul>
+        </div>
       </div>
-      <div class="ed-row">
-        <span class="ed-badge ed-badge--ausbildung">Ausbildung</span>
-        <span class="ed-badge ed-badge--studium">Studium</span>
-        <span class="ed-badge ed-badge--foerderung">Förderung</span>
-        <span class="ed-badge ed-badge--verein">Förderverein</span>
-        <span class="ed-badge ed-badge--unternehmen">Unternehmen</span>
-      </div>
-      <div class="ed-row">
-        <span class="ed-pill ed-pill--ok">Aktiv</span>
-        <span class="ed-pill ed-pill--warn">vorläufig</span>
-        <span class="ed-pill ed-pill--bad">Abgelehnt</span>
-        <span class="ed-pill ed-pill--info">In Prüfung</span>
-      </div>
-      <div class="ed-row">
-        <button class="ed-chip" type="button" aria-pressed="true">Handwerk</button>
-        <button class="ed-chip" type="button" aria-pressed="false">IT</button>
-        <button class="ed-chip" type="button" aria-pressed="false">Gesundheit</button>
-      </div>
-      <div class="ed-tabs" role="tablist" aria-label="Beispiel-Tabs">
-        <button class="ed-tab" role="tab" aria-selected="true" type="button">Überblick</button>
-        <button class="ed-tab" role="tab" aria-selected="false" tabindex="-1" type="button">Vergütung</button>
-        <button class="ed-tab" role="tab" aria-selected="false" tabindex="-1" type="button">Wege</button>
+    </div>
+  </section>
+
+  <!-- ===================== Farben ===================== -->
+  <section class="ed-section ed-section--alt pv-chapter" id="farben" aria-labelledby="farben-h">
+    <div class="ed-container pv-stack-lg">
+      <header class="ed-section__head"><span class="ed-eyebrow">Farben</span><h2 id="farben-h">Palette &amp; Kontraste</h2>
+        <p>Navy trägt die Marke, Orange setzt Akzente, Blau steht für Aktionen. Auf Orange steht immer dunkler Text (#151C28) – Weiß auf Orange erreicht nur 2,61 : 1.</p></header>
+      <ul class="pv-swatches">
+        <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-navy)"></div><div class="pv-swatch__body"><strong>Dunkelblau</strong><code>#0B2D5C</code><small>Marke, Headlines, Hero</small></div></li>
+        <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-orange)"></div><div class="pv-swatch__body"><strong>Orange</strong><code>#FF7A00</code><small>Akzent, CTA-Fläche</small></div></li>
+        <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-blue)"></div><div class="pv-swatch__body"><strong>Blau</strong><code>#2563EB</code><small>Aktionen, Buttons</small></div></li>
+        <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-mist)"></div><div class="pv-swatch__body"><strong>Hellgrau</strong><code>#F3F5F8</code><small>Seitenfläche</small></div></li>
+        <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-slate)"></div><div class="pv-swatch__body"><strong>Anthrazit</strong><code>#374151</code><small>Nebentext</small></div></li>
+        <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-white)"></div><div class="pv-swatch__body"><strong>Weiß</strong><code>#FFFFFF</code><small>Karten, Invers</small></div></li>
+        <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-ink)"></div><div class="pv-swatch__body"><strong>Tinte</strong><code>#151C28</code><small>Text auf Orange</small></div></li>
+        <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-orange-text)"></div><div class="pv-swatch__body"><strong>Orange-Text</strong><code>#A84A00</code><small>Orange als Schrift auf Hell</small></div></li>
+      </ul>
+      <div>
+        <h3 class="ed-h4" style="margin-bottom: var(--ed-space-2)">Semantische Tokens (wechseln mit Hell/Dunkel)</h3>
+        <ul class="pv-swatches">
+          <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-bg)"></div><div class="pv-swatch__body"><code>--ed-bg</code><small>Seite</small></div></li>
+          <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-surface)"></div><div class="pv-swatch__body"><code>--ed-surface</code><small>Karte</small></div></li>
+          <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-soft)"></div><div class="pv-swatch__body"><code>--ed-soft</code><small>Hover, Pills</small></div></li>
+          <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-text)"></div><div class="pv-swatch__body"><code>--ed-text</code><small>Text</small></div></li>
+          <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-action)"></div><div class="pv-swatch__body"><code>--ed-action</code><small>Primär-Button</small></div></li>
+          <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-control)"></div><div class="pv-swatch__body"><code>--ed-control</code><small>Feldrand ≥ 3 : 1</small></div></li>
+          <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-focus)"></div><div class="pv-swatch__body"><code>--ed-focus</code><small>Fokusring</small></div></li>
+          <li class="pv-swatch"><div class="pv-swatch__color" style="--pv-c: var(--ed-line)"></div><div class="pv-swatch__body"><code>--ed-line</code><small>Trenner (Deko)</small></div></li>
+        </ul>
       </div>
       <div>
-        <p class="ed-small" id="pv-prog-l"><strong>Dein Plan:</strong> 3 von 5 Schritten erledigt</p>
-        <div class="ed-progress" role="progressbar" aria-labelledby="pv-prog-l" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><div class="ed-progress__bar" style="width:60%"></div></div>
-      </div>
-      <div class="ed-note" role="note"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-info"/></svg><div><p class="ed-note__title">Gut zu wissen</p><p>Die Werte sind tarifliche Durchschnitte. Dein Betrieb kann abweichen.</p></div></div>
-      <div class="ed-note ed-note--warn" role="note"><svg class="ed-icon ed-icon--plain" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg><div><p class="ed-note__title">Noch nicht geprüft</p><p>Dieser Wert wird gerade mit der Originalquelle abgeglichen.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="ed-container ed-section" aria-labelledby="h-form">
-  <div class="pv-cols">
-    <div>
-      <h2 class="pv-h2" id="h-form">4 · Formular</h2>
-      <p class="ed-muted">Großes Label, Hinweis darunter, Fehler mit Text <em>und</em> Rahmen – nie nur über Farbe.</p>
-      <form class="pv-panel" style="margin-top:var(--ed-space-4)" onsubmit="return false" novalidate>
-        <div class="ed-field">
-          <label class="ed-label" for="pv-mail">E-Mail-Adresse</label>
-          <span class="ed-hint" id="pv-mail-h">Wir schicken dir einen Bestätigungslink.</span>
-          <input class="ed-input" type="email" id="pv-mail" autocomplete="off" aria-describedby="pv-mail-h" placeholder="name@beispiel.de">
-        </div>
-        <div class="ed-field ed-field--error">
-          <label class="ed-label" for="pv-plz">Postleitzahl der Schule</label>
-          <input class="ed-input" type="text" id="pv-plz" value="5067" inputmode="numeric" aria-invalid="true" aria-describedby="pv-plz-e">
-          <span class="ed-error" id="pv-plz-e"><svg class="ed-icon ed-icon--sm ed-icon--plain" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg>Bitte gib eine fünfstellige Postleitzahl ein.</span>
-        </div>
-        <div class="ed-field">
-          <label class="ed-label" for="pv-land">Bundesland <span class="ed-opt">(freiwillig)</span></label>
-          <select class="ed-select" id="pv-land"><option>Nordrhein-Westfalen</option><option>Niedersachsen</option></select>
-        </div>
-        <label class="ed-check"><input type="checkbox"> <span>Ich habe die <a href="#h-form">Datenschutzhinweise</a> gelesen.</span></label>
-      </form>
-    </div>
-    <div>
-      <h2 class="pv-h2">5 · Karten</h2>
-      <p class="ed-muted">Weiße Karte auf warmem Grau, großer Radius, Icon-Kachel in Bereichsfarbe.</p>
-      <div class="ed-grid" style="margin-top:var(--ed-space-4)">
-        <article class="ed-card ed-card--link">
-          <div class="ed-card__head"><span class="ed-icon-tile" style="background:var(--ed-cat-studium-bg)"><svg class="ed-icon ed-icon--lila" aria-hidden="true" focusable="false"><use href="#ed-i-studium"/></svg></span>
-          <div><span class="ed-badge ed-badge--studium">Studium</span><h3 class="ed-card__title"><a class="ed-card__stretch" href="#h-form" style="color:inherit;text-decoration:none">Soziale Arbeit</a></h3></div></div>
-          <p class="ed-small ed-muted">Menschen in schwierigen Lagen beraten und begleiten.</p>
-        </article>
-        <article class="ed-card ed-card--link">
-          <div class="ed-card__head"><span class="ed-icon-tile" style="background:var(--ed-cat-foerderung-bg)"><svg class="ed-icon ed-icon--pink" aria-hidden="true" focusable="false"><use href="#ed-i-foerderung"/></svg></span>
-          <div><span class="ed-badge ed-badge--foerderung">Förderung</span><h3 class="ed-card__title"><a class="ed-card__stretch" href="#h-form" style="color:inherit;text-decoration:none">Berufsausbildungsbeihilfe</a></h3></div></div>
-          <p class="ed-small ed-muted">Zuschuss, wenn du für die Ausbildung ausziehen musst.</p>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ed-section ed-section--alt" aria-labelledby="h-icons">
-  <div class="ed-container">
-    <h2 class="pv-h2" id="h-icons">6 · Eigenes Icon-Set (32 Icons)</h2>
-    <p class="ed-muted" style="margin-bottom:var(--ed-space-5)">24×24, 2-px-Linie mit runden Enden in <code>currentColor</code>, dazu eine Akzentfläche in <code>--ed-icon-accent</code> (Standard Gelb). Bedienicons tragen den „Edufy-Punkt“.</p>
-    <ul class="pv-icons"><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-beruf"/></svg></span><span><strong>beruf</strong><br><span class="ed-fine">Beruf / Werkzeug</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-studium"/></svg></span><span><strong>studium</strong><br><span class="ed-fine">Studium</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-foerderung"/></svg></span><span><strong>foerderung</strong><br><span class="ed-fine">Förderung / Geld</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-navigator"/></svg></span><span><strong>navigator</strong><br><span class="ed-fine">Navigator / Wegweiser</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-vergleich"/></svg></span><span><strong>vergleich</strong><br><span class="ed-fine">Vergleich</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-merken"/></svg></span><span><strong>merken</strong><br><span class="ed-fine">Merken / Lesezeichen</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-plan"/></svg></span><span><strong>plan</strong><br><span class="ed-fine">Plan / Checkliste</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-schule"/></svg></span><span><strong>schule</strong><br><span class="ed-fine">Schule</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-foerderverein"/></svg></span><span><strong>foerderverein</strong><br><span class="ed-fine">Förderverein / Hände</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-unternehmen"/></svg></span><span><strong>unternehmen</strong><br><span class="ed-fine">Unternehmen</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-eltern"/></svg></span><span><strong>eltern</strong><br><span class="ed-fine">Eltern / Familie</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-datenschutz"/></svg></span><span><strong>datenschutz</strong><br><span class="ed-fine">Datenschutz / Schloss</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-mail"/></svg></span><span><strong>mail</strong><br><span class="ed-fine">E-Mail</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-suche"/></svg></span><span><strong>suche</strong><br><span class="ed-fine">Suche</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-filter"/></svg></span><span><strong>filter</strong><br><span class="ed-fine">Filter</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-info"/></svg></span><span><strong>info</strong><br><span class="ed-fine">Info</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg></span><span><strong>warnung</strong><br><span class="ed-fine">Warnung</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-haken"/></svg></span><span><strong>haken</strong><br><span class="ed-fine">Häkchen</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-schliessen"/></svg></span><span><strong>schliessen</strong><br><span class="ed-fine">Schließen</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-menue"/></svg></span><span><strong>menue</strong><br><span class="ed-fine">Menü</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-rechts"/></svg></span><span><strong>pfeil-rechts</strong><br><span class="ed-fine">Pfeil rechts</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-links"/></svg></span><span><strong>pfeil-links</strong><br><span class="ed-fine">Pfeil links</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-kalender"/></svg></span><span><strong>kalender</strong><br><span class="ed-fine">Kalender</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-ort"/></svg></span><span><strong>ort</strong><br><span class="ed-fine">Ort</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-dauer"/></svg></span><span><strong>dauer</strong><br><span class="ed-fine">Uhr / Dauer</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-abschluss"/></svg></span><span><strong>abschluss</strong><br><span class="ed-fine">Abschluss / Zertifikat</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-interesse"/></svg></span><span><strong>interesse</strong><br><span class="ed-fine">Interesse / Herz</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-stern"/></svg></span><span><strong>stern</strong><br><span class="ed-fine">Stern</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-nutzer"/></svg></span><span><strong>nutzer</strong><br><span class="ed-fine">Nutzer/-in</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-abmelden"/></svg></span><span><strong>abmelden</strong><br><span class="ed-fine">Abmelden</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-teilen"/></svg></span><span><strong>teilen</strong><br><span class="ed-fine">Teilen</span></span></li><li><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-qr"/></svg></span><span><strong>qr</strong><br><span class="ed-fine">QR-Code</span></span></li></ul>
-    <div class="ed-row" style="margin-top:var(--ed-space-5)">
-      <span class="pv-label" style="margin:0">Varianten:</span>
-      <svg class="ed-icon ed-icon--lg ed-icon--pink" aria-hidden="true" focusable="false"><use href="#ed-i-interesse"/></svg><svg class="ed-icon ed-icon--lg ed-icon--lila" aria-hidden="true" focusable="false"><use href="#ed-i-stern"/></svg><svg class="ed-icon ed-icon--lg" aria-hidden="true" focusable="false"><use href="#ed-i-schule"/></svg><svg class="ed-icon ed-icon--lg ed-icon--plain" aria-hidden="true" focusable="false"><use href="#ed-i-datenschutz"/></svg>
-      <span style="color:var(--ed-lila-700)"><svg class="ed-icon ed-icon--lg ed-icon--pink" aria-hidden="true" focusable="false"><use href="#ed-i-abschluss"/></svg></span>
-      <span style="color:var(--ed-pink-700)"><svg class="ed-icon ed-icon--lg" aria-hidden="true" focusable="false"><use href="#ed-i-eltern"/></svg></span>
-    </div>
-  </div>
-</section>
-
-<section class="ed-container ed-section" id="beispiele" aria-labelledby="h-bsp">
-  <h2 class="pv-h2" id="h-bsp">7 · Beispiele im neuen Look</h2>
-  <p class="ed-muted" style="margin-bottom:var(--ed-space-5)">Ausschnitte – Texte und Daten aus index.html, data/berufe.json und registrierung-foerderverein.html. Keine Funktion.</p>
-
-  <span class="pv-label">Beispiel A · Hero der Landingpage</span>
-  <div class="pv-example">
-    <div class="x-hero">
-      <span class="ed-blob b1" aria-hidden="true"></span><span class="ed-blob b2" aria-hidden="true"></span>
-      <div class="x-hero__inner">
-        <div>
-          <p class="x-hero__badge"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-dauer"/></svg>Im Aufbau – Pilotstart in Vorbereitung</p>
-          <p class="ed-h1">Vom Schulzeugnis zum <span class="ed-swash">Traumberuf.</span> Alles an einem Ort.</p>
-          <p class="x-hero__sub">Edufy verbindet Schülerinnen und Schüler, Eltern, Schulen, Fördervereine und Unternehmen. Geplant sind Notenprofil, Berufsorientierung, Überblick über Förderungen und Praktikumsangebote – kostenlos für Schülerinnen und Schüler.</p>
-          <div class="ed-row">
-            <a class="ed-btn" href="#beispiele">Jetzt vorregistrieren <svg class="ed-icon ed-icon--plain" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-rechts"/></svg></a>
-            <a class="ed-btn ed-btn--ghost" href="#beispiele">Mehr erfahren</a>
-          </div>
-          <div class="x-stats">
-            <div class="x-stat"><strong>über 11 Mio.</strong><span>Schülerinnen und Schüler in Deutschland<sup>1</sup></span></div>
-            <div class="x-stat"><strong>rund 32.800</strong><span>allgemeinbildende Schulen<sup>1</sup></span></div>
-            <div class="x-stat"><strong>rund 54.400</strong><span>unbesetzte Ausbildungsstellen 2025<sup>2</sup></span></div>
-            <div class="x-stat x-stat--hl"><strong>0 €</strong><span>für Schülerinnen und Schüler</span></div>
-          </div>
-          <p class="ed-fine" style="margin-top:var(--ed-space-3)"><sup>1</sup> Statistisches Bundesamt (Destatis), Schuljahr 2024/25 (alle Schularten, vorläufig) bzw. 2025/26 (allgemeinbildende Schulen). <sup>2</sup> BIBB, Ausbildungsmarkt zum 30.09.2025.</p>
-        </div>
-        <div class="x-phone" role="img" aria-label="Beispielhafte App-Vorschau (Entwurf): Zielberuf, Fortschritt und nächste Schritte">
-          <div aria-hidden="true">
-            <p class="x-phone__hi">Hallo, Leon!</p>
-            <p class="ed-fine" style="margin-bottom:var(--ed-space-3)">Klasse 9b · Realschule · NRW</p>
-            <div class="ed-card">
-              <span class="ed-fine">Zielberuf</span>
-              <strong>Fachinformatiker/-in</strong>
-              <div class="ed-progress"><div class="ed-progress__bar" style="width:68%"></div></div>
-            </div>
-            <ul class="x-steps">
-              <li style="background:var(--ed-gelb-100)"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-plan"/></svg>Mathe-Note verbessern</li>
-              <li style="background:var(--ed-lila-100)"><svg class="ed-icon ed-icon--lila" aria-hidden="true" focusable="false"><use href="#ed-i-beruf"/></svg>Praktikum finden</li>
-              <li style="background:var(--ed-pink-100)"><svg class="ed-icon ed-icon--pink" aria-hidden="true" focusable="false"><use href="#ed-i-foerderung"/></svg>Förderungen ansehen</li>
-            </ul>
-          </div>
+        <h3 class="ed-h4" style="margin-bottom: var(--ed-space-2)">Bereichsfarben</h3>
+        <div class="ed-row">
+          <span class="ed-bubble ed-bubble--ausbildung"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-beruf"/></svg>Ausbildung</span>
+          <span class="ed-bubble ed-bubble--studium"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-studium"/></svg>Studium</span>
+          <span class="ed-bubble ed-bubble--foerderung"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-foerderung"/></svg>Förderung</span>
+          <span class="ed-bubble ed-bubble--verein"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-foerderverein"/></svg>Förderverein</span>
+          <span class="ed-bubble ed-bubble--unternehmen"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-unternehmen"/></svg>Unternehmen</span>
         </div>
       </div>
-    </div>
-  </div>
-
-  <span class="pv-label" style="margin-top:var(--ed-space-6)">Beispiel B · Berufe-Karte mit Vergütung</span>
-  <div class="pv-example" style="padding-inline:var(--ed-space-2)">
-    <article class="ed-card ed-card--raised x-beruf" aria-labelledby="x-kfz">
-      <div class="ed-card__head">
-        <span class="ed-icon-tile" style="background:var(--ed-cat-ausbildung-bg)"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-beruf"/></svg></span>
-        <div>
-          <div class="ed-row" style="gap:var(--ed-space-2)"><span class="ed-badge ed-badge--ausbildung">Ausbildung · dual</span><span class="ed-badge">Handwerk</span></div>
-          <h3 class="ed-card__title" id="x-kfz" style="margin-top:var(--ed-space-1)">Kraftfahrzeugmechatroniker/-in</h3>
-        </div>
-      </div>
-      <p>Du findest Fehler an Autos, Motorrädern oder Nutzfahrzeugen und reparierst sie. Dabei arbeitest du mit Werkzeug und mit Diagnosecomputern.</p>
-      <dl class="x-facts">
-        <div><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-dauer"/></svg><span><dt>Dauer</dt><dd>3,5 Jahre (42 Monate)</dd></span></div>
-        <div><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-abschluss"/></svg><span><dt>Schulabschluss (typisch)</dt><dd>mittlerer oder guter Hauptschulabschluss</dd></span></div>
-      </dl>
-      <div class="ed-table-wrap">
-        <table class="ed-table">
-          <caption>Ausbildungsvergütung pro Monat <span class="ed-pill ed-pill--warn" style="margin-left:.4em;vertical-align:1px">vorläufig</span></caption>
-          <thead><tr><th scope="col">Lehrjahr</th><th scope="col" class="ed-num">Brutto / Monat</th></tr></thead>
+      <div>
+        <h3 class="ed-h4" style="margin-bottom: var(--ed-space-2)">Kontraste (berechnet, Auszug)</h3>
+        <div class="ed-table-wrap"><table class="ed-table pv-contrast">
+          <thead><tr><th scope="col">Kombination</th><th scope="col" class="ed-num">Hell</th><th scope="col" class="ed-num">Dunkel</th><th scope="col" class="ed-num">Soll</th></tr></thead>
           <tbody>
-            <tr><th scope="row">1. Jahr</th><td class="ed-num">1.090 €</td></tr>
-            <tr><th scope="row">2. Jahr</th><td class="ed-num">1.148 €</td></tr>
-            <tr><th scope="row">3. Jahr</th><td class="ed-num">1.222 €</td></tr>
-            <tr><th scope="row">4. Jahr</th><td class="ed-num"><mark>1.285 €</mark></td></tr>
+            <tr><td>Text auf Karte</td><td class="ed-num">13,60 : 1</td><td class="ed-num">14,60 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Nebentext auf Seite</td><td class="ed-num">9,44 : 1</td><td class="ed-num">12,62 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Link auf Sektion</td><td class="ed-num">5,75 : 1</td><td class="ed-num">8,99 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Primär-Button Text</td><td class="ed-num">5,17 : 1</td><td class="ed-num">8,31 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Orange-Button Text (#151C28)</td><td class="ed-num">6,54 : 1</td><td class="ed-num">6,54 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Orange-Text auf Karte</td><td class="ed-num">5,76 : 1</td><td class="ed-num">8,94 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Fehler-Hinweis</td><td class="ed-num">6,55 : 1</td><td class="ed-num">8,55 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Bubble Ausbildung</td><td class="ed-num">6,79 : 1</td><td class="ed-num">8,71 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Hero: Untertext auf Navy</td><td class="ed-num">11,20 : 1</td><td class="ed-num">11,20 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Hero: Orange-Wörter auf Navy</td><td class="ed-num">5,20 : 1</td><td class="ed-num">5,20 : 1</td><td class="ed-num">≥ 4,5</td></tr>
+            <tr><td>Feldrand auf Seite</td><td class="ed-num">4,31 : 1</td><td class="ed-num">6,12 : 1</td><td class="ed-num">≥ 3</td></tr>
+            <tr><td>Fokusring auf Karte</td><td class="ed-num">8,27 : 1</td><td class="ed-num">9,60 : 1</td><td class="ed-num">≥ 3</td></tr>
+            <tr><td>Fokusring auf Navy (Hero)</td><td class="ed-num">9,55 : 1</td><td class="ed-num">9,55 : 1</td><td class="ed-num">≥ 3</td></tr>
+            <tr><td>Weiß auf Orange – NIE für Text</td><td class="ed-num">2,61 : 1</td><td class="ed-num">2,61 : 1</td><td class="ed-num">Deko</td></tr>
           </tbody>
-        </table>
+        </table></div>
+        <p class="ed-fine" style="margin-top: var(--ed-space-2)">Vollständige Tabelle (67 Paare × 2 Modi): <code>docs/design/README.md</code>, Prüfskript <code>docs/design/kontrast-check.py</code>.</p>
       </div>
-      <p class="ed-fine">Tariflicher Durchschnitt, Handwerk (Hw). Für Industrie und Handel (IH) nennt die Tabelle einen höheren Gesamtdurchschnitt (ca. 1.311 €). Quelle: BIBB, Datenbank Tarifliche Ausbildungsvergütungen, Stand 2025-10 – vorläufig, Prüfung läuft.</p>
-      <div class="ed-card__foot ed-row">
-        <button class="ed-btn ed-btn--secondary ed-btn--sm" type="button"><svg class="ed-icon ed-icon--pink" aria-hidden="true" focusable="false"><use href="#ed-i-merken"/></svg>Merken</button>
-        <button class="ed-btn ed-btn--ghost ed-btn--sm" type="button"><svg class="ed-icon ed-icon--plain" aria-hidden="true" focusable="false"><use href="#ed-i-vergleich"/></svg>Vergleichen</button>
-      </div>
-    </article>
-  </div>
+    </div>
+  </section>
 
-  <span class="pv-label" style="margin-top:var(--ed-space-6)">Beispiel C · Förderverein-Registrierung, Schritt 2</span>
-  <div class="pv-example" style="padding-inline:var(--ed-space-2)">
-    <form class="ed-card ed-card--raised x-wizard" onsubmit="return false" novalidate aria-labelledby="x-step2">
-      <p class="ed-small ed-muted">Schritt 2 von 4: Verein</p>
-      <ol class="ed-steps" aria-label="Fortschritt">
-        <li class="is-done"><span class="ed-steps__label">Schule</span></li>
-        <li aria-current="step"><span class="ed-steps__label">Verein</span></li>
-        <li><span class="ed-steps__label">Ansprechperson</span></li>
-        <li><span class="ed-steps__label">Prüfen &amp; absenden</span></li>
-      </ol>
-      <div class="ed-card__head">
-        <span class="ed-icon-tile" style="background:var(--ed-cat-verein-bg)"><svg class="ed-icon ed-icon--pink" aria-hidden="true" focusable="false"><use href="#ed-i-foerderverein"/></svg></span>
-        <div>
-          <h3 class="ed-h2" id="x-step2" style="font-size:var(--ed-fs-xl);align-self:center">Angaben zum Förderverein</h3>
+  <!-- ===================== Typografie ===================== -->
+  <section class="ed-section pv-chapter" id="typo" aria-labelledby="typo-h">
+    <div class="ed-container">
+      <header class="ed-section__head"><span class="ed-eyebrow">Typografie</span><h2 id="typo-h">Montserrat &amp; Inter</h2>
+        <p>Montserrat (Bold/ExtraBold) für Marke und Überschriften, Inter (Regular/Medium/SemiBold) für Text, Formulare und Navigation. Beide lokal aus <code>fonts/</code>.</p></header>
+      <div class="ed-grid ed-grid--2">
+        <div class="ed-card">
+          <span class="ed-display">Berufe entdecken</span>
+          <p class="ed-lead">Vergleiche, was du im Alltag machst, wo du arbeitest und wie du in den Beruf einsteigst.</p>
+          <p>Fließtext in Inter, 16 px, Zeilenhöhe 1,62. Ziffern wie 1.090 € und 42 Monate bleiben gut lesbar.</p>
+        </div>
+        <div class="ed-card">
+          <div class="pv-type-row"><span class="ed-h1" style="font-size: 2.25rem">H1 Hero</span><code>Montserrat 800 · 34–64 px</code></div>
+          <div class="pv-type-row"><span class="ed-h2" style="font-size: 1.75rem">H2 Abschnitt</span><code>Montserrat 700 · 28–46 px</code></div>
+          <div class="pv-type-row"><span class="ed-h3">H3 Karte</span><code>Montserrat 700 · 22 px</code></div>
+          <div class="pv-type-row"><span class="ed-h4">H4 Zwischentitel</span><code>Montserrat 600 · 18 px</code></div>
+          <div class="pv-type-row"><span>Text Inter 400</span><code>16 px / 1,62</code></div>
+          <div class="pv-type-row"><span class="ed-label">Label Inter 600</span><code>16 px</code></div>
+          <div class="pv-type-row"><span class="ed-eyebrow">Eyebrow</span><code>Inter 700 · 13 px · gesperrt</code></div>
         </div>
       </div>
-      <p class="ed-muted">Die Angaben finden Sie in der Satzung, im Vereinsregisterauszug oder im Freistellungsbescheid des Finanzamts.</p>
-      <div class="ed-field">
-        <label class="ed-label" for="x-vname">Name des Fördervereins</label>
-        <span class="ed-hint" id="x-vname-h">z. B. „Förderverein des Goethe-Gymnasiums e. V.“</span>
-        <input class="ed-input" id="x-vname" type="text" autocomplete="off" aria-describedby="x-vname-h" value="Förderverein der Gesamtschule am Park e. V.">
-      </div>
-      <div class="x-row2">
-        <div class="ed-field">
-          <label class="ed-label" for="x-vr">Vereinsregister-Nummer <span class="ed-opt">(freiwillig)</span></label>
-          <span class="ed-hint" id="x-vr-h">z. B. „VR 1234“ – kann später nachgetragen werden</span>
-          <input class="ed-input" id="x-vr" type="text" autocomplete="off" aria-describedby="x-vr-h">
+    </div>
+  </section>
+
+  <!-- ===================== Icons ===================== -->
+  <section class="ed-section ed-section--alt pv-chapter" id="icons" aria-labelledby="icons-h">
+    <div class="ed-container">
+      <header class="ed-section__head"><span class="ed-eyebrow">Icons</span><h2 id="icons-h">Eigene Linien-Icons</h2>
+        <p>24er Raster, 2 px Linie mit runden Enden in <code>currentColor</code>, Akzent in Orange (nur Dekoration). Sprite <code>assets/icons/sprite.svg#ed-i-NAME</code>, Einzeldateien gleichen Namens.</p></header>
+      <ul class="pv-icons">
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-orientierung"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-orientierung"/></svg></span><code>orientierung</code><span>Orientierung / Kompass</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-bildung"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-bildung"/></svg></span><code>bildung</code><span>Bildung / Doktorhut</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-beruf"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-beruf"/></svg></span><code>beruf</code><span>Beruf / Koffer</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-white-collar"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-white-collar"/></svg></span><code>white-collar</code><span>Büro &amp; Dienstleistungen / Laptop</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-blue-collar"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-blue-collar"/></svg></span><code>blue-collar</code><span>Handwerk &amp; Technik / Werkzeug</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-praxis"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-praxis"/></svg></span><code>praxis</code><span>Praxis / Zahnrad</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-unternehmen"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-unternehmen"/></svg></span><code>unternehmen</code><span>Unternehmen / Team</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-perspektive"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-perspektive"/></svg></span><code>perspektive</code><span>Perspektive / Diagramm</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-staerken"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-staerken"/></svg></span><code>staerken</code><span>Stärken erkennen / Zielscheibe</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-weg"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-weg"/></svg></span><code>weg</code><span>Weg finden / Route</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-durchstarten"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-durchstarten"/></svg></span><code>durchstarten</code><span>Durchstarten / Rakete</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-studium"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-studium"/></svg></span><code>studium</code><span>Studium / Hochschule</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-foerderung"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-foerderung"/></svg></span><code>foerderung</code><span>Förderung / Geld</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-navigator"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-navigator"/></svg></span><code>navigator</code><span>Navigator / Wegweiser</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-vergleich"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-vergleich"/></svg></span><code>vergleich</code><span>Vergleich</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-merken"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-merken"/></svg></span><code>merken</code><span>Merken / Lesezeichen</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-plan"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-plan"/></svg></span><code>plan</code><span>Plan / Checkliste</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-schule"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-schule"/></svg></span><code>schule</code><span>Schule</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-foerderverein"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-foerderverein"/></svg></span><code>foerderverein</code><span>Förderverein / Hand mit Herz</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-eltern"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-eltern"/></svg></span><code>eltern</code><span>Eltern / Familie</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-datenschutz"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-datenschutz"/></svg></span><code>datenschutz</code><span>Datenschutz / Schild mit Schloss</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-mail"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-mail"/></svg></span><code>mail</code><span>E-Mail</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-suche"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-suche"/></svg></span><code>suche</code><span>Suche</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-filter"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-filter"/></svg></span><code>filter</code><span>Filter</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-info"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-info"/></svg></span><code>info</code><span>Info</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg></span><code>warnung</code><span>Warnung</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-haken"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-haken"/></svg></span><code>haken</code><span>Häkchen</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-schliessen"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-schliessen"/></svg></span><code>schliessen</code><span>Schließen</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-menue"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-menue"/></svg></span><code>menue</code><span>Menü</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-rechts"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-rechts"/></svg></span><code>pfeil-rechts</code><span>Pfeil rechts</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-links"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-links"/></svg></span><code>pfeil-links</code><span>Pfeil links</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-unten"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-unten"/></svg></span><code>pfeil-unten</code><span>Aufklappen</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-extern"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-extern"/></svg></span><code>extern</code><span>Externer Link</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-kalender"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-kalender"/></svg></span><code>kalender</code><span>Kalender</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-ort"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-ort"/></svg></span><code>ort</code><span>Ort</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-dauer"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-dauer"/></svg></span><code>dauer</code><span>Dauer / Uhr</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-abschluss"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-abschluss"/></svg></span><code>abschluss</code><span>Abschluss / Urkunde</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-interesse"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-interesse"/></svg></span><code>interesse</code><span>Interesse / Herz</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-stern"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-stern"/></svg></span><code>stern</code><span>Stern</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-nutzer"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-nutzer"/></svg></span><code>nutzer</code><span>Nutzer/-in</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-abmelden"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-abmelden"/></svg></span><code>abmelden</code><span>Abmelden</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-teilen"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-teilen"/></svg></span><code>teilen</code><span>Teilen</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-qr"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-qr"/></svg></span><code>qr</code><span>QR-Code</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-sonne"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-sonne"/></svg></span><code>sonne</code><span>Helle Darstellung</span></li>
+        <li><span class="pv-icons__sizes"><svg class="ed-icon ed-icon--xl" aria-hidden="true" focusable="false"><use href="#ed-i-mond"/></svg><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-mond"/></svg></span><code>mond</code><span>Dunkle Darstellung</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Komponenten ===================== -->
+  <section class="ed-section pv-chapter" id="komponenten" aria-labelledby="komp-h">
+    <div class="ed-container pv-stack-lg">
+      <header class="ed-section__head"><span class="ed-eyebrow">Komponenten</span><h2 id="komp-h">Bausteine</h2>
+        <p>Eine Hauptaktion je Bereich. Alle Ziele mindestens 44 px, Fokus immer sichtbar.</p></header>
+      <div class="ed-grid ed-grid--2">
+        <div class="ed-card">
+          <h3>Buttons</h3>
+          <div class="ed-row">
+            <button class="ed-btn" type="button">Primär</button>
+            <button class="ed-btn ed-btn--accent" type="button">Akzent</button>
+            <button class="ed-btn ed-btn--secondary" type="button">Sekundär</button>
+            <button class="ed-btn ed-btn--ghost" type="button">Textaktion</button>
+            <button class="ed-btn" type="button" disabled>Deaktiviert</button>
+          </div>
+          <div class="ed-row">
+            <button class="ed-btn ed-btn--secondary" type="button" aria-pressed="false" data-pv-toggle><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-merken"/></svg>Merken</button>
+            <button class="ed-btn ed-btn--accent" type="button"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-durchstarten"/></svg>Mit Icon</button>
+            <button class="ed-btn ed-btn--sm ed-btn--secondary" type="button">Klein</button>
+          </div>
+          <p class="ed-small ed-muted">Orange-Button: dunkler Text #151C28 (6,54 : 1), Hover heller (7,50 : 1). Primär: Weiß auf Blau 5,17 : 1.</p>
         </div>
-        <div class="ed-field">
-          <label class="ed-label" for="x-rg">Registergericht <span class="ed-opt">(freiwillig)</span></label>
-          <span class="ed-hint" id="x-rg-h">z. B. „Amtsgericht Köln“</span>
-          <input class="ed-input" id="x-rg" type="text" autocomplete="off" aria-describedby="x-rg-h">
+        <div class="ed-card">
+          <h3>Formular</h3>
+          <form class="pv-form" novalidate>
+            <div class="ed-field">
+              <label class="ed-label" for="pv-interesse">Interesse</label>
+              <input class="ed-input" id="pv-interesse" name="interesse" aria-describedby="pv-interesse-hint" placeholder="z. B. Technik">
+              <span class="ed-hint" id="pv-interesse-hint">Zum Beispiel Technik, Kommunikation oder Organisation.</span>
+            </div>
+            <div class="ed-field ed-field--error">
+              <label class="ed-label" for="pv-mail">E-Mail-Adresse</label>
+              <input class="ed-input" id="pv-mail" type="email" value="lena@" aria-invalid="true" aria-describedby="pv-mail-err">
+              <span class="ed-error" id="pv-mail-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg>Bitte gib eine vollständige E-Mail-Adresse ein.</span>
+            </div>
+            <div class="ed-field">
+              <label class="ed-label" for="pv-klasse">Klassenstufe <span class="ed-opt">(optional)</span></label>
+              <select class="ed-select" id="pv-klasse"><option>Klasse 8</option><option selected>Klasse 9</option><option>Klasse 10</option></select>
+            </div>
+            <label class="ed-check"><input type="checkbox" checked> Ich möchte Hinweise zu neuen Berufen bekommen.</label>
+          </form>
+        </div>
+        <div class="ed-card">
+          <h3>Hinweise</h3>
+          <div class="ed-note" role="note"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-info"/></svg><div><span class="ed-note__title">Info</span>Deine Merkliste gilt geräteübergreifend, sobald du angemeldet bist.</div></div>
+          <div class="ed-note ed-note--ok" role="note"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-haken"/></svg><div><span class="ed-note__title">Gespeichert</span>Der Beruf steht auf deiner Merkliste.</div></div>
+          <div class="ed-note ed-note--warn" role="note"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg><div><span class="ed-note__title">Vorläufig</span>Vergütungen werden noch geprüft.</div></div>
+          <div class="ed-note ed-note--bad" role="note"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-schliessen"/></svg><div><span class="ed-note__title">Fehler</span>Die Verbindung ist fehlgeschlagen. Bitte versuche es erneut.</div></div>
+        </div>
+        <div class="ed-card">
+          <h3>Pills, Chips, Fortschritt</h3>
+          <div class="ed-row"><span class="ed-pill ed-pill--ok">Aktiv</span><span class="ed-pill ed-pill--warn">Wartet auf Schulleitung</span><span class="ed-pill ed-pill--bad">Abgelehnt</span><span class="ed-pill">Entwurf</span></div>
+          <div class="ed-row" role="group" aria-label="Bereich filtern">
+            <button class="ed-chip" type="button" aria-pressed="true" data-pv-toggle>Handwerk</button>
+            <button class="ed-chip" type="button" aria-pressed="false" data-pv-toggle>Büro</button>
+            <button class="ed-chip" type="button" aria-pressed="false" data-pv-toggle>Technik</button>
+          </div>
+          <div class="ed-progress">
+            <span class="ed-small" id="pv-prog-label">2 von 4 Schritten erledigt</span>
+            <div class="ed-progress__bar" role="progressbar" aria-labelledby="pv-prog-label" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2"><span style="width: 50%"></span></div>
+          </div>
+        </div>
+        <div class="ed-card">
+          <h3>Tabs</h3>
+          <div class="ed-tabs" role="tablist" aria-label="Berufsinfos">
+            <button class="ed-tab" role="tab" type="button" id="pv-tab-1" aria-selected="true" aria-controls="pv-panel-1">Alltag</button>
+            <button class="ed-tab" role="tab" type="button" id="pv-tab-2" aria-selected="false" aria-controls="pv-panel-2" tabindex="-1">Ausbildung</button>
+            <button class="ed-tab" role="tab" type="button" id="pv-tab-3" aria-selected="false" aria-controls="pv-panel-3" tabindex="-1">Perspektive</button>
+          </div>
+          <div class="ed-tabpanel" role="tabpanel" id="pv-panel-1" aria-labelledby="pv-tab-1" tabindex="0">Fahrzeuge warten, Fehler mit Diagnosegeräten finden, Bauteile tauschen.</div>
+          <div class="ed-tabpanel" role="tabpanel" id="pv-panel-2" aria-labelledby="pv-tab-2" tabindex="0" hidden>Dual, 3,5 Jahre, Betrieb und Berufsschule.</div>
+          <div class="ed-tabpanel" role="tabpanel" id="pv-panel-3" aria-labelledby="pv-tab-3" tabindex="0" hidden>Meister/-in, Techniker/-in, Betriebswirt/-in.</div>
+        </div>
+        <div class="ed-card">
+          <h3>Akkordeon &amp; Tabelle</h3>
+          <div>
+            <details class="ed-details"><summary>Welche Einstiege gibt es?</summary><p>Ausbildung, Studium, Praktikum oder Freiwilligendienst – je nach Abschluss und Interesse.</p></details>
+            <details class="ed-details"><summary>Was kostet Edufy?</summary><p>Für Schülerinnen und Schüler ist Edufy kostenlos.</p></details>
+          </div>
+          <div class="ed-table-wrap"><table class="ed-table"><thead><tr><th scope="col">Lehrjahr</th><th scope="col" class="ed-num">Vergütung</th></tr></thead>
+            <tbody><tr><td>1. Jahr</td><td class="ed-num">1.090 €</td></tr><tr><td>2. Jahr</td><td class="ed-num">1.148 €</td></tr></tbody></table></div>
         </div>
       </div>
-      <fieldset class="ed-fieldset" aria-describedby="x-gem-h">
-        <legend>Ist der Förderverein als gemeinnützig anerkannt?</legend>
-        <span class="ed-hint" id="x-gem-h">Das steht im Freistellungsbescheid des Finanzamts. Wenn Sie unsicher sind, wählen Sie „Nein / weiß ich nicht“ – das ist kein Problem.</span>
-        <div class="ed-choices">
-          <label class="ed-choice"><input type="radio" name="x-gem" checked> Ja</label>
-          <label class="ed-choice"><input type="radio" name="x-gem"> Nein / weiß ich nicht</label>
-        </div>
-      </fieldset>
-      <div class="x-actions">
-        <button class="ed-btn ed-btn--ghost" type="button"><svg class="ed-icon ed-icon--plain" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-links"/></svg>Zurück</button>
-        <button class="ed-btn" type="button">Weiter <svg class="ed-icon ed-icon--plain" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-rechts"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ===================== Berufe-Karte ===================== -->
+  <section class="ed-section ed-section--alt pv-chapter" id="berufe" aria-labelledby="berufe-h">
+    <div class="ed-container">
+      <header class="ed-section__head"><span class="ed-eyebrow">Beispiel</span><h2 id="berufe-h">Berufe-Karte</h2>
+        <p>Daten aus <code>data/berufe.json</code> (Stand 2026-11). Vergütungen im internen Test als vorläufig gekennzeichnet.</p></header>
+      <div class="ed-grid ed-grid--2">
+        <article class="ed-card ed-card--link">
+          <div class="ed-card__head"><span class="ed-bubble ed-bubble--ausbildung"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-blue-collar"/></svg>Ausbildung · Handwerk</span>
+            <button class="ed-btn ed-btn--secondary ed-btn--icon" type="button" aria-pressed="false" data-pv-toggle aria-label="Kraftfahrzeugmechatroniker/-in merken"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-merken"/></svg></button></div>
+          <h3 class="ed-card__title"><a class="ed-card__stretch" href="#berufe">Kraftfahrzeugmechatroniker/-in</a></h3>
+          <p>Du findest Fehler an Autos, Motorrädern oder Nutzfahrzeugen und reparierst sie. Dabei arbeitest du mit Werkzeug und mit Diagnosecomputern.</p>
+          <ul class="ed-card__meta">
+            <li><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-dauer"/></svg>3,5 Jahre</li>
+            <li><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-abschluss"/></svg>meist mittlerer Schulabschluss oder guter Hauptschulabschluss</li>
+            <li><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-ort"/></svg>Betrieb + Berufsschule</li>
+          </ul>
+          <div class="ed-row" style="justify-content: space-between"><strong class="ed-small">Vergütung pro Monat (brutto)</strong><span class="ed-pill ed-pill--warn">vorläufig – Prüfung läuft</span></div>
+          <dl class="pv-verg"><div><dt>1. Jahr</dt><dd>1.090 €</dd></div><div><dt>2. Jahr</dt><dd>1.148 €</dd></div><div><dt>3. Jahr</dt><dd>1.222 €</dd></div><div><dt>4. Jahr</dt><dd>1.285 €</dd></div></dl>
+          <div class="ed-card__foot"><span class="ed-visually-hidden">Stärken:</span><span class="ed-bubble">Technisches Verständnis</span><span class="ed-bubble">Sorgfalt</span><span class="ed-bubble">Freude an Fehlersuche</span></div>
+        </article>
+        <article class="ed-card ed-card--link">
+          <div class="ed-card__head"><span class="ed-bubble ed-bubble--ausbildung"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-white-collar"/></svg>Ausbildung · Kaufmännisch</span>
+            <button class="ed-btn ed-btn--secondary ed-btn--icon" type="button" aria-pressed="false" data-pv-toggle aria-label="Kaufmann/-frau für Büromanagement merken"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-merken"/></svg></button></div>
+          <h3 class="ed-card__title"><a class="ed-card__stretch" href="#berufe">Kaufmann/-frau für Büromanagement</a></h3>
+          <p>Du organisierst Abläufe im Büro, kümmerst dich um Termine, Rechnungen und Anfragen und hältst so den Betrieb am Laufen.</p>
+          <ul class="ed-card__meta">
+            <li><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-dauer"/></svg>3 Jahre</li>
+            <li><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-abschluss"/></svg>meist mittlerer Schulabschluss</li>
+            <li><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-ort"/></svg>Betrieb + Berufsschule</li>
+          </ul>
+          <div class="ed-row" style="justify-content: space-between"><strong class="ed-small">Vergütung pro Monat (brutto)</strong><span class="ed-pill ed-pill--warn">vorläufig – Prüfung läuft</span></div>
+          <dl class="pv-verg"><div><dt>1. Jahr</dt><dd>1.161 €</dd></div><div><dt>2. Jahr</dt><dd>1.245 €</dd></div><div><dt>3. Jahr</dt><dd>1.342 €</dd></div></dl>
+          <div class="ed-card__foot"><span class="ed-visually-hidden">Stärken:</span><span class="ed-bubble">Organisationstalent</span><span class="ed-bubble">Sorgfalt</span><span class="ed-bubble">Freundlicher Umgang mit Menschen</span></div>
+        </article>
       </div>
-    </form>
-  </div>
-</section>
+    </div>
+  </section>
+
+  <!-- ===================== Förderverein-Wizard ===================== -->
+  <section class="ed-section pv-chapter" id="wizard" aria-labelledby="wizard-h">
+    <div class="ed-container">
+      <header class="ed-section__head"><span class="ed-eyebrow">Beispiel</span><h2 id="wizard-h">Förderverein: Registrierung, Schritt 2</h2>
+        <p>Wizard-Schritt mit Fortschritt, Pflichtfeldern, Auswahl und Fehlermeldung (Demo, sendet nichts).</p></header>
+      <div class="ed-card ed-card--raised pv-wizard">
+        <ol class="ed-steps" aria-label="Fortschritt der Registrierung">
+          <li class="is-done"><span class="ed-steps__label">Ansprechperson</span></li>
+          <li aria-current="step"><span class="ed-steps__label">Schule</span></li>
+          <li><span class="ed-steps__label">Verein</span></li>
+          <li><span class="ed-steps__label">Prüfen</span></li>
+        </ol>
+        <form id="pv-wizard" class="ed-stack" novalidate>
+          <h3>Für welche Schule ist euer Förderverein da?</h3>
+          <div class="ed-field">
+            <label class="ed-label" for="pv-schule">Name der Schule</label>
+            <input class="ed-input" id="pv-schule" name="schule" autocomplete="organization" required aria-describedby="pv-schule-err">
+            <span class="ed-error" id="pv-schule-err" hidden><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg>Bitte gib den Namen der Schule ein.</span>
+          </div>
+          <div class="ed-field">
+            <label class="ed-label" for="pv-plz">Postleitzahl</label>
+            <input class="ed-input" id="pv-plz" name="plz" inputmode="numeric" autocomplete="postal-code" required aria-describedby="pv-plz-hint pv-plz-err" style="max-width: 10rem">
+            <span class="ed-hint" id="pv-plz-hint">5 Ziffern, z. B. 50667</span>
+            <span class="ed-error" id="pv-plz-err" hidden><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="#ed-i-warnung"/></svg>Bitte gib eine Postleitzahl mit 5 Ziffern ein.</span>
+          </div>
+          <fieldset class="ed-fieldset">
+            <legend>Deine Rolle im Verein</legend>
+            <div class="ed-choices">
+              <label class="ed-choice"><input type="radio" name="rolle" value="vorstand" checked><span><strong>Vorstand</strong><br><span class="ed-small ed-muted">Du darfst den Verein vertreten.</span></span></label>
+              <label class="ed-choice"><input type="radio" name="rolle" value="mitglied"><span><strong>Mitglied</strong><br><span class="ed-small ed-muted">Der Vorstand bestätigt später.</span></span></label>
+            </div>
+          </fieldset>
+          <div class="ed-note" role="note"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-schule"/></svg><div>Bevor euer Verein aktiv wird, stimmt die Schulleitung formal zu. Wir schicken ihr dafür einen Link.</div></div>
+          <p class="ed-small" id="pv-wizard-status" role="status"></p>
+          <div class="ed-row" style="justify-content: space-between">
+            <button class="ed-btn ed-btn--secondary" type="button"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-links"/></svg>Zurück</button>
+            <button class="ed-btn" type="submit">Weiter<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#ed-i-pfeil-rechts"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="ed-footer ed-on-dark">
-  <div class="ed-container ed-footer__cols">
-    <div><a class="ed-logo" href="../../index.html">Edufy</a><p class="ed-footer__muted" style="margin-top:var(--ed-space-2)">Designsystem-Vorschau · Entwurf, nicht öffentlich.</p></div>
-    <ul><li><a href="#h-farben">Farben</a></li><li><a href="#h-icons">Icons</a></li><li><a href="#beispiele">Beispiele</a></li></ul>
-    <ul><li><a href="../../impressum.html">Impressum</a></li><li><a href="../../datenschutz.html">Datenschutz</a></li></ul>
+<footer class="ed-footer">
+  <div class="ed-container">
+    <div class="ed-footer__cols">
+      <div>
+        <img src="../../assets/logo/edufy-logo-invers.svg" alt="Edufy – Bildung, Beruf, Perspektive" width="206" height="64">
+        <p class="ed-small" style="margin-top: var(--ed-space-3)">Orientierung für Schule, Ausbildung und Studium.</p>
+      </div>
+      <nav aria-label="Entdecken (Fußzeile)"><h2>Entdecken</h2><ul><li><a href="#berufe">Berufe</a></li><li><a href="#berufe">Studium</a></li><li><a href="#berufe">Förderungen</a></li></ul></nav>
+      <nav aria-label="Für Partner (Fußzeile)"><h2>Für Partner</h2><ul><li><a href="#wizard">Fördervereine</a></li><li><a href="#wizard">Schulen</a></li><li><a href="#wizard">Unternehmen</a></li></ul></nav>
+      <nav aria-label="Rechtliches"><h2>Rechtliches</h2><ul><li><a href="#beispiel">Impressum</a></li><li><a href="#beispiel">Datenschutz</a></li></ul></nav>
+    </div>
+    <div class="ed-footer__bottom"><span>Edufy · interne Vorschau D-001</span><a href="#beispiel">Nach oben</a></div>
   </div>
 </footer>
 
 <script>
-  (function () {
-    var btn = document.querySelector('.ed-nav__toggle');
-    if (!btn) { return; }
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+/* Darstellung (Hell/Dunkel/System) */
+(function () {
+  var select = document.getElementById('pv-theme');
+  var root = document.documentElement;
+  select.value = root.getAttribute('data-theme') || 'system';
+  select.addEventListener('change', function () {
+    var v = select.value;
+    if (v === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', v);
+    try { if (v === 'system') localStorage.removeItem('edufy-theme'); else localStorage.setItem('edufy-theme', v); } catch (e) {}
+  });
+})();
+
+/* Header: Disclosure-Navigation + Mobilmenü (Vorlage für G-001) */
+(function () {
+  var header = document.querySelector('[data-ed-header]');
+  if (!header) return;
+  var toggles = Array.prototype.slice.call(header.querySelectorAll('.ed-nav__toggle'));
+  var menuBtn = header.querySelector('.ed-header__menu');
+  function panelOf(t) { return document.getElementById(t.getAttribute('aria-controls')); }
+  function setOpen(t, open) { t.setAttribute('aria-expanded', open ? 'true' : 'false'); panelOf(t).hidden = !open; }
+  function closeAll(except) { toggles.forEach(function (t) { if (t !== except) setOpen(t, false); }); }
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) header.setAttribute('data-menu-open', ''); else header.removeAttribute('data-menu-open');
+    menuBtn.querySelector('span').textContent = open ? 'Schließen' : 'Menü';
+    menuBtn.querySelector('use').setAttribute('href', open ? '#ed-i-schliessen' : '#ed-i-menue');
+  }
+  toggles.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var open = t.getAttribute('aria-expanded') !== 'true';
+      closeAll(t);
+      setOpen(t, open);
     });
-  })();
+    t.parentElement.addEventListener('focusout', function (e) {
+      if (!t.parentElement.contains(e.relatedTarget)) setOpen(t, false);
+    });
+  });
+  header.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = toggles.filter(function (t) { return t.getAttribute('aria-expanded') === 'true'; })[0];
+    if (open) { setOpen(open, false); open.focus(); }
+    else if (menuBtn && header.hasAttribute('data-menu-open')) { setMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) closeAll(null); });
+  if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(!header.hasAttribute('data-menu-open')); });
+})();
+
+/* Demo: Umschalter (aria-pressed) */
+Array.prototype.forEach.call(document.querySelectorAll('[data-pv-toggle]'), function (b) {
+  b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+});
+
+/* Demo: Tabs mit Pfeiltasten (Roving tabindex) */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ed-tabs [role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n); }
+    });
+  });
+})();
+
+/* Demo: Wizard-Validierung (Hilfsfunktion außerhalb von Template-Literals, siehe CLAUDE.md Regel 3) */
+function pvIstPlz(wert) {
+  if (wert.length !== 5) return false;
+  for (var i = 0; i < wert.length; i++) { if ('0123456789'.indexOf(wert.charAt(i)) < 0) return false; }
+  return true;
+}
+(function () {
+  var form = document.getElementById('pv-wizard');
+  var status = document.getElementById('pv-wizard-status');
+  function feld(id, ok) {
+    var input = document.getElementById(id);
+    var err = document.getElementById(id + '-err');
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    input.closest('.ed-field').classList.toggle('ed-field--error', !ok);
+    err.hidden = ok;
+    return ok;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = feld('pv-schule', form.schule.value.trim().length > 1);
+    var b = feld('pv-plz', pvIstPlz(form.plz.value.trim()));
+    if (!a) { document.getElementById('pv-schule').focus(); }
+    else if (!b) { document.getElementById('pv-plz').focus(); }
+    status.textContent = (a && b) ? 'Demo: Schritt 2 wäre gespeichert.' : 'Bitte prüfe die markierten Felder.';
+  });
+})();
 </script>
 </body>
 </html>

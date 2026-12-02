@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+<title id="t">Edufy App-Icon</title>
+<rect width="512" height="512" rx="112" fill="#0B2D5C"/>
+<g transform="translate(72 72) scale(5.75)">
+<path d="M32 0.5 36.5 12 27.5 12ZM32 63.5 27.5 52 36.5 52ZM0.5 32 12 27.5 12 36.5Z" fill="#FFFFFF"/>
+<path d="M63.5 32 52 36.5 52 27.5Z" fill="#FF7A00"/>
+<circle cx="32" cy="32" r="21.5" fill="#FFFFFF"/>
+<circle cx="32" cy="32" r="23" fill="none" stroke-width="3.5" stroke="#FFFFFF"/>
+<path d="M31.4 14.51 A17.5 17.5 0 0 0 31.4 49.49 Z" fill="#0B2D5C"/>
+<path d="M32.6 14.51 A17.5 17.5 0 0 1 32.6 49.49 Z" fill="#FF7A00"/>
+<rect x="19.6" y="19.4" width="9" height="11.2" rx="1.2" fill="#FFFFFF"/>
+<path d="M21.6 22.6h5M21.6 25h5M21.6 27.4h3.2" fill="none" stroke="#0B2D5C" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M22.2 32.6v10.2l2.5-2.4 1.8 3.7 1.9-.9-1.8-3.6h3.4Z" fill="#FFFFFF" stroke="#0B2D5C" stroke-width=".6" stroke-linejoin="round"/>
+<path d="M38.53 20.33L38.68 18.77L40.52 18.77L40.67 20.33L41.86 20.83L43.07 19.83L44.37 21.13L43.37 22.34L43.87 23.53L45.43 23.68L45.43 25.52L43.87 25.67L43.37 26.86L44.37 28.07L43.07 29.37L41.86 28.37L40.67 28.87L40.52 30.43L38.68 30.43L38.53 28.87L37.34 28.37L36.13 29.37L34.83 28.07L35.83 26.86L35.33 25.67L33.77 25.52L33.77 23.68L35.33 23.53L35.83 22.34L34.83 21.13L36.13 19.83L37.34 20.83Z" fill="#FFFFFF"/>
+<circle cx="39.6" cy="24.6" r="1.8" fill="#FF7A00"/>
+<path d="M36.3 43.2 41.6 37.9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<circle cx="43.6" cy="35.9" r="3.7" fill="#FFFFFF"/>
+<path d="M44.1 32.1 46.3 34.3 44.6 36 42.5 33.8Z" fill="#FF7A00"/>
+</g>
+</svg>

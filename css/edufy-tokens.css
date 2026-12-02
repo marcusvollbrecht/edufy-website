@@ -1,131 +1,176 @@
 /*
- * Edufy Designsystem – Tokens (D-001, Stand 2026-12-02)
- * Basis: helle, leicht warme Grautöne · Gelb als Marken-/Markierungsfarbe · Lila und Pink als Akzente.
- * Kontrastwerte (WCAG 2.1, berechnet) siehe docs/design/README.md.
+ * Edufy Designsystem „Edufy 2.0“ – Tokens (D-001, Stand 2026-12-02)
+ * Grundlage: Styleguide docs/design/vorschlag-b-edufy-2.html (Marcus) + Moodboard.
+ * Kontrastwerte (WCAG 2.x, per Skript berechnet) siehe docs/design/README.md, Abschnitt 4.
  *
  * Regeln:
- *  - Seiten verwenden nur die semantischen Tokens (--ed-bg, --ed-text, --ed-primary …),
- *    die Paletten-Tokens (--ed-grau-*, --ed-gelb-* …) nur in Ausnahmefällen.
- *  - Gelb ist NIE Textfarbe auf hellem Grund. Auf Gelb steht immer --ed-text (dunkel).
- *  - --ed-grau-500, --ed-lila-500, --ed-pink-500 sind nur für Grafik/Ränder (≥ 3:1), nicht für Fließtext.
- *  - Dark Mode bewusst nicht enthalten (siehe README, „Später“).
+ *  - Seiten verwenden nur semantische Tokens (--ed-bg, --ed-text, --ed-action …), Paletten-Tokens
+ *    (--ed-navy, --ed-orange-text …) nur in begründeten Ausnahmen.
+ *  - Weiß auf Orange NIE für Text (2,61:1). Auf Orange steht immer --ed-on-accent (#151C28, 6,54:1).
+ *  - Orange als Textfarbe auf Hell nur als --ed-accent-text (#A84A00), nie #FF7A00.
+ *  - --ed-line ist dekorativ (Trenner, Kartenrand). Ränder von Bedienelementen: --ed-control (≥ 3:1).
+ *  - Dark Mode: automatisch über prefers-color-scheme, manuell über <html data-theme="dark|light">.
  */
+
 :root {
-  /* ---------- Palette: warme Grautöne ---------- */
-  --ed-weiss:     #FFFFFF;
-  --ed-grau-50:   #FAF8F5;  /* Seitenhintergrund */
-  --ed-grau-100:  #F3F0EB;  /* Flächen, Sektionswechsel */
-  --ed-grau-200:  #E7E3DC;  /* feine Linien, Trenner */
-  --ed-grau-300:  #D3CEC5;  /* dekorative Ränder (kein Bedienelement) */
-  --ed-grau-500:  #7E776D;  /* Ränder von Bedienelementen (≥ 3:1), kein Text */
-  --ed-grau-600:  #5C564E;  /* Nebentext (≥ 5,6:1 auf allen hellen Flächen) */
-  --ed-grau-800:  #36322D;
-  --ed-grau-900:  #1F1C19;  /* Haupttext */
+  /* ---------- Palette: Marke (Moodboard / Entscheidung 2026-12-02) ---------- */
+  --ed-navy:          #0B2D5C;  /* Primär, Vertrauen – Logo, Headlines, Hero, Footer */
+  --ed-navy-900:      #081F40;  /* tiefer Navy (Footer dunkel, Hover auf Navy) */
+  --ed-orange:        #FF7A00;  /* Akzent, Dynamik – Flächen, Grafik; als Text nur auf Navy/dunkel */
+  --ed-orange-hover:  #FF8F2E;  /* Hover heller, damit dunkler Text ≥ 7:1 bleibt */
+  --ed-orange-text:   #A84A00;  /* Orange als Text auf hellen Flächen (≥ 5,2:1) */
+  --ed-orange-100:    #FFF1E5;
+  --ed-blue:          #2563EB;  /* Links, Aktionen */
+  --ed-blue-hover:    #1D4ED8;
+  --ed-blue-focus:    #1746B0;
+  --ed-blue-100:      #EAF1FC;
+  --ed-mist:          #F3F5F8;  /* Hellgrau – Seitenfläche */
+  --ed-mist-200:      #E9EEF5;  /* Sektionswechsel */
+  --ed-line-light:    #CDD7E4;
+  --ed-control-light: #63758D;
+  --ed-slate:         #374151;  /* Anthrazit – Sekundärtext */
+  --ed-white:         #FFFFFF;
+  --ed-ink:           #151C28;  /* Text auf Orange */
+  --ed-green-700:     #176044;  --ed-green-100: #E6F4EC;
+  --ed-amber-700:     #815000;  --ed-amber-100: #FFF4E0;
+  --ed-red-700:       #A61B29;  --ed-red-100:   #FDECEE;
+  --ed-sky-100:       #DDE5F1;  --ed-stone-100: #E4E7EC;
 
-  /* ---------- Palette: Gelb ---------- */
-  --ed-gelb-100:  #FFF5D1;  /* Fläche, Hinweis */
-  --ed-gelb-300:  #FFE27A;  /* Akzentfläche, Markierung (<mark>), sekundärer Button */
-  --ed-gelb-500:  #F7C21B;  /* Markenpunkt, Icon-Akzent – nur Grafik */
-
-  /* ---------- Palette: Lila ---------- */
-  --ed-lila-100:  #F1EAFB;  /* Tint */
-  --ed-lila-500:  #8C5BD6;  /* Basis – Grafik, Ränder */
-  --ed-lila-700:  #5B2E9E;  /* Text, Primär-Button, Fokus */
-  --ed-lila-800:  #4A2484;  /* Hover/aktiv */
-
-  /* ---------- Palette: Pink ---------- */
-  --ed-pink-100:  #FDE7F0;  /* Tint */
-  --ed-pink-500:  #E0428C;  /* Basis – Grafik, Icon-Akzent */
-  --ed-pink-700:  #A3175A;  /* Text */
-
-  /* ---------- Palette: Status & Ergänzung ---------- */
-  --ed-gruen-100: #E5F3EA;  --ed-gruen-700: #1D6B43;
-  --ed-rot-100:   #FCEAE8;  --ed-rot-700:   #AE2318;
-  --ed-braun-700: #6E4A00;  /* Warntext auf Gelb */
-  --ed-apri-100:  #FCE6D7;  --ed-apri-700:  #8A3A0E;
-  --ed-schiefer-100: #E6E8EB; --ed-schiefer-700: #3B4552;
-
-  /* ---------- Semantisch: Flächen & Text ---------- */
-  --ed-bg:            var(--ed-grau-50);
-  --ed-surface:       var(--ed-weiss);
-  --ed-surface-alt:   var(--ed-grau-100);
-  --ed-surface-gelb:  var(--ed-gelb-100);
-  --ed-line:          var(--ed-grau-200);
-  --ed-line-strong:   var(--ed-grau-300);
-  --ed-control-border:var(--ed-grau-500);
-  --ed-text:          var(--ed-grau-900);
-  --ed-text-muted:    var(--ed-grau-600);
-  --ed-heading:       var(--ed-grau-900);
+  /* ---------- Semantisch: Flächen & Text (hell) ---------- */
+  --ed-bg:            var(--ed-mist);
+  --ed-surface:       var(--ed-white);
+  --ed-surface-alt:   var(--ed-mist-200);
+  --ed-soft:          var(--ed-blue-100);     /* zarte Aktionsfläche: Hover, Pills, Info */
+  --ed-text:          var(--ed-navy);
+  --ed-heading:       var(--ed-navy);
+  --ed-text-muted:    var(--ed-slate);
+  --ed-line:          var(--ed-line-light);   /* dekorativ */
+  --ed-control:       var(--ed-control-light);/* Feld-/Schalterränder ≥ 3:1 */
 
   /* ---------- Semantisch: Marke & Interaktion ---------- */
-  --ed-primary:        var(--ed-lila-700);   /* Primär-Button-Fläche */
-  --ed-primary-hover:  var(--ed-lila-800);
-  --ed-primary-text:   var(--ed-weiss);      /* Text auf --ed-primary: 9,02:1 */
-  --ed-primary-tint:   var(--ed-lila-100);
-  --ed-link:           var(--ed-lila-700);
-  --ed-link-hover:     var(--ed-pink-700);
-  --ed-accent:         var(--ed-pink-700);   /* Akzent-Text (Kicker, Zahlen) */
-  --ed-accent-fill:    var(--ed-pink-500);   /* Akzent-Grafik */
-  --ed-accent-tint:    var(--ed-pink-100);
-  --ed-highlight:      var(--ed-gelb-300);   /* Markierung, sekundärer Button */
-  --ed-highlight-hover:#FFD84D;
-  --ed-highlight-text: var(--ed-grau-900);
-  --ed-brand-dot:      var(--ed-gelb-500);
-  --ed-focus:          var(--ed-lila-700);   /* Fokusring ≥ 7:1 auf allen hellen Flächen */
-  --ed-focus-on-dark:  var(--ed-gelb-300);
-  --ed-icon-accent:    var(--ed-gelb-500);   /* Akzentfläche der Icons */
+  --ed-primary:       var(--ed-navy);         /* Markenfläche (Hero, Footer, App-Icon) */
+  --ed-on-primary:    var(--ed-white);
+  --ed-action:        var(--ed-blue);         /* Primär-Button, Links */
+  --ed-action-hover:  var(--ed-blue-hover);
+  --ed-on-action:     var(--ed-white);
+  --ed-link:          var(--ed-blue-hover);   /* Textlinks etwas dunkler als Buttons: ≥ 5,7:1 auf allen hellen Flächen */
+  --ed-link-hover:    var(--ed-navy);
+  --ed-accent:        var(--ed-orange);       /* CTA-Fläche, Markenakzent */
+  --ed-accent-hover:  var(--ed-orange-hover);
+  --ed-on-accent:     var(--ed-ink);
+  --ed-accent-text:   var(--ed-orange-text);
+  --ed-accent-soft:   var(--ed-orange-100);
+  --ed-focus:         var(--ed-blue-focus);
+  --ed-icon-accent:   var(--ed-orange);       /* Akzentfläche/-linie der Icons (dekorativ) */
+  --ed-logo-ink:      var(--ed-navy);         /* Ring + Spitzen des Signets */
+  --ed-logo-word:     var(--ed-navy);         /* Wortmarke */
 
   /* ---------- Semantisch: Status ---------- */
-  --ed-ok:        var(--ed-gruen-700); --ed-ok-bg:   var(--ed-gruen-100);
-  --ed-warn:      var(--ed-braun-700); --ed-warn-bg: var(--ed-gelb-100);
-  --ed-bad:       var(--ed-rot-700);   --ed-bad-bg:  var(--ed-rot-100);
-  --ed-info:      var(--ed-lila-700);  --ed-info-bg: var(--ed-lila-100);
+  --ed-ok:   var(--ed-green-700); --ed-ok-bg:   var(--ed-green-100);
+  --ed-warn: var(--ed-amber-700); --ed-warn-bg: var(--ed-amber-100);
+  --ed-bad:  var(--ed-red-700);   --ed-bad-bg:  var(--ed-red-100);
+  --ed-info: var(--ed-blue-hover);--ed-info-bg: var(--ed-blue-100);
 
-  /* ---------- Kategorien (Bereiche) – je Fläche, Text, Grafik ---------- */
-  --ed-cat-ausbildung-bg: var(--ed-gelb-100);     --ed-cat-ausbildung-text: var(--ed-braun-700);    --ed-cat-ausbildung-fill: var(--ed-gelb-500);
-  --ed-cat-studium-bg:    var(--ed-lila-100);     --ed-cat-studium-text:    var(--ed-lila-700);     --ed-cat-studium-fill:    var(--ed-lila-500);
-  --ed-cat-foerderung-bg: var(--ed-pink-100);     --ed-cat-foerderung-text: var(--ed-pink-700);     --ed-cat-foerderung-fill: var(--ed-pink-500);
-  --ed-cat-verein-bg:     var(--ed-apri-100);     --ed-cat-verein-text:     var(--ed-apri-700);     --ed-cat-verein-fill:     #E8834A;
-  --ed-cat-unternehmen-bg:var(--ed-schiefer-100); --ed-cat-unternehmen-text:var(--ed-schiefer-700); --ed-cat-unternehmen-fill:#7A8696;
+  /* ---------- Bereiche: Fläche / Text / Grafik ---------- */
+  --ed-cat-ausbildung-bg:  var(--ed-orange-100); --ed-cat-ausbildung-text:  #8A3F00;            --ed-cat-ausbildung-fill:  var(--ed-orange);
+  --ed-cat-studium-bg:     var(--ed-blue-100);   --ed-cat-studium-text:     var(--ed-blue-hover); --ed-cat-studium-fill:     var(--ed-blue);
+  --ed-cat-foerderung-bg:  var(--ed-green-100);  --ed-cat-foerderung-text:  var(--ed-green-700); --ed-cat-foerderung-fill:  #2E9D6A;
+  --ed-cat-verein-bg:      var(--ed-sky-100);    --ed-cat-verein-text:      var(--ed-navy);      --ed-cat-verein-fill:      var(--ed-navy);
+  --ed-cat-unternehmen-bg: var(--ed-stone-100);  --ed-cat-unternehmen-text: var(--ed-slate);     --ed-cat-unternehmen-fill: var(--ed-control-light);
 
-  /* ---------- Dunkle Fläche (nur Footer / einzelne Bänder) ---------- */
-  --ed-dark-bg:     var(--ed-grau-900);
-  --ed-dark-text:   var(--ed-grau-200);
-  --ed-dark-muted:  #B5AEA4;
-  --ed-dark-link:   var(--ed-gelb-300);
+  /* ---------- Dunkle Markenfläche (Hero, Footer) – in beiden Modi gleich ---------- */
+  --ed-dark-bg:       var(--ed-navy);
+  --ed-dark-text:     var(--ed-white);
+  --ed-dark-muted:    #DFEAFB;
+  --ed-dark-link:     #B2CBFF;
+  --ed-dark-accent:   var(--ed-orange);       /* Orange als Text auf Navy: 5,20:1 */
+  --ed-dark-focus:    #FFD18C;
+  --ed-dark-control:  #DFEAFB;
+  --ed-dark-deco:     #7193C0;                /* Illustration, Linien (dekorativ) */
+  --ed-footer-bg:     var(--ed-navy);
 
   /* ---------- Typografie ---------- */
-  --ed-font:      'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --ed-font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-  --ed-fs-xs:   0.8125rem; /* 13px – nur Kleingedrucktes/Quellen */
-  --ed-fs-sm:   0.9375rem; /* 15px */
-  --ed-fs-base: 1.0625rem; /* 17px – Fließtext, gut lesbar für Petra und am Handy */
-  --ed-fs-lg:   1.25rem;   /* 20px */
-  --ed-fs-xl:   1.5rem;    /* 24px – h3 */
-  --ed-fs-2xl:  clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);  /* h2 */
-  --ed-fs-3xl:  clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);   /* h1 / Hero */
-  --ed-lh-tight: 1.15;
-  --ed-lh-head:  1.25;
-  --ed-lh-body:  1.6;
-  --ed-fw-regular: 400; --ed-fw-medium: 500; --ed-fw-semibold: 600; --ed-fw-bold: 700;
+  --ed-font:      'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ed-font-head: 'Montserrat', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --ed-fs-xs:   0.8125rem;  /* 13 px – Kleingedrucktes, Quellen */
+  --ed-fs-sm:   0.875rem;   /* 14 px – Labels klein, Meta */
+  --ed-fs-base: 1rem;       /* 16 px – Fließtext (Inter, Zeilenhöhe 1,62) */
+  --ed-fs-lg:   1.125rem;   /* 18 px – Lead, h4 */
+  --ed-fs-xl:   1.375rem;   /* 22 px – h3, Kartentitel */
+  --ed-fs-2xl:  clamp(1.75rem, 1.25rem + 2.2vw, 2.875rem);  /* 28–46 px – h2 */
+  --ed-fs-3xl:  clamp(2.125rem, 1.4rem + 3.4vw, 4rem);      /* 34–64 px – h1 / Hero */
+  --ed-fs-display: clamp(2.5rem, 7vw, 5.75rem);              /* 40–92 px – nur Showcase */
+  --ed-lh-tight: 1.1;
+  --ed-lh-head:  1.18;
+  --ed-lh-body:  1.62;
+  --ed-ls-head:  -0.025em;
+  --ed-fw-regular: 400; --ed-fw-medium: 500; --ed-fw-semibold: 600; --ed-fw-bold: 700; --ed-fw-extrabold: 800;
 
-  /* ---------- Abstände (4er-Raster) ---------- */
+  /* ---------- Abstände (4er-Raster, wie Styleguide s1–s8) ---------- */
   --ed-space-1: 0.25rem; --ed-space-2: 0.5rem;  --ed-space-3: 0.75rem; --ed-space-4: 1rem;
   --ed-space-5: 1.5rem;  --ed-space-6: 2rem;    --ed-space-7: 3rem;    --ed-space-8: 4rem;
-  --ed-gutter:  1rem;    /* Seitenrand mobil */
-  --ed-maxw:    72rem;   /* Inhaltsbreite */
-  --ed-maxw-text: 42rem; /* Lesebreite */
-  --ed-tap:     44px;    /* Mindestgröße Bedienelemente */
+  --ed-gutter:   clamp(1rem, 3.5vw, 3rem);
+  --ed-maxw:     76rem;
+  --ed-maxw-text: 42rem;
+  --ed-tap:      2.75rem;  /* 44 px Mindestziel */
+  --ed-focus-width: 3px;
 
   /* ---------- Radien ---------- */
-  --ed-radius-sm: 8px; --ed-radius: 14px; --ed-radius-lg: 22px; --ed-radius-pill: 999px;
+  --ed-radius-sm: 8px; --ed-radius: 16px; --ed-radius-lg: 24px; --ed-radius-pill: 999px;
 
-  /* ---------- Schatten (warm, dezent) ---------- */
-  --ed-shadow-sm: 0 1px 2px rgba(54, 50, 45, .08);
-  --ed-shadow:    0 2px 4px rgba(54, 50, 45, .06), 0 8px 20px rgba(54, 50, 45, .08);
-  --ed-shadow-lg: 0 4px 8px rgba(54, 50, 45, .06), 0 18px 40px rgba(54, 50, 45, .12);
+  /* ---------- Schatten ---------- */
+  --ed-shadow-sm: 0 1px 2px rgb(11 45 92 / .06);
+  --ed-shadow:    0 12px 32px rgb(11 45 92 / .08);
+  --ed-shadow-lg: 0 18px 48px rgb(11 45 92 / .14);
 
   /* ---------- Bewegung ---------- */
   --ed-ease: cubic-bezier(.2, .7, .2, 1);
   --ed-dur:  160ms;
+
+  color-scheme: light;
+}
+
+/* ================= Dark Mode =================
+ * Zwei Wege, gleiche Werte: (1) manuell data-theme="dark", (2) System, solange nicht data-theme="light".
+ * Bei Änderungen BEIDE Blöcke anpassen (oder per Skript prüfen, siehe README).
+ */
+:root[data-theme="dark"] {
+  --ed-bg: #081525; --ed-surface: #10243D; --ed-surface-alt: #0D1D33; --ed-soft: #192F50;
+  --ed-text: #F4F7FF; --ed-heading: #F4F7FF; --ed-text-muted: #CBD7E9;
+  --ed-line: #364D69; --ed-control: #8097B4;
+  --ed-action: #9DBDFF; --ed-action-hover: #B9D0FF; --ed-on-action: #10243D; --ed-link: #9DBDFF; --ed-link-hover: #D6E2FF;
+  --ed-accent-text: #FFB46B; --ed-accent-soft: #33220F;
+  --ed-focus: #B2CBFF;
+  --ed-logo-ink: #F4F7FF; --ed-logo-word: #F4F7FF;
+  --ed-ok: #83E0B0; --ed-ok-bg: #12352A; --ed-warn: #FFD18C; --ed-warn-bg: #36280F;
+  --ed-bad: #FFABB1; --ed-bad-bg: #3D1A22; --ed-info: #9DBDFF; --ed-info-bg: #192F50;
+  --ed-cat-ausbildung-bg: #33220F;  --ed-cat-ausbildung-text: #FFB46B;
+  --ed-cat-studium-bg: #192F50;     --ed-cat-studium-text: #9DBDFF;
+  --ed-cat-foerderung-bg: #12352A;  --ed-cat-foerderung-text: #83E0B0;
+  --ed-cat-verein-bg: #1C2C45;      --ed-cat-verein-text: #D6E2F5;
+  --ed-cat-unternehmen-bg: #222B38; --ed-cat-unternehmen-text: #CBD7E9;
+  --ed-footer-bg: #050E1C;
+  --ed-shadow-sm: 0 0 0 transparent; --ed-shadow: 0 0 0 transparent; --ed-shadow-lg: 0 0 0 transparent;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ed-bg: #081525; --ed-surface: #10243D; --ed-surface-alt: #0D1D33; --ed-soft: #192F50;
+    --ed-text: #F4F7FF; --ed-heading: #F4F7FF; --ed-text-muted: #CBD7E9;
+    --ed-line: #364D69; --ed-control: #8097B4;
+    --ed-action: #9DBDFF; --ed-action-hover: #B9D0FF; --ed-on-action: #10243D; --ed-link: #9DBDFF; --ed-link-hover: #D6E2FF;
+    --ed-accent-text: #FFB46B; --ed-accent-soft: #33220F;
+    --ed-focus: #B2CBFF;
+    --ed-logo-ink: #F4F7FF; --ed-logo-word: #F4F7FF;
+    --ed-ok: #83E0B0; --ed-ok-bg: #12352A; --ed-warn: #FFD18C; --ed-warn-bg: #36280F;
+    --ed-bad: #FFABB1; --ed-bad-bg: #3D1A22; --ed-info: #9DBDFF; --ed-info-bg: #192F50;
+    --ed-cat-ausbildung-bg: #33220F;  --ed-cat-ausbildung-text: #FFB46B;
+    --ed-cat-studium-bg: #192F50;     --ed-cat-studium-text: #9DBDFF;
+    --ed-cat-foerderung-bg: #12352A;  --ed-cat-foerderung-text: #83E0B0;
+    --ed-cat-verein-bg: #1C2C45;      --ed-cat-verein-text: #D6E2F5;
+    --ed-cat-unternehmen-bg: #222B38; --ed-cat-unternehmen-text: #CBD7E9;
+    --ed-footer-bg: #050E1C;
+    --ed-shadow-sm: 0 0 0 transparent; --ed-shadow: 0 0 0 transparent; --ed-shadow-lg: 0 0 0 transparent;
+    color-scheme: dark;
+  }
 }
