@@ -27,7 +27,7 @@
     }
   ],
   "hinweis_oeffentlich": "Die Vergütungen sind tarifliche Durchschnittswerte des Bundesinstituts für Berufsbildung (BIBB), Stand 1. Oktober 2025. Je nach Betrieb, Branche und Region kann deine Vergütung abweichen.",
-  "hinweis": "Auswahl: rund 50 der häufigsten dualen Ausbildungsberufe nach BBiG/HwO laut BIBB-Rangliste der Neuabschlüsse 2025 (Reihenfolge ist keine geprüfte Rangfolge). Schulische Ausbildungen (z. B. Pflegefachmann/-frau, Erzieher/-in) sind in der BIBB-Rangliste nicht enthalten. Alle Vergütungswerte geprueft:false – siehe docs/content/QUELLEN.md.",
+  "hinweis": "Auswahl: rund 50 der häufigsten dualen Ausbildungsberufe nach BBiG/HwO laut BIBB-Rangliste der Neuabschlüsse 2025 (Reihenfolge ist keine geprüfte Rangfolge). Schulische Ausbildungen und Ausbildungen im öffentlichen Dienst (Pflegefachmann/-frau, Erzieher/-in, Sozialassistent/-in, Physiotherapeut/-in, Notfallsanitäter/-in, Polizei mittlerer Dienst) sind seit S-013 ergänzt (Feld art), ohne Vergütungsbeträge. Alle Vergütungswerte geprueft:false – siehe docs/content/QUELLEN.md.",
   "berufe": [
     {
       "id": "kfz-mechatroniker",
@@ -67,7 +67,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Für Industrie und Handel (IH) nennt die Tabelle einen höheren Gesamtdurchschnitt (ca. 1.311 €). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Für Industrie und Handel (IH) nennt die Tabelle einen höheren Gesamtdurchschnitt (ca. 1.311 €)."
       },
       "staerken": [
         "Technisches Verständnis",
@@ -92,7 +92,8 @@
         "land-baumaschinenmechatroniker",
         "mechatroniker",
         "automobilkaufmann"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "kaufmann-buero",
@@ -131,7 +132,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Weitere Werte laut Tabelle: Handwerk 1.017 / 1.108 / 1.238 €, Öffentlicher Dienst 1.270 / 1.321 / 1.371 €. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Weitere Werte laut Tabelle: Handwerk 1.017 / 1.108 / 1.238 €, Öffentlicher Dienst 1.270 / 1.321 / 1.371 €."
       },
       "staerken": [
         "Organisationstalent",
@@ -156,7 +157,8 @@
         "industriekaufmann",
         "verwaltungsfachangestellte",
         "kaufmann-gesundheitswesen"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "verkaeufer",
@@ -196,7 +198,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Zweijährige Ausbildung, daher nur zwei Lehrjahre. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Zweijährige Ausbildung, daher nur zwei Lehrjahre."
       },
       "staerken": [
         "Kontaktfreude",
@@ -217,7 +219,8 @@
         "kaufmann-einzelhandel",
         "fachverkaeufer-lebensmittelhandwerk",
         "fachlagerist"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "kaufmann-einzelhandel",
@@ -257,7 +260,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Einzelhandel ist regional sehr unterschiedlich tarifiert. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Einzelhandel ist regional sehr unterschiedlich tarifiert."
       },
       "staerken": [
         "Kommunikationsstärke",
@@ -278,7 +281,8 @@
         "verkaeufer",
         "kaufmann-e-commerce",
         "kaufmann-gross-aussenhandel"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "medizinische-fachangestellte",
@@ -316,8 +320,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Freie Berufe (FB). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Freie Berufe (FB). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Freie Berufe (FB). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Einfühlungsvermögen",
@@ -338,7 +341,8 @@
         "zahnmedizinische-fachangestellte",
         "tiermedizinische-fachangestellte",
         "kaufmann-gesundheitswesen"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "zahnmedizinische-fachangestellte",
@@ -375,8 +379,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Freie Berufe (FB). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Freie Berufe (FB). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Freie Berufe (FB). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Geschick mit den Händen",
@@ -397,7 +400,8 @@
         "medizinische-fachangestellte",
         "tiermedizinische-fachangestellte",
         "pharmazeutisch-kaufmaennische-angestellte"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "fachinformatiker",
@@ -441,7 +445,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH), alle Fachrichtungen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH), alle Fachrichtungen. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Fachrichtungen."
       },
       "staerken": [
         "Logisches Denken",
@@ -462,7 +466,8 @@
         "elektroniker-geraete-systeme",
         "kaufmann-e-commerce",
         "mediengestalter"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "industriekaufmann",
@@ -500,8 +505,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Zahlenverständnis",
@@ -526,7 +530,8 @@
         "kaufmann-buero",
         "kaufmann-gross-aussenhandel",
         "kaufmann-spedition"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "elektroniker-handwerk",
@@ -566,7 +571,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Handwerk (Hw), alle Fachrichtungen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw), alle Fachrichtungen. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Fachrichtungen."
       },
       "staerken": [
         "Technisches Verständnis",
@@ -587,7 +592,8 @@
         "elektroniker-betriebstechnik",
         "anlagenmechaniker-shk",
         "elektroniker-geraete-systeme"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "anlagenmechaniker-shk",
@@ -628,8 +634,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Bundeswert der Zeile Hw in der BIBB-Gesamtübersicht 2025 in den Suchauszügen nicht eindeutig lesbar. Laut BIBB gibt es für diesen Beruf in Ostdeutschland keine Tarifvereinbarungen. Eine Sekundärquelle nennt 927 / 986 / 1.071 / 1.140 € mit Verweis auf BIBB – nicht übernommen, da nicht belegbar.",
-        "hinweis_oeffentlich": "Für diesen Beruf haben wir noch keinen geprüften Durchschnittswert. Es gilt mindestens die gesetzliche Mindestausbildungsvergütung."
+        "hinweis": "Bundeswert der Zeile Hw in der BIBB-Gesamtübersicht 2025 in den Suchauszügen nicht eindeutig lesbar. Laut BIBB gibt es für diesen Beruf in Ostdeutschland keine Tarifvereinbarungen. Eine Sekundärquelle nennt 927 / 986 / 1.071 / 1.140 € mit Verweis auf BIBB – nicht übernommen, da nicht belegbar."
       },
       "staerken": [
         "Handwerkliches Geschick",
@@ -650,7 +655,8 @@
         "elektroniker-handwerk",
         "metallbauer",
         "industriemechaniker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "industriemechaniker",
@@ -687,8 +693,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Technisches Verständnis",
@@ -713,7 +718,8 @@
         "zerspanungsmechaniker",
         "mechatroniker",
         "metallbauer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "fachkraft-lagerlogistik",
@@ -751,8 +757,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Sorgfalt",
@@ -773,7 +778,8 @@
         "fachlagerist",
         "kaufmann-spedition",
         "berufskraftfahrer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "kaufmann-gross-aussenhandel",
@@ -812,7 +818,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH), alle Fachrichtungen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH), alle Fachrichtungen. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Fachrichtungen."
       },
       "staerken": [
         "Verhandlungsgeschick",
@@ -833,7 +839,8 @@
         "kaufmann-einzelhandel",
         "industriekaufmann",
         "kaufmann-spedition"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "steuerfachangestellte",
@@ -871,7 +878,7 @@
         },
         "geprueft": false,
         "hinweis": "Laut BIBB gibt es für diesen Beruf keine Tarifverträge zur Ausbildungsvergütung, daher kein Wert in der Gesamtübersicht. Steuerberaterkammern veröffentlichen teils Empfehlungen – nicht geprüft.",
-        "hinweis_oeffentlich": "Für diesen Beruf gibt es keine Tarifverträge zur Ausbildungsvergütung. Es gilt mindestens die gesetzliche Mindestausbildungsvergütung."
+        "hinweis_oeffentlich": "Für diesen Beruf gibt es keine Tarifverträge zur Ausbildungsvergütung."
       },
       "staerken": [
         "Zahlenverständnis",
@@ -892,7 +899,8 @@
         "kaufmann-buero",
         "bankkaufmann",
         "rechtsanwaltsfachangestellte"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "bankkaufmann",
@@ -931,8 +939,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Kommunikationsstärke",
@@ -953,7 +960,8 @@
         "kaufmann-versicherungen",
         "immobilienkaufmann",
         "steuerfachangestellte"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "elektroniker-betriebstechnik",
@@ -990,8 +998,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Technisches Verständnis",
@@ -1016,7 +1023,8 @@
         "elektroniker-automatisierungstechnik",
         "elektroniker-handwerk",
         "mechatroniker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "mechatroniker",
@@ -1053,8 +1061,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Werte nur aus einer Websuche-Zusammenfassung mit Verweis auf BIBB 2025 (Sekundärquelle), nicht im Tabellenauszug selbst gesehen – besonders sorgfältig prüfen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Werte nur aus einer Websuche-Zusammenfassung mit Verweis auf BIBB 2025 (Sekundärquelle), nicht im Tabellenauszug selbst gesehen – besonders sorgfältig prüfen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Technisches Verständnis",
@@ -1079,7 +1086,8 @@
         "industriemechaniker",
         "elektroniker-betriebstechnik",
         "kfz-mechatroniker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "tischler",
@@ -1118,7 +1126,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Großer Unterschied zwischen West (833 / 970 / 1.087 €) und Ost (780 / 893 / 1.064 €) laut Ost/West-Tabelle. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Großer Unterschied zwischen West (833 / 970 / 1.087 €) und Ost (780 / 893 / 1.064 €) laut Ost/West-Tabelle."
       },
       "staerken": [
         "Handwerkliches Geschick",
@@ -1139,7 +1147,8 @@
         "zimmerer",
         "maler-lackierer",
         "metallbauer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "fachlagerist",
@@ -1177,7 +1186,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Zweijährige Ausbildung. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Zweijährige Ausbildung."
       },
       "staerken": [
         "Zuverlässigkeit",
@@ -1198,7 +1207,8 @@
         "fachkraft-lagerlogistik",
         "berufskraftfahrer",
         "verkaeufer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "verwaltungsfachangestellte",
@@ -1238,7 +1248,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Öffentlicher Dienst (ÖD), alle Fachrichtungen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Öffentlicher Dienst (ÖD), alle Fachrichtungen. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Fachrichtungen."
       },
       "staerken": [
         "Genauigkeit",
@@ -1259,7 +1269,8 @@
         "kaufmann-buero",
         "rechtsanwaltsfachangestellte",
         "steuerfachangestellte"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "friseur",
@@ -1298,8 +1309,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung. Laut Tabelle mit Fußnote gekennzeichnet; Werte liegen teils unter der Mindestausbildungsvergütung 2025 (682 € im 1. Jahr) – tarifliche Abweichung nach § 17 BBiG möglich. Fußnotentext und öffentliche Darstellung prüfen (Legal)",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung. Laut Tabelle mit Fußnote gekennzeichnet; Werte liegen teils unter der Mindestausbildungsvergütung 2025 (682 € im 1. Jahr) – tarifliche Abweichung nach § 17 BBiG möglich. Fußnotentext und öffentliche Darstellung prüfen (Legal)"
       },
       "staerken": [
         "Kreativität",
@@ -1320,7 +1330,8 @@
         "augenoptiker",
         "verkaeufer",
         "maler-lackierer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "maler-lackierer",
@@ -1359,7 +1370,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Handwerk (Hw), alle Fachrichtungen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw), alle Fachrichtungen. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Fachrichtungen."
       },
       "staerken": [
         "Sinn für Farben und Formen",
@@ -1380,7 +1391,8 @@
         "tischler",
         "dachdecker",
         "maurer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "koch",
@@ -1420,7 +1432,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Laut BIBB liegen für Ostdeutschland keine einschlägigen Tarifvereinbarungen vor; der Bundeswert bezieht sich vor allem auf Westdeutschland. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Laut BIBB liegen für Ostdeutschland keine einschlägigen Tarifvereinbarungen vor; der Bundeswert bezieht sich vor allem auf Westdeutschland."
       },
       "staerken": [
         "Kreativität",
@@ -1441,7 +1453,8 @@
         "hotelfachmann",
         "fachmann-systemgastronomie",
         "fachverkaeufer-lebensmittelhandwerk"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "kaufmann-spedition",
@@ -1479,8 +1492,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zeile nicht im BIBB-Tabellenauszug gefunden; Werte aus Sekundärquellen, die sich auf BIBB 2025 berufen. An der BIBB-Gesamtübersicht prüfen.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zeile nicht im BIBB-Tabellenauszug gefunden; Werte aus Sekundärquellen, die sich auf BIBB 2025 berufen. An der BIBB-Gesamtübersicht prüfen."
       },
       "staerken": [
         "Organisationstalent",
@@ -1501,7 +1513,8 @@
         "fachkraft-lagerlogistik",
         "kaufmann-gross-aussenhandel",
         "berufskraftfahrer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "metallbauer",
@@ -1539,7 +1552,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Handwerk (Hw), alle Fachrichtungen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw), alle Fachrichtungen. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Fachrichtungen."
       },
       "staerken": [
         "Handwerkliches Geschick",
@@ -1560,7 +1573,8 @@
         "industriemechaniker",
         "zerspanungsmechaniker",
         "anlagenmechaniker-shk"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "zimmerer",
@@ -1599,8 +1613,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Schwindelfreiheit",
@@ -1621,7 +1634,8 @@
         "dachdecker",
         "tischler",
         "maurer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "hotelfachmann",
@@ -1660,8 +1674,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Freundlichkeit",
@@ -1682,7 +1695,8 @@
         "koch",
         "fachmann-systemgastronomie",
         "kaufmann-buero"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "fachverkaeufer-lebensmittelhandwerk",
@@ -1721,7 +1735,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Handwerk (Hw), alle Schwerpunkte. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw), alle Schwerpunkte. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Schwerpunkte."
       },
       "staerken": [
         "Freundlichkeit",
@@ -1742,7 +1756,8 @@
         "verkaeufer",
         "koch",
         "kaufmann-einzelhandel"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "gaertner",
@@ -1782,7 +1797,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Landwirtschaft (Lw), alle Fachrichtungen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Landwirtschaft (Lw), alle Fachrichtungen. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Fachrichtungen."
       },
       "staerken": [
         "Freude an Natur",
@@ -1803,7 +1818,8 @@
         "landwirt",
         "strassenbauer",
         "zimmerer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "elektroniker-geraete-systeme",
@@ -1842,8 +1858,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Feinmotorik",
@@ -1868,7 +1883,8 @@
         "elektroniker-betriebstechnik",
         "elektroniker-automatisierungstechnik",
         "fachinformatiker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "land-baumaschinenmechatroniker",
@@ -1907,8 +1923,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Technisches Verständnis",
@@ -1929,7 +1944,8 @@
         "kfz-mechatroniker",
         "landwirt",
         "industriemechaniker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "maurer",
@@ -1967,8 +1983,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Körperliche Fitness",
@@ -1989,7 +2004,8 @@
         "zimmerer",
         "strassenbauer",
         "dachdecker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "strassenbauer",
@@ -2027,7 +2043,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Für Industrie und Handel (IH) nennt die Tabelle 1.091 / 1.272 / 1.508 €. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Für Industrie und Handel (IH) nennt die Tabelle 1.091 / 1.272 / 1.508 €."
       },
       "staerken": [
         "Körperliche Fitness",
@@ -2048,7 +2064,8 @@
         "maurer",
         "zimmerer",
         "gaertner"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "dachdecker",
@@ -2086,8 +2103,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Schwindelfreiheit",
@@ -2108,7 +2124,8 @@
         "zimmerer",
         "maurer",
         "maler-lackierer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "kaufmann-versicherungen",
@@ -2147,8 +2164,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Kommunikationsstärke",
@@ -2169,7 +2185,8 @@
         "bankkaufmann",
         "immobilienkaufmann",
         "kaufmann-buero"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "immobilienkaufmann",
@@ -2208,8 +2225,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Kommunikationsstärke",
@@ -2230,7 +2246,8 @@
         "kaufmann-versicherungen",
         "bankkaufmann",
         "kaufmann-buero"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "automobilkaufmann",
@@ -2268,7 +2285,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Für das Handwerk (Hw) nennt die Tabelle einen ähnlichen Gesamtdurchschnitt (ca. 1.152 €). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Für das Handwerk (Hw) nennt die Tabelle einen ähnlichen Gesamtdurchschnitt (ca. 1.152 €)."
       },
       "staerken": [
         "Kommunikationsstärke",
@@ -2289,7 +2306,8 @@
         "kfz-mechatroniker",
         "kaufmann-einzelhandel",
         "kaufmann-buero"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "kaufmann-e-commerce",
@@ -2330,8 +2348,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Digitale Neugier",
@@ -2352,7 +2369,8 @@
         "kaufmann-einzelhandel",
         "mediengestalter",
         "fachinformatiker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "landwirt",
@@ -2392,8 +2410,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Landwirtschaft (Lw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Landwirtschaft (Lw). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Landwirtschaft (Lw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Freude an Natur und Tieren",
@@ -2414,7 +2431,8 @@
         "gaertner",
         "land-baumaschinenmechatroniker",
         "berufskraftfahrer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "tiermedizinische-fachangestellte",
@@ -2454,8 +2472,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "In den Suchauszügen nur der Gesamtdurchschnitt über alle Lehrjahre gefunden: 1.014 € (BIBB 2025, Freie Berufe). Werte je Lehrjahr an der BIBB-Gesamtübersicht nachtragen.",
-        "hinweis_oeffentlich": "Für diesen Beruf haben wir noch keinen geprüften Durchschnittswert. Es gilt mindestens die gesetzliche Mindestausbildungsvergütung."
+        "hinweis": "In den Suchauszügen nur der Gesamtdurchschnitt über alle Lehrjahre gefunden: 1.014 € (BIBB 2025, Freie Berufe). Werte je Lehrjahr an der BIBB-Gesamtübersicht nachtragen."
       },
       "staerken": [
         "Liebe zu Tieren",
@@ -2476,7 +2493,8 @@
         "medizinische-fachangestellte",
         "zahnmedizinische-fachangestellte",
         "landwirt"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "pharmazeutisch-kaufmaennische-angestellte",
@@ -2513,8 +2531,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "In den Suchauszügen nur der Gesamtdurchschnitt über alle Lehrjahre gefunden: 925 € (BIBB 2025, Freie Berufe). Werte je Lehrjahr an der BIBB-Gesamtübersicht nachtragen.",
-        "hinweis_oeffentlich": "Für diesen Beruf haben wir noch keinen geprüften Durchschnittswert. Es gilt mindestens die gesetzliche Mindestausbildungsvergütung."
+        "hinweis": "In den Suchauszügen nur der Gesamtdurchschnitt über alle Lehrjahre gefunden: 925 € (BIBB 2025, Freie Berufe). Werte je Lehrjahr an der BIBB-Gesamtübersicht nachtragen."
       },
       "staerken": [
         "Sorgfalt",
@@ -2535,7 +2552,8 @@
         "medizinische-fachangestellte",
         "kaufmann-einzelhandel",
         "kaufmann-gesundheitswesen"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "rechtsanwaltsfachangestellte",
@@ -2573,7 +2591,7 @@
         },
         "geprueft": false,
         "hinweis": "Laut BIBB gibt es für diesen Beruf keine Tarifverträge zur Ausbildungsvergütung, daher kein Wert in der Gesamtübersicht. Rechtsanwaltskammern veröffentlichen teils Empfehlungen – nicht geprüft.",
-        "hinweis_oeffentlich": "Für diesen Beruf gibt es keine Tarifverträge zur Ausbildungsvergütung. Es gilt mindestens die gesetzliche Mindestausbildungsvergütung."
+        "hinweis_oeffentlich": "Für diesen Beruf gibt es keine Tarifverträge zur Ausbildungsvergütung."
       },
       "staerken": [
         "Sprachgefühl",
@@ -2594,7 +2612,8 @@
         "steuerfachangestellte",
         "kaufmann-buero",
         "verwaltungsfachangestellte"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "berufskraftfahrer",
@@ -2633,8 +2652,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Verantwortungsbewusstsein",
@@ -2655,7 +2673,8 @@
         "fachkraft-lagerlogistik",
         "kaufmann-spedition",
         "fachlagerist"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "mediengestalter",
@@ -2698,7 +2717,7 @@
         },
         "geprueft": false,
         "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH), alle Fachrichtungen. Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH), alle Fachrichtungen. Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis_oeffentlich": "Die Werte gelten für alle Fachrichtungen."
       },
       "staerken": [
         "Kreativität",
@@ -2719,7 +2738,8 @@
         "kaufmann-e-commerce",
         "fachinformatiker",
         "maler-lackierer"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "augenoptiker",
@@ -2758,8 +2778,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Handwerk (Hw). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Handwerk (Hw). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Feinmotorik",
@@ -2780,7 +2799,8 @@
         "friseur",
         "verkaeufer",
         "medizinische-fachangestellte"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "kaufmann-gesundheitswesen",
@@ -2818,8 +2838,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Organisationstalent",
@@ -2840,7 +2859,8 @@
         "medizinische-fachangestellte",
         "kaufmann-buero",
         "kaufmann-versicherungen"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "chemikant",
@@ -2877,8 +2897,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Interesse an Chemie",
@@ -2903,7 +2922,8 @@
         "industriemechaniker",
         "elektroniker-automatisierungstechnik",
         "zerspanungsmechaniker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "zerspanungsmechaniker",
@@ -2941,8 +2961,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Genauigkeit",
@@ -2963,7 +2982,8 @@
         "industriemechaniker",
         "metallbauer",
         "mechatroniker"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "elektroniker-automatisierungstechnik",
@@ -3002,8 +3022,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung.",
-        "hinweis_oeffentlich": "Werte für den Bereich Industrie und Handel (IH). Tarifliche Durchschnittswerte (Stand 1. Oktober 2025). Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, aber nicht unter der gesetzlichen Mindestausbildungsvergütung. Was du wirklich bekommst, steht in deinem Ausbildungsvertrag."
+        "hinweis": "Zuständigkeitsbereich Industrie und Handel (IH). Wert aus einem Websuche-Auszug der BIBB-Gesamtübersicht 2025 übernommen (bibb.de war in der Agentenumgebung gesperrt); Spaltenzuordnung zu den Lehrjahren nicht am Tabellenkopf geprüft. Tarifliche Durchschnittswerte – Betriebe ohne Tarifbindung dürfen höchstens 20 % unter dem für Branche und Region einschlägigen Tarif liegen (§ 17 Abs. 4 BBiG), aber nicht unter der Mindestausbildungsvergütung."
       },
       "staerken": [
         "Logisches Denken",
@@ -3028,7 +3047,8 @@
         "elektroniker-betriebstechnik",
         "mechatroniker",
         "elektroniker-geraete-systeme"
-      ]
+      ],
+      "art": "dual"
     },
     {
       "id": "fachmann-systemgastronomie",
@@ -3067,8 +3087,7 @@
           "stand": "2025-10"
         },
         "geprueft": false,
-        "hinweis": "Zeile in den Suchauszügen der BIBB-Gesamtübersicht 2025 nicht gefunden. An der Primärquelle nachtragen.",
-        "hinweis_oeffentlich": "Für diesen Beruf haben wir noch keinen geprüften Durchschnittswert. Es gilt mindestens die gesetzliche Mindestausbildungsvergütung."
+        "hinweis": "Zeile in den Suchauszügen der BIBB-Gesamtübersicht 2025 nicht gefunden. An der Primärquelle nachtragen."
       },
       "staerken": [
         "Organisationstalent",
@@ -3089,6 +3108,397 @@
         "koch",
         "hotelfachmann",
         "kaufmann-einzelhandel"
+      ],
+      "art": "dual"
+    },
+    {
+      "id": "pflegefachmann",
+      "name": "Pflegefachmann/-frau",
+      "art": "schulisch",
+      "bereich": "Gesundheit/Soziales",
+      "kurz": "Du pflegst und begleitest Menschen jeden Alters – im Krankenhaus, im Pflegeheim oder zu Hause. Unterricht hast du an der Pflegeschule, die Praxis beim Ausbildungsträger.",
+      "stichworte": [
+        "Pflege",
+        "Krankenpflege",
+        "Altenpflege",
+        "Kinderkrankenpflege",
+        "Krankenhaus",
+        "Menschen helfen",
+        "Gesundheit",
+        "Medizin",
+        "Patienten",
+        "Senioren"
+      ],
+      "taetigkeiten": [
+        "Pflegebedarf einschätzen und Pflege planen",
+        "Menschen bei Körperpflege, Essen und Bewegung unterstützen",
+        "Medikamente geben und Verbände wechseln",
+        "Mit Ärztinnen, Ärzten und Angehörigen sprechen"
+      ],
+      "dauer_monate": 36,
+      "schulabschluss_typisch": "mittlerer Schulabschluss (gesetzlich vorgeschrieben; mit Hauptschulabschluss geht es nach einer abgeschlossenen Berufsausbildung oder Pflegehilfe-Ausbildung)",
+      "abschluss": "Staatlich anerkannter Berufsabschluss (Pflegeberufegesetz), DQR 4",
+      "bewerbung": "Bei einem Ausbildungsträger (Krankenhaus, Pflegeheim, ambulanter Dienst) oder einer Pflegeschule – meist mehrere Monate bis ein Jahr vor dem Start.",
+      "verguetung": {
+        "jahr1": null,
+        "jahr2": null,
+        "jahr3": null,
+        "jahr4": null,
+        "einheit": "EUR brutto/Monat",
+        "tarifbereich": null,
+        "quelle": {
+          "titel": "Pflegeberufegesetz (PflBG)",
+          "herausgeber": "Bundesamt für Justiz – gesetze-im-internet.de",
+          "url": "https://www.gesetze-im-internet.de/pflbg/",
+          "stand": "2026-11"
+        },
+        "geprueft": false,
+        "kurz_text": "Ausbildungsvergütung vom Träger (Betrag noch offen)",
+        "hinweis": "Kein Betrag recherchierbar (kein Webzugriff in der Agentenumgebung, S-013). Rechtsgrundlage aus Vorwissen, nicht am Gesetzestext geprüft – vor geprueft:true prüfen.",
+        "hinweis_oeffentlich": "Du bekommst eine Ausbildungsvergütung von deinem Ausbildungsträger. Im öffentlichen Dienst richtet sie sich nach dem Tarifvertrag für Auszubildende in der Pflege (TVAöD-Pflege). Einen geprüften Betrag haben wir noch nicht. Die Mindestausbildungsvergütung nach dem Berufsbildungsgesetz gilt hier nicht, weil die Pflegeausbildung im Pflegeberufegesetz geregelt ist."
+      },
+      "staerken": [
+        "Einfühlungsvermögen",
+        "Belastbarkeit",
+        "Verantwortungsbewusstsein"
+      ],
+      "aufstieg": [
+        {
+          "abschluss": "Fachweiterbildung, z. B. Intensivpflege oder Praxisanleitung",
+          "dqr": null
+        },
+        {
+          "abschluss": "Pflegestudium (Bachelor)",
+          "dqr": 6
+        }
+      ],
+      "aehnlich": [
+        "notfallsanitaeter",
+        "medizinische-fachangestellte",
+        "physiotherapeut"
+      ]
+    },
+    {
+      "id": "erzieher",
+      "name": "Erzieher/-in",
+      "art": "schulisch",
+      "bereich": "Gesundheit/Soziales",
+      "kurz": "Du begleitest Kinder und Jugendliche in Kita, Hort oder Jugendhilfe, förderst sie beim Lernen und Spielen und arbeitest eng mit Eltern zusammen.",
+      "stichworte": [
+        "Kinder",
+        "Kita",
+        "Kindergarten",
+        "Erziehung",
+        "Pädagogik",
+        "Jugendliche",
+        "Spielen",
+        "Basteln",
+        "Menschen helfen",
+        "Soziales"
+      ],
+      "taetigkeiten": [
+        "Den Alltag in einer Kita- oder Hortgruppe gestalten",
+        "Kinder beobachten und gezielt fördern",
+        "Spiel-, Bastel- und Bewegungsangebote planen",
+        "Gespräche mit Eltern führen"
+      ],
+      "dauer_monate": 36,
+      "schulabschluss_typisch": "mittlerer Schulabschluss plus meist eine abgeschlossene Vorausbildung (z. B. Sozialassistent/-in) oder Fachhochschulreife mit Praktikum – die Regeln legt jedes Bundesland selbst fest",
+      "abschluss": "Staatlich anerkannte/-r Erzieher/-in (Fachschule), DQR 6",
+      "bewerbung": "An einer Fachschule für Sozialpädagogik, bei der praxisintegrierten Form (PiA) zusätzlich bei einer Kita – Fristen je Schule, oft im Frühjahr vor dem Start.",
+      "verguetung": {
+        "jahr1": null,
+        "jahr2": null,
+        "jahr3": null,
+        "jahr4": null,
+        "einheit": "EUR brutto/Monat",
+        "tarifbereich": null,
+        "quelle": {
+          "titel": "Ausbildung Erzieher/-in – Regelungen der Länder",
+          "herausgeber": "Kultusministerien der Länder",
+          "url": null,
+          "stand": "2026-11"
+        },
+        "geprueft": false,
+        "kurz_text": "klassisch ohne Vergütung, praxisintegriert (PiA) mit Vergütung",
+        "hinweis": "Kein Betrag recherchierbar (kein Webzugriff, S-013). Dauer 36 Monate = typische Fachschulzeit inkl. Praxis; je Land 2–3 Jahre plus Vorausbildung. Nicht geprüft.",
+        "hinweis_oeffentlich": "In der klassischen Form lernst du an der Fachschule und bekommst meist keine Vergütung. In der praxisintegrierten Ausbildung (PiA), die es in vielen Bundesländern gibt, hast du einen Vertrag mit einer Kita und bekommst eine Vergütung. Geprüfte Beträge haben wir noch nicht."
+      },
+      "hinweis_oeffentlich": "Je nach Bundesland dauert die Ausbildung an der Fachschule 2 bis 3 Jahre. Davor brauchst du meist eine andere Ausbildung oder Praxiserfahrung – insgesamt oft 4 bis 5 Jahre.",
+      "staerken": [
+        "Geduld",
+        "Kreativität",
+        "Freude am Umgang mit Kindern"
+      ],
+      "aufstieg": [
+        {
+          "abschluss": "Leitung einer Kita (mit Weiterbildung)",
+          "dqr": null
+        },
+        {
+          "abschluss": "Studium Soziale Arbeit oder Kindheitspädagogik (Bachelor)",
+          "dqr": 6
+        }
+      ],
+      "aehnlich": [
+        "sozialassistent",
+        "pflegefachmann"
+      ]
+    },
+    {
+      "id": "sozialassistent",
+      "name": "Sozialassistent/-in",
+      "art": "schulisch",
+      "bereich": "Gesundheit/Soziales",
+      "kurz": "Du unterstützt Fachkräfte bei der Betreuung von Kindern, älteren Menschen oder Menschen mit Behinderung. Die Ausbildung ist oft der erste Schritt zur Erzieherin oder zum Erzieher.",
+      "stichworte": [
+        "Kinder",
+        "Kita",
+        "Kinderpflege",
+        "Kinderpfleger",
+        "Menschen helfen",
+        "Soziales",
+        "Familie",
+        "Senioren",
+        "Betreuung"
+      ],
+      "taetigkeiten": [
+        "Kinder oder ältere Menschen im Alltag betreuen",
+        "Beim Spielen, Essen und Anziehen helfen",
+        "Einfache pflegerische und hauswirtschaftliche Aufgaben übernehmen",
+        "Angebote mit Fachkräften vorbereiten"
+      ],
+      "dauer_monate": 24,
+      "schulabschluss_typisch": "Hauptschulabschluss oder mittlerer Schulabschluss – je nach Bundesland (dort heißt die Ausbildung teils auch Sozialpädagogische Assistenz oder Kinderpflege)",
+      "abschluss": "Staatlich geprüfte/-r Sozialassistent/-in (Berufsfachschule)",
+      "bewerbung": "Direkt an der Berufsfachschule – Fristen je Schule, oft im Frühjahr vor dem Start.",
+      "verguetung": {
+        "jahr1": null,
+        "jahr2": null,
+        "jahr3": null,
+        "jahr4": null,
+        "einheit": "EUR brutto/Monat",
+        "tarifbereich": null,
+        "quelle": {
+          "titel": "Berufsfachschule Sozialwesen – Regelungen der Länder",
+          "herausgeber": "Kultusministerien der Länder",
+          "url": null,
+          "stand": "2026-11"
+        },
+        "geprueft": false,
+        "kurz_text": "meist keine Vergütung (schulische Ausbildung)",
+        "hinweis": "Aus Vorwissen; je Land verschieden (Name, Dauer, Zugang). Nicht geprüft.",
+        "hinweis_oeffentlich": "Das ist eine Ausbildung an einer Berufsfachschule. Eine Vergütung gibt es dabei meist nicht; an privaten Schulen kann Schulgeld anfallen. Ob du dafür Schüler-BAföG bekommen kannst, hängt von deiner Situation ab."
+      },
+      "staerken": [
+        "Hilfsbereitschaft",
+        "Geduld",
+        "Zuverlässigkeit"
+      ],
+      "aufstieg": [
+        {
+          "abschluss": "Erzieher/-in (Fachschule)",
+          "dqr": 6
+        }
+      ],
+      "aehnlich": [
+        "erzieher",
+        "pflegefachmann"
+      ]
+    },
+    {
+      "id": "physiotherapeut",
+      "name": "Physiotherapeut/-in",
+      "art": "schulisch",
+      "bereich": "Gesundheit/Soziales",
+      "kurz": "Du hilfst Menschen nach Verletzungen, Operationen oder bei Schmerzen, wieder beweglich zu werden – mit Übungen, Massage und Bewegungstherapie.",
+      "stichworte": [
+        "Sport",
+        "Bewegung",
+        "Körper",
+        "Fitness",
+        "Therapie",
+        "Massage",
+        "Gesundheit",
+        "Menschen helfen",
+        "Patienten",
+        "Medizin"
+      ],
+      "taetigkeiten": [
+        "Beweglichkeit und Beschwerden untersuchen",
+        "Übungsprogramme zusammenstellen und anleiten",
+        "Massagen und andere Behandlungen durchführen",
+        "Menschen nach Unfällen oder Operationen begleiten"
+      ],
+      "dauer_monate": 36,
+      "schulabschluss_typisch": "mittlerer Schulabschluss (gesetzlich vorgeschrieben; mit Hauptschulabschluss geht es nach einer abgeschlossenen Berufsausbildung)",
+      "abschluss": "Staatlich anerkannter Berufsabschluss (Erlaubnis zum Führen der Berufsbezeichnung), DQR 4",
+      "bewerbung": "Direkt an einer Schule für Physiotherapie – viele Schulen vergeben Plätze ein Jahr oder früher im Voraus.",
+      "verguetung": {
+        "jahr1": null,
+        "jahr2": null,
+        "jahr3": null,
+        "jahr4": null,
+        "einheit": "EUR brutto/Monat",
+        "tarifbereich": null,
+        "quelle": {
+          "titel": "Masseur- und Physiotherapeutengesetz (MPhG)",
+          "herausgeber": "Bundesamt für Justiz – gesetze-im-internet.de",
+          "url": "https://www.gesetze-im-internet.de/mphg/",
+          "stand": "2026-11"
+        },
+        "geprueft": false,
+        "kurz_text": "je nach Schule: keine Vergütung, Schulgeld oder Vergütung",
+        "hinweis": "Kein Betrag recherchierbar (kein Webzugriff in der Agentenumgebung, S-013). Rechtsgrundlage aus Vorwissen, nicht am Gesetzestext geprüft – vor geprueft:true prüfen.",
+        "hinweis_oeffentlich": "Ob du Geld bekommst oder Schulgeld zahlst, hängt von der Schule und vom Bundesland ab. An Schulen von Kliniken gibt es teils eine Vergütung, an privaten Schulen teils Schulgeld. Geprüfte Beträge haben wir noch nicht."
+      },
+      "staerken": [
+        "Freude an Bewegung",
+        "Einfühlungsvermögen",
+        "Geschicklichkeit"
+      ],
+      "aufstieg": [
+        {
+          "abschluss": "Fortbildungen, z. B. Manuelle Therapie oder Sportphysiotherapie",
+          "dqr": null
+        },
+        {
+          "abschluss": "Studium Physiotherapie (Bachelor)",
+          "dqr": 6
+        }
+      ],
+      "aehnlich": [
+        "pflegefachmann",
+        "medizinische-fachangestellte"
+      ]
+    },
+    {
+      "id": "notfallsanitaeter",
+      "name": "Notfallsanitäter/-in",
+      "art": "schulisch",
+      "bereich": "Gesundheit/Soziales",
+      "kurz": "Du bist im Rettungswagen als Erste/-r bei Notfällen vor Ort, versorgst Verletzte und Kranke und bringst sie ins Krankenhaus.",
+      "stichworte": [
+        "Rettungsdienst",
+        "Krankenwagen",
+        "Rettungswagen",
+        "Notarzt",
+        "Blaulicht",
+        "Erste Hilfe",
+        "Menschen helfen",
+        "Medizin",
+        "Gesundheit",
+        "Action"
+      ],
+      "taetigkeiten": [
+        "Notfälle schnell einschätzen",
+        "Verletzte und Kranke medizinisch erstversorgen",
+        "Patientinnen und Patienten sicher transportieren",
+        "Rettungswagen und Ausrüstung einsatzbereit halten"
+      ],
+      "dauer_monate": 36,
+      "schulabschluss_typisch": "mittlerer Schulabschluss (gesetzlich vorgeschrieben; mit Hauptschulabschluss geht es nach einer abgeschlossenen Berufsausbildung)",
+      "abschluss": "Staatlich anerkannter Berufsabschluss (Notfallsanitätergesetz), DQR 4",
+      "bewerbung": "Bei einem Träger des Rettungsdienstes (z. B. Hilfsorganisation, Feuerwehr, Kommune) – meist ein Jahr vor dem Start.",
+      "verguetung": {
+        "jahr1": null,
+        "jahr2": null,
+        "jahr3": null,
+        "jahr4": null,
+        "einheit": "EUR brutto/Monat",
+        "tarifbereich": null,
+        "quelle": {
+          "titel": "Notfallsanitätergesetz (NotSanG)",
+          "herausgeber": "Bundesamt für Justiz – gesetze-im-internet.de",
+          "url": "https://www.gesetze-im-internet.de/notsang/",
+          "stand": "2026-11"
+        },
+        "geprueft": false,
+        "kurz_text": "Ausbildungsvergütung vom Träger (Betrag noch offen)",
+        "hinweis": "Kein Betrag recherchierbar (kein Webzugriff in der Agentenumgebung, S-013). Rechtsgrundlage aus Vorwissen, nicht am Gesetzestext geprüft – vor geprueft:true prüfen.",
+        "hinweis_oeffentlich": "Du bekommst eine Ausbildungsvergütung von deinem Ausbildungsträger, oft nach einem Tarifvertrag. Einen geprüften Betrag haben wir noch nicht. Die Mindestausbildungsvergütung nach dem Berufsbildungsgesetz gilt hier nicht, weil die Ausbildung im Notfallsanitätergesetz geregelt ist."
+      },
+      "staerken": [
+        "Ruhe in Stresssituationen",
+        "Teamfähigkeit",
+        "Körperliche Fitness"
+      ],
+      "aufstieg": [
+        {
+          "abschluss": "Praxisanleitung oder Leitung einer Rettungswache (mit Weiterbildung)",
+          "dqr": null
+        },
+        {
+          "abschluss": "Studium, z. B. Notfallversorgung oder Rettungswesen (Bachelor)",
+          "dqr": 6
+        }
+      ],
+      "aehnlich": [
+        "pflegefachmann",
+        "physiotherapeut"
+      ]
+    },
+    {
+      "id": "polizei-mittlerer-dienst",
+      "name": "Polizist/-in (mittlerer Dienst)",
+      "art": "beamtenausbildung",
+      "bereich": "Öffentlicher Dienst",
+      "kurz": "Du sorgst auf Streife, bei Einsätzen und im Verkehr für Sicherheit, hilfst Menschen in Notlagen und nimmst Anzeigen auf. Du wirst bei der Polizei eines Bundeslands oder des Bundes ausgebildet – als Beamtin oder Beamter auf Widerruf.",
+      "stichworte": [
+        "Polizei",
+        "Polizist",
+        "Polizistin",
+        "Sicherheit",
+        "Recht",
+        "Sport",
+        "Blaulicht",
+        "Uniform",
+        "Menschen helfen",
+        "Action"
+      ],
+      "taetigkeiten": [
+        "Auf Streife gehen und Einsätze fahren",
+        "Unfälle aufnehmen und den Verkehr regeln",
+        "Anzeigen aufnehmen und Zeugen befragen",
+        "Bei Veranstaltungen für Sicherheit sorgen"
+      ],
+      "dauer_monate": 30,
+      "schulabschluss_typisch": "mittlerer Schulabschluss (Voraussetzung; teils auch Hauptschulabschluss mit Berufsausbildung) – dazu Einstellungstest, Sporttest und ärztliche Untersuchung; Regeln je nach Bundesland bzw. Bund",
+      "abschluss": "Laufbahnbefähigung für den mittleren Polizeivollzugsdienst",
+      "bewerbung": "Bei der Polizei deines Bundeslands oder bei der Bundespolizei – meist ein Jahr oder früher vor dem Start, mit Auswahlverfahren.",
+      "verguetung": {
+        "jahr1": null,
+        "jahr2": null,
+        "jahr3": null,
+        "jahr4": null,
+        "einheit": "EUR brutto/Monat",
+        "tarifbereich": null,
+        "quelle": {
+          "titel": "Besoldung der Beamtinnen und Beamten auf Widerruf (Anwärterbezüge) – Bund und Länder",
+          "herausgeber": "Bund und Länder",
+          "url": null,
+          "stand": "2026-11"
+        },
+        "geprueft": false,
+        "kurz_text": "Anwärterbezüge als Beamtin/Beamter (Betrag noch offen)",
+        "hinweis": "Kein Betrag recherchierbar (kein Webzugriff, S-013). Dauer 30 Monate = typisch (z. B. Bundespolizei), je Dienstherr ca. 2 bis 2,5 Jahre. Nicht geprüft.",
+        "hinweis_oeffentlich": "Während der Ausbildung bekommst du Anwärterbezüge. Die Höhe legt dein Dienstherr fest (Land oder Bund). Einen geprüften Betrag haben wir noch nicht."
+      },
+      "hinweis_oeffentlich": "Die Ausbildung dauert je nach Bundesland bzw. Bund etwa 2 bis 2,5 Jahre. In einigen Bundesländern gibt es den mittleren Dienst nicht mehr – dort führt der Weg zur Polizei über ein duales Studium (gehobener Dienst).",
+      "staerken": [
+        "Verantwortungsbewusstsein",
+        "Sportlichkeit",
+        "Ruhe und Durchsetzungsvermögen"
+      ],
+      "aufstieg": [
+        {
+          "abschluss": "Aufstieg in den gehobenen Dienst (Studium an einer Hochschule der Polizei)",
+          "dqr": null
+        }
+      ],
+      "aehnlich": [
+        "notfallsanitaeter",
+        "verwaltungsfachangestellte"
       ]
     }
   ]

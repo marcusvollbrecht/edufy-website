@@ -175,7 +175,9 @@
         "koch",
         "berufskraftfahrer"
       ],
-      "hinweis_laender": "Für eine Ausbildung ist rechtlich meist kein bestimmter Schulabschluss vorgeschrieben – Betriebe entscheiden selbst. Zweijährige Ausbildungen (z. B. Verkäufer/-in, Fachlagerist/-in) liegen auf DQR-Niveau 3. Je nach Bundesland kann mit dem Berufsschulabschluss und der Ausbildung der Mittlere Schulabschluss zuerkannt werden."
+      "hinweis_laender": "Für eine Ausbildung ist rechtlich meist kein bestimmter Schulabschluss vorgeschrieben – Betriebe entscheiden selbst. Zweijährige Ausbildungen (z. B. Verkäufer/-in, Fachlagerist/-in) liegen auf DQR-Niveau 3. Je nach Bundesland kann mit dem Berufsschulabschluss und der Ausbildung der Mittlere Schulabschluss zuerkannt werden.",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 1
     },
     {
       "id": "esa-ausbildung--schulart-mehrere-bildungsgaenge",
@@ -207,7 +209,9 @@
         "berufskraftfahrer"
       ],
       "hinweis_laender": "Für eine Ausbildung ist rechtlich meist kein bestimmter Schulabschluss vorgeschrieben – Betriebe entscheiden selbst. Zweijährige Ausbildungen (z. B. Verkäufer/-in, Fachlagerist/-in) liegen auf DQR-Niveau 3. Je nach Bundesland kann mit dem Berufsschulabschluss und der Ausbildung der Mittlere Schulabschluss zuerkannt werden.",
-      "basis_id": "esa-ausbildung"
+      "basis_id": "esa-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 1
     },
     {
       "id": "esa-ausbildung--gesamtschule",
@@ -240,7 +244,9 @@
         "berufskraftfahrer"
       ],
       "hinweis_laender": "Für eine Ausbildung ist rechtlich meist kein bestimmter Schulabschluss vorgeschrieben – Betriebe entscheiden selbst. Zweijährige Ausbildungen (z. B. Verkäufer/-in, Fachlagerist/-in) liegen auf DQR-Niveau 3. Je nach Bundesland kann mit dem Berufsschulabschluss und der Ausbildung der Mittlere Schulabschluss zuerkannt werden.",
-      "basis_id": "esa-ausbildung"
+      "basis_id": "esa-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 1
     },
     {
       "id": "msa-ausbildung",
@@ -271,7 +277,9 @@
         "fachinformatiker",
         "elektroniker-betriebstechnik"
       ],
-      "hinweis_laender": "Mit guten Leistungen und Zustimmung des Betriebs kann die Ausbildung oft verkürzt werden. Je nach Bundesland kann parallel zur Ausbildung die Fachhochschulreife erworben werden."
+      "hinweis_laender": "Mit guten Leistungen und Zustimmung des Betriebs kann die Ausbildung oft verkürzt werden. Je nach Bundesland kann parallel zur Ausbildung die Fachhochschulreife erworben werden.",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 2
     },
     {
       "id": "msa-ausbildung--schulart-mehrere-bildungsgaenge",
@@ -303,7 +311,9 @@
         "elektroniker-betriebstechnik"
       ],
       "hinweis_laender": "Mit guten Leistungen und Zustimmung des Betriebs kann die Ausbildung oft verkürzt werden. Je nach Bundesland kann parallel zur Ausbildung die Fachhochschulreife erworben werden.",
-      "basis_id": "msa-ausbildung"
+      "basis_id": "msa-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 2
     },
     {
       "id": "msa-ausbildung--gesamtschule",
@@ -336,7 +346,9 @@
         "elektroniker-betriebstechnik"
       ],
       "hinweis_laender": "Mit guten Leistungen und Zustimmung des Betriebs kann die Ausbildung oft verkürzt werden. Je nach Bundesland kann parallel zur Ausbildung die Fachhochschulreife erworben werden.",
-      "basis_id": "msa-ausbildung"
+      "basis_id": "msa-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 2
     },
     {
       "id": "msa-ausbildung--gymnasium",
@@ -369,7 +381,9 @@
         "elektroniker-betriebstechnik"
       ],
       "hinweis_laender": "Mit guten Leistungen und Zustimmung des Betriebs kann die Ausbildung oft verkürzt werden. Je nach Bundesland kann parallel zur Ausbildung die Fachhochschulreife erworben werden.",
-      "basis_id": "msa-ausbildung"
+      "basis_id": "msa-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 2
     },
     {
       "id": "msa-ausbildung--hauptschule",
@@ -401,7 +415,9 @@
         "elektroniker-betriebstechnik"
       ],
       "hinweis_laender": "Mit guten Leistungen und Zustimmung des Betriebs kann die Ausbildung oft verkürzt werden. Je nach Bundesland kann parallel zur Ausbildung die Fachhochschulreife erworben werden.",
-      "basis_id": "msa-ausbildung"
+      "basis_id": "msa-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 2
     },
     {
       "id": "msa-fos-studium",
@@ -431,7 +447,9 @@
         "maschinenbau",
         "wirtschaftsinformatik"
       ],
-      "hinweis_laender": "Aufbau der Fachoberschule je nach Bundesland unterschiedlich; teils kann in Klasse 13 die fachgebundene oder allgemeine Hochschulreife erworben werden. Studiendauer meist 6 oder 7 Semester."
+      "hinweis_laender": "Aufbau der Fachoberschule je nach Bundesland unterschiedlich; teils kann in Klasse 13 die fachgebundene oder allgemeine Hochschulreife erworben werden. Studiendauer meist 6 oder 7 Semester.",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "msa-fos-studium--schulart-mehrere-bildungsgaenge",
@@ -462,7 +480,9 @@
         "wirtschaftsinformatik"
       ],
       "hinweis_laender": "Aufbau der Fachoberschule je nach Bundesland unterschiedlich; teils kann in Klasse 13 die fachgebundene oder allgemeine Hochschulreife erworben werden. Studiendauer meist 6 oder 7 Semester.",
-      "basis_id": "msa-fos-studium"
+      "basis_id": "msa-fos-studium",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "msa-fos-studium--gesamtschule",
@@ -494,7 +514,9 @@
         "wirtschaftsinformatik"
       ],
       "hinweis_laender": "Aufbau der Fachoberschule je nach Bundesland unterschiedlich; teils kann in Klasse 13 die fachgebundene oder allgemeine Hochschulreife erworben werden. Studiendauer meist 6 oder 7 Semester.",
-      "basis_id": "msa-fos-studium"
+      "basis_id": "msa-fos-studium",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "msa-fos-studium--hauptschule",
@@ -525,7 +547,9 @@
         "wirtschaftsinformatik"
       ],
       "hinweis_laender": "Aufbau der Fachoberschule je nach Bundesland unterschiedlich; teils kann in Klasse 13 die fachgebundene oder allgemeine Hochschulreife erworben werden. Studiendauer meist 6 oder 7 Semester.",
-      "basis_id": "msa-fos-studium"
+      "basis_id": "msa-fos-studium",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "ausbildung-bos-studium",
@@ -559,7 +583,9 @@
         "elektrotechnik",
         "bwl"
       ],
-      "hinweis_laender": "Berufsoberschulen gibt es nicht in allen Bundesländern unter diesem Namen. Voraussetzung ist meist ein Mittlerer Schulabschluss und eine abgeschlossene Ausbildung oder Berufserfahrung."
+      "hinweis_laender": "Berufsoberschulen gibt es nicht in allen Bundesländern unter diesem Namen. Voraussetzung ist meist ein Mittlerer Schulabschluss und eine abgeschlossene Ausbildung oder Berufserfahrung.",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "ausbildung-bos-studium--schulart-mehrere-bildungsgaenge",
@@ -594,7 +620,9 @@
         "bwl"
       ],
       "hinweis_laender": "Berufsoberschulen gibt es nicht in allen Bundesländern unter diesem Namen. Voraussetzung ist meist ein Mittlerer Schulabschluss und eine abgeschlossene Ausbildung oder Berufserfahrung.",
-      "basis_id": "ausbildung-bos-studium"
+      "basis_id": "ausbildung-bos-studium",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "ausbildung-bos-studium--gesamtschule",
@@ -629,7 +657,9 @@
         "bwl"
       ],
       "hinweis_laender": "Berufsoberschulen gibt es nicht in allen Bundesländern unter diesem Namen. Voraussetzung ist meist ein Mittlerer Schulabschluss und eine abgeschlossene Ausbildung oder Berufserfahrung.",
-      "basis_id": "ausbildung-bos-studium"
+      "basis_id": "ausbildung-bos-studium",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "msa-berufliches-gymnasium",
@@ -658,7 +688,9 @@
         "informatik",
         "maschinenbau"
       ],
-      "hinweis_laender": "Name (z. B. Fachgymnasium) und Zugangsnoten je nach Bundesland."
+      "hinweis_laender": "Name (z. B. Fachgymnasium) und Zugangsnoten je nach Bundesland.",
+      "ziel_art": "studium",
+      "zugang_stufe": 3
     },
     {
       "id": "msa-berufliches-gymnasium--schulart-mehrere-bildungsgaenge",
@@ -688,7 +720,9 @@
         "maschinenbau"
       ],
       "hinweis_laender": "Name (z. B. Fachgymnasium) und Zugangsnoten je nach Bundesland.",
-      "basis_id": "msa-berufliches-gymnasium"
+      "basis_id": "msa-berufliches-gymnasium",
+      "ziel_art": "studium",
+      "zugang_stufe": 3
     },
     {
       "id": "msa-berufliches-gymnasium--gesamtschule",
@@ -719,7 +753,9 @@
         "maschinenbau"
       ],
       "hinweis_laender": "Name (z. B. Fachgymnasium) und Zugangsnoten je nach Bundesland.",
-      "basis_id": "msa-berufliches-gymnasium"
+      "basis_id": "msa-berufliches-gymnasium",
+      "ziel_art": "studium",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-studium",
@@ -755,7 +791,9 @@
         "rechtswissenschaft",
         "lehramt"
       ],
-      "hinweis_laender": "Die Oberstufe dauert je nach Bundesland und Schulform 2 oder 3 Jahre (Abitur nach 12 oder 13 Schuljahren). Medizin, Jura und Lehramt enden mit Staatsexamen und haben andere Dauern."
+      "hinweis_laender": "Die Oberstufe dauert je nach Bundesland und Schulform 2 oder 3 Jahre (Abitur nach 12 oder 13 Schuljahren). Medizin, Jura und Lehramt enden mit Staatsexamen und haben andere Dauern.",
+      "ziel_art": "studium",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-studium--gesamtschule",
@@ -792,7 +830,9 @@
         "lehramt"
       ],
       "hinweis_laender": "Die Oberstufe dauert je nach Bundesland und Schulform 2 oder 3 Jahre (Abitur nach 12 oder 13 Schuljahren). Medizin, Jura und Lehramt enden mit Staatsexamen und haben andere Dauern.",
-      "basis_id": "abitur-studium"
+      "basis_id": "abitur-studium",
+      "ziel_art": "studium",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-studium--berufliches-gymnasium",
@@ -829,7 +869,9 @@
         "lehramt"
       ],
       "hinweis_laender": "Die Oberstufe dauert je nach Bundesland und Schulform 2 oder 3 Jahre (Abitur nach 12 oder 13 Schuljahren). Medizin, Jura und Lehramt enden mit Staatsexamen und haben andere Dauern.",
-      "basis_id": "abitur-studium"
+      "basis_id": "abitur-studium",
+      "ziel_art": "studium",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-duales-studium",
@@ -860,7 +902,9 @@
         "dual-soziale-arbeit",
         "dual-verwaltung"
       ],
-      "hinweis_laender": "Bewerbung beim Praxispartner oft schon ein Jahr vor Studienbeginn. Ob die Fachhochschulreife reicht, hängt von Hochschule und Bundesland ab."
+      "hinweis_laender": "Bewerbung beim Praxispartner oft schon ein Jahr vor Studienbeginn. Ob die Fachhochschulreife reicht, hängt von Hochschule und Bundesland ab.",
+      "ziel_art": "dual",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-duales-studium--gesamtschule",
@@ -892,7 +936,9 @@
         "dual-verwaltung"
       ],
       "hinweis_laender": "Bewerbung beim Praxispartner oft schon ein Jahr vor Studienbeginn. Ob die Fachhochschulreife reicht, hängt von Hochschule und Bundesland ab.",
-      "basis_id": "abitur-duales-studium"
+      "basis_id": "abitur-duales-studium",
+      "ziel_art": "dual",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-duales-studium--berufliches-gymnasium",
@@ -924,7 +970,9 @@
         "dual-verwaltung"
       ],
       "hinweis_laender": "Bewerbung beim Praxispartner oft schon ein Jahr vor Studienbeginn. Ob die Fachhochschulreife reicht, hängt von Hochschule und Bundesland ab.",
-      "basis_id": "abitur-duales-studium"
+      "basis_id": "abitur-duales-studium",
+      "ziel_art": "dual",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-duales-studium--fachoberschule",
@@ -956,7 +1004,9 @@
         "dual-verwaltung"
       ],
       "hinweis_laender": "Bewerbung beim Praxispartner oft schon ein Jahr vor Studienbeginn. Ob die Fachhochschulreife reicht, hängt von Hochschule und Bundesland ab.",
-      "basis_id": "abitur-duales-studium"
+      "basis_id": "abitur-duales-studium",
+      "ziel_art": "dual",
+      "zugang_stufe": 3
     },
     {
       "id": "aufstieg-bachelor-professional",
@@ -992,7 +1042,9 @@
         "kaufmann-einzelhandel",
         "industriemechaniker"
       ],
-      "hinweis_laender": "Diese Abschlüsse liegen auf demselben DQR-Niveau 6 wie ein Bachelor. Seit 2020 tragen Fortbildungsabschlüsse nach BBiG/HwO zusätzlich Bezeichnungen wie „Bachelor Professional“. Dauer je nach Fortbildung und Vollzeit/Teilzeit sehr unterschiedlich. Meisterprämien gibt es je nach Bundesland."
+      "hinweis_laender": "Diese Abschlüsse liegen auf demselben DQR-Niveau 6 wie ein Bachelor. Seit 2020 tragen Fortbildungsabschlüsse nach BBiG/HwO zusätzlich Bezeichnungen wie „Bachelor Professional“. Dauer je nach Fortbildung und Vollzeit/Teilzeit sehr unterschiedlich. Meisterprämien gibt es je nach Bundesland.",
+      "ziel_art": "fortbildung",
+      "zugang_stufe": null
     },
     {
       "id": "aufstieg-bachelor-professional--realschule",
@@ -1029,7 +1081,9 @@
         "industriemechaniker"
       ],
       "hinweis_laender": "Diese Abschlüsse liegen auf demselben DQR-Niveau 6 wie ein Bachelor. Seit 2020 tragen Fortbildungsabschlüsse nach BBiG/HwO zusätzlich Bezeichnungen wie „Bachelor Professional“. Dauer je nach Fortbildung und Vollzeit/Teilzeit sehr unterschiedlich. Meisterprämien gibt es je nach Bundesland.",
-      "basis_id": "aufstieg-bachelor-professional"
+      "basis_id": "aufstieg-bachelor-professional",
+      "ziel_art": "fortbildung",
+      "zugang_stufe": null
     },
     {
       "id": "aufstieg-bachelor-professional--schulart-mehrere-bildungsgaenge",
@@ -1066,7 +1120,9 @@
         "industriemechaniker"
       ],
       "hinweis_laender": "Diese Abschlüsse liegen auf demselben DQR-Niveau 6 wie ein Bachelor. Seit 2020 tragen Fortbildungsabschlüsse nach BBiG/HwO zusätzlich Bezeichnungen wie „Bachelor Professional“. Dauer je nach Fortbildung und Vollzeit/Teilzeit sehr unterschiedlich. Meisterprämien gibt es je nach Bundesland.",
-      "basis_id": "aufstieg-bachelor-professional"
+      "basis_id": "aufstieg-bachelor-professional",
+      "ziel_art": "fortbildung",
+      "zugang_stufe": null
     },
     {
       "id": "aufstieg-bachelor-professional--gesamtschule",
@@ -1103,7 +1159,9 @@
         "industriemechaniker"
       ],
       "hinweis_laender": "Diese Abschlüsse liegen auf demselben DQR-Niveau 6 wie ein Bachelor. Seit 2020 tragen Fortbildungsabschlüsse nach BBiG/HwO zusätzlich Bezeichnungen wie „Bachelor Professional“. Dauer je nach Fortbildung und Vollzeit/Teilzeit sehr unterschiedlich. Meisterprämien gibt es je nach Bundesland.",
-      "basis_id": "aufstieg-bachelor-professional"
+      "basis_id": "aufstieg-bachelor-professional",
+      "ziel_art": "fortbildung",
+      "zugang_stufe": null
     },
     {
       "id": "aufstieg-bachelor-professional--gymnasium",
@@ -1140,7 +1198,9 @@
         "industriemechaniker"
       ],
       "hinweis_laender": "Diese Abschlüsse liegen auf demselben DQR-Niveau 6 wie ein Bachelor. Seit 2020 tragen Fortbildungsabschlüsse nach BBiG/HwO zusätzlich Bezeichnungen wie „Bachelor Professional“. Dauer je nach Fortbildung und Vollzeit/Teilzeit sehr unterschiedlich. Meisterprämien gibt es je nach Bundesland.",
-      "basis_id": "aufstieg-bachelor-professional"
+      "basis_id": "aufstieg-bachelor-professional",
+      "ziel_art": "fortbildung",
+      "zugang_stufe": null
     },
     {
       "id": "aufstieg-master-professional",
@@ -1169,7 +1229,9 @@
         "industriekaufmann",
         "kfz-mechatroniker"
       ],
-      "hinweis_laender": "Bundesweit einheitliche Fortbildungsordnungen; Angebote und Prüfungstermine je nach Kammer."
+      "hinweis_laender": "Bundesweit einheitliche Fortbildungsordnungen; Angebote und Prüfungstermine je nach Kammer.",
+      "ziel_art": "fortbildung",
+      "zugang_stufe": null
     },
     {
       "id": "aufstieg-master-professional--hauptschule",
@@ -1199,7 +1261,9 @@
         "kfz-mechatroniker"
       ],
       "hinweis_laender": "Bundesweit einheitliche Fortbildungsordnungen; Angebote und Prüfungstermine je nach Kammer.",
-      "basis_id": "aufstieg-master-professional"
+      "basis_id": "aufstieg-master-professional",
+      "ziel_art": "fortbildung",
+      "zugang_stufe": null
     },
     {
       "id": "meister-studium-ohne-abitur",
@@ -1228,7 +1292,9 @@
         "maschinenbau",
         "wirtschaftsingenieurwesen"
       ],
-      "hinweis_laender": "Nach einem KMK-Beschluss (2009) erhalten Inhaber von Meister- und vergleichbaren Fortbildungsabschlüssen grundsätzlich einen allgemeinen Hochschulzugang. Die Umsetzung und Details regelt jedes Bundesland in seinem Hochschulgesetz. Förderung z. B. über das Aufstiegsstipendium."
+      "hinweis_laender": "Nach einem KMK-Beschluss (2009) erhalten Inhaber von Meister- und vergleichbaren Fortbildungsabschlüssen grundsätzlich einen allgemeinen Hochschulzugang. Die Umsetzung und Details regelt jedes Bundesland in seinem Hochschulgesetz. Förderung z. B. über das Aufstiegsstipendium.",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "meister-studium-ohne-abitur--realschule",
@@ -1258,7 +1324,9 @@
         "wirtschaftsingenieurwesen"
       ],
       "hinweis_laender": "Nach einem KMK-Beschluss (2009) erhalten Inhaber von Meister- und vergleichbaren Fortbildungsabschlüssen grundsätzlich einen allgemeinen Hochschulzugang. Die Umsetzung und Details regelt jedes Bundesland in seinem Hochschulgesetz. Förderung z. B. über das Aufstiegsstipendium.",
-      "basis_id": "meister-studium-ohne-abitur"
+      "basis_id": "meister-studium-ohne-abitur",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "meister-studium-ohne-abitur--schulart-mehrere-bildungsgaenge",
@@ -1288,7 +1356,9 @@
         "wirtschaftsingenieurwesen"
       ],
       "hinweis_laender": "Nach einem KMK-Beschluss (2009) erhalten Inhaber von Meister- und vergleichbaren Fortbildungsabschlüssen grundsätzlich einen allgemeinen Hochschulzugang. Die Umsetzung und Details regelt jedes Bundesland in seinem Hochschulgesetz. Förderung z. B. über das Aufstiegsstipendium.",
-      "basis_id": "meister-studium-ohne-abitur"
+      "basis_id": "meister-studium-ohne-abitur",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "meister-studium-ohne-abitur--gesamtschule",
@@ -1318,7 +1388,9 @@
         "wirtschaftsingenieurwesen"
       ],
       "hinweis_laender": "Nach einem KMK-Beschluss (2009) erhalten Inhaber von Meister- und vergleichbaren Fortbildungsabschlüssen grundsätzlich einen allgemeinen Hochschulzugang. Die Umsetzung und Details regelt jedes Bundesland in seinem Hochschulgesetz. Förderung z. B. über das Aufstiegsstipendium.",
-      "basis_id": "meister-studium-ohne-abitur"
+      "basis_id": "meister-studium-ohne-abitur",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "berufserfahrung-studium-ohne-abitur",
@@ -1352,7 +1424,9 @@
         "wirtschaftsinformatik",
         "elektrotechnik"
       ],
-      "hinweis_laender": "Nach dem KMK-Beschluss (2009) ist mit Ausbildung und in der Regel drei Jahren Berufserfahrung ein fachgebundener Hochschulzugang möglich, oft nach Eignungsprüfung oder Probestudium. Die genauen Regeln legt jedes Bundesland fest."
+      "hinweis_laender": "Nach dem KMK-Beschluss (2009) ist mit Ausbildung und in der Regel drei Jahren Berufserfahrung ein fachgebundener Hochschulzugang möglich, oft nach Eignungsprüfung oder Probestudium. Die genauen Regeln legt jedes Bundesland fest.",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "berufserfahrung-studium-ohne-abitur--realschule",
@@ -1387,7 +1461,9 @@
         "elektrotechnik"
       ],
       "hinweis_laender": "Nach dem KMK-Beschluss (2009) ist mit Ausbildung und in der Regel drei Jahren Berufserfahrung ein fachgebundener Hochschulzugang möglich, oft nach Eignungsprüfung oder Probestudium. Die genauen Regeln legt jedes Bundesland fest.",
-      "basis_id": "berufserfahrung-studium-ohne-abitur"
+      "basis_id": "berufserfahrung-studium-ohne-abitur",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "berufserfahrung-studium-ohne-abitur--schulart-mehrere-bildungsgaenge",
@@ -1422,7 +1498,9 @@
         "elektrotechnik"
       ],
       "hinweis_laender": "Nach dem KMK-Beschluss (2009) ist mit Ausbildung und in der Regel drei Jahren Berufserfahrung ein fachgebundener Hochschulzugang möglich, oft nach Eignungsprüfung oder Probestudium. Die genauen Regeln legt jedes Bundesland fest.",
-      "basis_id": "berufserfahrung-studium-ohne-abitur"
+      "basis_id": "berufserfahrung-studium-ohne-abitur",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "berufserfahrung-studium-ohne-abitur--gesamtschule",
@@ -1457,7 +1535,9 @@
         "elektrotechnik"
       ],
       "hinweis_laender": "Nach dem KMK-Beschluss (2009) ist mit Ausbildung und in der Regel drei Jahren Berufserfahrung ein fachgebundener Hochschulzugang möglich, oft nach Eignungsprüfung oder Probestudium. Die genauen Regeln legt jedes Bundesland fest.",
-      "basis_id": "berufserfahrung-studium-ohne-abitur"
+      "basis_id": "berufserfahrung-studium-ohne-abitur",
+      "ziel_art": "studium",
+      "zugang_stufe": null
     },
     {
       "id": "abitur-ausbildung",
@@ -1489,7 +1569,9 @@
         "mediengestalter"
       ],
       "hinweis_laender": "Mit Abitur oder Fachhochschulreife kann die Ausbildung auf Antrag oft verkürzt werden, wenn Betrieb und Kammer zustimmen. Nach der Ausbildung kannst du dich fortbilden (z. B. Fachwirt/-in) oder doch noch studieren.",
-      "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft."
+      "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft.",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-ausbildung--gesamtschule",
@@ -1522,7 +1604,9 @@
       ],
       "hinweis_laender": "Mit Abitur oder Fachhochschulreife kann die Ausbildung auf Antrag oft verkürzt werden, wenn Betrieb und Kammer zustimmen. Nach der Ausbildung kannst du dich fortbilden (z. B. Fachwirt/-in) oder doch noch studieren.",
       "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft.",
-      "basis_id": "abitur-ausbildung"
+      "basis_id": "abitur-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-ausbildung--berufliches-gymnasium",
@@ -1555,7 +1639,9 @@
       ],
       "hinweis_laender": "Mit Abitur oder Fachhochschulreife kann die Ausbildung auf Antrag oft verkürzt werden, wenn Betrieb und Kammer zustimmen. Nach der Ausbildung kannst du dich fortbilden (z. B. Fachwirt/-in) oder doch noch studieren.",
       "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft.",
-      "basis_id": "abitur-ausbildung"
+      "basis_id": "abitur-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 3
     },
     {
       "id": "abitur-ausbildung--fachoberschule",
@@ -1588,7 +1674,327 @@
       ],
       "hinweis_laender": "Mit Abitur oder Fachhochschulreife kann die Ausbildung auf Antrag oft verkürzt werden, wenn Betrieb und Kammer zustimmen. Nach der Ausbildung kannst du dich fortbilden (z. B. Fachwirt/-in) oder doch noch studieren.",
       "hinweis": "Neu in S-006 (Feedback Jonas). Inhalt aus Vorwissen (Verkürzung nach § 8 BBiG/§ 27b HwO, Empfehlungen der Kammern); nicht an der Primärquelle geprüft.",
-      "basis_id": "abitur-ausbildung"
+      "basis_id": "abitur-ausbildung",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 3
+    },
+    {
+      "id": "schulische-ausbildung",
+      "titel": "Schulabschluss → schulische Ausbildung oder Ausbildung im öffentlichen Dienst",
+      "stufe": "einstieg",
+      "reihenfolge": 4,
+      "von": {
+        "schulform": "realschule",
+        "klasse_min": 10
+      },
+      "schritte": [
+        {
+          "titel": "Schulabschluss (meist mittlerer Schulabschluss)",
+          "dauer_monate": null,
+          "abschluss": "Mittlerer Schulabschluss"
+        },
+        {
+          "titel": "Ausbildung an einer Berufsfachschule, Fachschule oder Pflegeschule mit Praxisphasen – oder Ausbildung im öffentlichen Dienst (z. B. Polizei)",
+          "dauer_monate": 36,
+          "abschluss": "Staatlich anerkannter Berufsabschluss bzw. Laufbahnbefähigung"
+        }
+      ],
+      "ziel_dqr": null,
+      "ziel_beispiele": [
+        "pflegefachmann",
+        "erzieher",
+        "sozialassistent",
+        "physiotherapeut",
+        "notfallsanitaeter",
+        "polizei-mittlerer-dienst"
+      ],
+      "hinweis_laender": "Zugang, Dauer und Bezahlung sind je nach Beruf und Bundesland verschieden. Manche schulischen Ausbildungen zahlen eine Vergütung (z. B. Pflege), bei anderen gibt es keine oder es fällt Schulgeld an. Für Erzieher/-in brauchst du meist zuerst eine andere Ausbildung (z. B. Sozialassistent/-in).",
+      "ziel_art": "schulisch",
+      "zugang_stufe": 2
+    },
+    {
+      "id": "schulische-ausbildung--hauptschule",
+      "titel": "Schulabschluss → schulische Ausbildung oder Ausbildung im öffentlichen Dienst",
+      "stufe": "einstieg",
+      "reihenfolge": 4,
+      "von": {
+        "schulform": "hauptschule",
+        "klasse_min": 10
+      },
+      "schritte": [
+        {
+          "titel": "Schulabschluss (meist mittlerer Schulabschluss)",
+          "dauer_monate": null,
+          "abschluss": "Mittlerer Schulabschluss"
+        },
+        {
+          "titel": "Ausbildung an einer Berufsfachschule, Fachschule oder Pflegeschule mit Praxisphasen – oder Ausbildung im öffentlichen Dienst (z. B. Polizei)",
+          "dauer_monate": 36,
+          "abschluss": "Staatlich anerkannter Berufsabschluss bzw. Laufbahnbefähigung"
+        }
+      ],
+      "ziel_dqr": null,
+      "ziel_beispiele": [
+        "pflegefachmann",
+        "erzieher",
+        "sozialassistent",
+        "physiotherapeut",
+        "notfallsanitaeter",
+        "polizei-mittlerer-dienst"
+      ],
+      "hinweis_laender": "Zugang, Dauer und Bezahlung sind je nach Beruf und Bundesland verschieden. Manche schulischen Ausbildungen zahlen eine Vergütung (z. B. Pflege), bei anderen gibt es keine oder es fällt Schulgeld an. Für Erzieher/-in brauchst du meist zuerst eine andere Ausbildung (z. B. Sozialassistent/-in).",
+      "basis_id": "schulische-ausbildung",
+      "ziel_art": "schulisch",
+      "zugang_stufe": 2
+    },
+    {
+      "id": "schulische-ausbildung--schulart-mehrere-bildungsgaenge",
+      "titel": "Schulabschluss → schulische Ausbildung oder Ausbildung im öffentlichen Dienst",
+      "stufe": "einstieg",
+      "reihenfolge": 5,
+      "von": {
+        "schulform": "schulart-mehrere-bildungsgaenge",
+        "klasse_min": 10
+      },
+      "schritte": [
+        {
+          "titel": "Schulabschluss (meist mittlerer Schulabschluss)",
+          "dauer_monate": null,
+          "abschluss": "Mittlerer Schulabschluss"
+        },
+        {
+          "titel": "Ausbildung an einer Berufsfachschule, Fachschule oder Pflegeschule mit Praxisphasen – oder Ausbildung im öffentlichen Dienst (z. B. Polizei)",
+          "dauer_monate": 36,
+          "abschluss": "Staatlich anerkannter Berufsabschluss bzw. Laufbahnbefähigung"
+        }
+      ],
+      "ziel_dqr": null,
+      "ziel_beispiele": [
+        "pflegefachmann",
+        "erzieher",
+        "sozialassistent",
+        "physiotherapeut",
+        "notfallsanitaeter",
+        "polizei-mittlerer-dienst"
+      ],
+      "hinweis_laender": "Zugang, Dauer und Bezahlung sind je nach Beruf und Bundesland verschieden. Manche schulischen Ausbildungen zahlen eine Vergütung (z. B. Pflege), bei anderen gibt es keine oder es fällt Schulgeld an. Für Erzieher/-in brauchst du meist zuerst eine andere Ausbildung (z. B. Sozialassistent/-in).",
+      "basis_id": "schulische-ausbildung",
+      "ziel_art": "schulisch",
+      "zugang_stufe": 2
+    },
+    {
+      "id": "schulische-ausbildung--gesamtschule",
+      "titel": "Schulabschluss → schulische Ausbildung oder Ausbildung im öffentlichen Dienst",
+      "stufe": "einstieg",
+      "reihenfolge": 8,
+      "von": {
+        "schulform": "gesamtschule",
+        "klasse_min": 10
+      },
+      "schritte": [
+        {
+          "titel": "Schulabschluss (meist mittlerer Schulabschluss)",
+          "dauer_monate": null,
+          "abschluss": "Mittlerer Schulabschluss"
+        },
+        {
+          "titel": "Ausbildung an einer Berufsfachschule, Fachschule oder Pflegeschule mit Praxisphasen – oder Ausbildung im öffentlichen Dienst (z. B. Polizei)",
+          "dauer_monate": 36,
+          "abschluss": "Staatlich anerkannter Berufsabschluss bzw. Laufbahnbefähigung"
+        }
+      ],
+      "ziel_dqr": null,
+      "ziel_beispiele": [
+        "pflegefachmann",
+        "erzieher",
+        "sozialassistent",
+        "physiotherapeut",
+        "notfallsanitaeter",
+        "polizei-mittlerer-dienst"
+      ],
+      "hinweis_laender": "Zugang, Dauer und Bezahlung sind je nach Beruf und Bundesland verschieden. Manche schulischen Ausbildungen zahlen eine Vergütung (z. B. Pflege), bei anderen gibt es keine oder es fällt Schulgeld an. Für Erzieher/-in brauchst du meist zuerst eine andere Ausbildung (z. B. Sozialassistent/-in).",
+      "basis_id": "schulische-ausbildung",
+      "ziel_art": "schulisch",
+      "zugang_stufe": 2
+    },
+    {
+      "id": "schulische-ausbildung--gymnasium",
+      "titel": "Schulabschluss → schulische Ausbildung oder Ausbildung im öffentlichen Dienst",
+      "stufe": "einstieg",
+      "reihenfolge": 5,
+      "von": {
+        "schulform": "gymnasium",
+        "klasse_min": 10
+      },
+      "schritte": [
+        {
+          "titel": "Schulabschluss (mittlerer Schulabschluss oder Abitur)",
+          "dauer_monate": null,
+          "abschluss": "Mittlerer Schulabschluss"
+        },
+        {
+          "titel": "Ausbildung an einer Berufsfachschule, Fachschule oder Pflegeschule mit Praxisphasen – oder Ausbildung im öffentlichen Dienst (z. B. Polizei)",
+          "dauer_monate": 36,
+          "abschluss": "Staatlich anerkannter Berufsabschluss bzw. Laufbahnbefähigung"
+        }
+      ],
+      "ziel_dqr": null,
+      "ziel_beispiele": [
+        "pflegefachmann",
+        "erzieher",
+        "sozialassistent",
+        "physiotherapeut",
+        "notfallsanitaeter",
+        "polizei-mittlerer-dienst"
+      ],
+      "hinweis_laender": "Zugang, Dauer und Bezahlung sind je nach Beruf und Bundesland verschieden. Manche schulischen Ausbildungen zahlen eine Vergütung (z. B. Pflege), bei anderen gibt es keine oder es fällt Schulgeld an. Für Erzieher/-in brauchst du meist zuerst eine andere Ausbildung (z. B. Sozialassistent/-in).",
+      "basis_id": "schulische-ausbildung",
+      "ziel_art": "schulisch",
+      "zugang_stufe": 2
+    }
+  ],
+  "interessen": [
+    {
+      "id": "it",
+      "name": "IT & Computer",
+      "bereiche": [
+        "IT",
+        "Informatik"
+      ],
+      "stichworte": [],
+      "ids": [
+        "kaufmann-e-commerce",
+        "elektroniker-geraete-systeme",
+        "wirtschaftsinformatik",
+        "dual-wirtschaftsinformatik"
+      ]
+    },
+    {
+      "id": "technik",
+      "name": "Technik & Maschinen",
+      "bereiche": [
+        "Industrie/Technik",
+        "Ingenieurwesen"
+      ],
+      "stichworte": [
+        "Technik",
+        "Elektronik"
+      ]
+    },
+    {
+      "id": "wirtschaft",
+      "name": "Wirtschaft & Verwaltung",
+      "bereiche": [
+        "Kaufmännisch",
+        "Wirtschaft",
+        "Recht"
+      ],
+      "stichworte": [
+        "Büro",
+        "Verwaltung",
+        "Wirtschaft"
+      ],
+      "ids": [
+        "wirtschaftsinformatik",
+        "dual-wirtschaftsinformatik",
+        "wirtschaftsingenieurwesen",
+        "dual-wirtschaftsingenieurwesen",
+        "dual-verwaltung"
+      ]
+    },
+    {
+      "id": "handel",
+      "name": "Handel & Logistik",
+      "bereiche": [
+        "Handel",
+        "Logistik"
+      ],
+      "stichworte": [
+        "Verkaufen",
+        "Logistik"
+      ]
+    },
+    {
+      "id": "gesundheit",
+      "name": "Gesundheit, Soziales & Erziehung",
+      "bereiche": [
+        "Gesundheit/Soziales",
+        "Medizin/Gesundheit",
+        "Sozialwesen/Pädagogik",
+        "Lehramt"
+      ],
+      "stichworte": [
+        "Kinder",
+        "Pflege"
+      ]
+    },
+    {
+      "id": "handwerk",
+      "name": "Handwerk & Bau",
+      "bereiche": [
+        "Handwerk",
+        "Bau",
+        "Gestaltung/Bau"
+      ],
+      "stichworte": [
+        "Handwerk",
+        "Bauen"
+      ],
+      "ids": [
+        "bauingenieurwesen",
+        "dual-bauingenieurwesen"
+      ]
+    },
+    {
+      "id": "kreativ",
+      "name": "Kreativ & Medien",
+      "bereiche": [
+        "Medien/Gestaltung",
+        "Sprache/Kultur",
+        "Gestaltung/Bau"
+      ],
+      "stichworte": [
+        "kreativ",
+        "Gestalten"
+      ]
+    },
+    {
+      "id": "natur",
+      "name": "Natur, Tiere & Umwelt",
+      "bereiche": [
+        "Landwirtschaft/Umwelt",
+        "Naturwissenschaften"
+      ],
+      "stichworte": [
+        "Tiere",
+        "Umwelt",
+        "Natur"
+      ]
+    },
+    {
+      "id": "gastro",
+      "name": "Gastro & Tourismus",
+      "bereiche": [
+        "Gastro/Tourismus"
+      ],
+      "stichworte": [
+        "Gastronomie",
+        "Reisen"
+      ]
+    },
+    {
+      "id": "oeffentlich",
+      "name": "Öffentlicher Dienst & Sicherheit",
+      "bereiche": [
+        "Öffentlicher Dienst"
+      ],
+      "stichworte": [
+        "Polizei",
+        "Sicherheit"
+      ],
+      "ids": [
+        "rechtswissenschaft"
+      ]
     }
   ]
 }

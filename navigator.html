@@ -246,6 +246,7 @@
     .weg-h { font-size:1.125rem; color:var(--navy); margin:1.25rem 0 .25rem; }
     .later { margin:1.25rem 0 0; border-top:1px solid var(--border); padding-top:.5rem; }
     .later > summary { cursor:pointer; font-weight:700; color:var(--teal-text); min-height:48px; display:flex; align-items:center; font-size:1.0625rem; }
+    .step-hint { margin:-.25rem 0 .75rem; }
     .typ { white-space:nowrap; hyphens:manual; display:inline-block; font-size:.72rem; font-weight:700; padding:.05rem .45rem; border-radius:100px; background:#EEF2FF; color:#3730A3; margin-left:.4rem; vertical-align:middle; }
   </style>
 </head>
@@ -292,8 +293,9 @@
         <select id="klasse" name="klasse" autocomplete="off"><option value="">Bitte wählen</option></select>
       </div>
     </fieldset>
-    <fieldset class="step" id="step3" hidden>
+    <fieldset class="step" id="step3" aria-describedby="bereich-hint" hidden>
       <legend>Was interessiert dich?</legend>
+      <p class="small step-hint" id="bereich-hint">Wir sortieren passende Wege nach oben – es fällt kein Weg weg.</p>
       <div class="opts" id="bereich-opts"></div>
     </fieldset>
     <p class="form-error" id="nav-error" role="alert"></p>
@@ -310,7 +312,7 @@
     <div id="res-list"></div>
     <div id="res-later"></div>
     <div id="res-terms"></div>
-    <p class="small" id="res-plan-hint">Mit einem kostenlosen Konto kannst du einen Weg als deinen Plan speichern. Ohne Konto wird nichts gespeichert.</p>
+    <p class="small" id="res-plan-hint">Mit einem kostenlosen Konto kannst du einen Weg als deinen Plan speichern – mit Schritten zum Abhaken wie „Praktikum machen“ oder „Bewerbung schreiben“. Ohne Konto wird nichts gespeichert.</p>
     <p class="small">Das ist eine Orientierung, keine Beratung. Die Regeln unterscheiden sich je nach Bundesland – frag bei deiner Schule oder der Berufsberatung der Agentur für Arbeit nach.</p>
     <div class="check-actions">
       <button type="button" class="btn btn-secondary" id="restart">Auswahl ändern</button>
@@ -856,9 +858,32 @@ var Edufy = (function () {
   var prevBtn = $('prev'), nextBtn = $('next'), results = $('results'), resList = $('res-list'), resLater = $('res-later');
   var klasseSel = $('klasse');
   var steps = [$('step1'), $('step2'), $('step3')];
-  var schulformen = [], wege = [], lookup = {}, bereiche = [], current = 0, total = 3, ungeprueft = true;
+  var schulformen = [], wege = [], lookup = {}, interessen = [], current = 0, total = 3, ungeprueft = true;
+  var berufListe = [], studiumListe = [];
   var FERTIG = 'fertig';
+  var MAX_BEISPIELE = 6;
   var DQR_VERGLEICH = { 3: 'wie eine zweijährige Ausbildung', 4: 'wie eine dreijährige Ausbildung', 6: 'wie Bachelor und Meister/-in', 7: 'wie Master' };
+  /* S-012: Ziel-Art eines Wegs (bildungswege.json → ziel_art) */
+  var ZIEL_BERUFSABSCHLUSS = { ausbildung: true, schulisch: true };
+  var BEWERBUNG = {
+    ausbildung: 'Bewerbung beim Betrieb meist ca. 12 Monate vor dem Start',
+    schulisch: 'Bewerbung bei der Schule bzw. beim Ausbildungsträger oft ein Jahr vorher',
+    dual: 'Bewerbung beim Unternehmen meist 12–15 Monate vor dem Studienstart',
+    studium: 'Bewerbung an der Hochschule – die Fristen legt jede Hochschule fest, fürs Wintersemester meist im Sommer davor'
+  };
+  /* Schulabschluss-Stufe eines Berufs aus „schulabschluss_typisch“ (niedrigste genannte Stufe, wie der Filter in berufe.html) */
+  var ABSCHLUSS_STUFEN = [
+    { v: 1, keys: ['ohne abschluss', 'hauptschul', 'erster schulabschluss'] },
+    { v: 2, keys: ['mittler', 'realschulabschluss'] },
+    { v: 3, keys: ['abitur', 'hochschulreife'] }
+  ];
+  function stufeVon(text) {
+    var t = E.norm(text), lvl = 0;
+    ABSCHLUSS_STUFEN.forEach(function (a) {
+      if (!lvl && a.keys.some(function (k) { return t.indexOf(k) !== -1; })) { lvl = a.v; }
+    });
+    return lvl;
+  }
 
   Promise.all([
     E.loadJson('bildungswege'),
@@ -878,6 +903,29 @@ var Edufy = (function () {
   }
   function sameSf(a, sf) { var n = E.norm(a); return n && (n === E.norm(sf.value) || n === E.norm(sf.label)); }
 
+  /* Interessen (Oberbegriffe) aus bildungswege.json; ohne Angabe: je Bereich ein Interesse */
+  function ladeInteressen(bw) {
+    var liste = E.arr(bw && bw.interessen).filter(function (i) { return i && E.isId(i.id) && i.name; }).map(function (i) {
+      return {
+        id: i.id, name: E.str(i.name),
+        bereiche: E.arr(i.bereiche).map(E.norm),
+        stich: E.arr(i.stichworte).map(E.norm),
+        ids: E.arr(i.ids).filter(E.isId)
+      };
+    });
+    if (liste.length) { return liste; }
+    var seen = {};
+    Object.keys(lookup).forEach(function (id) { if (lookup[id].bereich) { seen[lookup[id].bereich] = true; } });
+    return Object.keys(seen).sort().map(function (b, n) { return { id: 'b' + n, name: b, bereiche: [E.norm(b)], stich: [], ids: [] }; });
+  }
+  function interessenVon(id, bereich, stichworte) {
+    var b = E.norm(bereich), st = E.arr(stichworte).map(E.norm);
+    return interessen.filter(function (i) {
+      return i.bereiche.indexOf(b) !== -1 || i.ids.indexOf(id) !== -1 ||
+        st.some(function (w) { return i.stich.indexOf(w) !== -1; });
+    }).map(function (i) { return i.id; });
+  }
+
   function init(res) {
     var bw = res[0], berufe = res[1], studium = res[2];
     schulformen = E.arr(bw && bw.schulformen).map(sfOf).filter(Boolean);
@@ -885,21 +933,29 @@ var Edufy = (function () {
     if (!schulformen.length || !wege.length) { fail(); return; }
     ungeprueft = !E.inhaltGeprueft(bw);
     E.arr(berufe && berufe.berufe).forEach(function (b) {
-      if (b && E.isId(b.id) && b.name) { lookup[b.id] = { name: b.name, bereich: b.bereich, href: E.pageUrl('berufe.html', b.id), typ: 'Ausbildung' }; }
+      if (b && E.isId(b.id) && b.name) {
+        lookup[b.id] = { id: b.id, name: b.name, bereich: b.bereich, stich: b.stichworte, href: E.pageUrl('berufe.html', b.id),
+          typ: 'Ausbildung', art: E.str(b.art) || 'dual', stufe: stufeVon(b.schulabschluss_typisch), quelle: 'beruf' };
+      }
     });
     E.arr(studium && studium.studiengaenge).forEach(function (s) {
-      if (s && E.isId(s.id) && s.name && !lookup[s.id]) { lookup[s.id] = { name: s.name, bereich: s.bereich, href: E.pageUrl('studium.html', s.id), typ: s.art || 'Studium' }; }
+      if (s && E.isId(s.id) && s.name && !lookup[s.id]) {
+        lookup[s.id] = { id: s.id, name: s.name, bereich: s.bereich, stich: s.stichworte, href: E.pageUrl('studium.html', s.id),
+          typ: s.art || 'Studium', art: s.art === 'Duales Studium' ? 'dual' : 'studium', quelle: 'studium' };
+      }
     });
-    var seen = {};
-    wege.forEach(function (w) { E.arr(w.ziel_beispiele).forEach(function (id) { var t = lookup[id]; if (t && t.bereich) { seen[t.bereich] = true; } }); });
-    bereiche = E.BEREICHE.filter(function (b) { return seen[b]; });
-    Object.keys(seen).sort().forEach(function (b) { if (bereiche.indexOf(b) === -1) { bereiche.push(b); } });
-    total = bereiche.length ? 3 : 2;
+    interessen = ladeInteressen(bw);
+    Object.keys(lookup).forEach(function (id) { var t = lookup[id]; t.interessen = interessenVon(id, t.bereich, t.stich); });
+    /* Nur Interessen anbieten, zu denen es Inhalte gibt */
+    interessen = interessen.filter(function (i) { return Object.keys(lookup).some(function (id) { return lookup[id].interessen.indexOf(i.id) !== -1; }); });
+    Object.keys(lookup).forEach(function (id) { (lookup[id].quelle === 'beruf' ? berufListe : studiumListe).push(lookup[id]); });
+    [berufListe, studiumListe].forEach(function (l) { l.sort(function (a, b) { return E.str(a.name).localeCompare(E.str(b.name), 'de'); }); });
+    total = interessen.length ? 3 : 2;
 
     schulformen.forEach(function (sf, i) { $('sf-opts').appendChild(radio('schulform', sf.value, sf.label, 'sf' + i)); });
     for (var k = 5; k <= 13; k++) { klasseSel.appendChild(el('option', { value: String(k), text: 'Klasse ' + k })); }
     klasseSel.appendChild(el('option', { value: FERTIG, text: 'Ich bin schon fertig mit der Schule' }));
-    bereiche.forEach(function (b, i) { $('bereich-opts').appendChild(radio('bereich', b, b, 'b' + i)); });
+    interessen.forEach(function (it, i) { $('bereich-opts').appendChild(radio('bereich', it.id, it.name, 'b' + i)); });
     $('bereich-opts').appendChild(radio('bereich', '', 'Weiß ich noch nicht', 'b-x'));
 
     form.addEventListener('submit', function (e) { e.preventDefault(); next(); });
@@ -942,16 +998,27 @@ var Edufy = (function () {
     showResults(true);
   }
 
+  function interesseById(id) { return interessen.filter(function (i) { return i.id === id; })[0] || null; }
+
   function selection() {
     var sfInput = checked('schulform'), bInput = checked('bereich');
     var sf = null;
     if (sfInput) { schulformen.forEach(function (s) { if (s.value === sfInput.value) { sf = s; } }); }
-    return { sf: sf, klasse: klasseSel.value, bereich: total === 3 && bInput ? bInput.value : '' };
+    return { sf: sf, klasse: klasseSel.value, interesse: total === 3 && bInput ? interesseById(bInput.value) : null };
+  }
+
+  /* Alte Links (#…&bereich=IT) auf das passende Interesse abbilden */
+  function interesseAusHash(p) {
+    var v = p.get('interesse') || p.get('bereich') || '';
+    if (!v) { return ''; }
+    if (interesseById(v)) { return v; }
+    var n = E.norm(v), hit = interessen.filter(function (i) { return i.bereiche.indexOf(n) !== -1 || E.norm(i.name) === n; })[0];
+    return hit ? hit.id : '';
   }
 
   function restoreFromHash() {
     var p = new URLSearchParams(window.location.hash.slice(1));
-    var sf = p.get('schulform'), k = p.get('klasse'), b = p.get('bereich') || '';
+    var sf = p.get('schulform'), k = p.get('klasse'), b = interesseAusHash(p);
     if (!sf || !k) { return false; }
     var sfInput = null, bInput = null;
     Array.prototype.forEach.call(form.querySelectorAll('input[name="schulform"]'), function (inp) { if (inp.value === sf) { sfInput = inp; } });
@@ -967,37 +1034,59 @@ var Edufy = (function () {
   function sumMonths(w) {
     return E.arr(w.schritte).reduce(function (s, x) { return s + (x && E.isNum(x.dauer_monate) ? x.dauer_monate : 0); }, 0);
   }
-  function wegBereiche(w) {
-    return E.arr(w.ziel_beispiele).map(function (id) { return lookup[id] && lookup[id].bereich; }).filter(Boolean);
-  }
   function rang(w) { return E.isNum(w.reihenfolge) ? w.reihenfolge : 50; }
+
+  /* Kandidaten zum Auffüllen der Beispiele: passend zur Ziel-Art und zum nötigen Schulabschluss */
+  function pool(w) {
+    var art = E.str(w.ziel_art), st = w.zugang_stufe;
+    if (!E.isNum(st)) { return []; }
+    if (art === 'ausbildung') { return berufListe.filter(function (t) { return t.art === 'dual' && (!t.stufe || t.stufe <= st); }); }
+    if (art === 'schulisch') { return berufListe.filter(function (t) { return t.art !== 'dual' && (!t.stufe || t.stufe <= st); }); }
+    if (art === 'studium' && st >= 3) { return studiumListe.filter(function (t) { return t.art === 'studium'; }); }
+    if (art === 'dual' && st >= 3) { return studiumListe.filter(function (t) { return t.art === 'dual'; }); }
+    return [];
+  }
+  /* S-012: Sortieren statt filtern. treffer 2 = Beispiel des Wegs passt, 1 = passende Beispiele aus den Daten, 0 = keine */
+  function bewerte(w, interesse) {
+    var eigene = E.arr(w.ziel_beispiele).filter(function (id) { return lookup[id]; });
+    if (!interesse) { return { treffer: 0, beispiele: eigene.slice(0, MAX_BEISPIELE), passend: false }; }
+    var iid = interesse.id;
+    var direkt = eigene.filter(function (id) { return lookup[id].interessen.indexOf(iid) !== -1; });
+    var dazu = pool(w).filter(function (t) { return t.interessen.indexOf(iid) !== -1 && direkt.indexOf(t.id) === -1; }).map(function (t) { return t.id; });
+    var alle = direkt.concat(dazu).slice(0, MAX_BEISPIELE);
+    if (!alle.length) { return { treffer: 0, beispiele: eigene.slice(0, MAX_BEISPIELE), passend: false }; }
+    return { treffer: direkt.length ? 2 : 1, beispiele: alle, passend: true };
+  }
 
   function showResults(focus) {
     var s = selection();
     if (!s.sf) { show(0, true); return; }
     var p = new URLSearchParams();
-    p.set('schulform', s.sf.value); p.set('klasse', s.klasse); if (s.bereich) { p.set('bereich', s.bereich); }
+    p.set('schulform', s.sf.value); p.set('klasse', s.klasse); if (s.interesse) { p.set('interesse', s.interesse.id); }
     history.replaceState(null, '', window.location.pathname + window.location.search + '#' + p.toString());
 
     var kNum = s.klasse === FERTIG ? 99 : parseInt(s.klasse, 10);
     var notes = [];
-    var pool = wege.filter(function (w) { return sameSf(w.von.schulform, s.sf); });
-    if (!pool.length) { notes.push('Für diese Schulform haben wir noch keine eigenen Wege. Hier siehst du alle Wege.'); pool = wege.slice(); }
+    var auswahl = wege.filter(function (w) { return sameSf(w.von.schulform, s.sf); });
+    if (!auswahl.length) { notes.push('Für diese Schulform haben wir noch keine eigenen Wege. Hier siehst du alle Wege.'); auswahl = wege.slice(); }
     /* Wege, die nur bis zu einer bestimmten Klasse passen (z. B. Mittlerer Abschluss am Gymnasium), ausblenden */
-    var byClass = pool.filter(function (w) { return !(E.isNum(w.von.klasse_max) && isFinite(kNum) && kNum > w.von.klasse_max); });
-    if (byClass.length) { pool = byClass; }
-    var shown = pool;
-    if (s.bereich) {
-      var m = pool.filter(function (w) { return wegBereiche(w).indexOf(s.bereich) !== -1; });
-      if (m.length) { shown = m; }
-      else { notes.push('Zu „' + s.bereich + '“ haben wir für deine Schulform noch keine Beispiele. Hier sind alle Wege für dich.'); }
-    }
-    shown = shown.slice().sort(function (a, b) {
-      return (rang(a) - rang(b)) || ((a.von.klasse_min || 0) - (b.von.klasse_min || 0)) || (sumMonths(a) - sumMonths(b));
+    var byClass = auswahl.filter(function (w) { return !(E.isNum(w.von.klasse_max) && isFinite(kNum) && kNum > w.von.klasse_max); });
+    if (byClass.length) { auswahl = byClass; }
+    var info = {};
+    auswahl.forEach(function (w) { info[w.id] = bewerte(w, s.interesse); });
+    var shown = auswahl.slice().sort(function (a, b) {
+      return (info[b.id].treffer - info[a.id].treffer) || (rang(a) - rang(b)) ||
+        ((a.von.klasse_min || 0) - (b.von.klasse_min || 0)) || (sumMonths(a) - sumMonths(b));
     });
     var jetzt = shown.filter(function (w) { return w.stufe !== 'spaeter'; });
     var spaeter = shown.filter(function (w) { return w.stufe === 'spaeter'; });
     if (!jetzt.length) { jetzt = spaeter; spaeter = []; }
+    if (s.interesse) {
+      var n = jetzt.filter(function (w) { return info[w.id].passend; }).length;
+      notes.push(n
+        ? 'Wege mit Beispielen zu „' + s.interesse.name + '“ stehen oben. Die anderen Wege zeigen wir trotzdem – sie können auch zu dir passen.'
+        : 'Zu „' + s.interesse.name + '“ haben wir für deine Schulform noch keine Beispiele. Hier sind alle Wege für dich.');
+    }
 
     /* Hinweis zur Klasse einmal oben statt auf jeder Karte */
     var starts = jetzt.concat(spaeter).map(function (w) { return w.von.klasse_min; }).filter(function (km) { return E.isNum(km) && isFinite(kNum) && kNum < km && kNum < 99; });
@@ -1007,20 +1096,20 @@ var Edufy = (function () {
     if (ungeprueft) { notes.push('Die Wege sind vereinfacht dargestellt und noch nicht an den amtlichen Quellen geprüft.'); }
 
     var klasseText = s.klasse === FERTIG ? 'Schule abgeschlossen' : 'Klasse ' + s.klasse;
-    $('res-summary').textContent = s.sf.label + ' · ' + klasseText + (s.bereich ? ' · Interesse: ' + s.bereich : '') +
+    $('res-summary').textContent = s.sf.label + ' · ' + klasseText + (s.interesse ? ' · Interesse: ' + s.interesse.name : '') +
       ' – ' + (jetzt.length === 1 ? '1 naheliegender Weg' : jetzt.length + ' naheliegende Wege') +
       (spaeter.length ? ', ' + spaeter.length + ' für später' : '');
     var note = $('res-note');
     note.hidden = !notes.length; note.textContent = notes.join(' ');
     E.clear(resList); E.clear(resLater); E.clear($('res-terms'));
     var texts = [];
-    jetzt.forEach(function (w, i) { resList.appendChild(wegNode(w, s, 'j' + i, texts)); });
+    jetzt.forEach(function (w, i) { resList.appendChild(wegNode(w, s, kNum, info[w.id], 'j' + i, texts)); });
     if (spaeter.length) {
       var det = el('details', { class: 'later' }, [
         el('summary', { text: 'Und danach? ' + spaeter.length + (spaeter.length === 1 ? ' Weg' : ' Wege') + ' für später (Weiterbildung, Studium ohne Abitur)' })
       ]);
       det.appendChild(el('p', { class: 'small', text: 'Diese Wege gehen erst nach einer Ausbildung los, z. B. Meister/-in oder Studium ohne Abitur.' }));
-      spaeter.forEach(function (w, i) { det.appendChild(wegNode(w, s, 's' + i, texts)); });
+      spaeter.forEach(function (w, i) { det.appendChild(wegNode(w, s, kNum, info[w.id], 's' + i, texts)); });
       resLater.appendChild(det);
     }
     var terms = E.begriffeBox(texts);
@@ -1030,20 +1119,61 @@ var Edufy = (function () {
   }
 
   function dqrText(d) { return 'DQR-Stufe ' + d + (DQR_VERGLEICH[d] ? ' (' + DQR_VERGLEICH[d] + ')' : ''); }
+  function zielText(w) {
+    if (ZIEL_BERUFSABSCHLUSS[E.str(w.ziel_art)]) { return 'Berufsabschluss'; }
+    return E.isNum(w.ziel_dqr) ? dqrText(w.ziel_dqr) : '';
+  }
 
-  function wegNode(w, s, key, texts) {
+  /* S-013: konkrete, abhakbare Schritte für den Plan (keine Weg-Beschreibung in der Notiz) */
+  function planSchritte(w, s, kNum) {
+    var art = E.str(w.ziel_art), fertig = s.klasse === FERTIG, out = [];
+    out.push('Termin bei der Berufsberatung der Agentur für Arbeit machen');
+    if (art === 'studium') {
+      out.push('Hochschulen ansehen (Infotag oder Schnupperstudium)');
+    } else if (!fertig && kNum <= 9) {
+      out.push('Praktikum in Klasse 9 machen');
+    } else if (!fertig && kNum === 10) {
+      out.push('Praktikum in Klasse 10 oder in den Ferien machen');
+    } else {
+      out.push('Praktikum oder Probetag im Wunschbereich machen');
+    }
+    out.push(art === 'studium' || art === 'dual' ? 'Passende Studiengänge merken und vergleichen' : 'Passende Berufe merken und vergleichen');
+    var bewerbung = {
+      ausbildung: 'Bewerbung schreiben (ca. 12 Monate vor dem Start)',
+      schulisch: 'Bei Schulen bzw. Ausbildungsträgern bewerben (oft ein Jahr vorher)',
+      dual: 'Bei Unternehmen bewerben (meist 12–15 Monate vor dem Studienstart)',
+      studium: 'Bewerbungsfristen der Hochschulen prüfen und bewerben',
+      fortbildung: 'Ausbildung abschließen und Berufserfahrung sammeln'
+    }[art];
+    if (bewerbung) { out.push(bewerbung); }
+    var erster = E.arr(w.schritte)[0];
+    if (!fertig && w.stufe !== 'spaeter' && art !== 'fortbildung' && erster && erster.abschluss) {
+      out.push('Schulabschluss schaffen: ' + E.str(erster.abschluss));
+    }
+    var start = { ausbildung: 'Ausbildung beginnen', schulisch: 'Ausbildung beginnen', dual: 'Duales Studium beginnen', studium: 'Studium beginnen', fortbildung: 'Aufstiegsfortbildung beginnen' }[art];
+    if (start) { out.push(start); }
+    return out.map(function (t) { return { titel: t.slice(0, 120), erledigt: false, faellig_am: null, notiz: '' }; });
+  }
+
+  function wegNode(w, s, kNum, inf, key, texts) {
     var schritte = E.arr(w.schritte).filter(function (x) { return x && x.titel; });
     var title = E.str(w.titel) || schritte.map(function (x) { return E.str(x.titel); }).join(' → ');
     var months = sumMonths(w);
+    var ziel = zielText(w);
     var meta = [];
     if (months) { meta.push('ca. ' + E.yearsText(months)); }
-    if (E.isNum(w.ziel_dqr)) { meta.push('Ziel: ' + dqrText(w.ziel_dqr)); }
+    if (ziel) { meta.push('Ziel: ' + ziel); }
     texts.push(title, E.str(w.hinweis_laender), E.str(w.hinweis_oeffentlich));
-    if (E.isNum(w.ziel_dqr)) { texts.push('dqr'); }
+    if (ziel.indexOf('DQR') === 0) { texts.push('dqr'); }
     var hid = 'weg-' + key;
     var items = [];
     var km = w.von.klasse_min;
-    items.push(el('li', null, [el('span', { class: 'tl-title', text: 'Start: ' + (E.isNum(km) ? 'ab Klasse ' + km : 'jetzt') })]));
+    var jetztMoeglich = s.klasse === FERTIG || !E.isNum(km) || (isFinite(kNum) && kNum >= km);
+    var bew = w.stufe !== 'spaeter' ? BEWERBUNG[E.str(w.ziel_art)] : '';
+    items.push(el('li', null, [
+      el('span', { class: 'tl-title', text: jetztMoeglich ? 'Start: jetzt möglich' : 'Start: ab Klasse ' + km }),
+      bew ? el('span', { class: 'tl-sub', text: bew }) : null
+    ]));
     schritte.forEach(function (x) {
       var sub = [];
       if (E.isNum(x.dauer_monate) && x.dauer_monate > 0) { sub.push('ca. ' + E.yearsText(x.dauer_monate)); }
@@ -1051,17 +1181,15 @@ var Edufy = (function () {
       texts.push(E.str(x.titel), E.str(x.abschluss));
       items.push(el('li', null, [el('span', { class: 'tl-title', text: x.titel }), sub.length ? el('span', { class: 'tl-sub', text: sub.join(' · ') }) : null]));
     });
-    var ziele = E.arr(w.ziel_beispiele).filter(function (id) { return lookup[id]; });
-    if (s.bereich) {
-      ziele.sort(function (a, b) { return (lookup[b].bereich === s.bereich ? 1 : 0) - (lookup[a].bereich === s.bereich ? 1 : 0); });
-    }
+    var ziele = inf.beispiele;
     items.push(el('li', { class: 'tl-goal' }, [
-      el('span', { class: 'tl-title', text: E.isNum(w.ziel_dqr) ? 'Ziel: ' + dqrText(w.ziel_dqr) : 'Ziel' }),
-      ziele.length ? el('span', { class: 'tl-sub', text: 'Zum Beispiel:' }) : null,
+      el('span', { class: 'tl-title', text: ziel ? 'Ziel: ' + ziel : 'Ziel' }),
+      ziele.length ? el('span', { class: 'tl-sub', text: s.interesse && inf.passend ? 'Zum Beispiel (passend zu „' + s.interesse.name + '“):' : 'Zum Beispiel:' }) : null,
       ziele.length ? el('ul', { class: 'link-list' }, ziele.map(function (id) {
         var t = lookup[id];
         var dual = t.typ === 'Duales Studium';
-        var badge = dual && E.norm(t.name).indexOf('(dual)') !== -1 ? null : el('span', { class: 'typ', text: dual ? 'dual' : t.typ });
+        var typText = dual ? 'dual' : (t.quelle === 'beruf' && t.art === 'schulisch' ? 'schulisch' : (t.quelle === 'beruf' && t.art === 'beamtenausbildung' ? 'Beamtenausbildung' : t.typ));
+        var badge = dual && E.norm(t.name).indexOf('(dual)') !== -1 ? null : el('span', { class: 'typ', text: typText });
         return el('li', null, [el('a', { href: t.href }, [t.name, badge])]);
       })) : null
     ]));
@@ -1069,19 +1197,14 @@ var Edufy = (function () {
       return {
         titel: title.slice(0, 120),
         weg_id: E.str(w.basis_id || w.id),
-        auswahl: { schulform: s.sf.value, klasse: s.klasse, bereich: s.bereich || null },
-        schritte: schritte.map(function (x) {
-          /* Format laut js/schueler-konto.js: { titel, erledigt, faellig_am, notiz } */
-          var notiz = [];
-          if (E.isNum(x.dauer_monate) && x.dauer_monate > 0) { notiz.push('ca. ' + E.yearsText(x.dauer_monate)); }
-          if (x.abschluss) { notiz.push('Abschluss: ' + E.str(x.abschluss)); }
-          return { titel: E.str(x.titel).slice(0, 120), erledigt: false, faellig_am: null, notiz: notiz.join(' · ').slice(0, 280) };
-        })
+        auswahl: { schulform: s.sf.value, klasse: s.klasse, bereich: s.interesse ? s.interesse.name.slice(0, 80) : null },
+        schritte: planSchritte(w, s, kNum)
       };
     };
     return el('article', { class: 'weg', 'aria-labelledby': hid }, [
       el('h3', { id: hid, text: title }),
       meta.length ? el('p', { class: 'weg-meta', text: meta.join(' · ') }) : null,
+      s.interesse && !inf.passend ? el('p', { class: 'small', text: 'Zu „' + s.interesse.name + '“ haben wir bei diesem Weg noch keine Beispiele.' }) : null,
       el('ol', { class: 'timeline' }, items),
       w.hinweis_laender ? el('p', { class: 'small', text: 'Hinweis: ' + E.str(w.hinweis_laender) }) : null,
       w.hinweis_oeffentlich ? el('p', { class: 'small', text: E.str(w.hinweis_oeffentlich) }) : null,

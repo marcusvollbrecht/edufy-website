@@ -151,7 +151,8 @@
         "bwl",
         "vwl",
         "dual-verwaltung"
-      ]
+      ],
+      "abschluss": "Erste juristische Prüfung (Staatsexamen); für die meisten juristischen Berufe danach Referendariat und zweites Staatsexamen"
     },
     {
       "id": "medizin",
@@ -181,7 +182,8 @@
         "psychologie",
         "biologie",
         "dual-pflege"
-      ]
+      ],
+      "abschluss": "Staatsexamen (Ärztliche Prüfung), danach Approbation"
     },
     {
       "id": "psychologie",
@@ -355,7 +357,8 @@
         "erziehungswissenschaft",
         "germanistik",
         "mathematik"
-      ]
+      ],
+      "abschluss": "je nach Bundesland Bachelor und Master of Education oder Staatsexamen, danach Referendariat"
     },
     {
       "id": "bauingenieurwesen",
@@ -845,7 +848,7 @@
     },
     {
       "id": "dual-pflege",
-      "name": "Pflege (primärqualifizierendes Pflegestudium)",
+      "name": "Pflegestudium (dual)",
       "art": "Duales Studium",
       "bereich": "Medizin/Gesundheit",
       "kurz": "Du studierst Pflege an einer Hochschule und hast Praxiseinsätze in Krankenhaus, Pflegeheim und ambulanter Pflege. Am Ende hast du den Bachelor und die Berufserlaubnis als Pflegefachfrau/-mann.",
@@ -870,7 +873,8 @@
         "medizin",
         "dual-soziale-arbeit",
         "psychologie"
-      ]
+      ],
+      "abschluss": "Bachelor (DQR 6) und Berufszulassung als Pflegefachperson"
     },
     {
       "id": "dual-verwaltung",
@@ -899,7 +903,8 @@
         "rechtswissenschaft",
         "dual-bwl",
         "vwl"
-      ]
+      ],
+      "abschluss": "Bachelor (DQR 6), oft mit Laufbahnbefähigung für den gehobenen Dienst"
     }
   ]
 }

@@ -44,6 +44,11 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 - Kontonutzen im Pilot: **Merkliste + Vergleich, persönlicher Plan, Praktikums-/Kontaktanfrage** (Kontakt erst nach Anwaltsantwort und eigener Eltern-Freigabe).
 - M-1 Mindestalter **12**. M-2 Wartende U16-Konten bleiben eingeschränkt; **Löschung nur bei Ablehnung/Widerruf der Eltern** (Kind vorher informiert). M-3 Eltern geben **jetzt nur das Konto frei**, Kontaktfunktion braucht später eigene Freigabe + Info-Mail je Kontakt. M-4 **Ab 16 entscheidet das Kind selbst** (Eltern-Link wirkungslos, Eltern vorab informiert). M-5 **Keine Eltern-Info bei 16/17**. M-6 **EU-Mail-Anbieter** mit AV-Vertrag, kein Tracking. M-7 **Löschung nach 24 Monaten Inaktivität**, Vorwarnung 30 Tage.
 
+## Design-Wunsch Marcus (2026-12-02)
+- Neues Farbschema: **helle Grautöne, Gelbtöne, Pink/Lila-Akzente**. **Eigene Icons im neuen CI** statt Standard-Icons/Emojis.
+- [ ] D-001 | G | P1 | Designsystem: css/edufy-tokens.css, css/edufy-base.css, assets/icons/*.svg, docs/design/README.md, Vorschau docs/design/vorschau.html — Owner: edufy-design
+- [ ] D-002 | G | P1 | Rollout des Designsystems auf alle Seiten (nach Freigabe D-001 durch Marcus und nach Abschluss Sprint 4) — Owner: edufy-design + Bereichsentwickler
+
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
 - S-011 + S-012 + S-013 → edufy-dev-schueler „Seiten“ (Inhaltsseiten, data/, Texte in Konto-Seiten nur für GESPERRT/Plan)
 - S-009 Löschroutinen Schüler + F-004 Aufräumen Förderverein → edufy-dev-schueler „Betrieb“ (supabase_setup.sql, sql/foerderverein_cleanup.sql, supabase/functions/aufraeumen)

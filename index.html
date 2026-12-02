@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
-  <title>Edufy – Berufs- und Studienorientierung für Jugendliche in Deutschland</title>
-  <meta name="description" content="Edufy verbindet Schülerinnen und Schüler, Eltern, Schulen, Fördervereine und Unternehmen. Geplant: Berufsorientierung, Notenprofil und Überblick über Förderungen – kostenlos für Schülerinnen und Schüler." />
+  <title>Edufy – Berufsorientierung, Ausbildung &amp; Studium für Jugendliche</title>
+  <meta name="description" content="Berufsorientierung mit Edufy: Ausbildungsberufe mit Ausbildungsvergütung, Studiengänge, Förderungen und Bildungswege – kostenlos für Schülerinnen und Schüler." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://edufy.world/" />
   <meta name="theme-color" content="#0B1F3A" />
@@ -16,15 +16,42 @@
   <meta property="og:locale" content="de_DE" />
   <meta property="og:site_name" content="Edufy" />
   <meta property="og:url" content="https://edufy.world/" />
-  <meta property="og:title" content="Edufy – Berufs- und Studienorientierung für Jugendliche in Deutschland" />
-  <meta property="og:description" content="Edufy verbindet Schülerinnen und Schüler, Eltern, Schulen, Fördervereine und Unternehmen. Geplant: Berufsorientierung, Notenprofil und Überblick über Förderungen – kostenlos für Schülerinnen und Schüler." />
-  <meta property="og:image" content="https://edufy.world/og-image.jpg" />
+  <meta property="og:title" content="Edufy – Berufsorientierung, Ausbildung &amp; Studium für Jugendliche" />
+  <meta property="og:description" content="Berufsorientierung mit Edufy: Ausbildungsberufe mit Ausbildungsvergütung, Studiengänge, Förderungen und Bildungswege – kostenlos für Schülerinnen und Schüler." />
+  <meta property="og:image" content="https://edufy.world/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Edufy – Berufsorientierung, Ausbildung und Studium für Jugendliche" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Edufy – Berufs- und Studienorientierung für Jugendliche in Deutschland" />
-  <meta name="twitter:description" content="Edufy verbindet Schülerinnen und Schüler, Eltern, Schulen, Fördervereine und Unternehmen. Geplant: Berufsorientierung, Notenprofil und Überblick über Förderungen – kostenlos für Schülerinnen und Schüler." />
-  <meta name="twitter:image" content="https://edufy.world/og-image.jpg" />
+  <meta name="twitter:title" content="Edufy – Berufsorientierung, Ausbildung &amp; Studium für Jugendliche" />
+  <meta name="twitter:description" content="Berufsorientierung mit Edufy: Ausbildungsberufe mit Ausbildungsvergütung, Studiengänge, Förderungen und Bildungswege – kostenlos für Schülerinnen und Schüler." />
+  <meta name="twitter:image" content="https://edufy.world/og-image.png" />
+  <meta name="twitter:image:alt" content="Edufy – Berufsorientierung, Ausbildung und Studium für Jugendliche" />
+
+  <!-- Strukturierte Daten (nur gesicherte Angaben: Name, URL – keine Firmendaten vor GmbH-Gründung) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://edufy.world/#organization",
+        "name": "Edufy",
+        "url": "https://edufy.world/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://edufy.world/#website",
+        "name": "Edufy",
+        "url": "https://edufy.world/",
+        "inLanguage": "de-DE",
+        "description": "Berufsorientierung für Jugendliche: Ausbildung, Studium, Förderungen und Bildungswege.",
+        "publisher": { "@id": "https://edufy.world/#organization" }
+      }
+    ]
+  }
+  </script>
 
   <!-- Schriften lokal (kein Google-Request) -->
   <link rel="preload" href="fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -354,6 +381,10 @@
     .wl-success .s-icon { font-size:3rem; margin-bottom:1rem; }
     .wl-success h3 { color:var(--white); font-family:'DM Serif Display',serif; font-size:1.5rem; margin-bottom:.5rem; }
     .wl-success p { color:rgba(255,255,255,.95); font-size:.9rem; }
+    .wl-success p + p { margin-top:.6rem; }
+    .wl-success .wl-mail { overflow-wrap:anywhere; }
+    .wl-again { margin-top:1.25rem; min-height:44px; padding:.6rem 1.2rem; font:inherit; font-weight:600; font-size:.9rem; color:var(--white); background:transparent; border:2px solid rgba(255,255,255,.85); border-radius:8px; cursor:pointer; }
+    .wl-again:hover { background:rgba(255,255,255,.12); }
 
     /* Footer */
     footer { background:var(--navy); padding:3rem 2rem 2rem; }
@@ -863,11 +894,13 @@
     </div>
 
     <div class="wl-success" id="wl-success" role="status" tabindex="-1" hidden>
-      <div class="s-icon" aria-hidden="true">🎉</div>
-      <h3>Danke – Sie sind vorgemerkt!</h3>
-      <p>Wir melden uns, sobald der Pilot startet.<br>Bei Fragen: <strong>hallo@edufy.world</strong></p>
+      <div class="s-icon" aria-hidden="true">✉️</div>
+      <h3 id="wl-success-title">Fast geschafft – bitte bestätigen Sie die E-Mail</h3>
+      <p id="wl-success-text">Wir haben Ihnen eine E-Mail geschickt. Erst wenn Sie den Link darin bestätigen, sind Sie vorgemerkt.</p>
+      <p id="wl-success-hint">Keine E-Mail erhalten? Schauen Sie bitte auch im Spam-Ordner nach. Unbestätigte Einträge löschen wir nach 30 Tagen automatisch.<br>Bei Fragen: <strong>hallo@edufy.world</strong></p>
+      <button type="button" class="wl-again" id="wl-again">E-Mail-Adresse korrigieren</button>
     </div>
-    <p class="wl-note">Kein Spam. Ihre Angaben geben wir nicht an Unternehmen weiter. Abmelden jederzeit per E-Mail an hallo@edufy.world.</p>
+    <p class="wl-note">Kein Spam. Sie erhalten zuerst eine E-Mail zur Bestätigung (Double-Opt-In). Ihre Angaben geben wir nicht an Unternehmen weiter. Abmelden jederzeit über den Link in unserer E-Mail oder per E-Mail an hallo@edufy.world.</p>
   </div>
 </section>
 </main>
@@ -1013,10 +1046,10 @@
     var el = form.elements[name];
     return !!(el && el.checked);
   }
-  function showError(form, text) {
+  function showError(form, text, du) {
     var box = form.querySelector('.wl-error');
     box.textContent = '';
-    box.appendChild(document.createTextNode(text + ' Alternativ schreiben Sie uns an '));
+    box.appendChild(document.createTextNode(text + (du ? ' Du kannst uns auch schreiben: ' : ' Alternativ schreiben Sie uns an ')));
     var a = document.createElement('a');
     a.href = 'mailto:' + CONTACT_MAIL;
     a.textContent = CONTACT_MAIL;
@@ -1024,12 +1057,90 @@
     box.appendChild(document.createTextNode('.'));
     box.hidden = false;
   }
-  function showSuccess() {
+  // Anrede wie im jeweiligen Tab: „Sie“; „du“ nur für Schülerinnen und Schüler (Tab Eltern/Schüler)
+  function istDu(row) {
+    return row.typ === 'eltern' && row.rolle === 'schueler';
+  }
+  var lastForm = null;
+  function showSuccess(form, row) {
+    var du = istDu(row);
+    document.getElementById('wl-success-title').textContent = du
+      ? 'Fast geschafft – bitte bestätige die E-Mail'
+      : 'Fast geschafft – bitte bestätigen Sie die E-Mail';
+    var text = document.getElementById('wl-success-text');
+    text.textContent = '';
+    text.appendChild(document.createTextNode(du ? 'Wir haben dir eine E-Mail an ' : 'Wir haben Ihnen eine E-Mail an '));
+    var strong = document.createElement('strong');
+    strong.className = 'wl-mail';
+    strong.textContent = row.email;
+    text.appendChild(strong);
+    text.appendChild(document.createTextNode(du
+      ? ' geschickt. Erst wenn du den Link darin bestätigst, bist du vorgemerkt.'
+      : ' geschickt. Erst wenn Sie den Link darin bestätigen, sind Sie vorgemerkt.'));
+    var hint = document.getElementById('wl-success-hint');
+    hint.textContent = '';
+    hint.appendChild(document.createTextNode(du
+      ? 'Keine E-Mail bekommen? Schau bitte auch im Spam-Ordner nach. Unbestätigte Einträge löschen wir nach 30 Tagen automatisch.'
+      : 'Keine E-Mail erhalten? Schauen Sie bitte auch im Spam-Ordner nach. Unbestätigte Einträge löschen wir nach 30 Tagen automatisch.'));
+    hint.appendChild(document.createElement('br'));
+    hint.appendChild(document.createTextNode('Bei Fragen: '));
+    var b = document.createElement('strong');
+    b.textContent = CONTACT_MAIL;
+    hint.appendChild(b);
+    lastForm = form;
     document.querySelector('.wl-tabs').hidden = true;
     document.querySelectorAll('.wl-panel').forEach(function (p) { p.hidden = true; });
     var ok = document.getElementById('wl-success');
     ok.hidden = false;
     ok.focus();
+  }
+  document.getElementById('wl-again').addEventListener('click', function () {
+    document.getElementById('wl-success').hidden = true;
+    document.querySelector('.wl-tabs').hidden = false;
+    var typ = lastForm ? lastForm.getAttribute('data-typ') : 'schule';
+    var tab = document.getElementById('tab-' + typ);
+    if (tab) { selectTab(tab, false); }
+    var email = lastForm ? lastForm.elements.email : null;
+    if (email) { email.focus(); email.select(); }
+  });
+  function invokeWarteliste(db, body) {
+    return db.functions.invoke('warteliste-doi', { body: body, region: 'eu-central-1' }).then(function (r) {
+      if (!r.error) { return { ok: true }; }
+      var ctx = r.error.context;
+      if (ctx && typeof ctx.json === 'function') {
+        return ctx.json().then(function (j) {
+          return { ok: false, code: (j && j.error) || 'EDUFY:INTERN' };
+        }, function () { return { ok: false, code: 'EDUFY:INTERN' }; });
+      }
+      return { ok: false, code: 'EDUFY:NICHT_ERREICHBAR' };
+    }, function () {
+      return { ok: false, code: 'EDUFY:NICHT_ERREICHBAR' };
+    });
+  }
+  function fehlerText(code, du) {
+    if (code === 'EDUFY:LIMIT_ERREICHT') {
+      return du
+        ? 'An diese Adresse haben wir in den letzten 24 Stunden schon mehrere E-Mails geschickt. Bitte schau in dein Postfach (auch Spam) oder versuch es morgen noch einmal.'
+        : 'An diese Adresse haben wir in den letzten 24 Stunden schon mehrere E-Mails geschickt. Bitte prüfen Sie Ihr Postfach (auch den Spam-Ordner) oder versuchen Sie es morgen erneut.';
+    }
+    if (code === 'EDUFY:UNGUELTIGE_ANFRAGE') {
+      return du ? 'Bitte prüf deine Angaben, besonders die E-Mail-Adresse.' : 'Bitte prüfen Sie Ihre Angaben, insbesondere die E-Mail-Adresse.';
+    }
+    if (code === 'EDUFY:EINWILLIGUNG_FEHLT') {
+      return du ? 'Bitte setz die erforderlichen Häkchen.' : 'Bitte bestätigen Sie die erforderlichen Einwilligungen.';
+    }
+    if (code === 'EDUFY:MAIL_NICHT_KONFIGURIERT') {
+      return 'Die Anmeldung ist gerade technisch noch nicht freigeschaltet. ' + (du ? 'Deine' : 'Ihre') + ' Angaben wurden nicht gespeichert.';
+    }
+    if (code === 'EDUFY:MAIL_VERSAND_FEHLGESCHLAGEN') {
+      return du
+        ? 'Die Bestätigungs-E-Mail konnte nicht verschickt werden. Bitte prüf die Adresse oder versuch es später noch einmal.'
+        : 'Die Bestätigungs-E-Mail konnte nicht verschickt werden. Bitte prüfen Sie die Adresse oder versuchen Sie es später erneut.';
+    }
+    if (code === 'EDUFY:NICHT_ERREICHBAR') {
+      return du ? 'Leider konnte keine Verbindung hergestellt werden. Bitte versuch es später noch einmal.' : 'Leider konnte keine Verbindung hergestellt werden. Bitte versuchen Sie es später erneut.';
+    }
+    return du ? 'Leider ist ein Fehler aufgetreten. Bitte versuch es später noch einmal.' : 'Leider ist beim Speichern ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.';
   }
   function buildRow(form) {
     var typ = form.elements.typ.value;
@@ -1071,22 +1182,27 @@
       btn.disabled = true;
       btn.textContent = 'Wird gesendet …';
 
-      // Insert ohne .select(): anon hat bewusst kein Leserecht
-      db.from('waitlist').insert(buildRow(form)).then(function (res) {
-        if (res && res.error) {
-          if (res.error.code === '23505') {
-            showError(form, 'Sie sind mit dieser E-Mail-Adresse bereits eingetragen – vielen Dank!');
-          } else {
-            console.error('[edufy] Warteliste:', res.error);
-            showError(form, 'Leider ist beim Speichern ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.');
-          }
+      // G-005: Eintrag nur über die Edge Function (Double-Opt-In, kein direkter Insert)
+      var row = buildRow(form);
+      var body = {
+        aktion: 'eintragen',
+        typ: row.typ,
+        name: row.name,
+        email: row.email,
+        organisation: row.organisation,
+        funktion: row.funktion,
+        bundesland: row.bundesland,
+        ausbildungsplaetze: row.ausbildungsplaetze,
+        rolle: row.rolle,
+        consent_privacy: row.consent_privacy,
+        consent_age: row.consent_age
+      };
+      invokeWarteliste(db, body).then(function (res) {
+        if (!res.ok) {
+          showError(form, fehlerText(res.code, istDu(row)), istDu(row));
           return;
         }
-        form.reset();
-        showSuccess();
-      }).catch(function (err) {
-        console.error('[edufy] Warteliste:', err);
-        showError(form, 'Leider konnte keine Verbindung hergestellt werden. Bitte versuchen Sie es später erneut.');
+        showSuccess(form, row);
       }).then(function () {
         form.dataset.busy = '';
         btn.disabled = false;

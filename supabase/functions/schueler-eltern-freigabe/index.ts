@@ -77,12 +77,29 @@
 //   TOKEN_UNGUELTIG (404), TOKEN_ERSETZT / LINK_GESCHLOSSEN / AB_16 (409),
 //   MAIL_VERSAND_FEHLGESCHLAGEN (502), INTERN (500)
 //
+// Gemeinsame Mail- und RPC-Hilfen: ../_shared/mail.ts, ../_shared/supabase.ts
+//   (S-009, gemeinsam mit schueler-aufraeumen).
 // Deploy: supabase functions deploy schueler-eltern-freigabe
 // (JWT-Prüfung durch Supabase bleibt an – der Anon-Key ist ein gültiges JWT.)
 // Datenschutz: Es werden weder Token noch E-Mail-Adressen geloggt.
 // =====================================================================
 
-type Json = Record<string, unknown>;
+import {
+  datumDe,
+  env,
+  KONTAKT,
+  type Mail,
+  mailAusTeilen,
+  type MailConfig,
+  mailConfig,
+  ohneZeilenumbruch,
+  sendeSicher,
+  siteUrl,
+  verantwortlich,
+} from "../_shared/mail.ts";
+import { type Json, rpc, RpcFehler } from "../_shared/supabase.ts";
+
+const LOG = "[schueler-eltern-freigabe]";
 
 interface MailDaten {
   consent_id: string;
@@ -97,32 +114,9 @@ interface EntscheidungDaten {
   kind_email: string | null;
 }
 
-type Provider = "brevo" | "postmark" | "resend" | "smtp";
-
-interface MailConfig {
-  provider: Provider;
-  from: string;
-  fromName: string;
-  replyTo: string;
-  apiKey: string;
-  apiUrl: string;
-  smtpHost: string;
-  smtpPort: number;
-  smtpUser: string;
-  smtpPass: string;
-}
-
-interface Mail {
-  to: string;
-  subject: string;
-  text: string;
-  html: string;
-}
-
 // Versionen der Mailtexte (Legal 6.0) – bei Textänderungen hochzählen
 const MAIL_VERSION = "eltern-mail-v2-2026-11-29";
 const KIND_MAIL_VERSION = "kind-loeschung-v1-2026-11-29";
-const KONTAKT = "hallo@edufy.world";
 
 const HTTP_STATUS: Record<string, number> = {
   NICHT_ANGEMELDET: 401,
@@ -145,10 +139,6 @@ const HTTP_STATUS: Record<string, number> = {
   METHODE: 405,
   INTERN: 500,
 };
-
-function env(name: string): string {
-  return (Deno.env.get(name) ?? "").trim();
-}
 
 // ---------- CORS ----------
 function corsHeaders(req: Request): Record<string, string> {
@@ -180,50 +170,6 @@ function fehler(req: Request, code: string): Response {
   return antwort(req, HTTP_STATUS[code] ?? 500, { error: "EDUFY:" + code });
 }
 
-// ---------- Konfiguration ----------
-function mailConfig(): MailConfig | null {
-  const provider = (env("EDUFY_MAIL_PROVIDER") || "smtp").toLowerCase();
-  const from = env("EDUFY_MAIL_FROM");
-  if (!from || !env("EDUFY_SITE_URL")) return null;
-  const cfg: MailConfig = {
-    provider: provider as Provider,
-    from,
-    fromName: env("EDUFY_MAIL_FROM_NAME") || "Edufy",
-    replyTo: env("EDUFY_MAIL_REPLY_TO") || KONTAKT,
-    apiKey: env("EDUFY_MAIL_API_KEY"),
-    apiUrl: env("EDUFY_MAIL_API_URL"),
-    smtpHost: env("EDUFY_SMTP_HOST"),
-    smtpPort: Number(env("EDUFY_SMTP_PORT") || "465"),
-    smtpUser: env("EDUFY_SMTP_USER"),
-    smtpPass: env("EDUFY_SMTP_PASS"),
-  };
-  if (provider === "smtp") {
-    return cfg.smtpHost && cfg.smtpUser && cfg.smtpPass ? cfg : null;
-  }
-  if (provider === "brevo") {
-    return cfg.apiKey ? cfg : null;
-  }
-  if (provider === "postmark" || provider === "resend") {
-    // M-6: US-Anbieter nur ausdrücklich für Tests
-    if (env("EDUFY_MAIL_ALLOW_NON_EU").toLowerCase() !== "true") {
-      console.error("[schueler-eltern-freigabe] Nicht-EU-Mail-Anbieter ohne EDUFY_MAIL_ALLOW_NON_EU=true abgelehnt");
-      return null;
-    }
-    return cfg.apiKey ? cfg : null;
-  }
-  return null;
-}
-
-function siteUrl(): string {
-  let url = env("EDUFY_SITE_URL");
-  while (url.endsWith("/")) url = url.slice(0, -1);
-  return url;
-}
-
-function verantwortlich(): string {
-  return env("EDUFY_VERANTWORTLICH") || "[Firma inkl. Rechtsform], [Anschrift]";
-}
-
 // ---------- Token ----------
 function base64url(bytes: Uint8Array): string {
   let bin = "";
@@ -249,94 +195,9 @@ async function angemeldeterNutzer(authHeader: string): Promise<string | null> {
   return typeof user.id === "string" ? user.id : null;
 }
 
-class RpcFehler extends Error {
-  code: string;
-  constructor(code: string) {
-    super(code);
-    this.code = code;
-  }
-}
-
-async function rpc(name: string, params: Json): Promise<unknown> {
-  const key = env("SUPABASE_SERVICE_ROLE_KEY");
-  const res = await fetch(env("SUPABASE_URL") + "/rest/v1/rpc/" + name, {
-    method: "POST",
-    headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
-    body: JSON.stringify(params),
-  });
-  const text = await res.text();
-  if (!res.ok) {
-    let msg = "";
-    try {
-      msg = String((JSON.parse(text) as { message?: string }).message ?? "");
-    } catch (_e) {
-      msg = "";
-    }
-    const idx = msg.indexOf("EDUFY:");
-    throw new RpcFehler(idx !== -1 ? msg.slice(idx + 6).split(" ")[0] : "INTERN");
-  }
-  return text ? JSON.parse(text) : null;
-}
-
 function rpcCode(e: unknown): string {
   const code = e instanceof RpcFehler ? e.code : "INTERN";
   return code in HTTP_STATUS ? code : "INTERN";
-}
-
-// ---------- E-Mail-Bausteine ----------
-function ohneZeilenumbruch(s: string): string {
-  return s.replaceAll("\r", " ").replaceAll("\n", " ").trim();
-}
-
-function htmlEscape(s: string): string {
-  return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-}
-
-function datumDe(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Berlin" });
-}
-
-// Ein Mail-Absatz: Text (Klartext) und HTML werden aus denselben Teilen gebaut,
-// damit beide Fassungen inhaltsgleich bleiben.
-type Teil =
-  | { art: "p"; text: string }
-  | { art: "h"; text: string }
-  | { art: "li"; items: string[] }
-  | { art: "button"; label: string; href: string }
-  | { art: "klein"; text: string };
-
-function mailAusTeilen(to: string, subject: string, teile: Teil[]): Mail {
-  const textZeilen: string[] = [];
-  const html: string[] = [
-    '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>' + htmlEscape(subject) + "</title></head>",
-    '<body style="margin:0;padding:0;background:#F8FAFC;font-family:Arial,Helvetica,sans-serif;color:#1E293B;font-size:16px;line-height:1.55">',
-    '<div style="max-width:600px;margin:0 auto;padding:24px 18px;background:#FFFFFF">',
-    '<p style="font-size:24px;font-family:Georgia,serif;color:#0B1F3A;margin:0 0 18px">Edu<span style="color:#0B7A70">fy</span></p>',
-  ];
-  for (const t of teile) {
-    if (t.art === "p") {
-      textZeilen.push(t.text, "");
-      html.push('<p style="margin:0 0 14px">' + htmlEscape(t.text).replaceAll("\n", "<br>") + "</p>");
-    } else if (t.art === "h") {
-      textZeilen.push(t.text.toUpperCase());
-      html.push('<h2 style="font-size:17px;color:#0B1F3A;margin:22px 0 8px">' + htmlEscape(t.text) + "</h2>");
-    } else if (t.art === "li") {
-      for (const i of t.items) textZeilen.push("- " + i);
-      textZeilen.push("");
-      html.push('<ul style="margin:0 0 14px;padding-left:20px">' + t.items.map((i) => "<li>" + htmlEscape(i) + "</li>").join("") + "</ul>");
-    } else if (t.art === "button") {
-      textZeilen.push(t.href, "");
-      html.push('<p style="margin:0 0 14px"><a href="' + htmlEscape(t.href) + '" style="display:inline-block;background:#0B7A70;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:8px">' + htmlEscape(t.label) + "</a></p>");
-      html.push('<p style="margin:0 0 14px">Falls der Knopf nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:<br><a href="' + htmlEscape(t.href) + '" style="color:#0B7A70;word-break:break-all">' + htmlEscape(t.href) + "</a></p>");
-    } else {
-      textZeilen.push(t.text);
-      html.push('<p style="margin:18px 0 0;font-size:12px;color:#475569">' + htmlEscape(t.text) + "</p>");
-    }
-  }
-  html.push("</div></body></html>");
-  return { to, subject, text: textZeilen.join("\n").trim() + "\n", html: html.join("\n") };
 }
 
 // ---------- E-SK-1: Mail an die Eltern ----------
@@ -389,91 +250,6 @@ function baueKindMail(to: string, vorname: string): Mail {
   ]);
 }
 
-// ---------- Versand ----------
-async function sendeMail(cfg: MailConfig, mail: Mail): Promise<boolean> {
-  let res: Response;
-  if (cfg.provider === "brevo") {
-    // Tracking ist bei Brevo im Konto abzuschalten (per API nicht möglich, s. Kopf)
-    res = await fetch(cfg.apiUrl || "https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: { "api-key": cfg.apiKey, "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        sender: { email: cfg.from, name: cfg.fromName },
-        to: [{ email: mail.to }],
-        replyTo: { email: cfg.replyTo },
-        subject: mail.subject,
-        htmlContent: mail.html,
-        textContent: mail.text,
-      }),
-    });
-  } else if (cfg.provider === "postmark") {
-    res = await fetch(cfg.apiUrl || "https://api.postmarkapp.com/email", {
-      method: "POST",
-      headers: { "X-Postmark-Server-Token": cfg.apiKey, "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        From: cfg.fromName + " <" + cfg.from + ">",
-        To: mail.to,
-        ReplyTo: cfg.replyTo,
-        Subject: mail.subject,
-        HtmlBody: mail.html,
-        TextBody: mail.text,
-        MessageStream: "outbound",
-        TrackOpens: false,
-        TrackLinks: "None",
-      }),
-    });
-  } else if (cfg.provider === "resend") {
-    res = await fetch(cfg.apiUrl || "https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + cfg.apiKey, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: cfg.fromName + " <" + cfg.from + ">",
-        to: [mail.to],
-        reply_to: cfg.replyTo,
-        subject: mail.subject,
-        html: mail.html,
-        text: mail.text,
-      }),
-    });
-  } else {
-    // SMTP über nodemailer (npm-Import erst zur Laufzeit; Port 465 mit TLS). Kein Tracking.
-    const spec = "npm:nodemailer@6.9.16";
-    // deno-lint-ignore no-explicit-any
-    const mod: any = await import(spec);
-    const transporter = mod.default.createTransport({
-      host: cfg.smtpHost,
-      port: cfg.smtpPort,
-      secure: cfg.smtpPort === 465,
-      auth: { user: cfg.smtpUser, pass: cfg.smtpPass },
-    });
-    await transporter.sendMail({
-      from: { name: cfg.fromName, address: cfg.from },
-      to: mail.to,
-      replyTo: cfg.replyTo,
-      subject: mail.subject,
-      text: mail.text,
-      html: mail.html,
-    });
-    return true;
-  }
-  if (!res.ok) {
-    console.error("[schueler-eltern-freigabe] Mail-Anbieter antwortet mit Status " + res.status);
-    await res.body?.cancel();
-    return false;
-  }
-  await res.body?.cancel();
-  return true;
-}
-
-async function sendeSicher(cfg: MailConfig, mail: Mail): Promise<boolean> {
-  try {
-    return await sendeMail(cfg, mail);
-  } catch (_e) {
-    console.error("[schueler-eltern-freigabe] Versand mit Ausnahme abgebrochen");
-    return false;
-  }
-}
-
 // ---------- A) Eltern-Mail ----------
 async function elternMail(req: Request, cfg: MailConfig, body: Json): Promise<Response> {
   const auth = req.headers.get("authorization") ?? "";
@@ -500,7 +276,7 @@ async function elternMail(req: Request, cfg: MailConfig, body: Json): Promise<Re
     })) as MailDaten;
   } catch (e) {
     const code = rpcCode(e);
-    if (code === "INTERN") console.error("[schueler-eltern-freigabe] Vorbereitung fehlgeschlagen");
+    if (code === "INTERN") console.error(LOG + " Vorbereitung fehlgeschlagen");
     return fehler(req, code);
   }
 
@@ -511,7 +287,7 @@ async function elternMail(req: Request, cfg: MailConfig, body: Json): Promise<Re
   try {
     await rpc("schueler_eltern_mail_ergebnis", { p_consent_id: daten.consent_id, p_erfolg: ok });
   } catch (_e) {
-    console.error("[schueler-eltern-freigabe] Versandergebnis konnte nicht gespeichert werden");
+    console.error(LOG + " Versandergebnis konnte nicht gespeichert werden");
   }
 
   if (!ok) return fehler(req, "MAIL_VERSAND_FEHLGESCHLAGEN");
@@ -544,7 +320,7 @@ async function elternEntscheidung(req: Request, cfg: MailConfig, body: Json): Pr
     })) as Json;
   } catch (e) {
     const code = rpcCode(e);
-    if (code === "INTERN") console.error("[schueler-eltern-freigabe] Löschung fehlgeschlagen");
+    if (code === "INTERN") console.error(LOG + " Löschung fehlgeschlagen");
     return fehler(req, code);
   }
   return antwort(req, 200, { ok: true, zustand: ergebnis.zustand, art: ergebnis.art, kind_informiert: informiert });
@@ -570,9 +346,9 @@ async function handle(req: Request): Promise<Response> {
   const aktion = body.aktion === undefined ? "eltern_mail" : body.aktion;
   if (aktion !== "eltern_mail" && aktion !== "eltern_entscheidung") return fehler(req, "UNGUELTIGE_ANFRAGE");
 
-  const cfg = mailConfig();
+  const cfg = mailConfig(LOG);
   if (!cfg) {
-    console.error("[schueler-eltern-freigabe] Mail-Anbieter oder EDUFY_SITE_URL nicht konfiguriert");
+    console.error(LOG + " Mail-Anbieter oder EDUFY_SITE_URL nicht konfiguriert");
     return fehler(req, "MAIL_NICHT_KONFIGURIERT");
   }
 
@@ -584,7 +360,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   try {
     return await handle(req);
   } catch (_e) {
-    console.error("[schueler-eltern-freigabe] Unerwarteter Fehler");
+    console.error(LOG + " Unerwarteter Fehler");
     return fehler(req, "INTERN");
   }
 });

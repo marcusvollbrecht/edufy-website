@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Edufy – Schema Schülerkonto, Eltern-Freigabe (unter 16), Merkliste, Pläne
--- Datei: supabase_setup.sql   (Aufgaben S-002, S-005)
+-- Datei: supabase_setup.sql   (Aufgaben S-002, S-005, S-009)
 --
 -- Einspielen: Supabase → SQL Editor → kompletten Inhalt einfügen → „Run“.
 -- Die Datei ist idempotent (mehrfach ausführbar, ohne Daten zu löschen) und
@@ -14,6 +14,8 @@
 -- Zusätzlich nötig: Edge Function supabase/functions/schueler-eltern-freigabe
 -- (Eltern-Mail verschicken; bei Ablehnung/Widerruf das Kind informieren und
 -- dann löschen – siehe Kopf der index.ts). Nach diesem Update NEU deployen.
+-- S-009: Edge Function supabase/functions/schueler-aufraeumen (täglicher
+-- Lauf der Löschfristen, Einrichtung siehe docs/BETRIEB.md).
 --
 -- Entscheidungen, die hier umgesetzt sind (Marcus 2026-11-25 und 2026-11-29)
 -- --------------------------------------------------------------------------
@@ -48,10 +50,22 @@
 --   Kalenderjahres. Zugriff nur service_role (GF/DSB über das Dashboard).
 -- * R-S15: „Ich kenne dieses Kind nicht“ → Adresse aus der Anfrage löschen,
 --   Hash der Adresse 12 Monate auf parental_email_sperrliste.
--- * M-7: Spalte student_profiles.letzte_aktivitaet_am (Löschroutine nach
---   24 Monaten Inaktivität kommt mit S-009, hier nur vorbereitet).
--- * Fristen-Routinen (7 Tage für ersetzte Adressen, Ablauf der Nachweise,
---   Sperrliste) sind S-009 – hier nur die Spalten/Fristen-Daten.
+-- * M-7 / S-009: Löschung nach 24 Monaten ohne Anmeldung, Vorwarnung per
+--   Mail 30 Tage vorher (student_profiles.loeschwarnung_gesendet_am; wird
+--   bei der nächsten Anmeldung zurückgesetzt).
+-- * S-009 Fristen (Legal 3.6, datenschutz.html) – Funktionen schueler_aufraeumen_*,
+--   nur service_role, idempotent, Rückgabe = Anzahl betroffener Zeilen,
+--   p_dry_run = true zählt nur:
+--     - Eltern-Adresse aus ersetzten/fehlgeschlagenen/abgelaufenen, nicht
+--       erteilten Anfragen 7 Tage nach ersetzt_am/Fehlschlag/ablauf_am löschen
+--       (Token-Hash ersetzter Links ebenso; der Link einer nur abgelaufenen
+--       Anfrage bleibt zum Ablehnen nutzbar)
+--     - token_hash erteilter Freigaben, sobald das Kind sicher 16 ist → null
+--     - Nachweise nach aufbewahren_bis löschen
+--     - Sperrliste nach gesperrt_bis löschen
+--     - Schülerkonten mit unbestätigter E-Mail-Adresse nach 7 Tagen löschen
+--     - inaktive Konten (24 Monate, Vorwarnung ≥ 30 Tage vorher) löschen
+--     - betrieb_protokoll nach 13 Monaten löschen
 --
 -- Alter (nur Monat + Jahr bekannt)
 -- --------------------------------
@@ -231,6 +245,7 @@ create table if not exists public.student_profiles (
   datenschutzhinweis_am  timestamptz not null default now(),
   datenschutzhinweis_version text null,
   letzte_aktivitaet_am   timestamptz null,
+  loeschwarnung_gesendet_am timestamptz null,
   created_at             timestamptz not null default now(),
   updated_at             timestamptz not null default now()
 );
@@ -239,6 +254,7 @@ create table if not exists public.student_profiles (
 alter table public.student_profiles add column if not exists schule_abgeschlossen boolean not null default false;
 alter table public.student_profiles add column if not exists datenschutzhinweis_version text null;
 alter table public.student_profiles add column if not exists letzte_aktivitaet_am timestamptz null;
+alter table public.student_profiles add column if not exists loeschwarnung_gesendet_am timestamptz null;
 alter table public.student_profiles alter column klassenstufe drop not null;
 
 alter table public.student_profiles drop constraint if exists student_profiles_klassenstufe_check;
@@ -270,6 +286,9 @@ comment on column public.student_profiles.datenschutzhinweis_version is
   'Version des Datenschutzhinweises der Registrierung, z. B. schueler-dsh-v1-2026-11-29 (R-S13).';
 comment on column public.student_profiles.letzte_aktivitaet_am is
   'Letzte Nutzung des Kontos (höchstens einmal täglich aktualisiert) – Grundlage für die Löschung nach 24 Monaten Inaktivität (M-7, S-009).';
+comment on column public.student_profiles.loeschwarnung_gesendet_am is
+  'Zeitpunkt der Vorwarnmail vor der Löschung wegen Inaktivität (S-009). Gilt nur, wenn sie nach der letzten Aktivität liegt; '
+  'wird bei der nächsten Anmeldung (get_my_student_account) auf null gesetzt. Nur serverseitig.';
 
 drop trigger if exists student_profiles_set_updated_at on public.student_profiles;
 create trigger student_profiles_set_updated_at
@@ -356,7 +375,7 @@ create index if not exists parental_consents_eltern_email_idx
 -- Kontolöschung (R-S6, Legal 3.6). KEIN Fremdschlüssel (überlebt die
 -- Löschkaskade), keine Kinderdaten, nur die frühere Konto-ID als Pseudonym.
 -- Frist: bis aufbewahren_bis (Ende des dritten Kalenderjahres nach Widerruf
--- bzw. Löschung); Löschung der abgelaufenen Zeilen: S-009.
+-- bzw. Löschung); Löschung der abgelaufenen Zeilen: schueler_aufraeumen_nachweise (S-009).
 -- ---------------------------------------------------------------------
 create table if not exists public.parental_consent_nachweise (
   id                          uuid primary key default gen_random_uuid(),
@@ -370,12 +389,18 @@ create table if not exists public.parental_consent_nachweise (
   mail_text_version           text null,
   widerrufen_am               timestamptz null,
   konto_geloescht_am          timestamptz not null default now(),
-  loeschgrund                 text not null check (loeschgrund in (
-                                'widerruf_eltern', 'konto_selbst', 'sonstiges')),
+  loeschgrund                 text not null
+                                constraint parental_consent_nachweise_loeschgrund_check
+                                check (loeschgrund in ('widerruf_eltern', 'konto_selbst', 'inaktivitaet', 'sonstiges')),
   kind_informiert             boolean null,
   aufbewahren_bis             date not null,
   constraint parental_consent_nachweise_consent_uniq unique (consent_ref)
 );
+-- Migration: Löschgrund inaktivitaet (S-009)
+alter table public.parental_consent_nachweise drop constraint if exists parental_consent_nachweise_loeschgrund_check;
+alter table public.parental_consent_nachweise add constraint parental_consent_nachweise_loeschgrund_check
+  check (loeschgrund in ('widerruf_eltern', 'konto_selbst', 'inaktivitaet', 'sonstiges'));
+create index if not exists parental_consent_nachweise_frist_idx on public.parental_consent_nachweise (aufbewahren_bis);
 comment on table public.parental_consent_nachweise is
   'Nachweis erteilter Eltern-Freigaben nach Löschung des Kontos (Art. 5 Abs. 2, 7 Abs. 1, 17 Abs. 3 lit. e DSGVO). '
   'Nur service_role (GF/DSB). Ohne Vorname/Kontodaten des Kindes. Löschen nach aufbewahren_bis (S-009).';
@@ -553,7 +578,7 @@ begin
   if old.bestaetigt_am is null then
     return old;
   end if;
-  if v_grund is null or v_grund not in ('widerruf_eltern', 'konto_selbst') then
+  if v_grund is null or v_grund not in ('widerruf_eltern', 'konto_selbst', 'inaktivitaet') then
     v_grund := 'sonstiges';
   end if;
   insert into public.parental_consent_nachweise (
@@ -904,12 +929,15 @@ $$;
 -- ---------------------------------------------------------------------
 -- RPC: get_my_student_account – eigener Stand für das Dashboard
 -- Nebenwirkungen (deshalb volatile):
---   * letzte_aktivitaet_am höchstens einmal je Tag aktualisieren (M-7)
+--   * letzte_aktivitaet_am höchstens einmal je Tag aktualisieren (M-7) und
+--     eine Vorwarnung vor der Löschung wegen Inaktivität zurücksetzen (S-009)
 --   * Von den Eltern freigegebenes Konto ist sicher 16 → freigabe_art =
 --     'selbst_ab_16' (Legal 3.3 (2)); ab jetzt entscheidet das Kind selbst.
 -- Rückgabe: null (noch kein Profil) oder jsonb mit Profil und Freigabe-Stand
 -- eltern.zustand: nicht_gesendet | wird_gesendet | gesendet | abgelaufen |
---   fehlgeschlagen | ersetzt | unbekannt | bestaetigt (| abgelehnt | widerrufen nur Altbestand)
+--   fehlgeschlagen | ersetzt | unbekannt | bestaetigt | adresse_geloescht
+--   (S-009: Adresse 7 Tage nach Ablauf/Ersetzen gelöscht → neue Adresse nötig)
+--   (| abgelehnt | widerrufen nur Altbestand)
 -- ---------------------------------------------------------------------
 create or replace function public.get_my_student_account()
 returns jsonb
@@ -938,8 +966,11 @@ begin
 
   v_ab16 := public.edufy_schueler_alter_sicher(v_p.geburtsjahr, v_p.geburtsmonat) >= 16;
 
-  if v_p.letzte_aktivitaet_am is null or v_p.letzte_aktivitaet_am < now() - interval '1 day' then
-    update public.student_profiles set letzte_aktivitaet_am = now() where id = v_uid;
+  if v_p.letzte_aktivitaet_am is null or v_p.letzte_aktivitaet_am < now() - interval '1 day'
+     or v_p.loeschwarnung_gesendet_am is not null then
+    update public.student_profiles
+       set letzte_aktivitaet_am = now(), loeschwarnung_gesendet_am = null
+     where id = v_uid;
   end if;
   if v_ab16 and v_p.status = 'aktiv' and v_p.freigabe_art = 'eltern' then
     update public.student_profiles set freigabe_art = 'selbst_ab_16' where id = v_uid;
@@ -957,6 +988,7 @@ begin
       when v_c.bestaetigt_am is not null then 'bestaetigt'
       when v_c.abgelehnt_am is not null then 'abgelehnt'
       when v_c.unbekannt_am is not null then 'unbekannt'
+      when v_c.eltern_email is null then 'adresse_geloescht'
       when v_c.mail_gesendet_am is null and v_c.versand_fehlgeschlagen_am is not null then 'fehlgeschlagen'
       when v_c.ersetzt_am is not null then 'ersetzt'
       when v_c.token_hash is null then 'nicht_gesendet'
@@ -1517,6 +1549,454 @@ begin
 end;
 $$;
 
+-- =====================================================================
+-- S-009 Löschroutinen (Legal 3.6, datenschutz.html, M-2, M-7)
+-- Aufruf täglich durch die Edge Function schueler-aufraeumen (service_role),
+-- Einrichtung: docs/BETRIEB.md. Alle Funktionen:
+--   * nur service_role (siehe Ausführungsrechte unten),
+--   * idempotent (ein zweiter Lauf direkt danach liefert 0),
+--   * Rückgabe = Anzahl betroffener Zeilen, p_dry_run = true zählt nur.
+-- Jede Frist ist genau einmal als *_kandidaten-Funktion formuliert; Zählen
+-- und Ausführen nutzen dieselbe Auswahl.
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- Tabelle: betrieb_protokoll – Ergebnis je Lauf, NUR Zähler und Fehlercodes
+-- (keine personenbezogenen Daten). Zugriff nur service_role. 13 Monate.
+-- ---------------------------------------------------------------------
+create or replace function public.edufy_betrieb_nur_zaehler(p jsonb)
+returns boolean
+language plpgsql
+immutable
+set search_path = ''
+as $$
+declare
+  k text;
+begin
+  if p is null or jsonb_typeof(p) <> 'object' then
+    return false;
+  end if;
+  for k in select jsonb_object_keys(p) loop
+    if k !~ '^[a-z0-9_]{1,60}$' or jsonb_typeof(p -> k) <> 'number' then
+      return false;
+    end if;
+  end loop;
+  return true;
+end;
+$$;
+
+create or replace function public.edufy_betrieb_nur_codes(p text[])
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select p is null
+      or (cardinality(p) <= 50
+          and not exists (select 1 from unnest(p) c where c is null or c !~ '^[A-Z0-9_:]{1,80}$'));
+$$;
+
+create table if not exists public.betrieb_protokoll (
+  id          bigint generated always as identity primary key,
+  lauf_am     timestamptz not null default now(),
+  bereich     text not null check (bereich in ('schueler', 'foerderverein')),
+  dry_run     boolean not null default false,
+  zaehler     jsonb not null default '{}'::jsonb
+                constraint betrieb_protokoll_zaehler_check check (public.edufy_betrieb_nur_zaehler(zaehler)),
+  fehler      text[] null
+                constraint betrieb_protokoll_fehler_check check (public.edufy_betrieb_nur_codes(fehler)),
+  dauer_ms    int null check (dauer_ms is null or dauer_ms >= 0)
+);
+comment on table public.betrieb_protokoll is
+  'Protokoll der Aufräumläufe (S-009): nur Zähler je Schritt und Fehlercodes, keine personenbezogenen Daten. '
+  'Nur service_role. Einträge älter als 13 Monate löscht schueler_aufraeumen_protokoll.';
+create index if not exists betrieb_protokoll_lauf_idx on public.betrieb_protokoll (lauf_am desc);
+
+alter table public.betrieb_protokoll enable row level security;
+revoke all on public.betrieb_protokoll from anon, authenticated;
+grant select, insert, delete on public.betrieb_protokoll to service_role;
+
+drop policy if exists "betrieb_protokoll_kein_zugriff" on public.betrieb_protokoll;
+create policy "betrieb_protokoll_kein_zugriff" on public.betrieb_protokoll
+  for all to anon, authenticated
+  using (false) with check (false);
+
+drop policy if exists "betrieb_protokoll_service_role" on public.betrieb_protokoll;
+create policy "betrieb_protokoll_service_role" on public.betrieb_protokoll
+  for all to service_role
+  using (true) with check (true);
+
+-- NUR Edge Function: einen Lauf protokollieren (prüft: nur Zahlen/Codes)
+create or replace function public.betrieb_protokoll_schreiben(
+  p_bereich   text,
+  p_dry_run   boolean,
+  p_zaehler   jsonb,
+  p_fehler    text[],
+  p_dauer_ms  int
+)
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_id bigint;
+begin
+  if not public.edufy_betrieb_nur_zaehler(p_zaehler) or not public.edufy_betrieb_nur_codes(p_fehler) then
+    raise exception 'EDUFY:PROTOKOLL_UNGUELTIG';
+  end if;
+  insert into public.betrieb_protokoll (bereich, dry_run, zaehler, fehler, dauer_ms)
+  values (p_bereich, coalesce(p_dry_run, false), p_zaehler,
+          case when cardinality(p_fehler) = 0 then null else p_fehler end, p_dauer_ms)
+  returning id into v_id;
+  return v_id;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- Interne Hilfe: Zeitpunkt der letzten Aktivität eines Schülerkontos
+-- (Dashboard-Aufruf, Anmeldung laut Auth, sonst Anlage des Kontos)
+-- ---------------------------------------------------------------------
+create or replace function public.edufy_schueler_letzte_aktivitaet(p_profil_aktiv timestamptz,
+                                                                  p_login timestamptz,
+                                                                  p_angelegt timestamptz)
+returns timestamptz
+language sql
+immutable
+set search_path = ''
+as $$
+  select greatest(p_profil_aktiv, p_login, p_angelegt);
+$$;
+
+-- ---------------------------------------------------------------------
+-- 1) Eltern-Adressen aus nicht erteilten Anfragen (7 Tage, Legal 3.6)
+--    ersetzt/fehlgeschlagen: Adresse UND Token-Hash löschen (Link ist tot)
+--    nur abgelaufen:         Adresse löschen; der Link bleibt zum Ablehnen
+--                            nutzbar (Eltern können jederzeit ablehnen)
+--    Erteilte Freigaben bleiben (Nachweis, solange das Konto besteht).
+-- ---------------------------------------------------------------------
+create or replace function public.edufy_aufr_eltern_adressen_kandidaten()
+returns table (id uuid, link_tot boolean)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select c.id,
+         (c.ersetzt_am is not null or c.versand_fehlgeschlagen_am is not null) as link_tot
+    from public.parental_consents c
+   where c.bestaetigt_am is null
+     and (c.eltern_email is not null
+          or (c.token_hash is not null
+              and (c.ersetzt_am is not null or c.versand_fehlgeschlagen_am is not null)))
+     and (c.ersetzt_am < now() - interval '7 days'
+          or c.versand_fehlgeschlagen_am < now() - interval '7 days'
+          or c.ablauf_am < now() - interval '7 days');
+$$;
+
+create or replace function public.schueler_aufraeumen_eltern_adressen(p_dry_run boolean default false)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_n int;
+begin
+  if coalesce(p_dry_run, false) then
+    select count(*) into v_n from public.edufy_aufr_eltern_adressen_kandidaten();
+    return v_n;
+  end if;
+  update public.parental_consents c
+     set eltern_email = null,
+         token_hash = case when k.link_tot then null else c.token_hash end
+    from public.edufy_aufr_eltern_adressen_kandidaten() k
+   where c.id = k.id;
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 2) token_hash erteilter Freigaben, sobald das Kind sicher 16 ist (Legal 3.6)
+-- ---------------------------------------------------------------------
+create or replace function public.edufy_aufr_token_ab_16_kandidaten()
+returns setof uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select c.id
+    from public.parental_consents c
+    join public.student_profiles p on p.id = c.student_id
+   where c.bestaetigt_am is not null
+     and c.token_hash is not null
+     and public.edufy_schueler_alter_sicher(p.geburtsjahr, p.geburtsmonat) >= 16;
+$$;
+
+create or replace function public.schueler_aufraeumen_token_ab_16(p_dry_run boolean default false)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_n int;
+begin
+  if coalesce(p_dry_run, false) then
+    select count(*) into v_n from public.edufy_aufr_token_ab_16_kandidaten();
+    return v_n;
+  end if;
+  update public.parental_consents c
+     set token_hash = null
+   where c.id in (select public.edufy_aufr_token_ab_16_kandidaten());
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 3) Nachweise nach aufbewahren_bis (Ende des 3. Kalenderjahres) löschen
+--    aufbewahren_bis ist der letzte Tag der Aufbewahrung (Datum Europe/Berlin)
+-- ---------------------------------------------------------------------
+create or replace function public.schueler_aufraeumen_nachweise(p_dry_run boolean default false)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_heute date := (now() at time zone 'Europe/Berlin')::date;
+  v_n     int;
+begin
+  if coalesce(p_dry_run, false) then
+    select count(*) into v_n from public.parental_consent_nachweise n where n.aufbewahren_bis < v_heute;
+    return v_n;
+  end if;
+  delete from public.parental_consent_nachweise n where n.aufbewahren_bis < v_heute;
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 4) Sperrliste nach gesperrt_bis (12 Monate) löschen
+-- ---------------------------------------------------------------------
+create or replace function public.schueler_aufraeumen_sperrliste(p_dry_run boolean default false)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_n int;
+begin
+  if coalesce(p_dry_run, false) then
+    select count(*) into v_n from public.parental_email_sperrliste s where s.gesperrt_bis <= now();
+    return v_n;
+  end if;
+  delete from public.parental_email_sperrliste s where s.gesperrt_bis <= now();
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 5) Schülerkonten, deren E-Mail-Adresse nach 7 Tagen nicht bestätigt ist
+--    (datenschutz.html „Schülerkonto“; die Registrierungsdaten inkl.
+--    Eltern-Adresse stehen bis dahin in den Metadaten). Nur rolle = schueler,
+--    nie Förderverein-Konten.
+-- ---------------------------------------------------------------------
+create or replace function public.edufy_aufr_unbestaetigt_kandidaten()
+returns setof uuid
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if to_regclass('public.foerderverein_profiles') is not null then
+    return query execute
+      'select u.id from auth.users u
+        where u.email_confirmed_at is null
+          and u.created_at < now() - interval ''7 days''
+          and u.raw_user_meta_data ->> ''rolle'' = ''schueler''
+          and not exists (select 1 from public.foerderverein_profiles f where f.id = u.id)';
+  else
+    return query
+      select u.id from auth.users u
+       where u.email_confirmed_at is null
+         and u.created_at < now() - interval '7 days'
+         and u.raw_user_meta_data ->> 'rolle' = 'schueler';
+  end if;
+end;
+$$;
+
+create or replace function public.schueler_aufraeumen_unbestaetigt(p_dry_run boolean default false)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_n int;
+begin
+  if coalesce(p_dry_run, false) then
+    select count(*) into v_n from public.edufy_aufr_unbestaetigt_kandidaten();
+    return v_n;
+  end if;
+  perform set_config('edufy.loeschgrund', 'sonstiges', true);
+  delete from auth.users u where u.id in (select public.edufy_aufr_unbestaetigt_kandidaten());
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 6) Vorwarnung vor der Löschung wegen Inaktivität (M-7): ab
+--    24 Monaten − 30 Tagen ohne Aktivität. Eine Warnung zählt nur, wenn sie
+--    nach der letzten Aktivität verschickt wurde.
+--    Löschung frühestens: 24 Monate nach der Aktivität UND 30 Tage nach der Warnung.
+-- ---------------------------------------------------------------------
+create or replace function public.edufy_aufr_loeschwarnung_kandidaten()
+returns table (id uuid, email text, vorname text, aktivitaet timestamptz)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p.id, u.email, p.vorname,
+         public.edufy_schueler_letzte_aktivitaet(p.letzte_aktivitaet_am, u.last_sign_in_at, p.created_at)
+    from public.student_profiles p
+    join auth.users u on u.id = p.id
+   where public.edufy_schueler_letzte_aktivitaet(p.letzte_aktivitaet_am, u.last_sign_in_at, p.created_at)
+           < now() - (interval '24 months' - interval '30 days')
+     and (p.loeschwarnung_gesendet_am is null
+          or p.loeschwarnung_gesendet_am
+               < public.edufy_schueler_letzte_aktivitaet(p.letzte_aktivitaet_am, u.last_sign_in_at, p.created_at));
+$$;
+
+-- NUR Edge Function: Empfänger der Vorwarnung (enthält E-Mail-Adressen –
+-- nie protokollieren). p_nur_zaehlen = true → nur die Anzahl, keine Daten.
+-- Rückgabe: { anzahl, kandidaten: [ { id, email, vorname, loeschung_ab } ] }
+create or replace function public.schueler_loeschwarnung_kandidaten(p_limit int default 200,
+                                                                   p_nur_zaehlen boolean default false)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_anzahl int;
+  v_liste  jsonb := '[]'::jsonb;
+begin
+  select count(*) into v_anzahl from public.edufy_aufr_loeschwarnung_kandidaten() k where k.email is not null;
+  if not coalesce(p_nur_zaehlen, false) then
+    select coalesce(jsonb_agg(jsonb_build_object(
+             'id', k.id,
+             'email', k.email,
+             'vorname', k.vorname,
+             'loeschung_ab', greatest(k.aktivitaet + interval '24 months', now() + interval '30 days'))
+             order by k.aktivitaet), '[]'::jsonb)
+      into v_liste
+      from (select * from public.edufy_aufr_loeschwarnung_kandidaten() k
+             where k.email is not null
+             order by k.aktivitaet
+             limit greatest(0, least(coalesce(p_limit, 200), 1000))) k;
+  end if;
+  return jsonb_build_object('anzahl', v_anzahl, 'kandidaten', v_liste);
+end;
+$$;
+
+-- NUR Edge Function: Vorwarnung erfolgreich verschickt → Zeitpunkt merken.
+-- Idempotent: nur wenn das Konto noch eine Warnung braucht. Rückgabe 0 oder 1.
+create or replace function public.schueler_loeschwarnung_gesendet(p_student_id uuid)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_n int;
+begin
+  update public.student_profiles p
+     set loeschwarnung_gesendet_am = now()
+   where p.id = p_student_id
+     and p.id in (select k.id from public.edufy_aufr_loeschwarnung_kandidaten() k);
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 7) Inaktive Konten löschen (M-7): 24 Monate ohne Aktivität UND Vorwarnung
+--    (nach der letzten Aktivität) vor mindestens 30 Tagen. Ohne zugestellte
+--    Warnung wird NICHT gelöscht. Löscht auth.users → Kaskade; eine erteilte
+--    Eltern-Freigabe archiviert der Trigger (Löschgrund inaktivitaet).
+-- ---------------------------------------------------------------------
+create or replace function public.edufy_aufr_inaktiv_kandidaten()
+returns setof uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p.id
+    from public.student_profiles p
+    join auth.users u on u.id = p.id
+   where public.edufy_schueler_letzte_aktivitaet(p.letzte_aktivitaet_am, u.last_sign_in_at, p.created_at)
+           < now() - interval '24 months'
+     and p.loeschwarnung_gesendet_am is not null
+     and p.loeschwarnung_gesendet_am
+           >= public.edufy_schueler_letzte_aktivitaet(p.letzte_aktivitaet_am, u.last_sign_in_at, p.created_at)
+     and p.loeschwarnung_gesendet_am <= now() - interval '30 days';
+$$;
+
+create or replace function public.schueler_aufraeumen_inaktiv(p_dry_run boolean default false)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_n int;
+begin
+  if coalesce(p_dry_run, false) then
+    select count(*) into v_n from public.edufy_aufr_inaktiv_kandidaten();
+    return v_n;
+  end if;
+  perform set_config('edufy.loeschgrund', 'inaktivitaet', true);
+  perform set_config('edufy.kind_informiert', 'true', true);
+  delete from auth.users u where u.id in (select public.edufy_aufr_inaktiv_kandidaten());
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 8) Eigenes Protokoll nach 13 Monaten löschen
+-- ---------------------------------------------------------------------
+create or replace function public.schueler_aufraeumen_protokoll(p_dry_run boolean default false)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_n int;
+begin
+  if coalesce(p_dry_run, false) then
+    select count(*) into v_n from public.betrieb_protokoll b where b.lauf_am < now() - interval '13 months';
+    return v_n;
+  end if;
+  delete from public.betrieb_protokoll b where b.lauf_am < now() - interval '13 months';
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
 -- ---------------------------------------------------------------------
 -- Ausführungsrechte. Supabase gibt neuen Funktionen standardmäßig
 -- EXECUTE für anon/authenticated – deshalb überall ausdrücklich setzen.
@@ -1584,5 +2064,38 @@ grant  execute on function public.schueler_eltern_entscheidung_ausfuehren(text, 
 -- Nachweise und Sperrliste: service_role (Supabase-Standard) braucht Tabellenrechte
 grant select, insert, update, delete on public.parental_consent_nachweise to service_role;
 grant select, insert, update, delete on public.parental_email_sperrliste to service_role;
+
+-- S-009 Löschroutinen: interne Hilfen für niemanden, Schritte nur service_role
+revoke execute on function public.edufy_betrieb_nur_zaehler(jsonb) from public, anon, authenticated;
+grant  execute on function public.edufy_betrieb_nur_zaehler(jsonb) to service_role;
+revoke execute on function public.edufy_betrieb_nur_codes(text[]) from public, anon, authenticated;
+grant  execute on function public.edufy_betrieb_nur_codes(text[]) to service_role;
+revoke execute on function public.edufy_schueler_letzte_aktivitaet(timestamptz, timestamptz, timestamptz) from public, anon, authenticated, service_role;
+revoke execute on function public.edufy_aufr_eltern_adressen_kandidaten() from public, anon, authenticated, service_role;
+revoke execute on function public.edufy_aufr_token_ab_16_kandidaten() from public, anon, authenticated, service_role;
+revoke execute on function public.edufy_aufr_unbestaetigt_kandidaten() from public, anon, authenticated, service_role;
+revoke execute on function public.edufy_aufr_loeschwarnung_kandidaten() from public, anon, authenticated, service_role;
+revoke execute on function public.edufy_aufr_inaktiv_kandidaten() from public, anon, authenticated, service_role;
+
+revoke execute on function public.betrieb_protokoll_schreiben(text, boolean, jsonb, text[], int) from public, anon, authenticated;
+grant  execute on function public.betrieb_protokoll_schreiben(text, boolean, jsonb, text[], int) to service_role;
+revoke execute on function public.schueler_aufraeumen_eltern_adressen(boolean) from public, anon, authenticated;
+grant  execute on function public.schueler_aufraeumen_eltern_adressen(boolean) to service_role;
+revoke execute on function public.schueler_aufraeumen_token_ab_16(boolean) from public, anon, authenticated;
+grant  execute on function public.schueler_aufraeumen_token_ab_16(boolean) to service_role;
+revoke execute on function public.schueler_aufraeumen_nachweise(boolean) from public, anon, authenticated;
+grant  execute on function public.schueler_aufraeumen_nachweise(boolean) to service_role;
+revoke execute on function public.schueler_aufraeumen_sperrliste(boolean) from public, anon, authenticated;
+grant  execute on function public.schueler_aufraeumen_sperrliste(boolean) to service_role;
+revoke execute on function public.schueler_aufraeumen_unbestaetigt(boolean) from public, anon, authenticated;
+grant  execute on function public.schueler_aufraeumen_unbestaetigt(boolean) to service_role;
+revoke execute on function public.schueler_loeschwarnung_kandidaten(int, boolean) from public, anon, authenticated;
+grant  execute on function public.schueler_loeschwarnung_kandidaten(int, boolean) to service_role;
+revoke execute on function public.schueler_loeschwarnung_gesendet(uuid) from public, anon, authenticated;
+grant  execute on function public.schueler_loeschwarnung_gesendet(uuid) to service_role;
+revoke execute on function public.schueler_aufraeumen_inaktiv(boolean) from public, anon, authenticated;
+grant  execute on function public.schueler_aufraeumen_inaktiv(boolean) to service_role;
+revoke execute on function public.schueler_aufraeumen_protokoll(boolean) from public, anon, authenticated;
+grant  execute on function public.schueler_aufraeumen_protokoll(boolean) to service_role;
 
 commit;

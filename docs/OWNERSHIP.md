@@ -11,6 +11,7 @@ Dateinamen sind Muster. Stand Sprint 1: Repo-Root enthält die HTML-Seiten, SQL 
 | **Gemeinsam** | **nur nach Freigabe durch edufy-pm** | `index.html`, Navigation/Header/Footer, `css/*` (global), `js/supabase*.js`, `js/auth*.js`, `vercel.json`, Impressum/Datenschutz/AGB |
 | Landingpage (Sprint-Rolle) | edufy-dev-landing | nur per Sprint-Freigabe: `index.html`, `impressum.html`, `datenschutz.html`, `fonts/*`, `sql/landing*.sql` |
 | Steuerung | edufy-pm | `docs/BACKLOG.md`, `docs/OWNERSHIP.md` |
+| Design | edufy-design | `css/edufy-*.css`, `assets/icons/*`, `docs/design/*`; Seiten nur mit PM-Freigabe (D-002) |
 | Recht | edufy-legal | `docs/legal/*` (inkl. `docs/legal/vertraege/`) (nur Berichte, kein Code) |
 | Steuer | edufy-steuer | `docs/steuer/*` (nur Berichte, kein Code) |
 | Feedback | jeweiliger Test-User | `feedback/<rolle>/*` |
