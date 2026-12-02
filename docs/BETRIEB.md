@@ -211,3 +211,24 @@ Getestet am 2026-12-02 gegen ein lokales PostgreSQL 16 mit Supabase-Stubs (Rolle
 
 Förderverein (F-004): `betrieb_protokoll` akzeptiert schon `bereich = 'foerderverein'`. Die Aufräumroutine dafür
 fehlt noch.
+
+## 8. Weitere tägliche Aufräumläufe (andere Bereiche)
+
+Zusätzlich zur Schüler-Routine täglich per pg_cron als service_role ausführen (jeweils vorher einmal mit Probelauf ansehen):
+
+```sql
+select public.foerderverein_aufraeumen(true);   -- Probelauf, zählt nur
+select public.foerderverein_aufraeumen();       -- Förderverein: unbestätigte Konten, Einladungen, Anfragen
+select public.warteliste_aufraeumen();          -- Warteliste: unbestätigt > 30 Tage, Abmeldungen
+select public.edufy_offer_aufrufe_aufraeumen(); -- Unternehmen: Aufrufzähler älter als 400 Tage
+```
+
+Beispiel-Job (nachdem pg_cron aktiv ist):
+
+```sql
+select cron.schedule('edufy-bereiche-aufraeumen', '25 3 * * *', $$
+  select public.foerderverein_aufraeumen();
+  select public.edufy_offer_aufrufe_aufraeumen();
+$$);
+```
+`warteliste_aufraeumen()` legt sein eigenes Cron-Job an, wenn pg_cron beim Einspielen von `sql/landing_waitlist.sql` schon aktiv war.

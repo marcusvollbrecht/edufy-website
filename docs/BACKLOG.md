@@ -87,6 +87,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] Schulstatistik für Unternehmen: Darf die Merkliste (aggregiert, k=10) für Interessen-Statistiken genutzt werden? Heute in der Datenschutzerklärung ausgeschlossen, technisch vorbereitet aber AUS. Zählt das Pilot-Limit 20 gleichzeitig aktive oder alle jemals aufgenommenen Unternehmen?
 - [ ] Widerruf der Schulleitung: Pilotvereinbarung „pausiert“ (heute technisch) oder „beendet“ (so im Vertragsentwurf pv-fv Nr. 2.3)?
 - [ ] Höhe der Beteiligung (30 %) gegenüber der Schulleitung nennen? (Test: Schulleiterin würde ohne Zahl nicht zustimmen; Legal empfiehlt Ja, E-V1)
+- [ ] Anwalt: neue Frage zum externen Bewerbungslink für Minderjährige auf angebote.html (Pilotbedingungen § 7/§ 8 Abs. 4) – Schalter bewerbung_extern_erlaubt vor echtem Pilot ggf. aus
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
 ## Backlog
@@ -130,12 +131,14 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [x] S-015 | S | P1 | Schüler-Registrierung wertet Einladungslink aus: `#schule=<uuid>` → Schulname via rpc fv_schule_kurzinfo, register_student setzt school_id nur nach edufy_schule_einladbar() — Owner: edufy-dev-schueler „Konto“
 - [ ] F-013 | F | P2 | Benachrichtigungsmails an Verein nach Entscheidung/Widerruf der Schulleitung, Bestätigung bei Kündigung; Plausibilitätsprüfung der Schulleitungs-Adresse (bis F-005) — Quelle: Bericht Sprint 4 FV
 
-- [ ] U-006 | U | P1 | Nachbesserung Unternehmen (Testrunde 1): optionales Feld „So bewirbst du dich“ (Link zur Karriereseite, Schalter, ANWALT-Frage 4 markiert) statt totem Kontakt-Knopf, Zeitangabe zur Kontaktfunktion, Pilotbedingungen vor Absenden verlinken, Infos „nach dem Pilot“, Jugendarbeitsschutz-Hinweis bei Mindestalter < 15, Vergütungsfeld, Veröffentlichen klarer, Formular am Handy früher, abgelaufener Pilot ohne Bearbeiten, Beispiel-IDs korrigieren, Aufrufzähler je Angebot (anonym) — Quelle: feedback/unternehmen/2026-12-02-unternehmensbereich.md
+- [x] U-006 | U | P1 | Nachbesserung Unternehmen (Testrunde 1): optionales Feld „So bewirbst du dich“ (Link zur Karriereseite, Schalter, ANWALT-Frage 4 markiert) statt totem Kontakt-Knopf, Zeitangabe zur Kontaktfunktion, Pilotbedingungen vor Absenden verlinken, Infos „nach dem Pilot“, Jugendarbeitsschutz-Hinweis bei Mindestalter < 15, Vergütungsfeld, Veröffentlichen klarer, Formular am Handy früher, abgelaufener Pilot ohne Bearbeiten, Beispiel-IDs korrigieren, Aufrufzähler je Angebot (anonym) — Quelle: feedback/unternehmen/2026-12-02-unternehmensbereich.md
 - [x] G-008 | G | P1 | Landingpage: Unternehmens-Karte ehrlich (keine Kontaktanfragen versprechen), „Pilot anfragen“ → registrierung-unternehmen.html, Links zu angebote.html, Förderverein-Registrierung und Schüler-Konto — Quelle: feedback/unternehmen/2026-12-02-unternehmensbereich.md
 
 - [ ] F-014 | F | P1 | Nachbesserung Testrunde 3: Status nach Schulleitungs-Zustimmung korrekt („Zustimmung liegt vor – Pilotvereinbarung fehlt“), Gremien-Checkbox ersetzen durch Abfrage (ja/nein/weiß nicht) + Status „Gremien in Klärung“ ohne Pflicht für die Schule, Nachweis für die Schulleitung (Bestätigungsmail + Druckansicht), Vorschau der Schulleitungsseite im Dashboard, QR-Texte widerspruchsfrei je Schulkanal-Erlaubnis, Druckvorlage Aushang/Elternbrief + Kurzcode, einladung.html auch für Eltern, Sätze zu Schülerdaten präzise (Rückfall), Dashboard mobil einklappbar, Einladungs-Annahme mit vorausgefüllter Adresse, Rückfrage-Option für die Schulleitung — Quelle: feedback/foerderverein/2026-12-02-dashboard-schulleitung.md
 
 - [ ] S-016 | S | P2 | Schulzuordnung: in datenschutz.html (Schülerkonto) erwähnen; Verhalten bei pausiertem/beendetem Verein (Zuordnung ausblenden/entfernen); nachträgliche Zuordnung bestehender Konten per Einladungslink; Playwright-Altskript test_all.py (15 Fehler Berufe/Navigator) an S-012-Stand anpassen — Quelle: Bericht S-015
+
+- [ ] G-009 | G | P1 | Datenschutz-Sammelnachtrag: Schulzuordnung (S-016), Aufrufzähler + externer Bewerbungslink + Vergütungsfeld (U-006), Bestätigungsmail an Schulleitung + neue Status (F-014) — Owner: edufy-dev-landing, nach Abschluss F-014
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
