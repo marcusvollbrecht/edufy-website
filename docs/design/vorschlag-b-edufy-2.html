@@ -1,0 +1,460 @@
+<!doctype html>
+<!-- Vorschlag B „Edufy 2.0“ – von Marcus am 2026-12-02 eingebracht (Original-Styleguide, unverändert übernommen).
+     Hinweis PM: Lädt Google Fonts per Script – das ist nur für diese interne Vorschau ok; im Produkt müssen
+     Montserrat/Inter lokal (fonts/) ausgeliefert werden (siehe G-002, kein Request an Google). -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Edufy 2.0 — Styleguide für Berufsorientierung</title>
+<script>
+if (navigator.onLine) {
+  const fonts = document.createElement('link');
+  fonts.rel = 'stylesheet';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Montserrat:wght@400..800&display=swap';
+  document.head.append(fonts);
+}
+</script>
+<style id="tokens">
+:root {
+  --navy:#0B2D5C; --orange:#FF7A00; --blue:#2563EB;
+  --mist:#F3F5F8; --slate:#374151; --white:#FFFFFF;
+  --font-heading:Montserrat,system-ui,sans-serif;
+  --font-body:Inter,system-ui,sans-serif;
+  --step-0:1rem; --step-1:1.125rem; --step-2:1.375rem;
+  --step-3:clamp(1.75rem,4vw,2.875rem); --step-4:clamp(2.5rem,7vw,5.75rem);
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem;
+  --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem;
+  --radius-sm:.5rem; --radius-md:1rem; --radius-lg:1.5rem;
+  --max-width:76rem; --target:2.75rem; --focus-width:3px;
+  --page:var(--mist); --surface:var(--white); --text:var(--navy);
+  --muted:var(--slate); --action:var(--blue); --on-action:var(--white);
+  --on-orange:#151C28; --line:#CDD7E4; --control:#63758D;
+  --focus:#1746B0; --soft:#EAF1FC;
+  --success:#176044; --warning:#815000; --error:#A61B29;
+  --shadow:0 12px 32px rgb(11 45 92 / .08);
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --page:#081525; --surface:#10243D; --text:#F4F7FF; --muted:#CBD7E9;
+  --action:#9DBDFF; --on-action:#10243D; --line:#364D69; --control:#8097B4;
+  --focus:#B2CBFF; --soft:#192F50; --success:#83E0B0; --warning:#FFD18C;
+  --error:#FFABB1; --shadow:none;
+  color-scheme:dark;
+}
+/* Layoutschwellen in den Komponenten: 40rem und 64rem. */
+</style>
+<script>
+(() => {
+  const preference = matchMedia('(prefers-color-scheme: dark)');
+  let mode = 'system';
+  try {
+    const saved = localStorage.getItem('edufy-theme');
+    if (['light', 'dark'].includes(saved)) mode = saved;
+  } catch {}
+  const render = () => {
+    document.documentElement.dataset.theme = mode === 'system'
+      ? (preference.matches ? 'dark' : 'light') : mode;
+  };
+  render();
+  preference.addEventListener('change', render);
+  document.addEventListener('DOMContentLoaded', () => {
+    const select = document.querySelector('#theme');
+    select.value = mode;
+    select.addEventListener('change', () => {
+      mode = select.value;
+      try { localStorage.setItem('edufy-theme', mode); } catch {}
+      render();
+    });
+  });
+})();
+</script>
+<noscript><style>
+.js-only { display:none !important; }
+</style></noscript>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--text); font:var(--step-0)/1.62 var(--font-body); }
+h1,h2,h3,h4 { margin:0; font-family:var(--font-heading); line-height:1.12; letter-spacing:-.035em; overflow-wrap:anywhere; }
+h1 { font-size:var(--step-4); }
+h2 { font-size:var(--step-3); }
+h3 { font-size:var(--step-2); }
+h4 { font-size:var(--step-1); }
+p { margin:.65em 0; max-width:67ch; }
+p:last-child { margin-bottom:0; }
+a { color:var(--action); text-underline-offset:.2em; }
+a:hover { text-decoration-thickness:2px; }
+:focus-visible { outline:var(--focus-width) solid var(--focus); outline-offset:3px; }
+[hidden] { display:none !important; }
+svg { display:block; }
+.defs { position:absolute; width:0; height:0; }
+.wrap { width:min(var(--max-width),100% - clamp(2rem,7vw,6rem)); margin-inline:auto; }
+.skip { position:absolute; top:.5rem; left:.5rem; z-index:4; background:var(--surface); padding:.75rem; }
+.skip:not(:focus) { clip-path:inset(50%); }
+.site-header { background:var(--surface); border-bottom:1px solid var(--line); }
+.top { min-height:5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; padding-block:.75rem; }
+.wordmark { display:inline-flex; gap:.625rem; align-items:center; color:inherit; font:800 1.65rem var(--font-heading); letter-spacing:-.065em; text-decoration:none; }
+.mark { width:2.5rem; height:2.5rem; flex:none; }
+.theme { display:flex; align-items:center; gap:var(--s2); font-size:.875rem; }
+.contents { border-top:1px solid var(--line); }
+.contents ul, .preview-nav ul { display:flex; flex-wrap:wrap; gap:.1rem .25rem; margin:0; padding:.25rem 0; list-style:none; }
+.contents ul { margin-inline:auto; }
+.contents a,.preview-nav a { display:inline-flex; align-items:center; min-height:var(--target); padding-inline:.65rem; color:inherit; font-weight:650; font-size:.875rem; text-decoration:none; border-radius:var(--radius-sm); }
+.contents a:hover,.preview-nav a:hover { background:var(--soft); text-decoration:underline; }
+.hero { margin-top:clamp(1rem,3vw,2rem); background:var(--navy); color:var(--white); --focus:#FFD18C; border-radius:var(--radius-lg); padding:clamp(1.25rem,5vw,4.75rem); display:grid; align-items:center; gap:var(--s6); overflow:hidden; }
+.hero h1 { max-width:9ch; }
+.hero p { color:#DFEAFB; font-size:var(--step-1); max-width:40ch; }
+.hero-art { width:min(100%,24rem); margin-inline:auto; }
+.eyebrow { display:block; margin-bottom:var(--s4); font-size:.77rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+.hero .eyebrow { color:#FFD18C; }
+.hero .row { margin-top:var(--s5); }
+section.chapter { margin-block:clamp(2.75rem,7vw,6rem); scroll-margin-top:1rem; }
+.chapter-head { display:grid; gap:.45rem; margin-bottom:var(--s5); }
+.chapter-head p { color:var(--muted); margin:0; }
+.grid { display:grid; gap:var(--s4); }
+.grid > * { min-width:0; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:clamp(1rem,2.3vw,1.65rem); }
+.panel > :first-child { margin-top:0; }
+.row { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); }
+.stack { display:grid; gap:var(--s4); }
+small,.meta { color:var(--muted); }
+.meta { font-size:.875rem; }
+.bubble { display:inline-flex; border-radius:99px; padding:.2rem .65rem; background:var(--soft); color:var(--text); font-size:.82rem; font-weight:700; }
+.logo-sample { display:grid; place-items:center; min-height:8.5rem; border-radius:var(--radius-sm); padding:1rem; color:var(--navy); background:var(--mist); margin-bottom:var(--s3); }
+.logo-sample.inverse { color:white; background:var(--navy); }
+.logo-sample .mark { width:3.25rem; height:3.25rem; }
+.logo-sample.mono { color:var(--navy); }
+.swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:var(--s3); }
+.swatch { overflow:hidden; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); }
+.swatch-color { height:4.5rem; background:var(--sample); }
+.swatch-body { display:grid; gap:.1rem; padding:.8rem; }
+code,pre,textarea.tokens { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+code { overflow-wrap:anywhere; }
+.type-display { display:block; margin:.6rem 0; font:800 clamp(2rem,6vw,4.75rem)/1.04 var(--font-heading); letter-spacing:-.07em; }
+.type-body { font-size:var(--step-1); }
+.type-scale { display:grid; gap:.5rem; margin-top:1rem; }
+.type-scale div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.25rem 1rem; border-top:1px solid var(--line); padding-top:.45rem; }
+.btn,select,input,textarea { font:inherit; color:inherit; }
+.btn { display:inline-flex; justify-content:center; align-items:center; gap:.45rem; min-height:var(--target); border:1px solid transparent; padding:.58rem 1rem; border-radius:var(--radius-sm); font-weight:740; text-decoration:none; cursor:pointer; line-height:1.25; text-align:center; }
+.primary { background:var(--action); color:var(--on-action); }
+.accent { background:var(--orange); color:var(--on-orange); border-color:currentColor; }
+.secondary { background:var(--surface); color:var(--text); border-color:var(--control); }
+.ghost { background:transparent; color:var(--action); text-decoration:underline; }
+.btn:hover:not(:disabled) { box-shadow:inset 0 0 0 2px currentColor; }
+.btn:active:not(:disabled) { translate:0 1px; }
+.btn:disabled { background:var(--soft); color:var(--muted); border-color:var(--line); cursor:default; }
+.btn[aria-pressed="true"] { background:var(--soft); box-shadow:inset 0 0 0 2px currentColor; }
+label { font-weight:680; }
+input,select,textarea { min-height:var(--target); border:1px solid var(--control); border-radius:var(--radius-sm); background:var(--surface); padding:.55rem .65rem; max-width:100%; min-width:0; }
+.field { display:grid; gap:.3rem; }
+.field input { width:100%; }
+[aria-invalid="true"] { border-color:var(--error); }
+.notice { padding:.65rem .85rem; border-inline-start:4px solid currentColor; background:var(--soft); border-radius:var(--radius-sm); }
+.success { color:var(--success); } .warning { color:var(--warning); } .error { color:var(--error); }
+.status { min-height:1.65em; color:var(--muted); }
+details { border-top:1px solid var(--line); }
+summary { cursor:pointer; font-weight:730; min-height:var(--target); padding:.6rem 0; }
+.preview { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); box-shadow:var(--shadow); }
+.preview + .preview { margin-top:var(--s5); }
+.preview-bar { padding:.85rem clamp(1rem,3vw,2rem); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem; border-bottom:1px solid var(--line); }
+.preview-body { padding:clamp(1rem,3vw,2rem); }
+.preview-title { background:var(--navy); color:white; --focus:#FFD18C; border-radius:var(--radius-md); padding:clamp(1rem,4vw,3rem); margin-bottom:var(--s5); }
+.preview-title p { color:#DFEAFB; }
+.profile { display:flex; flex-direction:column; gap:.6rem; }
+.profile .bubble { align-self:flex-start; }
+.profile .row { margin-top:auto; padding-top:.4rem; }
+.profile p { margin:0 0 .4rem; }
+.progress { width:100%; height:.85rem; accent-color:var(--action); }
+.checks { margin:.6rem 0; padding-left:1.35rem; }
+.checks li + li { margin-top:.4rem; }
+.tokens { width:100%; min-height:17rem; margin-top:var(--s3); font-size:.84rem; resize:vertical; white-space:pre; }
+.table { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); margin:0; }
+.table > div { display:contents; }
+.table dt,.table dd { margin:0; padding:.55rem .3rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.table dd { font-weight:720; }
+footer { border-top:1px solid var(--line); padding:1.5rem 0 2.5rem; color:var(--muted); }
+@media (min-width:40rem) {
+  .hero { grid-template-columns:1.2fr 1fr; }
+  .two,.three { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:64rem) {
+  .three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+  .btn:active:not(:disabled) { translate:none; }
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="compass" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M32 6v6m0 40v6M6 32h6m40 0h6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M47 17 38 38 26 26Z" fill="var(--needle, #FF7A00)"/>
+    <path d="M17 47 26 26 38 38Z" fill="currentColor"/>
+  </symbol>
+</svg>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="site-header" id="start">
+  <div class="top wrap">
+    <a class="wordmark" href="#start"><svg class="mark" aria-hidden="true"><use href="#compass"/></svg>Edufy</a>
+    <div class="theme js-only"><label for="theme">Darstellung</label><select id="theme"><option value="system">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
+  </div>
+  <nav class="contents" aria-label="Styleguide"><ul class="wrap">
+    <li><a href="#marke">Marke</a></li><li><a href="#farben">Farben</a></li><li><a href="#typografie">Typografie &amp; Raster</a></li><li><a href="#ui">Komponenten</a></li><li><a href="#beispiele">Website-Beispiele</a></li><li><a href="#barrierefreiheit">Barrierefreiheit</a></li><li><a href="#design-tokens">Design Tokens</a></li>
+  </ul></nav>
+</header>
+<main id="inhalt" class="wrap" tabindex="-1">
+  <div class="hero">
+    <div><span class="eyebrow">Edufy 2.0 · Styleguide</span><h1>Dein Weg.<br>Deine Zukunft.</h1>
+      <p>Berufsorientierung für Menschen, die herausfinden möchten, welche Aufgaben, Arbeitsorte und Einstiege zu ihnen passen.</p>
+      <div class="row"><a class="btn accent" href="#beispiele">Website-Beispiele ansehen</a></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 360 360" aria-hidden="true">
+      <circle cx="180" cy="180" r="158" fill="none" stroke="#7193C0" stroke-dasharray="2 7"/>
+      <circle cx="180" cy="180" r="127" fill="none" stroke="#7193C0" stroke-opacity=".6"/>
+      <path d="M180 11v338M11 180h338M65 65l230 230m0-230L65 295" fill="none" stroke="#7193C0" stroke-opacity=".45"/>
+      <circle cx="180" cy="180" r="3" fill="#FF7A00"/><circle cx="180" cy="22" r="4" fill="#FF7A00"/><circle cx="180" cy="338" r="4" fill="#FF7A00"/>
+      <use href="#compass" x="86" y="86" width="188" height="188"/>
+    </svg>
+  </div>
+  <section class="chapter" id="marke">
+    <header class="chapter-head"><h2>Marke &amp; Logo</h2><p>Edufy macht berufliche Möglichkeiten vergleichbar. Die Kompassnadel steht für Orientierung und die eigene Entscheidung.</p></header>
+    <div class="grid three">
+      <article class="panel"><div class="logo-sample"><span class="wordmark"><svg class="mark" aria-hidden="true"><use href="#compass"/></svg>Edufy</span></div><h3>Primärmarke</h3><p>Navy und Orange auf hellen Hintergründen. Für Website-Kopfzeile und Dokumente.</p></article>
+      <article class="panel"><div class="logo-sample inverse"><span class="wordmark"><svg class="mark" aria-hidden="true"><use href="#compass"/></svg>Edufy</span></div><h3>Inverse Marke</h3><p>Weiß und Orange auf Navy. Für dunkle Flächen mit ruhigem Hintergrund.</p></article>
+      <article class="panel"><div class="logo-sample mono"><svg class="mark" role="img" aria-label="Einfarbiger Edufy-Kompass" style="--needle:currentColor"><use href="#compass"/></svg></div><h3>Einfarbiges Signet</h3><p>Für kleine Anwendungen, App-Icon und einfarbigen Druck. Freiraum rundum mindestens ¼ der Signetbreite.</p></article>
+    </div>
+    <details style="margin-top:1rem"><summary>SVG-Datei und Anwendungsregeln</summary>
+      <p>Richtwerte für Webansichten: Signet ab 24 px, Wort-Bild-Marke ab 112 px Breite. Proportionen und Nadelstellung beibehalten. Auf Fotos eine ruhige, deckende Logofläche verwenden.</p>
+      <button class="btn secondary js-only" id="download-logo" type="button">Farbige Bildmarke als SVG speichern</button>
+    </details>
+    <div class="grid two" style="margin-top:1rem">
+      <article class="panel"><h3>Sprache</h3><p>Direkte Du-Ansprache, konkrete Tätigkeiten und klare nächste Schritte. Beispiel „Vergleiche Aufgaben und finde einen Einstieg, der zu dir passt.“ Die Begriffe White Collar und Blue Collar dienen der internen Einordnung. Auf der Website stehen „Büro &amp; Dienstleistungen“ und „Handwerk &amp; Produktion“.</p></article>
+      <article class="panel"><h3>Bildsprache</h3><p>Zeige Menschen bei echten Tätigkeiten in Werkstatt, Produktion, Büro und im Kundenkontakt. Verwende vergleichbare Bildausschnitte und Platzierung. Zeige unterschiedliche Menschen in beiden Berufswelten. Alt-Texte beschreiben die Aufgabe, wenn sie für den Inhalt wichtig ist.</p></article>
+    </div>
+  </section>
+  <section class="chapter" id="farben">
+    <header class="chapter-head"><h2>Farben &amp; Kontrast</h2><p>Beide Berufswelten nutzen dieselbe Farb- und Aktionshierarchie.</p></header>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-color" style="--sample:var(--navy)"></div><div class="swatch-body"><strong>Navy</strong><code>#0B2D5C</code><small>Marke und Titel</small></div></div>
+      <div class="swatch"><div class="swatch-color" style="--sample:var(--orange)"></div><div class="swatch-body"><strong>Orange</strong><code>#FF7A00</code><small>Akzent und Nadel</small></div></div>
+      <div class="swatch"><div class="swatch-color" style="--sample:var(--blue)"></div><div class="swatch-body"><strong>Blau</strong><code>#2563EB</code><small>Links und Aktionen</small></div></div>
+      <div class="swatch"><div class="swatch-color" style="--sample:var(--mist)"></div><div class="swatch-body"><strong>Nebelgrau</strong><code>#F3F5F8</code><small>Seitenhintergrund</small></div></div>
+      <div class="swatch"><div class="swatch-color" style="--sample:var(--slate)"></div><div class="swatch-body"><strong>Schiefer</strong><code>#374151</code><small>Sekundärtext</small></div></div>
+      <div class="swatch"><div class="swatch-color" style="--sample:var(--white)"></div><div class="swatch-body"><strong>Weiß</strong><code>#FFFFFF</code><small>Flächen und Invers</small></div></div>
+    </div>
+    <div class="grid two" style="margin-top:1rem">
+      <article class="panel"><h3>Farben im Interface</h3><p>Auf Orange steht dunkler Text. Blau für Links und Primäraktionen auf hellen Flächen. Im Dark Mode werden Flächen, Text, Rahmen und Fokus über semantische Tokens angepasst. Orange bleibt als Markenakzent erhalten.</p><div class="row"><span class="bubble success">Erfolg</span><span class="bubble warning">Hinweis</span><span class="bubble error">Fehler</span></div></article>
+      <article class="panel"><h3>Kontrastpaare</h3><dl class="table">
+        <div><dt>Navy auf Weiß</dt><dd data-pair="#0B2D5C,#FFFFFF">13,60 : 1</dd></div>
+        <div><dt>Blau auf Weiß</dt><dd data-pair="#2563EB,#FFFFFF">5,17 : 1</dd></div>
+        <div><dt>Blau auf Nebelgrau</dt><dd data-pair="#2563EB,#F3F5F8">4,73 : 1</dd></div>
+        <div><dt>Dunkler Text auf Orange</dt><dd data-pair="#151C28,#FF7A00">6,54 : 1</dd></div>
+        <div><dt>Weiß auf Orange · nur dekorativ</dt><dd data-pair="#FFFFFF,#FF7A00">2,61 : 1</dd></div>
+        <div><dt>Dark Mode · Text auf Fläche</dt><dd data-pair="#F4F7FF,#10243D">14,60 : 1</dd></div>
+        <div><dt>Dark Mode · Link auf Fläche</dt><dd data-pair="#9DBDFF,#10243D">8,31 : 1</dd></div>
+      </dl></article>
+    </div>
+  </section>
+  <section class="chapter" id="typografie">
+    <header class="chapter-head"><h2>Typografie &amp; Raster</h2><p>Montserrat für Marke und Überschriften, Inter für Text, Formulare und Navigation.</p></header>
+    <div class="grid two">
+      <article class="panel"><h3>Schriftmuster</h3><span class="type-display">Berufe entdecken</span><p class="type-body">Vergleiche, was du im Alltag machst, wo du arbeitest und wie du in den Beruf einsteigen kannst.</p>
+        <div class="type-scale"><div><strong>Hero · Montserrat 700–800</strong><code>40–92 px</code></div><div><strong>Abschnitt · Montserrat 700</strong><code>28–46 px</code></div><div><strong>Karte · Montserrat 700</strong><code>22 px</code></div><div><strong>Text · Inter 400</strong><code>16 px / 1,62</code></div><div><strong>Labels · Inter 650–740</strong><code>14–16 px</code></div></div>
+      </article>
+      <article class="panel"><h3>Layoutregeln</h3><dl class="table"><div><dt>Mobil · unter 40 rem</dt><dd>1 Spalte</dd></div><div><dt>Tablet · ab 40 rem</dt><dd>2 Spalten</dd></div><div><dt>Desktop · ab 64 rem</dt><dd>2–3 Spalten</dd></div><div><dt>Maximale Inhaltsbreite</dt><dd>76 rem</dd></div><div><dt>Abstandsreihe</dt><dd>4–64 px</dd></div><div><dt>Rundungen</dt><dd>8 / 16 / 24 px</dd></div></dl><p>Schwellen bei 16 px Standardschrift entsprechen 640 und 1024 px. Die Spaltenzahl folgt der verfügbaren Breite. Profilkarten verwenden dieselbe Reihenfolge und gleichwertige Aktionen.</p></article>
+    </div>
+  </section>
+  <section class="chapter" id="ui">
+    <header class="chapter-head"><h2>UI-Komponenten</h2><p>Eine Primäraktion pro Bereich. Einheitliche Interaktionszustände in beiden Berufswelten.</p></header>
+    <div class="grid two">
+      <article class="panel"><h3>Aktionen &amp; Zustände</h3><p>Elemente per Maus oder Tabulatortaste erkunden.</p><div class="row"><a href="#beispiele" class="btn primary">Primär</a><a href="#marke" class="btn secondary">Sekundär</a><a href="#farben" class="btn ghost">Textaktion</a><button type="button" class="btn" disabled>Deaktiviert</button></div><p class="meta">Hover ergänzt einen Innenrahmen. Tastaturfokus erhält einen äußeren Ring. Der gedrückte Zustand eines Merken-Schalters bleibt sichtbar.</p></article>
+      <article class="panel"><h3>Formular &amp; Validierung</h3><p>Demo mit lokaler Prüfung.</p>
+        <form id="form-demo" class="stack js-only" novalidate>
+          <div class="field"><label for="interest">Interesse (Pflichtfeld)</label><input id="interest" name="interest" required aria-describedby="interest-hint"><small id="interest-hint">Zum Beispiel Technik, Kommunikation oder Organisation.</small><small class="error" id="interest-error" hidden>Fehler: Gib ein Interesse ein.</small></div>
+          <div class="row"><button class="btn primary" type="submit">Interesse übernehmen</button></div><p class="status" id="form-status" role="status"></p>
+        </form>
+        <noscript><p>Die Formular-Demo benötigt JavaScript.</p></noscript>
+      </article>
+      <article class="panel"><h3>Feedback</h3><p class="notice success"><strong>Erfolg.</strong> Das Profil ist auf deiner Merkliste.</p><p class="notice warning"><strong>Hinweis.</strong> Vergleiche einen zweiten Beruf.</p><p class="notice error"><strong>Fehler.</strong> Gib ein Interesse ein und versuche es erneut.</p></article>
+      <article class="panel"><h3>Navigation &amp; Zusatzinfos</h3><p>Navigation nutzt echte Links, Filter echte Schaltflächen. Auf schmalen Ansichten umbrechen die Navigationslinks. Zusatzinformationen lassen sich bei Bedarf öffnen.</p><details><summary>Welche Einstiege gibt es?</summary><p>Je nach Beruf kommen Ausbildung, Studium, Praktikum oder Quereinstieg infrage.</p></details></article>
+    </div>
+  </section>
+  <section class="chapter" id="beispiele">
+    <header class="chapter-head"><h2>Responsive Website-Beispiele</h2><p>Startseite mit Berufssuche und persönlicher Kompass mit nächsten Schritten. Die Beispiele enthalten fiktive Daten.</p></header>
+    <article class="preview" aria-labelledby="preview-start">
+      <header class="preview-bar">
+        <span class="wordmark"><svg class="mark" aria-hidden="true"><use href="#compass"/></svg>Edufy</span>
+        <nav class="preview-nav" aria-label="Beispielnavigation"><ul><li><a href="#profile">Berufe</a></li><li><a href="#kompass">Mein Kompass</a></li></ul></nav>
+      </header>
+      <div class="preview-body">
+        <div class="preview-title"><h3 id="preview-start">Finde heraus, was zu dir passt.</h3><p>Entdecke zwei Berufswelten und vergleiche Aufgaben, Arbeitsorte und Einstiege.</p><a class="btn accent" href="#profile">Berufe entdecken</a></div>
+        <h3 id="profile">Berufsprofile</h3>
+        <div class="js-only">
+          <div class="row" role="group" aria-label="Berufswelt filtern" style="margin-top:.75rem">
+            <button type="button" class="btn secondary" data-filter="all" aria-pressed="true" aria-controls="profile-list">Alle</button>
+            <button type="button" class="btn secondary" data-filter="office" aria-pressed="false" aria-controls="profile-list">Büro &amp; Dienstleistungen</button>
+            <button type="button" class="btn secondary" data-filter="trade" aria-pressed="false" aria-controls="profile-list">Handwerk &amp; Produktion</button>
+          </div>
+          <p class="status" id="filter-status" role="status">2 Berufsprofile sichtbar.</p>
+        </div>
+        <div class="grid two" id="profile-list">
+          <article class="panel profile" data-track="office">
+            <span class="bubble">Büro &amp; Dienstleistungen</span><h4>Kaufleute für Büromanagement</h4>
+            <p>Termine koordinieren, Anfragen bearbeiten und Abläufe im Team organisieren.</p>
+            <p class="meta">Einstieg über duale Ausbildung · Arbeitsort Büro</p>
+            <details><summary>Profil ansehen</summary><p>Du arbeitest mit Kalendern, Tabellen und Geschäftsdokumenten. Ein Praktikum im Büro zeigt dir, wie Aufgaben im Alltag zusammenlaufen.</p></details>
+            <div class="row js-only"><button type="button" class="btn secondary save" aria-pressed="false" aria-label="Kaufleute für Büromanagement merken">Merken</button></div>
+          </article>
+          <article class="panel profile" data-track="trade">
+            <span class="bubble">Handwerk &amp; Produktion</span><h4>Industriemechaniker:innen</h4>
+            <p>Bauteile montieren, Maschinen prüfen und Störungen im Team beheben.</p>
+            <p class="meta">Einstieg über duale Ausbildung · Arbeitsort Werkhalle</p>
+            <details><summary>Profil ansehen</summary><p>Du arbeitest mit technischen Zeichnungen, Werkzeugen und Messgeräten. Ein Praktikum in der Werkhalle zeigt dir den Ablauf von Montage und Wartung.</p></details>
+            <div class="row js-only"><button type="button" class="btn secondary save" aria-pressed="false" aria-label="Industriemechaniker:innen merken">Merken</button></div>
+          </article>
+        </div>
+        <p class="status js-only" id="save-status" role="status"></p>
+        <div class="grid two" style="margin-top:1rem">
+          <article class="panel"><span class="meta">Kurs · 20 Minuten</span><h4>Meine Stärken erkunden</h4><p>Halte fest, welche Aufgaben dir liegen und welche Arbeitsumgebung dich interessiert.</p><details><summary>Kursinhalt ansehen</summary><p>Notiere drei Tätigkeiten, die dir leichtfallen. Ordne jeder Tätigkeit eine Stärke zu und prüfe, in welchen Berufsprofilen du sie einsetzen kannst.</p></details></article>
+          <article class="panel"><span class="meta">Stellenkarte · Beispielangebot</span><h4>Praktikum zur Berufsorientierung</h4><p>Eine Woche Einblick in kaufmännische Abläufe oder technische Fertigung.</p><details><summary>Angebot ansehen</summary><p>Die Beispielkarte zeigt Einsatzbereich, Dauer und Einstieg. Ein echtes Angebot ergänzt Arbeitsort, Frist und Bewerbungsweg.</p></details></article>
+        </div>
+      </div>
+    </article>
+    <article class="preview" id="kompass" aria-labelledby="kompass-heading">
+      <header class="preview-bar"><h3 id="kompass-heading">Mein Kompass</h3><span class="bubble">Dashboard-Beispiel</span></header>
+      <div class="preview-body grid two">
+        <div class="panel"><h4>Dein Orientierungsfortschritt</h4><p id="progress-label">2 von 4 Schritten abgeschlossen</p><progress class="progress" value="2" max="4" aria-labelledby="progress-label">50 %</progress>
+          <ul class="checks"><li>Erledigt · Interessen gesammelt</li><li>Erledigt · Stärken beschrieben</li><li>Offen · Zwei Profile vergleichen</li><li>Offen · Praxiseinblick planen</li></ul>
+        </div>
+        <div class="panel"><h4>Merkliste</h4><p id="saved-count">0 Profile gemerkt.</p><ul id="saved-list" hidden></ul><a href="#profile" class="btn secondary">Zu den Berufsprofilen</a><p class="meta">Die Merkliste gilt bis zum Neuladen.</p></div>
+      </div>
+    </article>
+  </section>
+  <section class="chapter" id="barrierefreiheit">
+    <header class="chapter-head"><h2>Barrierefreiheit</h2><p>Prüfkriterien für die Umsetzung nach WCAG 2.2 AA.</p></header>
+    <div class="grid two">
+      <article class="panel"><h3>Visuelle Gestaltung</h3><ul class="checks">
+        <li>Textkontrast mindestens 4,5 : 1 für normalen Text und 3 : 1 für großen Text.</li>
+        <li>Für erforderliche visuelle Grenzen, Zustände und informative Grafiken mindestens 3 : 1 zu angrenzenden Farben vorsehen.</li>
+        <li>Interaktive Komponenten möglichst mit 44 × 44 CSS-Pixel großen Zielen gestalten. WCAG 2.2 AA fordert grundsätzlich 24 × 24 CSS-Pixel mit definierten Ausnahmen.</li>
+        <li>Beschriftungen und sichtbare Zustände ergänzen Farben. Inhalte bei 320 CSS-Pixel Breite und vergrößerter Schrift prüfen.</li>
+      </ul></article>
+      <article class="panel"><h3>Bedienung &amp; Semantik</h3><ul class="checks">
+        <li>Sprunglink, sichtbaren Tastaturfokus und eine logische Fokusreihenfolge bereitstellen.</li>
+        <li>Ein sichtbares Label pro Eingabe, verständliche Fehlertexte und Statusmeldungen für dynamische Änderungen verwenden.</li>
+        <li>Überschriften hierarchisch gliedern, dekorative SVGs ausblenden und informative Bilder beschriften.</li>
+        <li>Systemdarstellung und reduzierte Bewegung berücksichtigen. Beide Farbschemata mit assistiven Technologien prüfen.</li>
+      </ul><p><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 beim W3C</a></p></article>
+    </div>
+  </section>
+  <section class="chapter" id="design-tokens">
+    <header class="chapter-head"><h2>Design Tokens</h2><p>Die CSS-Variablen steuern die gezeigten Komponenten. Setze für eine manuelle Auswahl <code>data-theme="light"</code> oder <code>data-theme="dark"</code> am HTML-Element. Der integrierte Umschalter folgt standardmäßig dem Betriebssystem.</p></header>
+    <div class="panel">
+      <div class="row js-only"><button type="button" class="btn secondary" id="copy-tokens">CSS kopieren</button><span class="status" id="copy-status" role="status"></span></div>
+      <div class="js-only"><label for="token-code">CSS für beide Farbschemata</label><textarea class="tokens" id="token-code" readonly spellcheck="false" wrap="off"></textarea></div>
+      <noscript><p>Die Token-Definitionen stehen im HTML-Quelltext im Style-Element mit der ID <code>tokens</code>.</p></noscript>
+    </div>
+  </section>
+  <section class="chapter" aria-labelledby="basis-heading">
+    <header class="chapter-head"><h2 id="basis-heading">Grundlage &amp; Prüfstand</h2></header>
+    <div class="panel"><p>Der Guide übernimmt Farbwelt, Schriftrollen und Claim aus dem Briefing und dem Chat. Brandboard und HTML-Datei der Vorversion waren nicht zugänglich. Die Kompassgeometrie, die semantischen Farben beider Oberflächen und die Beispiellayouts sind neue Ausarbeitungen.</p><p>Die Beispiele laufen lokal im Browser. Angebote und Fortschritt sind Beispieldaten. Montserrat und Inter werden bei verfügbarer Verbindung über Google Fonts geladen. Offline oder bei blockiertem Abruf verwendet der Guide installierte Schriften oder den Systemstandard. Ein vollständiges WCAG-Audit, Tests mit Screenreadern und eine Prüfung auf physischen Mobilgeräten stehen aus.</p></div>
+  </section>
+</main>
+<footer><div class="wrap row"><strong>Edufy 2.0</strong><a href="#start">Nach oben</a></div></footer>
+<script>
+const filterButtons = [...document.querySelectorAll('[data-filter]')];
+const profiles = [...document.querySelectorAll('[data-track]')];
+const filterStatus = document.querySelector('#filter-status');
+filterButtons.forEach(button => button.addEventListener('click', () => {
+  const track = button.dataset.filter;
+  filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  profiles.forEach(profile => { profile.hidden = track !== 'all' && profile.dataset.track !== track; });
+  const count = profiles.filter(profile => !profile.hidden).length;
+  filterStatus.textContent = count === 1 ? '1 Berufsprofil sichtbar.' : count + ' Berufsprofile sichtbar.';
+}));
+
+const saved = new Set();
+const savedList = document.querySelector('#saved-list');
+const savedCount = document.querySelector('#saved-count');
+const saveStatus = document.querySelector('#save-status');
+profiles.forEach(profile => {
+  const button = profile.querySelector('.save');
+  const name = profile.querySelector('h4').textContent;
+  button.addEventListener('click', () => {
+    const active = !saved.has(name);
+    if (active) saved.add(name);
+    else saved.delete(name);
+    button.setAttribute('aria-pressed', String(active));
+    button.textContent = active ? '✓ Merken' : 'Merken';
+    saveStatus.textContent = active ? name + ' wurde gemerkt.' : name + ' wurde aus der Merkliste entfernt.';
+    savedCount.textContent = saved.size === 1 ? '1 Profil gemerkt.' : saved.size + ' Profile gemerkt.';
+    savedList.replaceChildren(...Array.from(saved, title => {
+      const item = document.createElement('li');
+      item.textContent = title;
+      return item;
+    }));
+    savedList.hidden = saved.size === 0;
+  });
+});
+
+const form = document.querySelector('#form-demo');
+const interest = document.querySelector('#interest');
+const error = document.querySelector('#interest-error');
+const formStatus = document.querySelector('#form-status');
+function clearError() {
+  error.hidden = true;
+  interest.removeAttribute('aria-invalid');
+  interest.setAttribute('aria-describedby', 'interest-hint');
+}
+interest.addEventListener('input', () => {
+  if (interest.value.trim()) clearError();
+  formStatus.textContent = '';
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const value = interest.value.trim();
+  if (!value) {
+    error.hidden = false;
+    interest.setAttribute('aria-invalid', 'true');
+    interest.setAttribute('aria-describedby', 'interest-hint interest-error');
+    formStatus.textContent = 'Das Formular enthält einen Fehler.';
+    interest.focus();
+    return;
+  }
+  clearError();
+  formStatus.textContent = 'Interesse übernommen: ' + value;
+});
+
+const tokenCode = document.querySelector('#token-code');
+tokenCode.value = document.querySelector('#tokens').textContent.trim();
+document.querySelector('#copy-tokens').addEventListener('click', async () => {
+  const status = document.querySelector('#copy-status');
+  try {
+    await navigator.clipboard.writeText(tokenCode.value);
+    status.textContent = 'CSS kopiert.';
+  } catch {
+    tokenCode.focus();
+    tokenCode.select();
+    status.textContent = 'CSS ist markiert und kann mit der Kopiertaste kopiert werden.';
+  }
+});
+
+document.querySelector('#download-logo').addEventListener('click', () => {
+  const symbol = document.querySelector('#compass');
+  const paths = symbol.innerHTML.replaceAll('currentColor', '#0B2D5C').replace('var(--needle, #FF7A00)', '#FF7A00');
+  const file = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title"><title id="title">Edufy-Kompass</title>' + paths + '</svg>';
+  const url = URL.createObjectURL(new Blob([file], {type:'image/svg+xml'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'edufy-kompass.svg';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body>
+</html>

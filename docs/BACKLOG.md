@@ -48,6 +48,7 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 ## Design-Wunsch Marcus (2026-12-02)
 - Neues Farbschema: **helle Grautöne, Gelbtöne, Pink/Lila-Akzente**. **Eigene Icons im neuen CI** statt Standard-Icons/Emojis.
 - [ ] D-001 | G | P1 | Designsystem: css/edufy-tokens.css, css/edufy-base.css, assets/icons/*.svg, docs/design/README.md, Vorschau docs/design/vorschau.html — Owner: edufy-design
+- [ ] D-003 | G | P1 | Design-Richtung entscheiden: Vorschlag A (D-001: warme Grautöne, Gelb, Pink/Lila, eigene Icons – docs/design/vorschau.html) vs. Vorschlag B „Edufy 2.0“ von Marcus (Navy/Orange/Blau, Montserrat/Inter, Kompass-Logo, Dark Mode – docs/design/vorschlag-b-edufy-2.html). Bei B: Schriften lokal ausliefern (kein Google-Request), Icons im B-Stil neu zeichnen — Entscheidung Marcus
 - [ ] D-002 | G | P1 | Rollout des Designsystems auf alle Seiten (nach Freigabe D-001 durch Marcus und nach Abschluss Sprint 4) — Owner: edufy-design + Bereichsentwickler
 
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
