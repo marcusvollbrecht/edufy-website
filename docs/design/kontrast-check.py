@@ -141,6 +141,13 @@ PAIRS = [
     ('--ed-icon-accent', '--ed-surface', D, 'Icon-Akzent Orange (dekorativ)'),
     ('--ed-white', '--ed-orange', D, 'Weiß auf Orange – NIE für Text'),
     ('--ed-dark-deco', '--ed-dark-bg', D, 'Illustration-Linien auf Navy (dekorativ)'),
+    # D-005: Seitenkopf-Band (.ed-pagehead) – Navy in beiden Modi, Tokens wie .ed-on-dark
+    ('--ed-dark-text', '--ed-dark-bg', T, 'Seitenkopf: h1 auf Band'),
+    ('--ed-dark-muted', '--ed-dark-bg', T, 'Seitenkopf: Lead auf Band'),
+    ('--ed-dark-accent', '--ed-dark-bg', T, 'Seitenkopf: Eyebrow auf Band'),
+    ('--ed-dark-focus', '--ed-dark-bg', G, 'Seitenkopf: Fokus (h1 tabindex=-1) auf Band'),
+    ('--ed-dark-muted', '--ed-dark-field', T, 'Seitenkopf: neutrale Pill auf Band'),
+    ('--ed-dark-bg', '--ed-bg', D, 'Seitenkopf-Band gegen Seitenfläche (dekorativ)'),
 ]
 
 

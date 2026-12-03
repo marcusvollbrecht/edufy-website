@@ -104,7 +104,7 @@ Skala (`--ed-fs-*`): xs 13 · sm 14 · base 16 (Zeilenhöhe 1,62) · lg 18 · xl
 
 ## 4 Kontraste (WCAG 2.x, berechnet)
 
-Berechnet mit `python3 docs/design/kontrast-check.py --md` (relative Luminanz sRGB, Werte aus der CSS-Datei, nicht abgeschrieben). Soll: Text 4,5 : 1; Grafik/Ränder/Fokus 3 : 1; „Deko“ = kein Soll, nur dokumentiert. Ergebnis: **67 Paare × 2 Modi, alle Pflichtpaare erfüllt.**
+Berechnet mit `python3 docs/design/kontrast-check.py --md` (relative Luminanz sRGB, Werte aus der CSS-Datei, nicht abgeschrieben). Soll: Text 4,5 : 1; Grafik/Ränder/Fokus 3 : 1; „Deko“ = kein Soll, nur dokumentiert. Ergebnis: **88 Paare × 2 Modi, alle Pflichtpaare erfüllt** (Stand D-005).
 
 Wichtigste Werte: Orange-Button #151C28 auf #FF7A00 **6,54 : 1** (Hover 7,50) · Weiß auf Orange **2,61 : 1 → nie Text** · Orange-Wörter im Hero auf Navy **5,20 : 1** · Primär-Button Weiß auf Blau **5,17 : 1** · Textlink auf Sektion **5,75 : 1** · Feldrand ≥ **4,04 : 1** · Fokusring ≥ **7,09 : 1** (Navy-Fläche: Gelb #FFD18C **9,55 : 1**) · Dark Mode Text ≥ **12,53 : 1**.
 
@@ -204,7 +204,7 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 - Header: `<a class="ed-logo" href="index.html" aria-label="Edufy – Startseite"><svg viewBox="0 0 206 64" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-logo"/></svg></a>` (40 px hoch).
 - Nicht verzerren, nicht umfärben, keine Schatten/Konturen, orange Spitze immer rechts, Punkt immer orange. Auf Fotos nur mit ruhiger Navy- oder Weißfläche darunter.
 - Alt-Text: „Edufy“ (bzw. mit Claim „Edufy – Bildung, Beruf, Perspektive“); als Link „Edufy – Startseite“.
-- Root-`favicon.svg` ist seit G-001 = `assets/logo/favicon.svg` und auf allen Seiten eingebunden. Ein `apple-touch-icon.png` (180 px) aus dem App-Icon exportieren, sobald Marcus das Logo freigibt.
+- Root-`favicon.svg` ist seit G-001 = `assets/logo/favicon.svg` und auf allen Seiten eingebunden. `assets/logo/apple-touch-icon.png` (180 × 180, aus `edufy-app-icon.svg` ohne Eckenradius – iOS rundet selbst) ist seit D-005 über `tools/shell-head.html` auf allen Seiten eingebunden. `og-image.png` (1200 × 630, Navy, Logo invers, Claim „Dein Kompass für Bildung und Beruf.“ mit orangen Schlüsselwörtern, Hero-Illustration) wurde lokal per Playwright aus einer Vorlage mit den echten Tokens/Schriften gerendert; Vorlage und Renderskript liegen wie der Logo-Generator nicht im Repo (Scratchpad edufy-design).
 
 ## 6 Komponenten (`css/edufy-base.css`)
 
@@ -223,6 +223,7 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 | Akkordeon | `.ed-details` | `<details>/<summary>` |
 | Tabelle | `.ed-table-wrap`, `.ed-table`, `.ed-num` | Zahlen rechtsbündig, tabellarische Ziffern |
 | Header/Nav | `.ed-header[data-ed-header]`, `__inner`, `__menu`, `__tools`, `__auth`, `__icon`, `__btn`, `__logout`, `.ed-logo`, `.ed-nav`, `__list`, `__item`, `__toggle[data-ed-current]`, `__panel`, `a[aria-current=page]`, `.ed-theme` (`__toggle`, `__panel`, `__opt`) | Disclosure-Muster, s. u.; Vorlage `tools/shell-header.html`. (`__actions`, `__cta`, `.ed-hide-mobile` nur noch in der Vorschau) |
+| Seitenkopf (D-005) | `.ed-pagehead` (automatisch dunkel), optional `.ed-eyebrow`, `h1`, `.ed-lead`/`__lead`; mit Symbol/Status: `__inner`, `__icon`, `__body`, `__aside` | **Alle Seiten außer Startseite** (Hero) und einladung.html (Hero in `<main>`): schmales Navy-Band als erstes Kind von `<main>`, genau eine h1 darin. In schmalen Spalten (fv-main, konto, eu-main, lp-confirm) läuft die Fläche per `box-shadow` + `clip-path` bis an den Fensterrand, Text bündig mit dem Inhalt; ganzseitig mit `.ed-container` innen (Inhalts-, Rechtsseiten). `main:has(> .ed-pagehead:first-child)` ohne Innenabstand oben. Mobil (< 40 rem) kompakter, Symbol aus. Leerer Lead ausgeblendet. Kontraste: h1 13,60 · Lead 11,20 · Eyebrow 5,20 · Fokus 9,55 (beide Modi). forced-colors: Trennlinie unten; Druck: ohne Fläche, dunkle Schrift, Linie unten. Ersetzt `.page-hero` (inhalte), `.konto-kopf`, `.eu-title`, `.lp-confirm h1`, `.ed-prose h1` |
 | Hero | `.ed-hero` (automatisch dunkel), `__grid`, `__title`, `__lead`, `__actions`, `__art` | Navy, SVG-Illustration rechts |
 | Feature-Leiste | `.ed-features` (ul), `.ed-feature`, `__title`, `__text`, `.ed-icon-tile` | weiße Karte, überlappt den Hero |
 | Footer | `.ed-footer` (automatisch dunkel), `__grid`, `__brand`, `__cols`, `__col`, `__title`, `__bottom`, `__pilot` | enthält dieselben Links wie die Dropdowns (No-JS-Rückfall); Vorlage `tools/shell-footer.html` |
@@ -372,3 +373,7 @@ Seiten-eigene Statusfarben (z. B. Badges in Dashboards) → `.ed-pill--ok/--warn
 In die Basis übernommen und in den Bereichen gelöscht: `.ed-btn--danger` (ersetzt `lp-btn-danger`, `konto-btn--gefahr`, `fv-btn--gefahr`, `eu-btn--danger`), `.ed-pill--neutral` (`eu-pill--neutral`), `.ed-note--block`/`--symbol`/`--sm` und automatischer Block ohne Symbol (`fv-note`, `fv-note--kurz`, `eu-note`, `eu-note--icon`, `.konto .ed-note:not(:has(…))`, `.wl-form .ed-note`), Masken-Symbole `--ed-mask-*` (`--fv-i-*`), `.ed-error` leer/Symbol (`eu-err`, `konto-err`, `.fv-seite .ed-error::before`, `.form-error:empty`), `.ed-steps--vertical`, `.ed-steps__zwischen`, `is-current` (`fv-steps`, `eu-timeline`, `konto-steps__zwischen`, `.ed-steps li.done`), Rechtsseiten `.ed-prose`/`.ed-draft`/`.ed-ph` (`lp-legal`, `lp-draft`, `ph`), helle Druck-Tokens (Druckblöcke in `edufy-foerderverein.css` und `edufy-konto.css`), Fokus auf `[tabindex=-1]` (sieben Bereichsregeln), Ghost-Hover-Korrektur (`edufy-konto.css`), `[aria-busy]`. Die fünf `<style>`-Blöcke der Förderverein-Seiten stehen jetzt in `css/edufy-foerderverein.css`; damit enthält keine Seite mehr Inline-CSS und alle Seiten mit CSP-Meta haben `style-src 'self'`.
 
 Offene Konsistenzpunkte (bewusst nicht per CSS gelöst): siehe Abschlussbericht D-004 bzw. Backlog.
+
+## 11 Einheitliche Seitenköpfe (D-005, 2026-12-03)
+
+Entscheidung Marcus 2026-12-03: überall schmales Navy-Band (`.ed-pagehead`, Abschnitt 6) statt teils schlichter h1, teils Eyebrow. Rechtsseiten bekommen ein ruhiges Band nur mit h1 und Kurzzeile; der Lesetext darunter bleibt unverändert hell mit `--ed-measure` (Lesefreundlichkeit unberührt, Entwurfsbanner direkt unter dem Band). `.ed-on-dark` setzt zusätzlich `--ed-surface-alt` auf `--ed-dark-field` (neutrale Pill auf Navy 13,51 : 1 statt heller Kasten). Schülerkonto: per JS gefüllte Hinweise tragen `ed-note--symbol` (Status-Banner mit eigenem `<svg>` bewusst ohne). Geprüft in `tests/e2e/seitenkopf.test.js` (alle Seiten × 390/1280 × hell/dunkel, Pixelprobe Fensterrand, Kontraste, Druck, forced-colors).

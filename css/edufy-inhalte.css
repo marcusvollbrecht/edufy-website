@@ -14,18 +14,9 @@ body.ed-root > main { flex: 1; width: 100%; }
 main :where(h1, h2, h3, p, li, dt, dd, td, th, label, legend, summary, a, span) { overflow-wrap: break-word; hyphens: auto; }
 main :where(ul, ol) { padding-left: 1.25rem; }
 
-/* Seitenkopf: Navy-Band wie der Hero, aber kompakt (Inhalte stehen im Vordergrund) */
-.page-hero { padding-block: clamp(1.5rem, 4vw, 2.75rem); }
-.page-hero__inner { display: flex; gap: var(--ed-space-4); align-items: flex-start; }
-.page-hero__icon { background: var(--ed-soft); color: var(--ed-dark-text); --ed-icon-accent: var(--ed-dark-accent); }
-.page-hero h1 { font-size: var(--ed-fs-2xl); font-weight: var(--ed-fw-extrabold); margin-bottom: var(--ed-space-2); }
-.page-hero p { color: var(--ed-text-muted); font-size: var(--ed-fs-lg); max-width: 40rem; }
-@media (max-width: 39.99rem) {
-  .page-hero__icon { display: none; }
-  .page-hero p { font-size: var(--ed-fs-base); }
-}
-
+/* Seitenkopf: .ed-pagehead aus edufy-base.css (D-005, früher .page-hero hier) */
 .wrap { padding-block: var(--ed-space-5) var(--ed-space-7); }
+.ed-pagehead:not([hidden]) + .wrap { padding-top: 0; }
 .demo-wrap { padding-bottom: 0; }
 
 /* ================= Text-Helfer ================= */
@@ -315,5 +306,4 @@ main a[href^="mailto:"] { display: inline-flex; align-items: center; min-height:
 /* ================= Druck ================= */
 @media print {
   .compare-bar, .filters, .filter-bar, .share, .detail-actions, .merken, .cmp { display: none !important; }
-  .page-hero { background: none; }
 }

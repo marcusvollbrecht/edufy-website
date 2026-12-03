@@ -201,7 +201,6 @@
 
 /* ================= Bestätigungsseite Warteliste ================= */
 .lp-confirm { flex: 1; width: 100%; max-width: 44rem; margin-inline: auto; padding: var(--ed-space-6) var(--ed-gutter) var(--ed-space-7); }
-.lp-confirm h1 { font-size: var(--ed-fs-2xl); margin-bottom: var(--ed-space-3); }
 .lp-confirm .ed-lead { margin-bottom: var(--ed-space-5); }
 .lp-confirm #status, .lp-confirm noscript .ed-note { margin-bottom: var(--ed-space-5); }
 .lp-confirm #status strong { display: block; color: var(--_fg); }

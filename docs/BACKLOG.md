@@ -162,7 +162,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 
 - [ ] U-007 | U | P3 | Status „zurückgezogen“ für Angebote unterscheidbar machen (Datenfeld, SQL) — Quelle: Bericht D-002 Unternehmen
 
-- [ ] D-005 | G | P1 | Seitenköpfe vereinheitlichen – Entscheidung Marcus 2026-12-03: überall schmales dunkelblaues Band (Navy-Band vs. schlichte h1 vs. Eyebrow), einladung.html h1 in main, Konto-Hinweise mit Symbol, Deno-Ports bei parallelen Läufen, og-image.png + Apple-Touch-Icon im neuen CI — Quelle: Bericht D-004
+- [x] D-005 | G | P1 | Seitenköpfe vereinheitlichen – Entscheidung Marcus 2026-12-03: überall schmales dunkelblaues Band (Navy-Band vs. schlichte h1 vs. Eyebrow), einladung.html h1 in main, Konto-Hinweise mit Symbol, Deno-Ports bei parallelen Läufen, og-image.png + Apple-Touch-Icon im neuen CI — Quelle: Bericht D-004
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)

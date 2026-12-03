@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # E2E: Edge Function schueler-aufraeumen (S-009) → Mini-PostgREST (pgrest_mock.ts) → Postgres, Mail-Mock.
 # Quelle: QA-Scratchpad s009/e2e.sh. Braucht ein laufendes Postgres über PGHOST/PGPORT/PGUSER (run-all.sh startet eines)
-# und deno. Ports: EDUFY_TEST_DENO_PORT (Basis, Standard 18780) + 10 (Mock), + 11..13 (Function-Instanzen).
+# und deno. Ports: erste vier freie aus dem Block „aufraeumen_e2e“ (tests/deno/ports.json, Basis EDUFY_TEST_DENO_PORT 18780):
+# Mock, drei Function-Instanzen. Paralleler zweiter Lauf → nächste freie Ports des Blocks.
 set -u
 D=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$D/../.." && pwd); FN=$REPO/supabase/functions/schueler-aufraeumen/index.ts
-B=${EDUFY_TEST_DENO_PORT:-18780}; MP=$((B+10)); P1=$((B+11)); P2=$((B+12)); P3=$((B+13))
+PORTS=$(deno run --allow-read --allow-env --allow-net "$D/ports.ts" aufraeumen_e2e 4) || { echo "FEHLER keine freien Ports: $PORTS"; exit 2; }
+read -r MP P1 P2 P3 <<< "$PORTS"
 export E2E_DB=t_aufraeumen_e2e
 LOG=$(mktemp -d "${TMPDIR:-/tmp}/edufy-e2e-log.XXXXXX")
 P="psql -X -q -v ON_ERROR_STOP=1 -d $E2E_DB"; Q() { psql -X -At -d $E2E_DB <<< "$1"; }
@@ -25,7 +27,8 @@ for i in $(seq 1 100); do
   curl -s -o /dev/null 127.0.0.1:$MP/rpcs && curl -s -o /dev/null 127.0.0.1:$P1/ && curl -s -o /dev/null 127.0.0.1:$P2/ && curl -s -o /dev/null 127.0.0.1:$P3/ && break
   sleep 0.2
 done
-: > /dev/null
+# Antworten müssen von unseren Prozessen kommen – ist einer beendet (Port doch belegt), lieber laut abbrechen
+kill -0 $M $F1 $F2 $F3 2>/dev/null || { echo "FEHLER Mock/Function nicht gestartet (Port belegt?) – Logs: $LOG"; kill $M $F1 $F2 $F3 2>/dev/null; echo "ERGEBNIS 0 1"; exit 1; }
 pass=0; fail=0
 chk() { if [[ "$2" == $3 ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FEHLER $1: ist=[$2] soll=[$3]"; fi; }
 call() { curl -s -w ' %{http_code}' -X "${METHOD:-POST}" "$@"; }

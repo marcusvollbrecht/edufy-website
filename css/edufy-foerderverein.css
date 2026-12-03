@@ -17,7 +17,6 @@ body.fv-seite { min-height: 100vh; min-height: 100dvh; display: flex; flex-direc
 }
 .fv-main--breit { max-width: calc(52rem + 2 * var(--ed-gutter)); }
 .fv-main > * + * { margin-top: var(--ed-space-5); }
-.fv-main > h1 + * { margin-top: var(--ed-space-3); }
 .fv-seite main h1 { font-size: clamp(1.875rem, 1.35rem + 2.2vw, 2.75rem); }
 .fv-seite main h2 { font-size: clamp(1.25rem, 1.1rem + .7vw, 1.5rem); }
 .fv-seite main h3 { font-size: var(--ed-fs-lg); font-weight: var(--ed-fw-bold); letter-spacing: -0.01em; }
@@ -150,9 +149,11 @@ body.fv-seite { min-height: 100vh; min-height: 100dvh; display: flex; flex-direc
 #druck { display: none; }
 
 /* einladung.html – freundlich für Schülerinnen, Schüler und Eltern */
+/* einladung.html: Hero steht (D-005) als erstes Kind in <main class="fv-einladung">, Inhalt darunter in .fv-main */
+.fv-einladung { flex: 1 0 auto; width: 100%; }
 .fv-einladung-hero { padding-block: clamp(2.25rem, 6vw, 4rem); }
 .fv-einladung-hero .ed-container { max-width: calc(52rem + 2 * var(--ed-gutter)); display: grid; gap: var(--ed-space-6); align-items: center; }
-.fv-einladung-hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: var(--ed-lh-tight); max-width: 18ch; }
+.fv-seite .fv-einladung-hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: var(--ed-lh-tight); max-width: 18ch; }
 .fv-einladung-hero .ed-bubble { margin-bottom: var(--ed-space-4); }
 .fv-einladung-hero .ed-hero__lead { max-width: 40rem; }
 .fv-hero-eltern { margin-top: var(--ed-space-4); }

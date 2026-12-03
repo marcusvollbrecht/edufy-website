@@ -93,12 +93,12 @@ body.ed-root { margin: 0; }
 
 /* ================= Dunkle Markenfläche =================
  * .ed-on-dark setzt die semantischen Tokens lokal um – alle Komponenten darin passen sich an.
- * .ed-hero und .ed-footer sind automatisch dunkle Flächen. */
-.ed-on-dark, .ed-hero, .ed-footer {
+ * .ed-hero, .ed-pagehead und .ed-footer sind automatisch dunkle Flächen. */
+.ed-on-dark, .ed-hero, .ed-pagehead, .ed-footer {
   --ed-text: var(--ed-dark-text); --ed-heading: var(--ed-dark-text); --ed-text-muted: var(--ed-dark-muted);
   --ed-link: var(--ed-dark-link); --ed-link-hover: var(--ed-dark-text);
   --ed-accent-text: var(--ed-dark-accent); --ed-focus: var(--ed-dark-focus); --ed-control: var(--ed-dark-control);
-  --ed-surface: transparent; --ed-soft: rgb(255 255 255 / .1);
+  --ed-surface: transparent; --ed-surface-alt: var(--ed-dark-field); --ed-soft: rgb(255 255 255 / .1);
   --ed-logo-ink: var(--ed-dark-text); --ed-logo-word: var(--ed-dark-text);
   /* Status (Hinweise, Fehler, Pills) wie im Dunkelmodus – sonst heller Kasten mit weißer Schrift (D-004) */
   --ed-ok: var(--ed-dark-ok); --ed-ok-bg: var(--ed-dark-ok-bg); --ed-warn: var(--ed-dark-warn); --ed-warn-bg: var(--ed-dark-warn-bg);
@@ -455,6 +455,45 @@ body.ed-root { margin: 0; }
 @media (min-width: 52rem) { .ed-hero__grid { grid-template-columns: 1.1fr 1fr; } }
 @media (max-width: 39.99rem) { .ed-hero__art { width: min(100%, 22rem); } }
 
+/* ================= Seitenkopf (D-005): schmales Navy-Band oben in <main> =================
+ * Für alle Seiten außer der Startseite (Hero). Genau eine h1 je Seite, im Band, im <main>.
+ * Aufbau:  <div class="ed-pagehead">[<span class="ed-eyebrow">…</span>] <h1>…</h1> [<p class="ed-lead">…</p>]</div>
+ * Mit Symbol oder Status rechts: <div class="ed-pagehead__inner"> [__icon] <div class="ed-pagehead__body">…</div> [__aside] </div>
+ * Steht das Band in einer schmalen Spalte (fv-main, konto, eu-main, lp-confirm), läuft die Fläche per box-shadow +
+ * clip-path bis an den Fensterrand (kein horizontales Scrollen); Text bleibt bündig mit dem Inhalt darunter.
+ * Ganzseitig (Inhalts-, Rechtsseiten): <div class="ed-pagehead"><div class="ed-container …">…</div></div>.
+ * Farben: Navy in beiden Modi wie der Hero (.ed-on-dark-Tokens): Text 13,60 : 1, Lead 11,20 : 1, Eyebrow 5,20 : 1,
+ * Fokus 9,55 : 1. Hoher Kontrast (forced-colors): Schatten fällt weg, Fläche = Canvas, Trennlinie unten. Druck: hell. */
+.ed-pagehead {
+  --_band: var(--ed-dark-bg);
+  background: var(--_band); color: var(--ed-text);
+  box-shadow: 0 0 0 100vmax var(--_band); clip-path: inset(0 -100vmax);
+  padding-block: clamp(1.25rem, .9rem + 1.8vw, 2.25rem);
+  margin-block-end: var(--ed-space-5);
+}
+main:has(> .ed-pagehead:first-child) { padding-top: 0; }
+.ed-root .ed-pagehead :is(h1, .ed-eyebrow, .ed-lead, .ed-pagehead__lead) { margin: 0; }
+.ed-root .ed-pagehead h1 {
+  font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.5rem); line-height: var(--ed-lh-tight); max-width: 32ch;
+}
+.ed-root .ed-pagehead .ed-eyebrow { margin-bottom: var(--ed-space-2); }
+.ed-root .ed-pagehead :is(.ed-lead, .ed-pagehead__lead) {
+  margin-top: var(--ed-space-2); max-width: 40rem; font-size: var(--ed-fs-lg); color: var(--ed-text-muted);
+}
+.ed-pagehead :is(.ed-lead, .ed-pagehead__lead):empty { display: none; }
+.ed-pagehead__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ed-space-3) var(--ed-space-4); }
+.ed-pagehead__body { flex: 1 1 18rem; min-width: 0; }
+.ed-pagehead__aside { flex: none; display: flex; flex-wrap: wrap; gap: var(--ed-space-2); }
+.ed-pagehead__icon { color: var(--ed-text); --ed-icon-accent: var(--ed-dark-accent); align-self: flex-start; }
+@media (max-width: 39.99rem) {
+  .ed-pagehead { margin-block-end: var(--ed-space-4); }
+  .ed-pagehead__icon { display: none; }
+  .ed-root .ed-pagehead :is(.ed-lead, .ed-pagehead__lead) { font-size: var(--ed-fs-base); }
+}
+@media (forced-colors: active) {
+  .ed-pagehead { border-block-end: 1px solid CanvasText; }
+}
+
 /* ================= Feature-Leiste (weiße Karte, überlappt den Hero) ================= */
 .ed-features {
   position: relative; z-index: 1; margin-top: calc(-1 * clamp(3.5rem, 7vw, 5rem));
@@ -616,8 +655,6 @@ html:not(.ed-js) .ed-theme { display: none; }
 .ed-prose address { font-style: normal; }
 .ed-prose :where(ul:not([class]), ol:not([class])) { padding-left: 1.25rem; }
 .ed-prose :where(li) + li { margin-top: var(--ed-space-1); }
-.ed-prose h1 { font-size: var(--ed-fs-2xl); margin-bottom: var(--ed-space-2); }
-.ed-prose .ed-lead { margin-bottom: var(--ed-space-5); }
 .ed-prose h2 { font-size: var(--ed-fs-xl); margin: var(--ed-space-6) 0 var(--ed-space-3); padding-top: var(--ed-space-4); border-top: 1px solid var(--ed-line); }
 .ed-prose h3 { font-size: var(--ed-fs-lg); margin: var(--ed-space-5) 0 var(--ed-space-2); }
 .ed-prose h4 { font-size: var(--ed-fs-base); font-weight: var(--ed-fw-bold); margin: var(--ed-space-5) 0 var(--ed-space-2); padding-left: var(--ed-space-3); border-left: 3px solid var(--ed-accent); }
@@ -666,6 +703,8 @@ html:not(.ed-js) .ed-theme { display: none; }
   body.ed-root { background: var(--ed-white); color: var(--ed-ink); }
   .ed-header, .ed-footer, .ed-skip { display: none; }
   .ed-hero { background: none; }
+  .ed-pagehead { background: none; box-shadow: none; clip-path: none; padding-block: 0 var(--ed-space-3); border-block-end: 1px solid var(--ed-line); }
+  .ed-pagehead__icon { display: none; }
   .ed-prose { padding: 0; }
   .ed-ph { box-shadow: none; }
   .ed-note { break-inside: avoid; }

@@ -1,0 +1,6 @@
+{
+  "_hinweis": "Feste Port-Bereiche je Deno-Test (D-005, wie tests/e2e/lib/ports.json). Port = EDUFY_TEST_DENO_PORT (18780) + 10 × Block + 0…9. Jeder Test nimmt die ersten freien Ports seines Bereichs (paralleler zweiter Lauf → nächste freie). Neuer Test = neuer, noch freier Block; Block 12 ff. kollidiert mit den Playwright-Ports (18900).",
+  "eltern_freigabe_http": 0,
+  "aufraeumen_e2e": 1,
+  "warteliste_doi_e2e": 2
+}

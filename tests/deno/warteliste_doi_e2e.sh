@@ -2,10 +2,12 @@
 # E2E: Edge Function warteliste-doi (G-005) → Mini-PostgREST (pgrest_mock.ts) → Postgres mit sql/landing_waitlist.sql, Mail-Mock.
 # Neu in Q-001 (im Scratchpad gab es nur einen unvollständigen Stub ohne Testtreiber).
 # Braucht ein laufendes Postgres über PGHOST/PGPORT/PGUSER (run-all.sh startet eines) und deno.
-# Ports: EDUFY_TEST_DENO_PORT (Basis, Standard 18780) + 20 (Mock), + 21/22 (Function mit/ohne Mail-Konfiguration).
+# Ports: erste drei freie aus dem Block „warteliste_doi_e2e“ (tests/deno/ports.json, Basis EDUFY_TEST_DENO_PORT 18780):
+# Mock, Function mit/ohne Mail-Konfiguration. Paralleler zweiter Lauf → nächste freie Ports des Blocks.
 set -u
 D=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$D/../.." && pwd); FN=$REPO/supabase/functions/warteliste-doi/index.ts
-B=${EDUFY_TEST_DENO_PORT:-18780}; MP=$((B+20)); P1=$((B+21)); P2=$((B+22))
+PORTS=$(deno run --allow-read --allow-env --allow-net "$D/ports.ts" warteliste_doi_e2e 3) || { echo "FEHLER keine freien Ports: $PORTS"; exit 2; }
+read -r MP P1 P2 <<< "$PORTS"
 export E2E_DB=t_warteliste_e2e
 LOG=$(mktemp -d "${TMPDIR:-/tmp}/edufy-e2e-log.XXXXXX")
 Q() { psql -X -q -At -d $E2E_DB <<< "$1" 2>&1; }
@@ -22,6 +24,7 @@ for i in $(seq 1 100); do
   curl -s -o /dev/null 127.0.0.1:$MP/rpcs && curl -s -o /dev/null -X OPTIONS 127.0.0.1:$P1/ && curl -s -o /dev/null -X OPTIONS 127.0.0.1:$P2/ && break
   sleep 0.2
 done
+kill -0 $M $F1 $F2 2>/dev/null || { echo "FEHLER Mock/Function nicht gestartet (Port belegt?) – Logs: $LOG"; kill $M $F1 $F2 2>/dev/null; echo "ERGEBNIS 0 1"; exit 1; }
 pass=0; fail=0
 chk() { if [[ "$2" == $3 ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FEHLER $1: ist=[$2] soll=[$3]"; fi; }
 post() { local port=$1; shift; curl -s -w ' %{http_code}' -X POST -H 'content-type: application/json' "127.0.0.1:$port/" -d "$@"; }

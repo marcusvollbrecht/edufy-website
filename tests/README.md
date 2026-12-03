@@ -49,7 +49,7 @@ passenden Chromium unter `PLAYWRIGHT_BROWSERS_PATH` (oder `EDUFY_TEST_CHROMIUM` 
 | `EDUFY_TEST_PGBIN` | automatisch | Verzeichnis mit `initdb`/`pg_ctl` |
 | `EDUFY_TEST_NO_PG` | – | `1` = kein Postgres starten |
 | `EDUFY_TEST_PORT` | 18900 | Basisport der Test-Webserver; je Testdatei ein fester Block à 10 Ports (`tests/e2e/lib/ports.json`), bei belegtem Port nimmt der Test den nächsten freien seines Blocks – zwei Läufe parallel kollidieren nicht |
-| `EDUFY_TEST_DENO_PORT` | 18780 | Basisport für Edge-Function-Tests (+0 … +22) |
+| `EDUFY_TEST_DENO_PORT` | 18780 | Basisport für Edge-Function-Tests; je Test fester Block à 10 Ports (`tests/deno/ports.json`, Helfer `tests/deno/ports.ts`), belegte Ports → nächster freier im Block |
 | `EDUFY_TEST_JOBS` | 3 | parallel laufende Playwright-Dateien |
 | `EDUFY_TEST_VERBOSE` | – | `1` = auch bestandene Einzelprüfungen ausgeben |
 | `EDUFY_TEST_SHOTS` | `$TMPDIR/edufy-e2e-shots` | Screenshots/PDFs der Playwright-Tests |
@@ -111,6 +111,7 @@ jede Reihenfolge wird **zweimal** eingespielt (Idempotenz). Kopfzeile `-- @schem
 | e2e/*_design.test.* | Design „Edufy 2.0“ je Bereich: axe hell/dunkel, 320/390/1280, Tippziele, Fokus, Druck |
 | e2e/shell.test.js | Header/Footer = Vorlage (`tools/shell.py --check`), Menüs, Mobilmenü, Darstellung inkl. theme-color, axe |
 | e2e/design_konsistenz.test.js | D-004 über alle 21 Seiten: keine Hex-Farben/`<style>`/`style="…"` in *.html, CSP `style-src 'self'`, Bereichs-CSS nach `ED-SHELL:HEAD:END`, keine DM-Schriften, keine Hex-Werte in Basis-/Bereichs-CSS; Browser: 390/1280 × hell/dunkel ohne horizontales Scrollen und ohne CSP-/JS-Fehler, genau eine h1, Druck aus dem Dunkelmodus hell; Proben Ghost-/Danger-Hover, Hinweis ohne Symbol, Fehlertext per JS, Felder auf Navy, Fokus programmatisch. Screenshots + Druck-PDFs aller Seiten in `$EDUFY_TEST_SHOTS/design_konsistenz` |
+| e2e/seitenkopf.test.js | D-005: alle Seiten außer Startseite × 390/1280 × hell/dunkel: genau eine h1 in `<main>` im Band `.ed-pagehead` (einladung.html: Hero in `<main>`, Titel 52 px), Band Navy, erstes Kind von `<main>`, direkt unter dem Header, Pixelprobe beide Fensterränder, Kontraste h1/Lead/Eyebrow ≥ 4,5, mobil kompakt; Druck ohne Fläche, forced-colors mit Linie; statisch: keine alten Kopf-Klassen, Apple-Touch-Icon/og-image, Schülerkonto-Hinweise mit Symbol. Screenshots in `$EDUFY_TEST_SHOTS/seitenkopf` |
 
 Die Playwright-Tests prüfen zusätzlich kein horizontales Scrollen und keine JS-/Konsolenfehler; die meisten auch
 keine externen Requests. Förderverein- und Unternehmenstests laufen außerdem mit axe-core (WCAG 2.1 AA).

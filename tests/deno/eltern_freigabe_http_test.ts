@@ -1,9 +1,9 @@
 // Edge Function schueler-eltern-freigabe über HTTP (S-004/S-008): Function läuft als eigener Prozess,
 // Supabase-REST/Auth und Mail-Anbieter (Brevo-Format) werden von einem Mock in diesem Test beantwortet.
 // Quelle: QA-Scratchpad s009/test_freigabe.sh + mock_freigabe.ts (dort nur Vorher/Nachher-Vergleich, hier mit Erwartungswerten).
-// Ports: EDUFY_TEST_DENO_PORT (Basis, Standard 18780) → Mock = Basis, Function = Basis + 1.
-const BASIS = Number(Deno.env.get("EDUFY_TEST_DENO_PORT") ?? "18780");
-const MOCK = BASIS, FN = BASIS + 1;
+// Ports: erste zwei freie aus dem Block „eltern_freigabe_http“ (tests/deno/ports.json, Basis EDUFY_TEST_DENO_PORT 18780).
+import { freiePorts } from "./ports.ts";
+const [MOCK, FN] = freiePorts("eltern_freigabe_http", 2);
 const FN_DATEI = new URL("../../supabase/functions/schueler-eltern-freigabe/index.ts", import.meta.url).pathname;
 
 const log: { path: string; body: string }[] = [];
