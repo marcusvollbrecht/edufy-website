@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="ed-legacy">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,6 @@
   <title>Unternehmensbereich – Edufy</title>
   <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -158,18 +157,87 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
   </style>
+  <!-- ED-SHELL:HEAD:START -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/edufy-tokens.css">
+<link rel="stylesheet" href="css/edufy-base.css">
+<script src="js/edufy-shell.js"></script>
+<!-- ED-SHELL:HEAD:END -->
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a href="index.html" class="logo" aria-label="Edufy – zur Startseite">Edu<span>fy</span></a>
-      <div class="header-actions">
-        <a href="angebote.html" class="header-link">Öffentliche Angebote</a>
-        <button type="button" class="header-btn" id="btn-logout" hidden>Abmelden</button>
+  <!-- ED-SHELL:HEADER:START abmelden -->
+<header class="ed-header ed-root ed-shell" data-ed-header>
+  <div class="ed-container ed-header__inner">
+    <a class="ed-logo" href="index.html" aria-label="Edufy – Startseite"><svg viewBox="0 0 206 64" width="129" height="40" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-logo"/></svg></a>
+    <button class="ed-btn ed-btn--secondary ed-header__menu" type="button" aria-expanded="false" aria-controls="ed-nav ed-auth" data-ed-menu>
+      <svg class="ed-icon ed-header__menu-open" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-menue"/></svg><svg class="ed-icon ed-header__menu-close" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-schliessen"/></svg><span data-ed-menu-label>Menü</span>
+    </button>
+    <nav class="ed-nav" id="ed-nav" aria-label="Hauptnavigation">
+      <ul class="ed-nav__list">
+        <li class="ed-nav__item">
+          <button class="ed-nav__toggle" type="button" aria-expanded="false" aria-controls="ed-nav-entdecken" data-ed-toggle>Entdecken<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-unten"/></svg></button>
+          <ul class="ed-nav__panel" id="ed-nav-entdecken" hidden>
+            <li><a href="berufe.html" data-keep-qs>Berufe<small>Ausbildungsberufe mit Dauer und Vergütung</small></a></li>
+            <li><a href="studium.html" data-keep-qs>Studium<small>Studiengänge und Hochschularten</small></a></li>
+            <li><a href="foerderungen.html" data-keep-qs>Förderungen<small>BAföG, Stipendien und Zuschüsse</small></a></li>
+            <li><a href="angebote.html">Angebote<small>Praktika und Ausbildungsplätze</small></a></li>
+          </ul>
+        </li>
+        <li class="ed-nav__item">
+          <button class="ed-nav__toggle" type="button" aria-expanded="false" aria-controls="ed-nav-orientieren" data-ed-toggle>Orientieren<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-unten"/></svg></button>
+          <ul class="ed-nav__panel" id="ed-nav-orientieren" hidden>
+            <li><a href="navigator.html" data-keep-qs>Bildungsweg-Navigator<small>Welcher Weg passt zu deinem Abschluss?</small></a></li>
+            <li><a href="vergleich.html" data-keep-qs>Vergleichen<small>Berufe und Studiengänge nebeneinander</small></a></li>
+          </ul>
+        </li>
+        <li class="ed-nav__item">
+          <button class="ed-nav__toggle" type="button" aria-expanded="false" aria-controls="ed-nav-jobs" data-ed-toggle>Jobs &amp; Ausbildung<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-unten"/></svg></button>
+          <ul class="ed-nav__panel" id="ed-nav-jobs" hidden>
+            <li><a href="angebote.html">Angebote für Schüler<small>Praktika, Ausbildung, duales Studium</small></a></li>
+            <li><a href="registrierung-unternehmen.html">Für Unternehmen<small>Pilotphase: Zugang anfragen</small></a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="ed-header__tools">
+      <a class="ed-header__icon ed-header__search" href="berufe.html#q" data-ed-search aria-label="Suche: Berufe durchsuchen"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-suche"/></svg></a>
+      <button type="button" class="ed-btn ed-btn--secondary ed-header__logout" id="btn-logout" hidden><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-abmelden"/></svg><span class="ed-header__logout-text">Abmelden</span></button>
+    </div>
+    <div class="ed-header__auth" id="ed-auth">
+      <div class="ed-nav__item ed-theme">
+        <button class="ed-header__icon ed-theme__toggle" type="button" aria-expanded="false" aria-controls="ed-theme-panel" data-ed-toggle>
+          <svg class="ed-icon ed-theme__i ed-theme__i--hell" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-sonne"/></svg><svg class="ed-icon ed-theme__i ed-theme__i--dunkel" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-mond"/></svg><svg class="ed-icon ed-theme__i ed-theme__i--system" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span class="ed-theme__label">Darstellung</span><svg class="ed-icon ed-theme__arrow" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-unten"/></svg>
+        </button>
+        <div class="ed-nav__panel ed-theme__panel" id="ed-theme-panel" hidden>
+          <fieldset class="ed-theme__set">
+            <legend>Darstellung</legend>
+            <label class="ed-theme__opt"><input type="radio" name="ed-theme" value="light">Hell</label>
+            <label class="ed-theme__opt"><input type="radio" name="ed-theme" value="dark">Dunkel</label>
+            <label class="ed-theme__opt"><input type="radio" name="ed-theme" value="system" checked>Wie System</label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="ed-nav__item ed-header__konto">
+        <button class="ed-btn ed-btn--secondary ed-header__btn" type="button" aria-expanded="false" aria-controls="ed-login" data-ed-toggle>Login<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-unten"/></svg></button>
+        <ul class="ed-nav__panel" id="ed-login" hidden>
+          <li><a href="dashboard-schueler.html">Schüler/-in<small>Merkliste und Plan</small></a></li>
+          <li><a href="dashboard-foerderverein.html">Förderverein<small>Dashboard für Vorstände</small></a></li>
+          <li><a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Unternehmen<small>Pilot-Dashboard</small></a></li>
+        </ul>
+      </div>
+      <div class="ed-nav__item ed-header__konto">
+        <button class="ed-btn ed-btn--accent ed-header__btn" type="button" aria-expanded="false" aria-controls="ed-registrieren" data-ed-toggle>Registrieren<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-unten"/></svg></button>
+        <ul class="ed-nav__panel" id="ed-registrieren" hidden>
+          <li><a href="registrierung-schueler.html">Schülerkonto<small>Kostenlos, für Merkliste und Plan</small></a></li>
+          <li><a href="registrierung-foerderverein.html">Förderverein<small>Für die eigene Schule</small></a></li>
+          <li><a href="registrierung-unternehmen.html">Unternehmen (Pilot)<small>Zugang zur Pilotphase anfragen</small></a></li>
+        </ul>
       </div>
     </div>
-  </header>
+  </div>
+</header>
+<!-- ED-SHELL:HEADER:END -->
 
   <main id="inhalt" tabindex="-1">
     <h1 id="title">Unternehmensbereich</h1>
@@ -536,16 +604,61 @@
     </div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Edufy</span>
-      <nav aria-label="Rechtliches">
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html#registrierung-unternehmen">Datenschutz</a>
-        <a href="mailto:hallo@edufy.world">Kontakt</a>
+  <!-- ED-SHELL:FOOTER:START datenschutz=#registrierung-unternehmen -->
+<footer class="ed-footer ed-root ed-shell" data-ed-footer>
+  <div class="ed-container">
+    <div class="ed-footer__grid">
+      <div class="ed-footer__brand">
+        <img src="assets/logo/edufy-logo-invers.svg" alt="Edufy – Bildung, Beruf, Perspektive" width="206" height="64">
+        <p>Dein Kompass für Bildung und Beruf.</p>
+      </div>
+      <nav class="ed-footer__cols" aria-label="Fußzeile">
+        <div class="ed-footer__col">
+          <h2 class="ed-footer__title">Entdecken</h2>
+          <ul>
+            <li><a href="berufe.html" data-keep-qs>Berufe</a></li>
+            <li><a href="studium.html" data-keep-qs>Studium</a></li>
+            <li><a href="foerderungen.html" data-keep-qs>Förderungen</a></li>
+            <li><a href="angebote.html">Angebote</a></li>
+            <li><a href="navigator.html" data-keep-qs>Bildungsweg-Navigator</a></li>
+            <li><a href="vergleich.html" data-keep-qs>Vergleichen</a></li>
+            <li><a href="registrierung-schueler.html">Schülerkonto anlegen</a></li>
+            <li><a href="dashboard-schueler.html">Login für Schüler/-innen</a></li>
+          </ul>
+        </div>
+        <div class="ed-footer__col">
+          <h2 class="ed-footer__title">Für Fördervereine &amp; Schulen</h2>
+          <ul>
+            <li><a href="registrierung-foerderverein.html">Förderverein registrieren</a></li>
+            <li><a href="dashboard-foerderverein.html">Login für Fördervereine</a></li>
+            <li><a href="index.html#ziele">So funktioniert Edufy</a></li>
+          </ul>
+        </div>
+        <div class="ed-footer__col">
+          <h2 class="ed-footer__title">Für Unternehmen</h2>
+          <ul>
+            <li><a href="registrierung-unternehmen.html">Pilot anfragen</a></li>
+            <li><a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Login für Unternehmen</a></li>
+            <li><a href="index.html#unternehmen">Pilotphase</a></li>
+          </ul>
+        </div>
+        <div class="ed-footer__col">
+          <h2 class="ed-footer__title">Rechtliches</h2>
+          <ul>
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="datenschutz.html#registrierung-unternehmen">Datenschutz</a></li>
+            <li><a href="mailto:hallo@edufy.world">Kontakt: hallo@edufy.world</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
-  </footer>
+    <div class="ed-footer__bottom">
+      <p>© <span data-ed-year>2026</span> Edufy</p>
+      <p class="ed-footer__pilot"><strong>Interner Test</strong> – Pilot in Vorbereitung</p>
+    </div>
+  </div>
+</footer>
+<!-- ED-SHELL:FOOTER:END -->
 
   <script src="js/vendor/supabase-js-2.45.4.js"></script>
   <script src="js/supabase-config.js"></script>

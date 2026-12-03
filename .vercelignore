@@ -9,3 +9,4 @@ supabase/
 supabase_*.sql
 data/_beispiel/
 tests/
+tools/

@@ -169,20 +169,24 @@ async function grundlagen(browser) {
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     ok(ov <= 0, width + ' kein horizontaler Overflow (' + ov + ')');
     ok((await page.locator('a[href="#"]').count()) === 0, width + ' keine leeren href="#"');
-    const toggle = page.locator('.nav-toggle');
+    // Navigation: seit G-001 gemeinsamer Header (Details in tests/e2e/shell.test.js)
+    const toggle = page.locator('[data-ed-menu]');
     if (width === 390) {
-      ok(await toggle.isVisible(), '390 Burger sichtbar');
-      ok(!(await page.locator('#nav-menu a').first().isVisible()), '390 Menü initial zu');
+      ok(await toggle.isVisible(), '390 Menüknopf sichtbar');
+      ok(!(await page.locator('#ed-nav').isVisible()), '390 Menü initial zu');
       await toggle.click();
-      ok((await toggle.getAttribute('aria-expanded')) === 'true' && await page.locator('#nav-menu a').first().isVisible(), '390 Burger öffnet Menü');
+      ok((await toggle.getAttribute('aria-expanded')) === 'true' && await page.locator('#ed-nav [aria-controls="ed-nav-entdecken"]').isVisible() && await page.locator('[aria-controls="ed-login"]').isVisible(), '390 Menüknopf öffnet Menü (mit Login)');
       await page.keyboard.press('Escape');
       ok((await toggle.getAttribute('aria-expanded')) === 'false', '390 Esc schließt Menü');
-      ok(await page.evaluate(() => document.activeElement.classList.contains('nav-toggle')), '390 Fokus zurück auf Burger');
+      ok(await page.evaluate(() => document.activeElement.hasAttribute('data-ed-menu')), '390 Fokus zurück auf Menüknopf');
     } else {
-      ok(!(await toggle.isVisible()), '1280 Burger versteckt');
-      ok(await page.locator('#nav-menu a').first().isVisible(), '1280 Links sichtbar');
+      ok(!(await toggle.isVisible()), '1280 Menüknopf versteckt');
+      ok(await page.locator('[aria-controls="ed-nav-entdecken"]').isVisible() && await page.locator('[aria-controls="ed-login"]').isVisible(), '1280 Navigation und Login sichtbar');
     }
-    const small = await page.evaluate(() => Array.from(document.querySelectorAll('.footer-col a, .wl-tab, .nav-links a, .btn-nav, .nav-toggle'))
+    // Anmelden (G-008): Rollen-Login im Header-Menü und im Footer
+    const anmelden = await page.$$eval('#ed-login a, .ed-footer a', (as) => as.map((a) => a.getAttribute('href')));
+    ok(['dashboard-schueler.html', 'dashboard-foerderverein.html', 'unternehmen-bestaetigung.html?weiter=dashboard#anmelden'].every((h) => anmelden.filter((x) => x === h).length === 2), width + ' Anmelden für alle drei Rollen (Header + Footer)');
+    const small = await page.evaluate(() => Array.from(document.querySelectorAll('.ed-footer a, .wl-tab, .ed-header a, .ed-header button'))
       .filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent.trim()));
     ok(small.length === 0, width + ' Klickflächen >= 44 px ' + JSON.stringify(small));
     // Tabs per Tastatur

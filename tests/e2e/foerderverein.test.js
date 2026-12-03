@@ -268,7 +268,7 @@ async function main() {
         ok(a.p_token === 'TOKEN-x-abcdefghijklmnopqrst' && a.p_vorname === 'Karl' && a.p_funktion === 'kassenwart' && a.p_vertretung_bestaetigt === true, 'Annahme mit Metadaten (explizite Felder)');
         const upd = c.find((x) => x.name === 'updateUser');
         ok(upd && upd.args.data.einladung === null, 'Metadaten danach geleert');
-        ok(await s.page.isVisible('a[href="dashboard-foerderverein.html"]'), 'Link zum Dashboard');
+        ok(await s.page.isVisible('main a[href="dashboard-foerderverein.html"]'), 'Link zum Dashboard'); // main: Header-Login-Menü enthält denselben Link (G-001)
         ok(s.errors.length === 0, 'keine JS-Fehler ' + s.errors.join(' | '));
         await s.ctx.close();
       }

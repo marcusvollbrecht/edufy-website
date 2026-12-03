@@ -12,6 +12,8 @@ Grundlage: Design-Entscheidung Marcus 2026-12-02 (`docs/BACKLOG.md`), Styleguide
 | `assets/icons/*.svg`, `assets/icons/sprite.svg` | 45 eigene Icons, einzeln und als Sprite `#ed-i-NAME`; Logo-Symbole `#ed-logo`, `#ed-logo-signet` |
 | `docs/design/vorschau.html` | Vorschau: Beispiel-Startseite (Header, Hero, Feature-Leiste), Logo, Farben, Typo, Icons, Komponenten, Berufe-Karte, Förderverein-Schritt, Hell/Dunkel-Umschalter |
 | `docs/design/kontrast-check.py` | Kontrastprüfung direkt aus `edufy-tokens.css` (hell + dunkel), Exit 1 bei Verstoß |
+| `tools/shell-head.html`, `tools/shell-header.html`, `tools/shell-footer.html`, `tools/shell.py` | Gemeinsamer Header/Footer aller Seiten (G-001), siehe Abschnitt 6a |
+| `js/edufy-shell.js` | Verhalten des Headers: Menüs, Mobilmenü, Darstellung Hell/Dunkel/System, Suche |
 
 Einbinden (Reihenfolge wichtig, Pfade relativ zur Seite):
 
@@ -22,7 +24,7 @@ Einbinden (Reihenfolge wichtig, Pfade relativ zur Seite):
 <body class="ed-root">
 ```
 
-Element-Stile (h1, a, p …) greifen **nur innerhalb `.ed-root`**. Eine Seite kann die Dateien schon einbinden, ohne dass sich etwas ändert – erst `class="ed-root"` bzw. die `ed-`-Klassen schalten das neue Design ein. Achtung: `edufy-tokens.css` setzt `color-scheme` am `:root` – auf noch nicht umgestellten Seiten erst im Schritt „Bereinigen“ einbinden (siehe Rollout), sonst färben Browser-Formularelemente im Dark Mode dunkel.
+Seit G-001 (2026-12-03) binden **alle Seiten** Tokens, Basis-CSS und `js/edufy-shell.js` über den Marker `ED-SHELL:HEAD` am Ende von `<head>` ein (Abschnitt 6a); noch nicht umgestellte Seiten tragen `<html class="ed-legacy">` (hält `color-scheme: light`, damit Formularfelder alter Seiten im Dark Mode nicht dunkel werden). Element-Stile (h1, a, p …) greifen **nur innerhalb `.ed-root`**. Eine Seite kann die Dateien schon einbinden, ohne dass sich etwas ändert – erst `class="ed-root"` bzw. die `ed-`-Klassen schalten das neue Design ein. Achtung: `edufy-tokens.css` setzt `color-scheme` am `:root` – auf noch nicht umgestellten Seiten erst im Schritt „Bereinigen“ einbinden (siehe Rollout), sonst färben Browser-Formularelemente im Dark Mode dunkel.
 
 ## 1 Prinzipien
 
@@ -98,7 +100,7 @@ Skala (`--ed-fs-*`): xs 13 · sm 14 · base 16 (Zeilenhöhe 1,62) · lg 18 · xl
 
 - Automatisch über `prefers-color-scheme: dark`, solange `<html>` nicht `data-theme="light"` trägt; manuell über `<html data-theme="dark">`.
 - Beide Dark-Blöcke in `edufy-tokens.css` müssen identisch sein – `kontrast-check.py` prüft das.
-- Umschalter (Vorlage in `vorschau.html`): Wert in `localStorage` unter `edufy-theme` (`light`/`dark`; „System“ = Eintrag löschen), Inline-Script im `<head>` setzt `data-theme` vor dem ersten Rendern (kein Aufblitzen). `localStorage` ist hier technisch notwendig für eine vom Nutzer gewählte Einstellung (§ 25 Abs. 2 Nr. 2 TDDDG) – bei Einführung im Produkt in der Datenschutzerklärung erwähnen (edufy-dev-landing).
+- Umschalter im gemeinsamen Header (G-001, Standard „Wie System“ laut Freigabe Marcus 2026-12-03): Wert in `localStorage` unter `edufy-theme` (`light`/`dark`; „Wie System“ = Eintrag löschen, Zugriff in try/catch), `js/edufy-shell.js` wird synchron im `<head>` geladen und setzt `data-theme` vor dem ersten Rendern (kein Aufblitzen, kein Inline-Script nötig). Auf `ed-legacy`-Seiten folgen bis zum Rollout nur Header und Footer dem Modus, der alte Seiteninhalt bleibt hell. `localStorage` ist hier technisch notwendig für eine vom Nutzer gewählte Einstellung (§ 25 Abs. 2 Nr. 2 TDDDG) – bei Einführung im Produkt in der Datenschutzerklärung erwähnen (edufy-dev-landing).
 - Hero und Footer bleiben in beiden Modi Navy; das Logo-Signet behält seine weiße Innenscheibe.
 
 ## 4 Kontraste (WCAG 2.x, berechnet)
@@ -203,7 +205,7 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 - Header: `<a class="ed-logo" href="index.html" aria-label="Edufy – Startseite"><svg viewBox="0 0 206 64" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-logo"/></svg></a>` (40 px hoch).
 - Nicht verzerren, nicht umfärben, keine Schatten/Konturen, orange Spitze immer rechts, Punkt immer orange. Auf Fotos nur mit ruhiger Navy- oder Weißfläche darunter.
 - Alt-Text: „Edufy“ (bzw. mit Claim „Edufy – Bildung, Beruf, Perspektive“); als Link „Edufy – Startseite“.
-- Root-`favicon.svg` (alt) wird erst im Rollout durch `assets/logo/favicon.svg` ersetzt (Seitenfreigabe nötig). Ein `apple-touch-icon.png` (180 px) aus dem App-Icon exportieren, sobald Marcus das Logo freigibt.
+- Root-`favicon.svg` ist seit G-001 = `assets/logo/favicon.svg` und auf allen Seiten eingebunden. Ein `apple-touch-icon.png` (180 px) aus dem App-Icon exportieren, sobald Marcus das Logo freigibt.
 
 ## 6 Komponenten (`css/edufy-base.css`)
 
@@ -221,10 +223,11 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 | Fortschritt | `.ed-progress` + `__bar` (role=progressbar), `.ed-steps` (`li.is-done`, `aria-current="step"`, `.ed-steps__label`) | mobil nur aktueller Schritt beschriftet |
 | Akkordeon | `.ed-details` | `<details>/<summary>` |
 | Tabelle | `.ed-table-wrap`, `.ed-table`, `.ed-num` | Zahlen rechtsbündig, tabellarische Ziffern |
-| Header/Nav | `.ed-header[data-ed-header]`, `__inner`, `__actions`, `__menu`, `.ed-logo`, `.ed-nav`, `__list`, `__item`, `__toggle`, `__panel`, `__link[aria-current=page]`, `__cta`, `.ed-hide-mobile` | Disclosure-Muster, s. u. |
+| Header/Nav | `.ed-header[data-ed-header]`, `__inner`, `__menu`, `__tools`, `__auth`, `__icon`, `__btn`, `__logout`, `.ed-logo`, `.ed-nav`, `__list`, `__item`, `__toggle[data-ed-current]`, `__panel`, `a[aria-current=page]`, `.ed-theme` (`__toggle`, `__panel`, `__opt`) | Disclosure-Muster, s. u.; Vorlage `tools/shell-header.html`. (`__actions`, `__cta`, `.ed-hide-mobile` nur noch in der Vorschau) |
 | Hero | `.ed-hero` (automatisch dunkel), `__grid`, `__title`, `__lead`, `__actions`, `__art` | Navy, SVG-Illustration rechts |
 | Feature-Leiste | `.ed-features` (ul), `.ed-feature`, `__title`, `__text`, `.ed-icon-tile` | weiße Karte, überlappt den Hero |
-| Footer | `.ed-footer` (automatisch dunkel), `__cols`, `__bottom` | enthält dieselben Links wie die Dropdowns (No-JS-Rückfall) |
+| Footer | `.ed-footer` (automatisch dunkel), `__grid`, `__brand`, `__cols`, `__col`, `__title`, `__bottom`, `__pilot` | enthält dieselben Links wie die Dropdowns (No-JS-Rückfall); Vorlage `tools/shell-footer.html` |
+| Shell-Abschirmung | `.ed-shell` (+ `.ed-root`) auf Header/Footer | schützt vor alten Element-Selektoren der Seiten (`h2`, `ul`, `li`, `a:hover`, `footer nav` …) |
 | Dunkle Fläche | `.ed-on-dark` | setzt Text-/Link-/Fokus-Tokens lokal um |
 | Icons | `.ed-icon`, `--sm`, `--lg`, `--xl`, `--plain`, `.ed-icon-tile`, `--accent` | |
 | Hilfen | `.ed-skip`, `.ed-visually-hidden` | |
@@ -232,12 +235,30 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 
 ### Navigation (Header) – Verhalten
 
-- Hauptpunkte „Entdecken ▾ · Orientieren ▾ · Lernen ▾“ sind `<button aria-expanded aria-controls>` (Disclosure, **kein** `role="menu"`), „Jobs & Ausbildung“ ist ein Link. Panels sind normale Linklisten in der Tab-Reihenfolge.
-- Enter/Leertaste öffnet, Escape schließt und setzt den Fokus auf den Auslöser, Klick außerhalb oder Fokus verlässt den Punkt → schließt; immer nur ein Panel offen.
-- Unter 64 rem: Knopf „Menü“/„Schließen“ (`aria-expanded`, `aria-controls="ed-nav"`) blendet die Navigation als Liste ein, Panels klappen als Akkordeon auf, Login/Registrieren stehen am Ende (`.ed-nav__cta`).
+- Hauptpunkte „Entdecken ▾ · Orientieren ▾ · Jobs & Ausbildung ▾“ sowie „Login ▾“ (Rahmen), „Registrieren ▾“ (orange) und „Darstellung“ sind `<button aria-expanded aria-controls data-ed-toggle>` (Disclosure, **kein** `role="menu"`). Panels sind normale Linklisten in der Tab-Reihenfolge; „Darstellung“ ist eine Radiogruppe (Pfeiltasten nativ).
+- Enter/Leertaste öffnet, Escape schließt und setzt den Fokus auf den Auslöser, Klick außerhalb → zu; immer nur ein Panel offen. Fokus verlässt einen Punkt → zu (nur Desktop; mobil würde das Zuklappen beim Antippen des nächsten Knopfs die Liste unter dem Finger verschieben).
+- Unter **72 rem (1152 px)**: Knopf „Menü“/„Schließen“ (`aria-expanded`, `aria-controls="ed-nav ed-auth"`) blendet Navigation und darunter Darstellung/Login/Registrieren ein, Panels klappen als Akkordeon auf, Escape schließt das Menü und gibt den Fokus an den Knopf zurück. DOM-Reihenfolge Logo → Menüknopf → Navigation → Suche → Konto, damit Tab nach dem Öffnen direkt in die Navigation führt. Die Schwelle liegt bei 72 statt 64 rem, weil die volle Leiste ca. 1.120 px braucht.
+- Offenes Mobilmenü höher als der Bildschirm: Header scrollt selbst (`max-height: 100dvh`).
 - Sticky-Header: `:root:has(.ed-header)` setzt `scroll-padding-top`, damit fokussierte Felder nicht verdeckt werden (WCAG 2.4.11).
-- Ohne JavaScript bleiben die Panels zu; alle Ziele sind über den Footer erreichbar.
-- Das Script (ca. 40 Zeilen, ohne Template-Literals/Regex) steht in `vorschau.html` und wird für G-001 nach `js/edufy-nav.js` übernommen.
+- Ohne JavaScript bleiben die Panels zu und „Darstellung“ ist ausgeblendet; alle Ziele (auch alle Logins/Registrierungen) sind über den Footer erreichbar.
+- Angemeldet: Seiten mit Option `abmelden` haben `#btn-logout` (hidden) im Header; blendet die Seite ihn ein, verschwinden Login/Registrieren (`:has()`), unter 30 rem nur Symbol (Name bleibt).
+- Script: `js/edufy-shell.js` (ohne Template-Literals/Regex, keine Inline-Handler, CSP `script-src 'self'` reicht).
+
+## 6a Gemeinsamer Header/Footer (G-001) – so funktioniert er
+
+**Header/Footer ändern = Vorlage ändern + `python3 tools/shell.py` ausführen** (danach `tests/run-all.sh e2e`, mindestens `node tests/e2e/shell.test.js`).
+
+- Vorlagen: `tools/shell-head.html` (Favicon, Tokens, Basis-CSS, `js/edufy-shell.js`), `tools/shell-header.html`, `tools/shell-footer.html`. `tools/` ist per `.vercelignore` vom Deployment ausgenommen.
+- Jede Seite im Repo-Root enthält das Markup **statisch** (ohne JS sichtbar, SEO, kein Layoutsprung) zwischen `<!-- ED-SHELL:HEAD|HEADER|FOOTER:START … -->` und `<!-- ED-SHELL:…:END -->`. Nicht von Hand zwischen den Markern ändern – `tools/shell.py --check` (läuft in `tests/e2e/shell.test.js`) meldet jede Abweichung.
+- Seitenspezifisches steht als Option im START-Marker der Seite: `HEADER:START abmelden` (Knopf `#btn-logout`), `FOOTER:START datenschutz=#anker` (Datenschutz-Link mit Abschnitt), `hinweis=inhalte` (Zeile „Kostenlos … ohne Tracking, ohne Cookies“). Seitenspezifische Inhalte außerhalb der Marker (Quellen, Login-Hinweise) bleiben in der Seite.
+- Automatisch: `aria-current="page"` auf allen Links zur aktuellen Seite (ohne `?`/`#`), `data-ed-current` am Menüknopf, dessen Panel die Seite enthält (Unterstrich in Orange zusätzlich zur Schrift, nicht nur Farbe).
+- „Lernen“ ist in der Vorlage vorbereitet (`ED-SHELL:IF:LERNEN`) und per Konstante `ZEIGE_LERNEN = False` in `tools/shell.py` ausgeblendet (Freigabe Marcus 2026-12-03), bis Inhalte existieren.
+- Suche: Link `berufe.html#q` – `js/edufy-shell.js` setzt den Fokus ins Suchfeld `#q` (auch auf berufe.html selbst ohne Neuladen). Andere Seiten können später eigene Suchfelder als `input[type=search]` mit Anker anbieten.
+- `data-keep-qs` an Inhaltslinks: die Inhaltsseiten hängen im Beispielmodus `?beispiel=1` an (wie bisher).
+- Übergang (bis D-002 je Seite): `<html class="ed-legacy">`, Header/Footer tragen `.ed-root.ed-shell` selbst. Im Rollout Schritt 2 je Seite `ed-legacy` entfernen und `body class="ed-root"` setzen; Header/Footer bleiben unverändert.
+- Neue Seite: Marker aus einer bestehenden Seite kopieren (HEAD vor `</head>`, HEADER nach dem Skip-Link, FOOTER nach `</main>`), `python3 tools/shell.py`, Seite in den Footer/Header-Vorlagen verlinken, falls sie in die Navigation gehört.
+
+Kontraste der neuen Elemente (aus Abschnitt 4, hell/dunkel): Menütext `--ed-text` auf `--ed-surface` 13,60/14,60 · aktive Seite im Panel `--ed-text` auf `--ed-soft` 11,97/12,53 · Radio-Rand `--ed-control` auf `--ed-surface` 4,71/5,22 · Radio gewählt `--ed-action` 5,17/8,31 · Login-Rahmen `--ed-control` 4,71/5,22 · „Registrieren“ `--ed-on-accent` auf `--ed-accent` 6,54 (Fläche gegen dunklen Header 5,99; gegen weißen Header 2,61 – Knopf ist über seine Beschriftung erkennbar, wie in der Vorschau) · Footer-Links `--ed-dark-link` auf `--ed-footer-bg` 8,34/11,86 · Footer-Überschrift Weiß 13,60/≥ 15,9 · Fokusring `--ed-focus` ≥ 7,09 bzw. im Footer `--ed-dark-focus` 9,55/13,58. Geprüft zusätzlich mit axe (WCAG 2.1 AA) in Hell, Dunkel und System in `tests/e2e/shell.test.js`.
 
 ## 7 Icons
 
@@ -260,17 +281,17 @@ Bedeutungswechsel gegenüber Vorschlag A: `beruf` = Koffer (vorher Werkzeugkoffe
 
 Voraussetzungen: Freigabe D-001 durch Marcus, PM-Freigabe je Datei. **G-001 (gemeinsame Navigation) zuerst bzw. zusammen mit Schritt 1**, damit Header/Footer nur einmal angefasst werden.
 
-### 8.1 Gemeinsame Header/Footer-Komponente (G-001)
+### 8.1 Gemeinsame Header/Footer-Komponente (G-001) – **umgesetzt 2026-12-03**, siehe Abschnitt 6a
 
-- Markup einmal definieren (Header wie Vorschau, Footer mit allen Bereichslinks + Impressum/Datenschutz), Verhalten in `js/edufy-nav.js` (aus der Vorschau, plus Theme-Umschalter optional).
+- Markup einmal definieren (Header wie Vorschau, Footer mit allen Bereichslinks + Impressum/Datenschutz), Verhalten in `js/edufy-shell.js` (umgesetzt: Menüs, Mobilmenü, Darstellung, Suche).
 - Ohne Build-Pipeline: Markup je Seite statisch einfügen (kein clientseitiges Nachladen – sonst Layoutsprung und Inhalt ohne JS weg). Ein Prüfskript in `tests/` vergleicht Header/Footer aller Seiten mit der Vorlage, damit sie nicht auseinanderlaufen.
 - Rollen-Login (G-001): Knopf „Login“ führt auf eine Auswahl Schüler/Förderverein/Unternehmen; „Registrieren“ (orange) ebenso. Angemeldet: `nutzer`-Icon + Name, Menü mit Dashboard und „Abmelden“.
 - Navigationsziele (Vorschlag, PM entscheidet): Entdecken → berufe, studium, foerderungen, angebote · Orientieren → navigator (+ Selbstcheck), vergleich · Lernen → vorerst Inhalte aus navigator/Bewerbungs-Tipps, sonst Punkt ausblenden, bis Inhalte existieren · Jobs & Ausbildung → angebote.html.
 
 ### 8.2 Vorgehen je Seite (3 Stufen, je Seite ein Commit)
 
-1. **Einbinden + Alias:** drei `<link>` in den `<head>`, im bestehenden `:root` der Seite die alten Variablen auf neue Tokens zeigen lassen (Tabellen unten). Sofort neue Farben bei minimalem Diff. Dark Mode bleibt in dieser Stufe aus: `<html data-theme="light">` setzen.
-2. **Umbauen:** Header/Footer durch die G-001-Komponente ersetzen, Komponenten auf `ed-`-Klassen umstellen, Unicode-/Emoji-Zeichen durch Sprite-Icons, `body class="ed-root"`.
+1. **Einbinden + Alias:** (Tokens/Basis-CSS sind seit G-001 schon über `ED-SHELL:HEAD` eingebunden) im bestehenden `:root` der Seite die alten Variablen auf neue Tokens zeigen lassen (Tabellen unten). Sofort neue Farben bei minimalem Diff. Dark Mode bleibt in dieser Stufe aus: `<html data-theme="light">` setzen.
+2. **Umbauen:** (Header/Footer sind seit G-001 ersetzt) `class="ed-legacy"` von `<html>` entfernen, Komponenten auf `ed-`-Klassen umstellen, Unicode-/Emoji-Zeichen durch Sprite-Icons, `body class="ed-root"`.
 3. **Bereinigen:** lokale CSS-Duplikate und **alle Hex-Werte** aus der Seite entfernen (`grep -E '#[0-9A-Fa-f]{3,8}\b' seite.html` muss leer sein), `data-theme="light"` entfernen (Dark Mode an), Kontrast-Stichprobe in beiden Modi, `docs/validate.sh`, betroffene Tests aus `tests/run-all.sh`, Screenshots 390/1280 hell + dunkel.
 
 ### 8.3 Mapping alte Variablen → neue Tokens
@@ -325,14 +346,14 @@ Seiten-eigene Statusfarben (z. B. Badges in Dashboards) → `.ed-pill--ok/--warn
 
 | # | Seiten | Grund | Hex heute | Aufwand |
 |---|---|---|---|---|
-| 0 | G-001: Header/Footer-Komponente, `js/edufy-nav.js`, Favicon/Apple-Touch-Icon, Prüfskript in `tests/` | berührt alle Seiten, einmalig | – | 1,5 Tage |
+| 0 | G-001 (erledigt 2026-12-03): Header/Footer-Komponente, `js/edufy-shell.js`, Favicon, Prüfung in `tests/e2e/shell.test.js`; offen: Apple-Touch-Icon nach Logo-Freigabe | berührt alle Seiten, einmalig | – | 1,5 Tage |
 | 1 | `index.html`, `warteliste-bestaetigt.html` | Startseite trägt den neuen Auftritt (Hero, Feature-Leiste, Kompass-Illustration) | 49 / 27 | 1,5 + 0,25 |
 | 2 | `registrierung-foerderverein.html`, `foerderverein-bestaetigung.html`, `einladung.html`, `schulleitung-zustimmung.html`, `dashboard-foerderverein.html` | Go-to-Market-Kanal Förderverein | 27 / 31 / 23 / 35 / 48 | 0,5 je Seite, Dashboard 1 → 3 Tage |
 | 3 | `berufe.html`, `studium.html`, `foerderungen.html`, `navigator.html`, `vergleich.html`, `angebote.html` | Schüler-Content (Pilot-Voraussetzung); fast identisches CSS → gemeinsames `css/edufy-content.css` herauslösen | 54–60, angebote 38 | 1,5 erste + je 0,5 → 4 Tage |
 | 4 | `registrierung-schueler.html`, `eltern-freigabe.html`, `dashboard-schueler.html` | Konto-Flow, `ed-steps`/`ed-progress` | 31 / 30 / 37 | 0,5 / 0,5 / 1 |
 | 5 | `registrierung-unternehmen.html`, `unternehmen-bestaetigung.html`, `dashboard-unternehmen.html` | Unternehmens-Pilot | 29 / 35 / 39 | 0,5 / 0,5 / 1 |
 | 6 | `datenschutz.html`, `impressum.html` | Textseiten | 18 / 18 | 0,25 + 0,25 |
-| 7 | Aufräumen: DM-Schriften aus `fonts/` entfernen, Root-`favicon.svg` ersetzen, `og-image.png` neu (Navy/Kompass) | nach letzter Seite | – | 0,5 |
+| 7 | Aufräumen: DM-Schriften aus `fonts/` entfernen, `og-image.png` neu (Navy/Kompass), alte Header-/Footer-/Burger-CSS-Reste in den Seiten löschen (Root-`favicon.svg` ist seit G-001 ersetzt) | nach letzter Seite | – | 0,5 |
 
 **Summe ca. 15–16 Personentage** (Design + jeweiliger Bereichsentwickler), danach je eine Testrunde der Test-User (Lena/Jonas, Petra, Unternehmen), Schwerpunkt Dark Mode und Mobilmenü.
 
@@ -340,6 +361,5 @@ Seiten-eigene Statusfarben (z. B. Badges in Dashboards) → `.ed-pill--ok/--warn
 
 - Freigabe Logo-Umsetzung (Proportionen Signet/Wortmarke, vereinfachtes Favicon ohne Innensymbole) und Icon-Stil.
 - Hero-Illustration als SVG (Kompass + Weggabelung Büro/Handwerk) bis Fotos mit Bildrechten vorliegen – passt das, oder soll der Hero später ein Foto bekommen?
-- Navigationspunkt „Lernen“: welche Inhalte? Bis dahin ausblenden (Vorschlag).
-- Dark Mode im Produkt standardmäßig „wie System“ (Vorschlag) – oder erst nach dem Pilot aktivieren?
+- ~~Navigationspunkt „Lernen“~~ und ~~Dark Mode „wie System“~~: entschieden 2026-12-03 (ausblenden bzw. „wie System“), umgesetzt in G-001.
 - Markenrechtliche Prüfung „Edufy“-Wortmarke/Logo (Kollisionsrecherche) vor öffentlichem Start (edufy-legal).

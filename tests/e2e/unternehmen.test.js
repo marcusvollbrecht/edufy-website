@@ -84,7 +84,7 @@ async function run(width) {
   check('Reg: Pilot-Text 6 Monate/20/keine Verlängerung ' + W, (await page.locator('.trust').textContent()).includes('6 Monate kostenlos, für bis zu 20 Pilotunternehmen. Keine automatische Verlängerung'));
   const pi = await page.locator('#pilot-info').textContent();
   check('Reg: „Das gilt im Pilot“ [ENTWURF] mit 4 Wochen, 7/30 Tagen, keine Verlängerung ' + W, pi.includes('[ENTWURF]') && pi.includes('4 Wochen vor dem Ende') && pi.includes('30 Tagen') && pi.includes('7 Tagen') && pi.includes('Keine automatische Verlängerung'), pi);
-  check('Reg: Anmelde-Links mit weiter=dashboard ' + W, (await page.locator('a[href*="#anmelden"]').evaluateAll((as) => as.every((a) => a.getAttribute('href') === 'unternehmen-bestaetigung.html?weiter=dashboard#anmelden'))) && (await page.locator('a[href*="#anmelden"]').count()) === 2);
+  check('Reg: Anmelde-Links mit weiter=dashboard ' + W, (await page.locator('a[href*="#anmelden"]').evaluateAll((as) => as.every((a) => a.getAttribute('href') === 'unternehmen-bestaetigung.html?weiter=dashboard#anmelden'))) && (await page.locator('main a[href*="#anmelden"]').count()) === 1 && (await page.locator('.ed-shell a[href*="#anmelden"]').count()) === 2); // Inhalt + Header-Login + Footer (G-001)
   const formTop = await page.evaluate(() => Math.round(document.getElementById('wizard').getBoundingClientRect().top + window.scrollY));
   if (width === 390) {
     check('Reg 390: Erklärungen eingeklappt ' + W, !(await page.locator('#mehr-infos').evaluate((d) => d.open)));
@@ -337,8 +337,8 @@ async function run(width) {
   check('Angebote: Schalter aus → neutraler Text, kein Link, kein Knopf ' + W, art2.includes('Kontakt über Edufy kommt im Pilot – vorerst direkt beim Unternehmen bewerben') && (await page.locator('#list article a.btn-apply, #list article button').count()) === 0, art2);
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('__stub')); s.extern = true; localStorage.setItem('__stub', JSON.stringify(s)); });
   if (width === 390) {
-    await page.click('.nav-toggle');
-    check('Angebote: Menü öffnet mobil ' + W, await page.locator('#nav-menu').isVisible());
+    await page.click('[data-ed-menu]'); // seit G-001 gemeinsamer Header
+    check('Angebote: Menü öffnet mobil ' + W, await page.locator('#ed-nav').isVisible());
   }
 
   // ---------- F0. Zähler im Dashboard, Pilot abgelaufen ----------

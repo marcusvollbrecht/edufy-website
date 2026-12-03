@@ -4,7 +4,7 @@
  * Alle Klassen tragen das Präfix „ed-“. Element-Stile (Reset, h1, a …) wirken NUR innerhalb von
  * .ed-root (auf <body> oder einem Wrapper) – alte Seiten ändern sich beim bloßen Einbinden nicht.
  * Farben ausschließlich über Tokens; in dieser Datei stehen keine Hex-Werte.
- * Layoutschwellen: 40rem (640 px) und 64rem (1024 px).
+ * Layoutschwellen: 40rem (640 px) und 64rem (1024 px); Header-Navigation 72rem (1152 px).
  */
 
 /* ================= Reset (scoped) ================= */
@@ -345,7 +345,8 @@ body.ed-root { margin: 0; }
 .ed-root .ed-nav__panel a:hover { text-decoration: underline; }
 .ed-nav__panel small { display: block; font-weight: var(--ed-fw-regular); color: var(--ed-text-muted); }
 
-@media (max-width: 63.99rem) {
+/* Schwelle 72rem (1152 px): Navigation + Suche + Darstellung + Login + Registrieren brauchen ca. 1120 px (G-001) */
+@media (max-width: 71.99rem) {
   .ed-header__inner { flex-wrap: wrap; column-gap: var(--ed-space-2); }
   .ed-header__menu { display: inline-flex; order: 2; }
   .ed-header__actions { order: 1; }
@@ -357,7 +358,7 @@ body.ed-root { margin: 0; }
   .ed-nav__panel { position: static; min-width: 0; box-shadow: none; border: 0; border-left: 3px solid var(--ed-accent); border-radius: 0; margin-left: .75rem; padding: 0 0 0 var(--ed-space-2); }
   .ed-nav .ed-nav__cta { display: flex; gap: var(--ed-space-2); flex-wrap: wrap; padding-top: var(--ed-space-3); }
 }
-@media (min-width: 64rem) { .ed-nav .ed-nav__cta { display: none; } }
+@media (min-width: 72rem) { .ed-nav .ed-nav__cta { display: none; } }
 
 /* ================= Hero ================= */
 .ed-hero { background: var(--ed-dark-bg); color: var(--ed-dark-text); overflow: hidden; }
@@ -392,6 +393,133 @@ body.ed-root { margin: 0; }
 .ed-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ed-space-1); }
 .ed-footer a { display: inline-flex; align-items: center; min-height: 2rem; }
 .ed-footer__bottom { margin-top: var(--ed-space-6); padding-top: var(--ed-space-4); border-top: 1px solid rgb(255 255 255 / .18); display: flex; flex-wrap: wrap; gap: var(--ed-space-3); justify-content: space-between; font-size: var(--ed-fs-sm); color: var(--ed-text-muted); }
+
+/* ================= Gemeinsamer Header/Footer auf allen Seiten (G-001) =================
+ * Markup: tools/shell-header.html / tools/shell-footer.html (per tools/shell.py in jede Seite kopiert),
+ * Verhalten: js/edufy-shell.js. Header und Footer tragen selbst .ed-root + .ed-shell, damit sie auch auf
+ * noch nicht umgestellten Seiten (html.ed-legacy, body ohne .ed-root) gleich aussehen.
+ * .ed-shell schirmt gegen alte Element-Selektoren der Seiten ab (h2, ul, li, a:hover, footer nav …). */
+
+/* Übergang: alte Seiteninhalte bleiben hell – Browser-Formularelemente nicht dunkel färben (README 8.2) */
+html:root.ed-legacy { color-scheme: light; }
+
+.ed-shell { margin: 0; text-align: left; letter-spacing: normal; text-transform: none; }
+.ed-shell :where(*) { hyphens: manual; }
+.ed-shell :where(ul:not([class]), ol:not([class])) { margin: 0; padding: 0; list-style: none; }
+.ed-shell :where(li:not([class])) { margin: 0; padding: 0; max-width: none; }
+.ed-shell :where(p) { margin: 0; padding: 0; }
+.ed-shell :where(h2) { padding: 0; border: 0; }
+.ed-shell :where(fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ed-shell :where(legend) { padding: 0; }
+
+/* ---------- Header ---------- */
+.ed-header.ed-shell { padding: 0; }
+.ed-header .ed-nav__item { margin: 0; padding: 0; }
+.ed-header__tools, .ed-header__auth { display: flex; align-items: center; gap: var(--ed-space-2); }
+.ed-header .ed-logo { flex: none; }
+.ed-header .ed-nav__panel { width: max-content; min-width: 16rem; max-width: min(23rem, calc(100vw - 2rem)); }
+.ed-header :is(.ed-nav__toggle, .ed-header__btn, .ed-header__icon) .ed-icon { --ed-icon-accent: currentColor; }
+.ed-shell .ed-logo, .ed-shell .ed-logo:hover { color: var(--ed-logo-word); }
+.ed-header__icon {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-width: var(--ed-tap); min-height: var(--ed-tap); padding: 0; margin: 0;
+  border: 0; border-radius: var(--ed-radius-sm); background: transparent;
+  font-family: var(--ed-font); font-size: var(--ed-fs-base); font-weight: var(--ed-fw-semibold); line-height: 1.25;
+  text-decoration: none; cursor: pointer;
+}
+.ed-shell .ed-header__icon, .ed-shell .ed-header__icon:hover { color: var(--ed-text); text-decoration: none; }
+.ed-header__icon:hover, .ed-header__icon[aria-expanded="true"] { background: var(--ed-soft); }
+.ed-header__icon .ed-icon { width: 1.5rem; height: 1.5rem; vertical-align: 0; }
+.ed-header__icon .ed-theme__arrow { width: 1.1em; height: 1.1em; }
+/* Aktueller Bereich: Menüknopf unterstrichen, aktuelle Seite im Panel mit Randstreifen (nicht nur Farbe) */
+.ed-nav__toggle[data-ed-current] { box-shadow: inset 0 -3px 0 var(--ed-accent); border-radius: var(--ed-radius-sm) var(--ed-radius-sm) 0 0; }
+.ed-root .ed-nav__panel a[aria-current="page"] { background: var(--ed-soft); box-shadow: inset 3px 0 0 var(--ed-accent); }
+.ed-nav__panel li { margin: 0; }
+.ed-header__auth .ed-nav__panel { left: auto; right: 0; }
+.ed-header__btn .ed-icon, .ed-theme__arrow { width: 1.1em; height: 1.1em; vertical-align: 0; transition: rotate var(--ed-dur) var(--ed-ease); }
+.ed-header__btn[aria-expanded="true"] .ed-icon, .ed-theme__toggle[aria-expanded="true"] .ed-theme__arrow { rotate: 180deg; }
+.ed-header__btn { white-space: nowrap; }
+.ed-header__logout .ed-icon { --ed-icon-accent: currentColor; }
+/* Angemeldet (Seite blendet #btn-logout ein): Login/Registrieren ausblenden */
+.ed-header:has(#btn-logout:not([hidden])) .ed-header__konto { display: none; }
+
+/* Darstellung: Symbol zeigt den aktiven Modus, Auswahl als eigene Radio-Knöpfe (Rand ≥ 3:1) */
+.ed-theme__i { display: none; }
+:root[data-theme="light"] .ed-theme__i--hell,
+:root[data-theme="dark"] .ed-theme__i--dunkel,
+:root:not([data-theme]) .ed-theme__i--system { display: inline-block; }
+.ed-theme__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ed-theme__arrow { display: none; }
+html:not(.ed-js) .ed-theme { display: none; }
+.ed-theme__panel { min-width: 13rem; }
+.ed-theme__set { display: grid; gap: 2px; }
+.ed-theme__set legend { padding: .35rem .75rem; font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-semibold); color: var(--ed-text-muted); }
+.ed-theme__opt {
+  display: flex; align-items: center; gap: .65rem; min-height: var(--ed-tap); padding: .4rem .75rem;
+  border-radius: var(--ed-radius-sm); color: var(--ed-text); font-weight: var(--ed-fw-semibold); cursor: pointer;
+}
+.ed-theme__opt:hover { background: var(--ed-soft); }
+.ed-theme__opt input {
+  appearance: none; -webkit-appearance: none; flex: none; width: 1.25rem; height: 1.25rem; margin: 0;
+  border: 2px solid var(--ed-control); border-radius: 50%; background: var(--ed-surface); cursor: pointer;
+}
+.ed-theme__opt input:checked { border-color: var(--ed-action); background: var(--ed-action); box-shadow: inset 0 0 0 3px var(--ed-surface); }
+.ed-theme__opt input:focus-visible { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 2px; }
+.ed-header__menu-close { display: none; }
+.ed-header[data-menu-open] .ed-header__menu-open { display: none; }
+.ed-header[data-menu-open] .ed-header__menu-close { display: inline-block; }
+
+@media (max-width: 71.99rem) {
+  .ed-header__tools { order: 1; gap: var(--ed-space-1); }
+  .ed-header__auth {
+    order: 4; flex-basis: 100%; display: none; flex-direction: column; align-items: stretch; gap: var(--ed-space-2);
+    padding-block: var(--ed-space-3) var(--ed-space-4); border-top: 1px solid var(--ed-line);
+  }
+  .ed-header[data-menu-open] .ed-header__auth { display: flex; }
+  .ed-header[data-menu-open] { max-height: 100vh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .ed-nav { padding-bottom: var(--ed-space-2); }
+  .ed-header__auth .ed-header__btn, .ed-theme__toggle { width: 100%; justify-content: space-between; }
+  .ed-theme__toggle { padding: .4rem .75rem; justify-content: flex-start; }
+  .ed-theme__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .ed-theme__arrow { display: inline-block; margin-left: auto; }
+  .ed-header__auth .ed-nav__panel {
+    position: static; min-width: 0; margin: var(--ed-space-1) 0 0 .75rem; padding: 0 0 0 var(--ed-space-2);
+    box-shadow: none; border: 0; border-left: 3px solid var(--ed-accent); border-radius: 0;
+  }
+  .ed-header__menu { padding-inline: .8rem; }
+}
+@media (max-width: 29.99rem) {
+  /* sehr schmal: Abmelden nur als Symbol (Name bleibt für Screenreader), Logo etwas kleiner */
+  .ed-header__logout { padding: 0; width: var(--ed-tap); }
+  .ed-header__logout-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 23.99rem) {
+  .ed-header .ed-logo svg { height: 2.25rem; }
+  .ed-header:has(#btn-logout:not([hidden])) .ed-header__search { display: none; }
+}
+
+/* ---------- Footer ---------- */
+.ed-footer.ed-shell { padding-inline: 0; margin-top: auto; font-size: var(--ed-fs-sm); line-height: 1.5; }
+.ed-footer__grid { display: grid; gap: var(--ed-space-6); }
+@media (min-width: 64rem) { .ed-footer__grid { grid-template-columns: minmax(13rem, 17rem) 1fr; } }
+.ed-footer__brand img { width: 206px; max-width: 100%; height: auto; }
+.ed-footer__brand p { margin-top: var(--ed-space-3); color: var(--ed-text-muted); font-size: var(--ed-fs-base); }
+.ed-footer.ed-shell .ed-footer__cols { display: grid; gap: var(--ed-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.ed-footer .ed-footer__title {
+  margin: 0 0 var(--ed-space-1); padding: 0; border: 0;
+  font-family: var(--ed-font); font-size: var(--ed-fs-xs); font-weight: var(--ed-fw-bold); line-height: 1.4;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ed-dark-text);
+}
+.ed-footer.ed-shell ul { gap: 0; }
+.ed-footer.ed-shell a:not([class]) {
+  display: inline-flex; align-items: center; min-height: var(--ed-tap);
+  color: var(--ed-link); text-decoration: none; font-size: var(--ed-fs-sm); overflow-wrap: anywhere;
+}
+.ed-footer.ed-shell a:not([class]):hover { color: var(--ed-link-hover); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.ed-footer.ed-shell a[aria-current="page"] { color: var(--ed-dark-text); text-decoration: underline; text-underline-offset: .2em; }
+.ed-footer.ed-shell .ed-footer__bottom { align-items: center; }
+.ed-footer__bottom p { max-width: none; }
+.ed-footer__pilot strong { color: var(--ed-dark-text); font-weight: var(--ed-fw-bold); }
 
 /* ================= Bewegung ================= */
 @media (prefers-reduced-motion: reduce) {

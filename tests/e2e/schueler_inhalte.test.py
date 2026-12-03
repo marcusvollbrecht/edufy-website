@@ -94,8 +94,8 @@ with sync_playwright() as pw:
             check('was verdienen Azubis im Schnitt' in p.inner_text('#hero'), L + ' E-SC-4 Einleitung')
             check(p.is_visible('text=Gut zu wissen:'), L + ' E-SC-1 Hinweisbox sichtbar')
             check('Inhalte im Aufbau' in p.inner_text('#sources'), L + ' E-SC-10 Stand ungeprüft')
-            nav = p.locator('#nav-menu')
-            check(nav.locator('a[href="dashboard-schueler.html"]').count() == 1 and nav.locator('a[href="registrierung-schueler.html"]').count() == 1, L + ' Anmelden/Konto anlegen in Navigation')
+            nav = p.locator('[data-ed-header]')  # seit G-001 gemeinsamer Header: Login-/Registrieren-Menü
+            check(nav.locator('#ed-login a[href="dashboard-schueler.html"]').count() == 1 and nav.locator('#ed-registrieren a[href="registrierung-schueler.html"]').count() == 1, L + ' Anmelden/Konto anlegen in Navigation')
             if konto == 'an':
                 for q, exp in SUCHE.items():
                     p.fill('#q', q)
