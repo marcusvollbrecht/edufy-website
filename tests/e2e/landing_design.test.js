@@ -52,7 +52,7 @@ async function zeigeAlles(page) {
 
 (async () => {
   statisch();
-  const server = await C.startServer(7);
+  const server = await C.startServer(18);
   const BASE = server.base;
   const b = await chromium.launch();
   for (const scheme of ['light', 'dark']) {
