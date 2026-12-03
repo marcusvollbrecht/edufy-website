@@ -76,10 +76,12 @@ body.ed-root { margin: 0; }
   outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 3px;
 }
 .ed-root :where(a:not([class])):focus-visible { border-radius: 3px; }
-/* Programmatisch fokussierte Ziele (Überschriften, Statusboxen mit tabindex="-1"): nach Mausklick kein Rahmen,
-   nach Tastaturbedienung (:focus-visible) dezent gestrichelt, 2 px in --ed-focus (≥ 3 : 1, WCAG 2.4.7). */
+/* Programmatisch fokussierte Ziele (Statusboxen, Überschriften mit tabindex="-1"): nach Mausklick keine Markierung,
+   sonst (:focus-visible) dezent gestrichelt, 2 px in --ed-focus (≥ 3 : 1 auf allen Flächen, WCAG 2.4.7/1.4.11). */
 .ed-root [tabindex="-1"]:focus { outline: none; }
 .ed-root [tabindex="-1"]:focus-visible { outline: 2px dashed var(--ed-focus); outline-offset: 4px; border-radius: 2px; }
+/* Überschriften noch ruhiger: gestrichelte Unterstreichung statt Rahmen (Chrome zeigt :focus-visible auch beim Fokus nach dem Laden) */
+.ed-root :is(h1, h2, h3, h4)[tabindex="-1"]:focus-visible { outline: none; text-decoration: underline dashed var(--ed-focus) 2px; text-underline-offset: .18em; text-decoration-skip-ink: none; }
 .ed-root main[tabindex="-1"]:focus-visible { outline: none; }  /* Sprungziel des Skip-Links: Seite scrollt, kein Rahmen um alles */
 .ed-skip {
   position: absolute; left: var(--ed-space-3); top: var(--ed-space-3); z-index: 100;
@@ -366,7 +368,7 @@ body.ed-root { margin: 0; }
 .ed-steps--vertical > li.ed-steps__zwischen::before { left: .5rem; }
 .ed-steps--vertical > li > * + * { margin-top: var(--ed-space-2); }
 .ed-steps--vertical :is(h3, .ed-steps__title) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ed-space-1) var(--ed-space-2); font-family: var(--ed-font-head); font-size: var(--ed-fs-base); font-weight: var(--ed-fw-bold); color: var(--ed-heading); line-height: 1.4; letter-spacing: 0; }
-.ed-steps--vertical :is(p, .ed-steps__text) { display: block; color: var(--ed-text-muted); font-size: var(--ed-fs-sm); }
+.ed-steps--vertical :is(p, .ed-steps__text) { display: block; color: var(--ed-text-muted); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-regular); }
 .ed-steps--vertical .ed-pill { font-family: var(--ed-font); letter-spacing: 0; }
 
 /* ================= Details / Akkordeon ================= */

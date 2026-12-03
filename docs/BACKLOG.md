@@ -63,7 +63,8 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 1. G-001 gemeinsamer Header/Footer (Rollen-Login, Navigation Entdecken/Orientieren/Jobs & Ausbildung, Theme) → edufy-design, berührt alle Seiten (allein)
 2. D-002 Rollout parallel je Bereich: Landing + Rechtsseiten (edufy-dev-landing), Schüler-Inhaltsseiten (edufy-dev-schueler „Seiten“), Schüler-Konto (edufy-dev-schueler „Konto“), Förderverein (edufy-dev-foerderverein), Unternehmen (edufy-dev-unternehmen)
 2b. Sammelliste Wünsche an edufy-design (D-004): ed-note ohne Icon (Block), neutrale ed-pill, ed-steps `done`/`is-done` dokumentieren, Hex-Prüfmuster in README 8.2 schlägt bei `#ed-i-…` an; shell.test.js-Prüfung „alte Seite bleibt light“ nach Rollout entfernen; Rechtsseiten-Stile (.ph, Entwurfsbanner, Lesetypo) + ed-btn--danger in Basis übernehmen; theme-color ohne Hex festlegen; .ed-on-dark-Felder prüfen; Icon „Nachhilfe/Lernen“; nach Rollout DM-Schriften aus fonts/ entfernen und datenschutz.html Nr. 4 (Schriften) auf Montserrat/Inter ändern; feste Test-Ports pro Testdatei (Kollisionen bei parallelen Läufen); helle Druck-Tokens in Basis; .ed-error:empty + Icon; senkrechte ed-steps; Reihenfolge Bereichs-CSS nach ED-SHELL:HEAD in README 6a; .ed-card__meta li flex-start; theme-color per edufy-shell.js an manuellen Umschalter koppeln; Fokusrahmen auf Detail-Überschrift bestätigen; CSP style-src 'unsafe-inline' auf Inhaltsseiten entfernen; Ghost-Button-Hover-Bug in Basis (betrifft alle); Zwischenschritt-Variante ed-steps
-3. Design-Review edufy-design, Regression tests/run-all.sh, Testrunden
+3. Design-Review edufy-design (D-004 erledigt 2026-12-03, Gesamtlauf grün: SQL 1.130, Deno 91, E2E 4.216), Testrunden
+Status: Design-Rollout abgeschlossen.
 
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
 Status: abgeschlossen 2026-12-02. Tests: `tests/run-all.sh` (1.064 SQL-Prüfungen, Deno, ~1.530 Playwright-Prüfungen) grün. Offen: G-001 + D-002 nach Design-Freigabe.
@@ -159,6 +160,8 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [x] Q-001 | G | P1 | Testskripte aus dem Scratchpad ins Repo (`tests/`): SQL-Tests mit Supabase-Stub, Deno-Tests, Playwright-Tests mit Stubs, ein Runner `tests/run-all.sh`, Doku in tests/README.md — Scratchpad ist flüchtig — Owner: general (QA)
 
 - [ ] U-007 | U | P3 | Status „zurückgezogen“ für Angebote unterscheidbar machen (Datenfeld, SQL) — Quelle: Bericht D-002 Unternehmen
+
+- [ ] D-005 | G | P2 | Seitenköpfe vereinheitlichen (Navy-Band vs. schlichte h1 vs. Eyebrow), einladung.html h1 in main, Konto-Hinweise mit Symbol, Deno-Ports bei parallelen Läufen, og-image.png + Apple-Touch-Icon im neuen CI — Quelle: Bericht D-004
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)

@@ -133,8 +133,8 @@ async function proben(browser, base) {
     ok((await css('#res-h', 'outline-style')) === 'none', schema + ': Überschrift-Fokus nach Mausklick ohne Rahmen');
     await p.keyboard.press('Shift');
     await p.evaluate(() => document.getElementById('res-h').focus());
-    const fo = [await css('#res-h', 'outline-style'), await css('#res-h', 'outline-width')];
-    ok(fo[0] === 'dashed' && fo[1] === '2px', schema + ': Überschrift-Fokus nach Tastatur 2 px gestrichelt ' + fo.join(' '));
+    const fo = [await css('#res-h', 'outline-style'), await css('#res-h', 'text-decoration-style'), await css('#res-h', 'text-decoration-thickness'), await css('#res-h', 'text-decoration-line')];
+    ok(fo[0] === 'none' && fo[1] === 'dashed' && fo[2] === '2px' && fo[3] === 'underline', schema + ': Überschrift-Fokus nach Tastatur 2 px gestrichelt unterstrichen ' + fo.join(' '));
     ok(s.fehler.length === 0, schema + ': Proben ohne Fehler ' + s.fehler.join(' | '));
     await s.context.close();
   }

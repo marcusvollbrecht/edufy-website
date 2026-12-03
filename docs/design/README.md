@@ -231,7 +231,7 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 | Icons | `.ed-icon`, `--sm`, `--lg`, `--xl`, `--plain`, `.ed-icon-tile`, `--accent` | |
 | Hilfen | `.ed-skip`, `.ed-visually-hidden` | |
 | Lesetext | `.ed-prose` (+ `__wrap`, `--ed-measure` 36 rem ≈ 70 Zeichen), `.ed-draft` (mit `.ed-note--warn`), `.ed-ph` (Platzhalter) | Rechtsseiten; Platzhalter mit Fläche, Rahmen, fett, gestrichelt unterstrichen |
-| Fokus programmatisch | `[tabindex="-1"]` (Überschriften, Statusboxen) | nach Mausklick kein Rahmen, nach Tastatur 2 px gestrichelt `--ed-focus` (≥ 3 : 1); `main[tabindex=-1]` ohne Rahmen |
+| Fokus programmatisch | `[tabindex="-1"]` (Überschriften, Statusboxen) | nach Mausklick keine Markierung; sonst Statusboxen 2 px gestrichelter Rahmen, Überschriften 2 px gestrichelt unterstrichen, Farbe `--ed-focus` (≥ 3 : 1); `main[tabindex=-1]` ohne Rahmen |
 | Bewegung/Druck | `prefers-reduced-motion` schaltet Übergänge ab; Druck: **helle Tokens global** (auch aus dem Dunkelmodus, Spezifität 0,2,1), dunkle Markenflächen werden helles Papier, Header/Footer/Skip-Link aus | Bereichs-CSS ergänzt nur Druckmodus/Briefkopf |
 
 ### Navigation (Header) – Verhalten
