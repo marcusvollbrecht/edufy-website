@@ -66,6 +66,12 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 3. Design-Review edufy-design (D-004 erledigt 2026-12-03, Gesamtlauf grün: SQL 1.130, Deno 91, E2E 4.216), Testrunden
 Status: Design-Rollout abgeschlossen.
 4. D-005 Seitenköpfe (edufy-design), danach Testrunden Schüler, Förderverein+Schulleitung, Unternehmen auf dem neuen Design
+Status: abgeschlossen 2026-12-03. Testrunden: Schüler Lena 2 (vorher 2−), Jonas 2− (vorher 3+); Förderverein Petra 2, Thomas 2, Dr. Krüger 2–3 (vorher 2–3/2–3/3); Unternehmen Sandra 3 (vorher 4), Mehmet 2–3 (vorher 3). Keine neuen P0 außer Anbieterangaben (nach GmbH). Folgearbeit S-017, F-015, U-008, G-010, G-011.
+
+## Sprint 6 (2026-12-03) — Ziel: Befunde der Testrunden auf dem neuen Design abarbeiten
+1. parallel: S-017 → edufy-dev-schueler, F-015 → edufy-dev-foerderverein, U-008 → edufy-dev-unternehmen
+2. danach (berührt alle Seiten über die Shell): G-010 → edufy-design (Menü/Header) + edufy-dev-landing (index.html)
+3. G-011 wartet auf GmbH-Gründung
 
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
 Status: abgeschlossen 2026-12-02. Tests: `tests/run-all.sh` (1.064 SQL-Prüfungen, Deno, ~1.530 Playwright-Prüfungen) grün. Offen: G-001 + D-002 nach Design-Freigabe.
@@ -106,6 +112,10 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] Widerruf der Schulleitung: Pilotvereinbarung „pausiert“ (heute technisch) oder „beendet“ (so im Vertragsentwurf pv-fv Nr. 2.3)?
 - [ ] Höhe der Beteiligung (30 %) gegenüber der Schulleitung nennen? (Test: Schulleiterin würde ohne Zahl nicht zustimmen; Legal empfiehlt Ja, E-V1)
 - [ ] Anwalt: neue Frage zum externen Bewerbungslink für Minderjährige auf angebote.html (Pilotbedingungen § 7/§ 8 Abs. 4) – Schalter bewerbung_extern_erlaubt vor echtem Pilot ggf. aus
+- [ ] Unternehmen: Welche Prüfdauer nach der Registrierung sagen wir zu? Vorschlag „innerhalb von 2 Werktagen“ (Test: Mehmet vergisst sonst seinen Entwurf) — Quelle: feedback/unternehmen/2026-12-03-runde2-design.md
+- [ ] Förderverein: Wie und in welcher Frist klärt Edufy den Status „Gremien in Klärung“ (heute nur per SQL-Adminfunktion)? Konflikt mit 3-Monats-Frist Pilotvereinbarung Nr. 2.3 — Vorschlag: Edufy meldet sich binnen 10 Werktagen, Frist der Pilotvereinbarung beginnt erst nach Klärung
+- [ ] Förderverein: Pilotdauer für Vereine nennen? Vorschlag: gleich der Unternehmens-Pilotphase (6 Monate ab Pilotstart)
+- [ ] Eltern auf einladung.html/Aushang informieren, dass der Förderverein später eine Beteiligung erhält? Vorschlag: ja, ein Satz ohne Prozentsatz (Transparenz, Legal prüft Text)
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
 ## Backlog
@@ -163,6 +173,12 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] U-007 | U | P3 | Status „zurückgezogen“ für Angebote unterscheidbar machen (Datenfeld, SQL) — Quelle: Bericht D-002 Unternehmen
 
 - [x] D-005 | G | P1 | Seitenköpfe vereinheitlichen – Entscheidung Marcus 2026-12-03: überall schmales dunkelblaues Band (Navy-Band vs. schlichte h1 vs. Eyebrow), einladung.html h1 in main, Konto-Hinweise mit Symbol, Deno-Ports bei parallelen Läufen, og-image.png + Apple-Touch-Icon im neuen CI — Quelle: Bericht D-004
+
+- [ ] S-017 | S | P1 | Nachbesserung Schüler-Testrunde 3: Registrierung am Handy – erstes Feld unter 900 px (Datenschutzkasten als `<details>`, Konfig-Hinweis kompakt); Plan im Dashboard am Handy kompakt (Datum/Notiz erst auf Klick); erledigter Schritt mit Haken-Badge statt durchgestrichener fetter Überschrift; Vergleichsauswahl mit Suche/Gruppen statt `<select>` mit 87 Einträgen; Friseur-„Achtung“-Kasten dezenter (ed-note); Selbstcheck-Fragen BAB/BAföG/Einkommen vereinfachen; Absender + Betreff der Eltern-Mail im Dashboard nennen; Navigator: Förderschule ergänzen, Klassenstufen je Schulform plausibel (Realschule nicht 5–13) — Quelle: feedback/schueler/2026-12-03-schuelerbereich-runde3-design.md
+- [ ] F-015 | F | P1 | Nachbesserung Förderverein-Testrunde 4: Status „Gremien in Klärung“ zeigt nicht gleichzeitig „Offen“ und „Zugestimmt am …“; technischen Versionsnamen der Pilotvereinbarung nicht anzeigen; bei 150 % Zoom nächste Schritte im ersten Bildschirm; Texte für Pilotdauer/Gremienklärung/Eltern-Info vorbereiten (Platzhalter bis Entscheidung Marcus) — Quelle: feedback/foerderverein/2026-12-03-runde4-design.md
+- [ ] U-008 | U | P1 | Nachbesserung Unternehmen-Testrunde 2: Kennzahlen seit Pilotstart + Monatsverlauf + Druck/CSV-Export; „Aufrufe“ verständlich benennen, Angebote ohne Bewerbungslink nicht mit „0 Klicks“ abwerten; Tipp `?quelle=edufy` am Bewerbungslink; Angebotsformular am Handy kürzer (Optionales einklappen, Veröffentlichen erreichbar); Prüfdauer-Hinweis auf Registrierung/Bestätigung vorbereiten (Wert nach Entscheidung Marcus) — Quelle: feedback/unternehmen/2026-12-03-runde2-design.md
+- [ ] G-010 | G | P2 | Navigation/Startseite: Menü „Jobs & Ausbildung“ ohne doppelte „Angebote“, „Für Unternehmen“ an passende Stelle; Kacheln „Stärken erkennen“/„Weg finden“ auf richtige Ziele; Widerspruch Warteliste „ab 16“ vs. Schülerkonto ab 12 auflösen; Startseite mobil kürzen (~17.500 px), du/Sie je Zielgruppe einheitlich; Nur-Icon-Knöpfe im Header (Abmelden mobil, Darstellung) mit sichtbarem Text/Tooltip — Owner: edufy-design (Shell) + edufy-dev-landing (index.html) — Quelle: feedback/schueler/2026-12-03-schuelerbereich-runde3-design.md
+- [ ] G-011 | G | P0 vor erstem echten Kontakt | Anbieterangaben: Impressum/Datenschutz-Platzhalter füllen; Zeile „Anbieter: … GmbH, Anschrift“ auf schulleitung-zustimmung.html, im Ausdruck, in der Bestätigungsmail und auf eltern-freigabe.html — blockiert durch GmbH-Gründung — Quelle: feedback/foerderverein/2026-12-03-runde4-design.md, feedback/schueler/2026-12-03-…
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
