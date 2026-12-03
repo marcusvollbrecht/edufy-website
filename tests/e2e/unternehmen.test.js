@@ -69,6 +69,12 @@ async function noOverflow(page, label) {
   const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: window.innerWidth }));
   check('kein horizontales Scrollen ' + label, o.sw <= o.w, JSON.stringify(o));
 }
+// U-008: freiwillige Abschnitte im Angebotsformular öffnen (mobil eingeklappt)
+async function oeffneGruppen(page) {
+  for (let i = 0; i < 4 && (await page.locator('#offer-form details.eu-opt-group:not([open]) > summary').count()); i++) {
+    await page.locator('#offer-form details.eu-opt-group:not([open]) > summary').first().click();
+  }
+}
 async function stub(page) { return page.evaluate(() => JSON.parse(localStorage.getItem('__stub'))); }
 async function setStub(page, fn) { await page.evaluate(fn); }
 
@@ -170,6 +176,9 @@ async function run(width) {
   check('Dash: Pilot-Infos [ENTWURF] im Status ' + W, (await page.locator('#pilot-info').textContent()).includes('[ENTWURF]'));
   check('Dash: Schul-Sichtbarkeit ohne Pilot verborgen ' + W, await page.locator('#o-sicht-schulen').isHidden());
   check('Dash: PLZ/Ort vorbelegt ' + W, (await page.inputValue('#o-plz')) === '44137');
+  const grpOffen = await page.evaluate(() => Array.from(document.querySelectorAll('#offer-form details.eu-opt-group')).map((d) => d.open));
+  check('Dash: freiwillige Abschnitte mobil zu, breit offen (U-008) ' + W, grpOffen.length === 4 && grpOffen.every((o) => o === (width >= 960)), JSON.stringify(grpOffen));
+  await oeffneGruppen(page);
   await page.click('#btn-offer-draft');
   check('Dash: Angebot-Fehlerliste ' + W, (await page.locator('#offer-errors li').count()) === 3);
   await page.selectOption('#o-typ', 'praktikum');
@@ -255,6 +264,7 @@ async function run(width) {
   check('Dash: zu wenige → keine Zahlen ' + W, !(await page.locator('#stats-result table').count()));
   // zweites Angebot nur für Schule
   await page.click('#btn-new-offer');
+  await oeffneGruppen(page);
   check('Dash: Schul-Sichtbarkeit im Pilot sichtbar ' + W, await page.locator('#o-sicht-schulen').isVisible());
   await page.selectOption('#o-typ', 'schnuppertag');
   await page.fill('#o-titel', 'Schnuppertag nur Goethe');
@@ -269,7 +279,8 @@ async function run(width) {
   await page.waitForFunction(() => document.querySelectorAll('#offers-list .offer').length === 2);
   check('Dash: zweites Angebot gespeichert ' + W, (await page.locator('#offers-list').innerText()).includes('Nur 1 Partnerschule'));
   check('Dash: „Veröffentlichen“-Knopf veröffentlicht ' + W, (await stub(page)).offers.filter((o) => o.titel === 'Schnuppertag nur Goethe')[0].veroeffentlicht === true && (await page.locator('#offers-status').innerText()).includes('veröffentlicht'));
-  check('Dash: Aufrufe letzte 30 Tage angezeigt ' + W, (await page.locator('#offers-list .offer-stats').count()) === 2 && (await page.locator('#offers-list').innerText()).includes('Aufrufe letzte 30 Tage: 0'));
+  const olText = await page.locator('#offers-list').innerText();
+  check('Dash: „Beschreibung geöffnet“ seit Pilotstart/30 Tage, ohne Link „kein Link hinterlegt“ (U-008) ' + W, (await page.locator('#offers-list .offer-stats').count()) === 2 && olText.includes('Beschreibung geöffnet: 0 seit Pilotstart · 0 in den letzten 30 Tagen') && olText.includes('Klicks auf „Zur Bewerbung“: kein Link hinterlegt') && !olText.includes('Aufrufe'), olText);
   await noOverflow(page, 'Dashboard Pilot ' + W);
   await page.screenshot({ path: path.join(HERE, 'dash-pilot-' + width + '.png'), fullPage: true });
 
@@ -344,7 +355,7 @@ async function run(width) {
   // ---------- F0. Zähler im Dashboard, Pilot abgelaufen ----------
   await page.goto(BASE + 'dashboard-unternehmen.html');
   await page.waitForSelector('#app:not([hidden])');
-  check('Dash: Aufrufe/Klicks aus offer_stats ' + W, (await page.locator('#offers-list').innerText()).includes('Aufrufe letzte 30 Tage: 1 · Klicks auf „Zur Bewerbung“: 1'), await page.locator('#offers-list').innerText());
+  check('Dash: Beschreibung geöffnet/Klicks aus offer_stats + offer_stats_monate ' + W, (await page.locator('#offers-list').innerText()).includes('Beschreibung geöffnet: 1 seit Pilotstart · 1 in den letzten 30 Tagen\nKlicks auf „Zur Bewerbung“: 1 seit Pilotstart · 1 in den letzten 30 Tagen'), await page.locator('#offers-list').innerText());
   await page.locator('#offers-list .offer').first().locator('button:has-text("Bearbeiten")').click();
   check('Dash: Bearbeiten veröffentlichtes Angebot → „bleibt veröffentlicht“ ' + W, (await page.locator('#btn-offer-publish').innerText()).includes('bleibt veröffentlicht'));
   await page.click('#btn-offer-cancel');

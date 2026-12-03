@@ -172,6 +172,7 @@ async function lauf(browser, schema, width) {
   await layout(p, 'Dashboard Pilot ' + L);
   await p.locator('#pilot-info summary').click();
   await p.click('#btn-new-offer');
+  if (!(await p.locator('#o-grp-details').evaluate((d) => d.open))) await p.click('#o-grp-details > summary');
   await p.selectOption('#o-alter', '14');
   ok(await p.locator('#btn-offer-draft.ed-btn--secondary').isVisible() && await p.locator('#btn-offer-publish.ed-btn--accent').isVisible(), 'Dash: zwei Knöpfe Entwurf/Veröffentlichen ' + L);
   await p.click('#btn-offer-publish');

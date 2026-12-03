@@ -358,7 +358,7 @@
             <caption id="kz-angebote-cap">Je Angebot</caption>
             <thead>
               <tr><th scope="col" rowspan="2">Angebot</th><th scope="colgroup" colspan="2">Beschreibung geöffnet</th><th scope="colgroup" colspan="2">Klicks auf „Zur Bewerbung“</th></tr>
-              <tr><th scope="col">seit Pilot&shy;start</th><th scope="col">letzte 30 Tage</th><th scope="col">seit Pilot&shy;start</th><th scope="col">letzte 30 Tage</th></tr>
+              <tr><th scope="col">seit Pilotstart</th><th scope="col">letzte 30 Tage</th><th scope="col">seit Pilotstart</th><th scope="col">letzte 30 Tage</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -1271,6 +1271,8 @@
         renderSchoolCheckboxes(o && o.sichtbar_fuer_schulen ? o.sichtbar_fuer_schulen : []);
       }
       updateSichtUi();
+      $('o-quelle-status').textContent = '';
+      setzeGruppen();
       // Zwei klare Knöpfe statt Checkbox: „Veröffentlichen“ nur im laufenden Pilot
       $('btn-offer-publish').hidden = !state.pilot;
       $('btn-offer-publish').textContent = o && o.veroeffentlicht ? 'Speichern (bleibt veröffentlicht)' : 'Veröffentlichen';
@@ -1365,7 +1367,7 @@
       if (ev.submitter && ev.submitter.getAttribute) state.publish = ev.submitter.getAttribute('data-publish') === '1';
       if (!canEdit()) return;
       var errors = validateOffer();
-      if (errors.length) { showErrorList('offer-errors', errors); return; }
+      if (errors.length) { oeffneFehlerGruppen(errors); showErrorList('offer-errors', errors); return; }
       $('offer-errors').hidden = true;
       var btn = state.publish && state.pilot ? $('btn-offer-publish') : $('btn-offer-draft');
       var data = collectOffer();
@@ -1407,6 +1409,55 @@
     $('o-alter').addEventListener('change', updateJarbsch);
     $('o-typ').addEventListener('change', updateJarbsch);
     $('offer-form').addEventListener('input', function (ev) { var e2 = $(ev.target.id + '-err'); if (e2 && e2.textContent) setFieldError(ev.target.id, ''); });
+
+    // ---------- U-008: freiwillige Abschnitte einklappen (mobil kürzer), Kurzstatus im Titel ----------
+    var GRUPPEN = ['o-grp-details', 'o-grp-verguetung', 'o-grp-bewerbung', 'o-grp-sicht'];
+    var BREIT = window.matchMedia ? window.matchMedia('(min-width: 60rem)') : null;
+    function updateGruppenStatus() {
+      var d = [];
+      if (val('o-beginn')) d.push('Beginn ' + formatDate(val('o-beginn')));
+      if (val('o-dauer')) d.push(val('o-dauer'));
+      if (val('o-alter')) d.push('ab ' + val('o-alter') + ' Jahren');
+      if (val('o-beruf')) d.push(state.berufe[val('o-beruf')] || val('o-beruf'));
+      $('o-grp-details-status').textContent = d.length ? d.join(' · ') : 'keine Angaben';
+      var b = parseEuro(val('o-verguetung-betrag')), vt = val('o-verguetung-text');
+      $('o-grp-verguetung-status').textContent = typeof b === 'number' && !isNaN(b) ? euro(b) + ' pro Monat' : (vt || 'nicht angegeben');
+      var u = val('o-bewerbung-url'), h = val('o-bewerbung-hinweis');
+      $('o-grp-bewerbung-status').textContent = u
+        ? (u.toLowerCase().indexOf('quelle=') !== -1 ? 'Link mit Kennzeichen' : 'Link hinterlegt') + (h ? ' und Hinweis' : '')
+        : (h ? 'nur Hinweistext, kein Link' : 'nicht angegeben');
+      var sv = sichtValue();
+      $('o-grp-sicht-status').textContent = sv === 'region' ? 'Region' + (val('o-plz-bereiche') ? ': PLZ ' + val('o-plz-bereiche') : '') : (sv === 'schulen' ? 'Nur bestimmte Partnerschulen' : 'Für alle');
+    }
+    // Beim Öffnen des Formulars: auf breiten Bildschirmen alles offen, mobil eingeklappt
+    function setzeGruppen() {
+      var offen = !!(BREIT && BREIT.matches);
+      GRUPPEN.forEach(function (id) { $(id).open = offen; });
+      updateGruppenStatus();
+    }
+    // Fehler in einem eingeklappten Abschnitt: Abschnitt öffnen, damit Feld und Meldung sichtbar sind
+    function oeffneFehlerGruppen(errors) {
+      errors.forEach(function (e) { var f = $(e.id); var d = f && f.closest ? f.closest('details.eu-opt-group') : null; if (d) d.open = true; });
+    }
+    $('offer-form').addEventListener('input', updateGruppenStatus);
+    $('offer-form').addEventListener('change', updateGruppenStatus);
+
+    // Tipp: Kennzeichen „quelle=edufy“ an den Bewerbungslink hängen (ohne Personenbezug, für alle gleich)
+    $('btn-quelle').addEventListener('click', function () {
+      var inp = $('o-bewerbung-url'), st = $('o-quelle-status');
+      var v = String(inp.value || '').trim();
+      if (!v) { st.textContent = 'Bitte tragen Sie zuerst Ihren Link ein.'; inp.focus(); return; }
+      if (v.toLowerCase().indexOf('quelle=') !== -1) { st.textContent = 'Ihr Link enthält schon ein Kennzeichen „quelle=“.'; return; }
+      var hash = '', i = v.indexOf('#');
+      if (i !== -1) { hash = v.slice(i); v = v.slice(0, i); }
+      var letztes = v.charAt(v.length - 1);
+      v = v + (v.indexOf('?') === -1 ? '?' : (letztes === '?' || letztes === '&' ? '' : '&')) + 'quelle=edufy' + hash;
+      if (v.length > 300) { st.textContent = 'Mit Kennzeichen wäre der Link länger als 300 Zeichen. Bitte kürzen Sie ihn.'; return; }
+      inp.value = v;
+      setFieldError('o-bewerbung-url', '');
+      updateGruppenStatus();
+      st.textContent = 'Kennzeichen angehängt: ' + v + ' – prüfen Sie am besten einmal, ob Ihre Seite mit diesem Link richtig öffnet.';
+    });
 
     // ---------- Schulstatistik ----------
     function statCell(row) {
