@@ -88,6 +88,15 @@
   --ed-dark-control:  #DFEAFB;
   --ed-dark-deco:     #7193C0;                /* Illustration, Linien (dekorativ) */
   --ed-footer-bg:     var(--ed-navy);
+  /* Formularfelder und Statusflächen auf dunkler Markenfläche (.ed-on-dark) – in beiden Modi gleich (D-004) */
+  --ed-dark-field:    var(--ed-navy-900);
+  --ed-dark-ok:       #83E0B0;  --ed-dark-ok-bg:   #12352A;
+  --ed-dark-warn:     #FFD18C;  --ed-dark-warn-bg: #36280F;
+  --ed-dark-bad:      #FFABB1;  --ed-dark-bad-bg:  #3D1A22;
+  --ed-dark-info:     #B2CBFF;  --ed-dark-info-bg: #192F50;
+
+  /* Browserleiste (meta theme-color) = Kopfzeilenfläche; js/edufy-shell.js liest diesen Wert */
+  --ed-theme-color:   var(--ed-surface);
 
   /* ---------- Typografie ---------- */
   --ed-font:      'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -149,7 +158,7 @@
   --ed-cat-foerderung-bg: #12352A;  --ed-cat-foerderung-text: #83E0B0;
   --ed-cat-verein-bg: #1C2C45;      --ed-cat-verein-text: #D6E2F5;
   --ed-cat-unternehmen-bg: #222B38; --ed-cat-unternehmen-text: #CBD7E9;
-  --ed-footer-bg: #050E1C;
+  --ed-footer-bg: #050E1C; --ed-theme-color: #10243D;
   --ed-shadow-sm: 0 0 0 transparent; --ed-shadow: 0 0 0 transparent; --ed-shadow-lg: 0 0 0 transparent;
   color-scheme: dark;
 }
@@ -169,7 +178,7 @@
     --ed-cat-foerderung-bg: #12352A;  --ed-cat-foerderung-text: #83E0B0;
     --ed-cat-verein-bg: #1C2C45;      --ed-cat-verein-text: #D6E2F5;
     --ed-cat-unternehmen-bg: #222B38; --ed-cat-unternehmen-text: #CBD7E9;
-    --ed-footer-bg: #050E1C;
+    --ed-footer-bg: #050E1C; --ed-theme-color: #10243D;
     --ed-shadow-sm: 0 0 0 transparent; --ed-shadow: 0 0 0 transparent; --ed-shadow-lg: 0 0 0 transparent;
     color-scheme: dark;
   }

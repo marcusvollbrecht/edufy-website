@@ -1,0 +1,18 @@
+{
+  "_hinweis": "Feste Port-Bereiche je Playwright-Testdatei (D-004). Port = EDUFY_TEST_PORT (18900) + 10 × Block + 0…9. Ist ein Port belegt (z. B. paralleler zweiter Lauf), nimmt der Test den nächsten freien seines Bereichs. Neue Testdatei = neuer, noch freier Block.",
+  "foerderverein_f014": 0,
+  "foerderverein": 1,
+  "landing": 2,
+  "schueler_konto": 3,
+  "schueler_schulzuordnung": 4,
+  "schueler_inhalte": 5,
+  "foerderverein_registrierung": 6,
+  "shell": 7,
+  "foerderverein_design": 8,
+  "schueler_inhalte_design": 9,
+  "landing_design": 10,
+  "schueler_konto_design": 11,
+  "unternehmen": 12,
+  "unternehmen_design": 13,
+  "design_konsistenz": 14
+}

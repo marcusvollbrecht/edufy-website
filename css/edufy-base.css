@@ -1,11 +1,19 @@
 /*
  * Edufy Designsystem „Edufy 2.0“ – Basis & Komponenten (D-001, Stand 2026-12-02)
  * Voraussetzung: fonts/fonts.css und css/edufy-tokens.css vorher einbinden.
- * Alle Klassen tragen das Präfix „ed-“. Element-Stile (Reset, h1, a …) wirken NUR innerhalb von
+ * Alle Klassen tragen das Präfix „ed-“ (Stand D-004, 2026-12-03). Element-Stile (Reset, h1, a …) wirken NUR innerhalb von
  * .ed-root (auf <body> oder einem Wrapper) – alte Seiten ändern sich beim bloßen Einbinden nicht.
  * Farben ausschließlich über Tokens; in dieser Datei stehen keine Hex-Werte.
  * Layoutschwellen: 40rem (640 px) und 64rem (1024 px); Header-Navigation 72rem (1152 px).
  */
+
+/* Symbole als CSS-Maske (gleiche Formen wie ed-i-info/-haken/-warnung im Sprite, nur Linien) – für Elemente,
+   deren Inhalt JavaScript per textContent setzt (dabei ginge ein <svg>-Kind verloren). Farbe = currentColor. */
+:root {
+  --ed-mask-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.5'/%3E%3Ccircle cx='12' cy='7.6' r='.5'/%3E%3C/svg%3E");
+  --ed-mask-haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M7.8 12.3 10.8 15.2 16.3 9.3'/%3E%3C/svg%3E");
+  --ed-mask-warnung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2a2 2 0 0 1 3.4 0l7.6 13.3a2 2 0 0 1-1.7 3H4.4a2 2 0 0 1-1.7-3Z'/%3E%3Cpath d='M12 9.5v4.5'/%3E%3Ccircle cx='12' cy='17' r='.5'/%3E%3C/svg%3E");
+}
 
 /* ================= Reset (scoped) ================= */
 .ed-root, .ed-root *, .ed-root *::before, .ed-root *::after { box-sizing: border-box; }
@@ -68,6 +76,11 @@ body.ed-root { margin: 0; }
   outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 3px;
 }
 .ed-root :where(a:not([class])):focus-visible { border-radius: 3px; }
+/* Programmatisch fokussierte Ziele (Überschriften, Statusboxen mit tabindex="-1"): nach Mausklick kein Rahmen,
+   nach Tastaturbedienung (:focus-visible) dezent gestrichelt, 2 px in --ed-focus (≥ 3 : 1, WCAG 2.4.7). */
+.ed-root [tabindex="-1"]:focus { outline: none; }
+.ed-root [tabindex="-1"]:focus-visible { outline: 2px dashed var(--ed-focus); outline-offset: 4px; border-radius: 2px; }
+.ed-root main[tabindex="-1"]:focus-visible { outline: none; }  /* Sprungziel des Skip-Links: Seite scrollt, kein Rahmen um alles */
 .ed-skip {
   position: absolute; left: var(--ed-space-3); top: var(--ed-space-3); z-index: 100;
   background: var(--ed-surface); color: var(--ed-text); padding: var(--ed-space-3) var(--ed-space-4);
@@ -85,8 +98,15 @@ body.ed-root { margin: 0; }
   --ed-accent-text: var(--ed-dark-accent); --ed-focus: var(--ed-dark-focus); --ed-control: var(--ed-dark-control);
   --ed-surface: transparent; --ed-soft: rgb(255 255 255 / .1);
   --ed-logo-ink: var(--ed-dark-text); --ed-logo-word: var(--ed-dark-text);
+  /* Status (Hinweise, Fehler, Pills) wie im Dunkelmodus – sonst heller Kasten mit weißer Schrift (D-004) */
+  --ed-ok: var(--ed-dark-ok); --ed-ok-bg: var(--ed-dark-ok-bg); --ed-warn: var(--ed-dark-warn); --ed-warn-bg: var(--ed-dark-warn-bg);
+  --ed-bad: var(--ed-dark-bad); --ed-bad-bg: var(--ed-dark-bad-bg); --ed-info: var(--ed-dark-info); --ed-info-bg: var(--ed-dark-info-bg);
   color: var(--ed-text);
 }
+/* Felder auf Navy: eigene, dunklere Fläche (Text 16 : 1, Rand --ed-dark-control ≥ 11 : 1) */
+.ed-on-dark :is(.ed-input, .ed-select, .ed-textarea) { background: var(--ed-dark-field); }
+.ed-on-dark :is(.ed-input, .ed-select, .ed-textarea)[aria-invalid="true"] { background: var(--ed-bad-bg); }
+.ed-on-dark :is(.ed-choice, .ed-btn--secondary, .ed-btn--danger) { --ed-surface: var(--ed-dark-field); }
 
 /* ================= Layout ================= */
 .ed-container { width: 100%; max-width: calc(var(--ed-maxw) + 2 * var(--ed-gutter)); margin-inline: auto; padding-inline: var(--ed-gutter); }
@@ -127,7 +147,9 @@ body.ed-root { margin: 0; }
 
 /* ================= Buttons =================
  * .ed-btn = Primär (Aktionsblau). Varianten: --accent (Orange, dunkler Text), --secondary (Rahmen),
- * --ghost (Text-Aktion), --sm, --block. Eine Hauptaktion je Bereich. */
+ * --ghost (Text-Aktion), --danger (Löschen/Kündigen/Ablehnen), --sm, --block. Eine Hauptaktion je Bereich.
+ * Hover-Zustände stehen in :where(), damit jede Variante (gleiche Spezifität, später notiert) gewinnt –
+ * vorher überschrieb der allgemeine Hover (0,4,0) den Ghost-Hover (0,3,0): blaue Fläche, blauer Text (D-004). */
 .ed-btn {
   --_bg: var(--ed-action); --_fg: var(--ed-on-action); --_bd: var(--ed-action);
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
@@ -138,21 +160,25 @@ body.ed-root { margin: 0; }
   transition: background-color var(--ed-dur) var(--ed-ease), border-color var(--ed-dur) var(--ed-ease), box-shadow var(--ed-dur) var(--ed-ease), translate var(--ed-dur) var(--ed-ease);
 }
 .ed-root .ed-btn, .ed-root .ed-btn:hover { color: var(--_fg); text-decoration: none; }
-.ed-btn:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-action-hover); --_bd: var(--ed-action-hover); }
+.ed-btn:where(:hover:not(:disabled, [aria-disabled="true"])) { --_bg: var(--ed-action-hover); --_bd: var(--ed-action-hover); }
 .ed-btn:active:not(:disabled) { translate: 0 1px; }
 .ed-btn .ed-icon { width: 1.25em; height: 1.25em; vertical-align: 0; --ed-icon-accent: currentColor; }
 .ed-btn--accent { --_bg: var(--ed-accent); --_fg: var(--ed-on-accent); --_bd: var(--ed-accent); }
-.ed-btn--accent:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-accent-hover); --_bd: var(--ed-accent-hover); }
+.ed-btn--accent:where(:hover:not(:disabled, [aria-disabled="true"])) { --_bg: var(--ed-accent-hover); --_bd: var(--ed-accent-hover); }
 .ed-btn--secondary { --_bg: var(--ed-surface); --_fg: var(--ed-text); --_bd: var(--ed-control); }
-.ed-btn--secondary:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-soft); --_bd: var(--ed-text); }
+.ed-btn--secondary:where(:hover:not(:disabled, [aria-disabled="true"])) { --_bg: var(--ed-soft); --_bd: var(--ed-text); }
 .ed-btn--ghost { --_bg: transparent; --_fg: var(--ed-link); --_bd: transparent; text-decoration: underline; text-underline-offset: .2em; }
-.ed-root .ed-btn--ghost { text-decoration: underline; }
-.ed-btn--ghost:hover:not(:disabled) { --_bg: var(--ed-soft); --_bd: transparent; }
+.ed-root .ed-btn--ghost, .ed-root .ed-btn--ghost:hover { text-decoration: underline; text-underline-offset: .2em; }
+.ed-btn--ghost:where(:hover:not(:disabled, [aria-disabled="true"])) { --_bg: var(--ed-soft); --_fg: var(--ed-link-hover); --_bd: transparent; text-decoration-thickness: 2px; }
+/* Gefahr: Rahmen + Text in Fehlerfarbe (hell 7,47 : 1 / dunkel 8,73 : 1 auf Karte), Hover Fehlerfläche (6,55 / 8,55) */
+.ed-btn--danger { --_bg: var(--ed-surface); --_fg: var(--ed-bad); --_bd: var(--ed-bad); }
+.ed-btn--danger:where(:hover:not(:disabled, [aria-disabled="true"])) { --_bg: var(--ed-bad-bg); --_fg: var(--ed-bad); --_bd: var(--ed-bad); }
 .ed-btn--sm { min-height: 2.25rem; padding: .35rem .8rem; font-size: var(--ed-fs-sm); }
 .ed-btn--lg { min-height: 3.25rem; padding: .8rem 1.5rem; font-size: var(--ed-fs-lg); }
 .ed-btn--block { display: flex; width: 100%; }
 .ed-btn--icon { padding: 0; width: var(--ed-tap); }
 .ed-btn:disabled, .ed-btn[aria-disabled="true"] { --_bg: var(--ed-soft); --_fg: var(--ed-text-muted); --_bd: var(--ed-line); cursor: not-allowed; }
+.ed-btn[aria-busy="true"] { cursor: progress; }
 .ed-btn[aria-pressed="true"] { --_bg: var(--ed-soft); --_fg: var(--ed-text); --_bd: var(--ed-text); box-shadow: inset 0 0 0 1px var(--ed-text); }
 /* Hinweis: --ed-btn--sm (36 px) nur, wenn das Ziel genügend Abstand hat (WCAG 2.5.8: ≥ 24 px). */
 
@@ -168,7 +194,6 @@ body.ed-root { margin: 0; }
   border: 1px solid var(--ed-control); border-radius: var(--ed-radius-sm);
   font: inherit; line-height: 1.4;
 }
-.ed-on-dark :is(.ed-input, .ed-select, .ed-textarea) { background: var(--ed-bg); }
 .ed-textarea { min-height: 7rem; resize: vertical; }
 .ed-select {
   appearance: none; padding-right: 2.5rem;
@@ -181,6 +206,12 @@ body.ed-root { margin: 0; }
 .ed-field--error :is(.ed-input, .ed-select, .ed-textarea), .ed-root [aria-invalid="true"] { border: 2px solid var(--ed-bad); background: var(--ed-bad-bg); }
 .ed-error { display: flex; gap: .4em; align-items: flex-start; color: var(--ed-bad); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-semibold); }
 .ed-error .ed-icon { --ed-icon-accent: transparent; }
+/* Leer = unsichtbar (auch Muster „Icon + leeres span“); ohne <svg>-Kind (Text per JS) kommt das Symbol aus der Maske */
+.ed-error:empty, .ed-error:has(> .ed-icon:first-child + span:empty:last-child) { display: none; }
+.ed-error:not(:has(> .ed-icon))::before {
+  content: ""; flex: none; width: 1.15em; height: 1.15em; margin-top: .12em; background: currentColor;
+  -webkit-mask: var(--ed-mask-warnung) center / contain no-repeat; mask: var(--ed-mask-warnung) center / contain no-repeat;
+}
 .ed-fieldset { border: 0; padding: 0; margin-inline: 0; margin-bottom: 0; min-width: 0; }
 .ed-fieldset > legend { font-weight: var(--ed-fw-semibold); padding: 0; margin-bottom: var(--ed-space-2); }
 .ed-choices { display: grid; gap: var(--ed-space-2); }
@@ -195,7 +226,11 @@ body.ed-root { margin: 0; }
 .ed-choice input, .ed-check input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; flex: none; accent-color: var(--ed-action); }
 .ed-check { display: flex; gap: var(--ed-space-3); align-items: flex-start; min-height: var(--ed-tap); padding-block: .5rem; }
 
-/* ================= Hinweise ================= */
+/* ================= Hinweise =================
+ * Mit Symbol: <div class="ed-note"><svg class="ed-icon">…</svg><div>…</div></div>.
+ * Ohne <svg>-Kind (z. B. Inhalt per textContent) wird die Box automatisch zum Block (kein Flex – Text und Links
+ * fließen normal). --block: ausdrücklich ohne Symbol; erstes <strong> ist dann der Titel.
+ * --symbol: wie --block, Symbol aber als CSS-Maske je Typ (info/ok/warn/bad) – übersteht textContent. --sm: kleiner. */
 .ed-note {
   --_fg: var(--ed-info); --_bg: var(--ed-info-bg);
   display: flex; gap: var(--ed-space-3); align-items: flex-start;
@@ -203,10 +238,29 @@ body.ed-root { margin: 0; }
   background: var(--_bg); color: var(--ed-text); border-inline-start: 4px solid var(--_fg);
 }
 .ed-note > .ed-icon { color: var(--_fg); --ed-icon-accent: transparent; margin-top: .1em; }
+.ed-note > div { flex: 1; min-width: 0; }
+.ed-note > div > * + * { margin-top: var(--ed-space-2); }
 .ed-note__title { display: block; font-weight: var(--ed-fw-bold); color: var(--_fg); }
 .ed-note--ok   { --_fg: var(--ed-ok);   --_bg: var(--ed-ok-bg); }
 .ed-note--warn { --_fg: var(--ed-warn); --_bg: var(--ed-warn-bg); }
 .ed-note--bad  { --_fg: var(--ed-bad);  --_bg: var(--ed-bad-bg); }
+.ed-note:not(:has(> .ed-icon)), .ed-note--block, .ed-note--symbol { display: block; }
+:is(.ed-note--block, .ed-note--symbol) > strong:first-child { display: block; margin-bottom: var(--ed-space-1); color: var(--_fg); font-weight: var(--ed-fw-bold); }
+:is(.ed-note--block, .ed-note--symbol) :is(p, ul, ol) { max-width: none; }
+:is(.ed-note--block, .ed-note--symbol) > :is(p, ul, ol) + * { margin-top: var(--ed-space-2); }
+:is(.ed-note--block, .ed-note--symbol) > * + :is(p, ul, ol) { margin-top: var(--ed-space-2); }
+:is(.ed-note--block, .ed-note--symbol) :is(ul, ol):not([class]) { padding-left: 1.25rem; }
+:is(.ed-note--block, .ed-note--symbol) li + li { margin-top: var(--ed-space-1); }
+:is(.ed-note--block, .ed-note--symbol) a:not([class]) { font-weight: var(--ed-fw-semibold); }
+.ed-note--symbol { position: relative; padding-left: 3rem; }
+.ed-note--symbol::before {
+  content: ""; position: absolute; left: .95rem; top: calc(var(--ed-space-3) + .15rem); width: 1.3rem; height: 1.3rem; background: var(--_fg);
+  -webkit-mask: var(--ed-mask-info) center / contain no-repeat; mask: var(--ed-mask-info) center / contain no-repeat;
+}
+.ed-note--symbol.ed-note--ok::before { -webkit-mask-image: var(--ed-mask-haken); mask-image: var(--ed-mask-haken); }
+.ed-note--symbol:is(.ed-note--warn, .ed-note--bad)::before { -webkit-mask-image: var(--ed-mask-warnung); mask-image: var(--ed-mask-warnung); }
+.ed-note--sm { font-size: var(--ed-fs-sm); }
+.ed-note--sm.ed-note--symbol::before { top: calc(var(--ed-space-3) + .05rem); }
 
 /* ================= Karten ================= */
 .ed-card {
@@ -218,7 +272,8 @@ body.ed-root { margin: 0; }
 .ed-card__head { display: flex; gap: var(--ed-space-3); align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
 .ed-card__title { font-family: var(--ed-font-head); font-size: var(--ed-fs-xl); font-weight: var(--ed-fw-bold); line-height: var(--ed-lh-head); color: var(--ed-heading); }
 .ed-card__meta { display: flex; flex-wrap: wrap; gap: var(--ed-space-2) var(--ed-space-4); font-size: var(--ed-fs-sm); color: var(--ed-text-muted); margin: 0; padding: 0; list-style: none; }
-.ed-card__meta li { display: inline-flex; align-items: center; gap: .35em; }
+.ed-card__meta li { display: inline-flex; align-items: flex-start; gap: .35em; max-width: none; }
+.ed-card__meta li > .ed-icon { margin-top: .05em; }
 .ed-card__foot { margin-top: auto; padding-top: var(--ed-space-2); display: flex; flex-wrap: wrap; gap: var(--ed-space-3); align-items: center; }
 .ed-card--link:hover { border-color: var(--ed-control); box-shadow: var(--ed-shadow); }
 .ed-card__stretch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -250,6 +305,9 @@ body.ed-root { margin: 0; }
 .ed-pill--ok   { --_fg: var(--ed-ok);   --_bg: var(--ed-ok-bg); }
 .ed-pill--warn { --_fg: var(--ed-warn); --_bg: var(--ed-warn-bg); }
 .ed-pill--bad  { --_fg: var(--ed-bad);  --_bg: var(--ed-bad-bg); }
+/* neutral (Entwurf, beendet, offen): gedämpfter Text + Rand, Punkt hohl – unterscheidbar ohne Farbe */
+.ed-pill--neutral { --_fg: var(--ed-text-muted); --_bg: var(--ed-surface-alt); box-shadow: inset 0 0 0 1px var(--ed-line); }
+.ed-pill--neutral::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 .ed-chip {
   display: inline-flex; align-items: center; gap: .4em; min-height: var(--ed-tap); padding: .4rem .95rem;
   border: 1px solid var(--ed-control); border-radius: var(--ed-radius-pill);
@@ -275,16 +333,41 @@ body.ed-root { margin: 0; }
 .ed-progress__bar { height: .75rem; border-radius: var(--ed-radius-pill); background: var(--ed-surface-alt); border: 1px solid var(--ed-control); overflow: hidden; }
 .ed-progress__bar > span { display: block; height: 100%; background: var(--ed-action); border-radius: inherit; }
 .ed-steps { display: flex; gap: var(--ed-space-2); margin: 0; padding: 0; list-style: none; counter-reset: ed-step; }
-.ed-steps li { position: relative; flex: 1; display: grid; gap: var(--ed-space-1); justify-items: center; text-align: center; font-size: var(--ed-fs-sm); color: var(--ed-text-muted); counter-increment: ed-step; max-width: none; }
-.ed-steps li::before {
+.ed-steps > li { position: relative; flex: 1; display: grid; gap: var(--ed-space-1); justify-items: center; text-align: center; font-size: var(--ed-fs-sm); color: var(--ed-text-muted); counter-increment: ed-step; max-width: none; }
+.ed-steps > li::before {
   content: counter(ed-step); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
   border: 2px solid var(--ed-control); background: var(--ed-surface); color: var(--ed-text); font-weight: var(--ed-fw-bold);
 }
-.ed-steps li.is-done::before { content: ""; background: var(--ed-ok); border-color: var(--ed-ok); }
-.ed-steps li.is-done::after { content: ""; position: absolute; top: .42rem; left: 50%; width: .45rem; height: .8rem; border: solid var(--ed-ok-bg); border-width: 0 2.5px 2.5px 0; translate: -50% 0; rotate: 45deg; }
-.ed-steps li[aria-current="step"] { color: var(--ed-text); font-weight: var(--ed-fw-semibold); }
-.ed-steps li[aria-current="step"]::before { background: var(--ed-accent); border-color: var(--ed-accent); color: var(--ed-on-accent); }
-@media (max-width: 39.99rem) { .ed-steps li:not([aria-current="step"]) .ed-steps__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+/* Zustände: erledigt = li.is-done (grüner Kreis mit gezeichnetem Haken), aktuell = aria-current="step"
+   (bevorzugt, wird vorgelesen) oder li.is-current (nur Optik). Kein anderer Klassenname (früher „done“). */
+.ed-steps > li.is-done::before { content: ""; background: var(--ed-ok); border-color: var(--ed-ok); }
+.ed-steps > li.is-done::after { content: ""; position: absolute; top: .42rem; left: 50%; width: .45rem; height: .8rem; border: solid var(--ed-ok-bg); border-width: 0 2.5px 2.5px 0; translate: -50% 0; rotate: 45deg; }
+.ed-steps > li:is([aria-current="step"], .is-current) { color: var(--ed-text); font-weight: var(--ed-fw-semibold); }
+.ed-steps > li:is([aria-current="step"], .is-current)::before { background: var(--ed-accent); border-color: var(--ed-accent); color: var(--ed-on-accent); }
+@media (max-width: 39.99rem) { .ed-steps:not(.ed-steps--vertical) > li:not([aria-current="step"]) .ed-steps__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+/* Zwischenschritt (z. B. „Eltern“ nur unter 16): zählt nicht mit, kleiner Punkt statt Nummer */
+.ed-steps > li.ed-steps__zwischen { counter-increment: none; flex: .7; }
+.ed-steps > li.ed-steps__zwischen::before { content: ""; width: 1.25rem; height: 1.25rem; margin-block: .375rem; }
+.ed-steps > li.ed-steps__zwischen.is-done::after { top: .62rem; width: .3rem; height: .55rem; border-width: 0 2px 2px 0; }
+/* Senkrecht: Nummer links, Titel + Text rechts, Verbindungslinie */
+.ed-steps--vertical { display: block; }
+.ed-steps--vertical > li {
+  display: block; justify-items: start; text-align: left; font-size: var(--ed-fs-base); color: var(--ed-text);
+  min-height: 2.25rem; padding: .2rem 0 var(--ed-space-5) 3.1rem;
+}
+.ed-steps--vertical > li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.125rem - 1px); top: 2.6rem; bottom: .3rem; width: 2px; background: var(--ed-line); }
+.ed-steps--vertical > li:last-child { padding-bottom: 0; }
+.ed-steps--vertical > li::before { position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; }
+.ed-steps--vertical > li.is-done::after {
+  content: ""; left: 1.125rem; top: .5rem; bottom: auto; width: .45rem; height: .85rem; background: none;
+  border: solid var(--ed-ok-bg); border-width: 0 2.5px 2.5px 0; translate: -50% 0; rotate: 45deg;
+}
+.ed-steps--vertical > li.is-done:not(:last-child) { background: linear-gradient(var(--ed-line), var(--ed-line)) no-repeat calc(1.125rem - 1px) 2.6rem / 2px calc(100% - 2.9rem); }
+.ed-steps--vertical > li.ed-steps__zwischen::before { left: .5rem; }
+.ed-steps--vertical > li > * + * { margin-top: var(--ed-space-2); }
+.ed-steps--vertical :is(h3, .ed-steps__title) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ed-space-1) var(--ed-space-2); font-family: var(--ed-font-head); font-size: var(--ed-fs-base); font-weight: var(--ed-fw-bold); color: var(--ed-heading); line-height: 1.4; letter-spacing: 0; }
+.ed-steps--vertical :is(p, .ed-steps__text) { display: block; color: var(--ed-text-muted); font-size: var(--ed-fs-sm); }
+.ed-steps--vertical .ed-pill { font-family: var(--ed-font); letter-spacing: 0; }
 
 /* ================= Details / Akkordeon ================= */
 .ed-details { border-top: 1px solid var(--ed-line); }
@@ -396,12 +479,9 @@ body.ed-root { margin: 0; }
 
 /* ================= Gemeinsamer Header/Footer auf allen Seiten (G-001) =================
  * Markup: tools/shell-header.html / tools/shell-footer.html (per tools/shell.py in jede Seite kopiert),
- * Verhalten: js/edufy-shell.js. Header und Footer tragen selbst .ed-root + .ed-shell, damit sie auch auf
- * noch nicht umgestellten Seiten (html.ed-legacy, body ohne .ed-root) gleich aussehen.
- * .ed-shell schirmt gegen alte Element-Selektoren der Seiten ab (h2, ul, li, a:hover, footer nav …). */
-
-/* Übergang: alte Seiteninhalte bleiben hell – Browser-Formularelemente nicht dunkel färben (README 8.2) */
-html:root.ed-legacy { color-scheme: light; }
+ * Verhalten: js/edufy-shell.js. Header und Footer tragen selbst .ed-root + .ed-shell; .ed-shell schirmt gegen
+ * Element-Selektoren der Seiten-/Bereichs-CSS ab (h2, ul, li, a:hover, footer nav …). Seit D-002 gibt es keine
+ * ed-legacy-Seiten mehr. */
 
 .ed-shell { margin: 0; text-align: left; letter-spacing: normal; text-transform: none; }
 .ed-shell :where(*) { hyphens: manual; }
@@ -521,14 +601,71 @@ html:not(.ed-js) .ed-theme { display: none; }
 .ed-footer__bottom p { max-width: none; }
 .ed-footer__pilot strong { color: var(--ed-dark-text); font-weight: var(--ed-fw-bold); }
 
+/* ================= Lesetext (Rechtsseiten, lange Texte) =================
+ * .ed-prose: Zeilenlänge ca. 70 Zeichen (--ed-measure), ruhige Hierarchie h1 → h4, Absatzabstände.
+ * .ed-draft: Entwurfsbanner (mit .ed-note--warn). .ed-ph: Platzhalter – Fläche + Rahmen + fett + gestrichelt
+ * unterstrichen (nicht nur Farbe). Früher lp-legal / lp-draft / ph in css/edufy-landing.css. */
+.ed-prose { --ed-measure: 36rem; padding-block: var(--ed-space-6) var(--ed-space-8); }
+.ed-prose__wrap { max-width: calc(var(--ed-measure) + 2 * var(--ed-gutter) + 6rem); }
+.ed-prose :where(p, li, address, h1, h2, h3, h4, .ed-lead) { max-width: var(--ed-measure); }
+.ed-prose :where(p, li, address) { line-height: 1.7; }
+.ed-prose :where(p, ul, ol, address) { margin-bottom: var(--ed-space-3); }
+.ed-prose :where(p + p) { margin-top: 0; }
+.ed-prose address { font-style: normal; }
+.ed-prose :where(ul:not([class]), ol:not([class])) { padding-left: 1.25rem; }
+.ed-prose :where(li) + li { margin-top: var(--ed-space-1); }
+.ed-prose h1 { font-size: var(--ed-fs-2xl); margin-bottom: var(--ed-space-2); }
+.ed-prose .ed-lead { margin-bottom: var(--ed-space-5); }
+.ed-prose h2 { font-size: var(--ed-fs-xl); margin: var(--ed-space-6) 0 var(--ed-space-3); padding-top: var(--ed-space-4); border-top: 1px solid var(--ed-line); }
+.ed-prose h3 { font-size: var(--ed-fs-lg); margin: var(--ed-space-5) 0 var(--ed-space-2); }
+.ed-prose h4 { font-size: var(--ed-fs-base); font-weight: var(--ed-fw-bold); margin: var(--ed-space-5) 0 var(--ed-space-2); padding-left: var(--ed-space-3); border-left: 3px solid var(--ed-accent); }
+.ed-prose a { overflow-wrap: anywhere; }
+.ed-draft { margin-bottom: var(--ed-space-6); max-width: calc(var(--ed-measure, 36rem) + 4rem); border: 2px solid var(--ed-warn); border-inline-start-width: 6px; }
+.ed-draft p { max-width: none; margin: 0; }
+.ed-ph {
+  padding: 0 .3em; border-radius: 3px; background: var(--ed-warn-bg); color: var(--ed-warn);
+  font-weight: var(--ed-fw-bold); box-shadow: 0 0 0 1px var(--ed-warn); text-decoration: underline dashed var(--ed-warn) 1px;
+  text-underline-offset: .25em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
 /* ================= Bewegung ================= */
 @media (prefers-reduced-motion: reduce) {
   .ed-root *, .ed-root *::before, .ed-root *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .ed-btn:active:not(:disabled) { translate: none; }
 }
 
-/* ================= Druck ================= */
+/* ================= Druck =================
+ * Papier ist hell: in jedem Modus (auch aus dem Dunkelmodus) helle Tokens; dunkle Markenflächen (Hero, Footer,
+ * .ed-on-dark) werden zu hellem Papier mit dunkler Schrift. Spezifität 0,2,1 schlägt beide Dark-Mode-Blöcke. */
 @media print {
+  html:root:is([data-theme], :not([data-theme])) {
+    --ed-bg: var(--ed-white); --ed-surface: var(--ed-white); --ed-surface-alt: var(--ed-mist); --ed-soft: var(--ed-blue-100);
+    --ed-text: var(--ed-ink); --ed-heading: var(--ed-navy); --ed-text-muted: var(--ed-slate);
+    --ed-line: var(--ed-line-light); --ed-control: var(--ed-control-light);
+    --ed-action: var(--ed-blue); --ed-action-hover: var(--ed-blue-hover); --ed-on-action: var(--ed-white);
+    --ed-link: var(--ed-ink); --ed-link-hover: var(--ed-ink);
+    --ed-accent-text: var(--ed-orange-text); --ed-accent-soft: var(--ed-orange-100); --ed-focus: var(--ed-blue-focus);
+    --ed-logo-ink: var(--ed-navy); --ed-logo-word: var(--ed-navy);
+    --ed-ok: var(--ed-green-700); --ed-ok-bg: var(--ed-green-100); --ed-warn: var(--ed-amber-700); --ed-warn-bg: var(--ed-amber-100);
+    --ed-bad: var(--ed-red-700); --ed-bad-bg: var(--ed-red-100); --ed-info: var(--ed-blue-hover); --ed-info-bg: var(--ed-blue-100);
+    --ed-cat-ausbildung-bg: var(--ed-orange-100); --ed-cat-ausbildung-text: var(--ed-orange-text);
+    --ed-cat-studium-bg: var(--ed-blue-100); --ed-cat-studium-text: var(--ed-blue-hover);
+    --ed-cat-foerderung-bg: var(--ed-green-100); --ed-cat-foerderung-text: var(--ed-green-700);
+    --ed-cat-verein-bg: var(--ed-sky-100); --ed-cat-verein-text: var(--ed-navy);
+    --ed-cat-unternehmen-bg: var(--ed-stone-100); --ed-cat-unternehmen-text: var(--ed-slate);
+    --ed-dark-bg: var(--ed-white); --ed-footer-bg: var(--ed-white); --ed-dark-text: var(--ed-ink); --ed-dark-muted: var(--ed-slate);
+    --ed-dark-link: var(--ed-ink); --ed-dark-accent: var(--ed-orange-text); --ed-dark-focus: var(--ed-blue-focus);
+    --ed-dark-control: var(--ed-control-light); --ed-dark-deco: var(--ed-line-light); --ed-dark-field: var(--ed-white);
+    --ed-dark-ok: var(--ed-green-700); --ed-dark-ok-bg: var(--ed-green-100); --ed-dark-warn: var(--ed-amber-700); --ed-dark-warn-bg: var(--ed-amber-100);
+    --ed-dark-bad: var(--ed-red-700); --ed-dark-bad-bg: var(--ed-red-100); --ed-dark-info: var(--ed-blue-hover); --ed-dark-info-bg: var(--ed-blue-100);
+    --ed-shadow-sm: none; --ed-shadow: none; --ed-shadow-lg: none;
+    color-scheme: light;
+  }
+  body.ed-root { background: var(--ed-white); color: var(--ed-ink); }
   .ed-header, .ed-footer, .ed-skip { display: none; }
-  .ed-hero { background: none; color: inherit; }
+  .ed-hero { background: none; }
+  .ed-prose { padding: 0; }
+  .ed-ph { box-shadow: none; }
+  .ed-note { break-inside: avoid; }
+  .ed-details > summary::after { display: none; }
 }

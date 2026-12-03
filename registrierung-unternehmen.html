@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <title>Als Unternehmen registrieren – Pilotphase kostenlos – Edufy</title>
-  <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="description" content="Registrieren Sie Ihr Unternehmen für die Pilotphase von Edufy: 6 Monate kostenlos, keine automatische Verlängerung. Stellen Sie Praktika und Ausbildungsplätze vor." />
   <meta name="robots" content="noindex" />
   <!-- ED-SHELL:HEAD:START -->
+<meta name="theme-color" content="rgb(255 255 255)" media="(prefers-color-scheme: light)" data-ed-theme-color>
+<meta name="theme-color" content="rgb(16 36 61)" media="(prefers-color-scheme: dark)" data-ed-theme-color>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
@@ -106,7 +108,7 @@
         <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Kontakt zu Ihnen:</strong> Kontaktanfragen über Edufy sind geplant und kommen frühestens im Laufe des Pilots; einen festen Termin gibt es noch nicht. Bis dahin können Sie bei jedem Angebot angeben, wie man sich direkt bei Ihnen bewirbt (z. B. Ihre Karriereseite).</span></li>
         <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Ihre Angebote:</strong> Praktikum, Ausbildung, duales Studium oder Schnuppertag. Sie erscheinen nur auf der Plattform – nicht in Schulen.</span></li>
       </ul>
-      <section class="ed-note eu-note--icon" id="pilot-info" aria-labelledby="h-pilot-info">
+      <section class="ed-note" id="pilot-info" aria-labelledby="h-pilot-info">
         <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-info"/></svg>
         <div>
         <h2 id="h-pilot-info" class="ed-h4">Das gilt im Pilot <span class="eu-entwurf">[ENTWURF]</span></h2>
@@ -126,7 +128,7 @@
     </details>
     <p class="eu-login-hint">Schon registriert? <a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Anmelden</a></p>
 
-    <div id="config-warning" class="ed-note ed-note--warn eu-note--icon" role="status" hidden>
+    <div id="config-warning" class="ed-note ed-note--warn" role="status" hidden>
       <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg>
       <div><strong class="ed-note__title">Hinweis: Die Online-Registrierung ist gerade noch nicht freigeschaltet.</strong>
       Sie können das Formular schon ansehen und ausfüllen, das Absenden funktioniert aber noch nicht. Schreiben Sie uns gerne: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.</div>
@@ -143,7 +145,7 @@
     </nav>
 
     <form id="wizard" class="ed-card ed-card--raised eu-form" novalidate>
-      <div id="error-summary" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+      <div id="error-summary" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
 
       <!-- Schritt 1: Unternehmen -->
       <section class="step" data-step="1" aria-labelledby="h-step1">
@@ -153,7 +155,7 @@
           <label class="ed-label" for="name">Name des Unternehmens</label>
           <span class="ed-hint" id="name-hint">So wie er im Handelsregister oder auf Ihrem Briefkopf steht, z. B. „Elektro Yilmaz“</span>
           <input class="ed-input" type="text" id="name" name="name" autocomplete="organization" maxlength="200" required aria-describedby="name-hint name-err" />
-          <span class="ed-error eu-err" id="name-err"></span>
+          <span class="ed-error" id="name-err"></span>
         </div>
         <div class="eu-row-2">
           <div class="ed-field">
@@ -173,7 +175,7 @@
               <option value="oeffentlich">Öffentlicher Arbeitgeber</option>
               <option value="sonstige">Andere Rechtsform</option>
             </select>
-            <span class="ed-error eu-err" id="rechtsform-err"></span>
+            <span class="ed-error" id="rechtsform-err"></span>
           </div>
           <div class="ed-field">
             <label class="ed-label" for="groesse">Anzahl Beschäftigte</label>
@@ -184,7 +186,7 @@
               <option value="50-249">50 bis 249</option>
               <option value="250+">250 und mehr</option>
             </select>
-            <span class="ed-error eu-err" id="groesse-err"></span>
+            <span class="ed-error" id="groesse-err"></span>
           </div>
         </div>
         <div class="ed-field">
@@ -207,31 +209,31 @@
             <option value="dienstleistung">Dienstleistung</option>
             <option value="sonstige">Andere Branche</option>
           </select>
-          <span class="ed-error eu-err" id="branche-err"></span>
+          <span class="ed-error" id="branche-err"></span>
         </div>
         <div class="ed-field">
           <label class="ed-label" for="strasse">Straße und Hausnummer</label>
           <span class="ed-hint" id="strasse-hint">Wird nicht veröffentlicht.</span>
           <input class="ed-input" type="text" id="strasse" name="strasse" autocomplete="address-line1" maxlength="200" required aria-describedby="strasse-hint strasse-err" />
-          <span class="ed-error eu-err" id="strasse-err"></span>
+          <span class="ed-error" id="strasse-err"></span>
         </div>
         <div class="eu-row">
           <div class="ed-field">
             <label class="ed-label" for="plz">Postleitzahl</label>
             <input class="ed-input" type="text" id="plz" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="plz-err" />
-            <span class="ed-error eu-err" id="plz-err"></span>
+            <span class="ed-error" id="plz-err"></span>
           </div>
           <div class="ed-field">
             <label class="ed-label" for="ort">Ort</label>
             <input class="ed-input" type="text" id="ort" name="ort" autocomplete="address-level2" maxlength="100" required aria-describedby="ort-err" />
-            <span class="ed-error eu-err" id="ort-err"></span>
+            <span class="ed-error" id="ort-err"></span>
           </div>
         </div>
         <div class="ed-field">
           <label class="ed-label" for="website">Website <span class="ed-opt">(freiwillig)</span></label>
           <span class="ed-hint" id="website-hint">z. B. www.ihre-firma.de</span>
           <input class="ed-input" type="url" id="website" name="website" inputmode="url" autocomplete="url" maxlength="200" aria-describedby="website-hint website-err" />
-          <span class="ed-error eu-err" id="website-err"></span>
+          <span class="ed-error" id="website-err"></span>
         </div>
         <div class="ed-field">
           <label class="ed-label" for="kurzbeschreibung">Kurzbeschreibung <span class="ed-opt">(freiwillig)</span></label>
@@ -249,12 +251,12 @@
           <div class="ed-field">
             <label class="ed-label" for="vorname">Vorname</label>
             <input class="ed-input" type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="100" required aria-describedby="vorname-err" />
-            <span class="ed-error eu-err" id="vorname-err"></span>
+            <span class="ed-error" id="vorname-err"></span>
           </div>
           <div class="ed-field">
             <label class="ed-label" for="nachname">Nachname</label>
             <input class="ed-input" type="text" id="nachname" name="nachname" autocomplete="family-name" maxlength="100" required aria-describedby="nachname-err" />
-            <span class="ed-error eu-err" id="nachname-err"></span>
+            <span class="ed-error" id="nachname-err"></span>
           </div>
         </div>
         <div class="ed-field">
@@ -267,13 +269,13 @@
             <option value="personal">Personalabteilung</option>
             <option value="sonstiges">Andere Funktion</option>
           </select>
-          <span class="ed-error eu-err" id="funktion-err"></span>
+          <span class="ed-error" id="funktion-err"></span>
         </div>
         <div class="ed-field">
           <label class="ed-label" for="telefon">Telefonnummer <span class="ed-opt">(freiwillig)</span></label>
           <span class="ed-hint" id="telefon-hint">Für Rückfragen zur Aufnahme in den Pilot – wenn Ihnen ein Anruf lieber ist als eine E-Mail.</span>
           <input class="ed-input" type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="40" aria-describedby="telefon-hint telefon-err" />
-          <span class="ed-error eu-err" id="telefon-err"></span>
+          <span class="ed-error" id="telefon-err"></span>
         </div>
       </section>
 
@@ -285,20 +287,20 @@
           <label class="ed-label" for="email">E-Mail-Adresse</label>
           <span class="ed-hint" id="email-hint">Am besten Ihre geschäftliche Adresse. Hierhin schicken wir einen Bestätigungslink.</span>
           <input class="ed-input" type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint email-err" />
-          <span class="ed-error eu-err" id="email-err"></span>
+          <span class="ed-error" id="email-err"></span>
         </div>
         <div class="ed-field">
           <label class="ed-label" for="passwort">Passwort wählen</label>
           <span class="ed-hint" id="passwort-hint">Mindestens 8 Zeichen. Tipp: ein kurzer Satz lässt sich gut merken.</span>
           <input class="ed-input" type="password" id="passwort" name="passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="passwort-hint passwort-err" />
           <label class="eu-check"><input type="checkbox" id="passwort-zeigen" /> Passwort anzeigen</label>
-          <span class="ed-error eu-err" id="passwort-err"></span>
+          <span class="ed-error" id="passwort-err"></span>
         </div>
         <fieldset class="ed-field">
           <legend>Bestätigung</legend>
           <label class="eu-check"><input type="checkbox" id="vertretung" name="vertretung" required aria-describedby="vertretung-hint vertretung-err" /> <span>Ich handle für das genannte Unternehmen und darf es bei Edufy registrieren.</span></label>
           <span class="ed-hint" id="vertretung-hint">Edufy richtet sich nur an Unternehmen, nicht an Privatpersonen. Die Pilotbedingungen schließen wir später mit einer vertretungsberechtigten Person.</span>
-          <span class="ed-error eu-err" id="vertretung-err"></span>
+          <span class="ed-error" id="vertretung-err"></span>
         </fieldset>
         <p class="ed-hint" id="datenschutz-hinweis">Wir verarbeiten Ihre Angaben, um Ihr Konto anzulegen, Ihre Aufnahme in den Pilot zu prüfen und Sie dazu zu kontaktieren. Website, Kurzbeschreibung und Telefonnummer sind freiwillig. Name, Ort, Branche, Größe, Website und Kurzbeschreibung des Unternehmens erscheinen öffentlich bei Ihren Angeboten, sobald Sie welche veröffentlichen – Ihr Name, Ihre E-Mail-Adresse und Ihre Telefonnummer nicht. Details in der <a href="datenschutz.html#registrierung-unternehmen" target="_blank" rel="noopener">Datenschutzerklärung (öffnet in neuem Tab)</a>.</p>
       </section>
@@ -319,7 +321,7 @@
           <div class="eu-summary-head"><h3>Zugang</h3><button type="button" class="ed-btn ed-btn--ghost eu-btn--link" data-goto="3">Ändern<span class="ed-visually-hidden"> (Zugang)</span></button></div>
           <dl class="eu-kv" id="sum-3"></dl>
         </div>
-        <div class="ed-note eu-note--icon">
+        <div class="ed-note">
           <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-kalender"/></svg>
           <div>
           <strong class="ed-note__title">So geht es nach dem Absenden weiter</strong>
@@ -332,11 +334,11 @@
           <p>Die Registrierung ist kostenlos und verpflichtet Sie zu nichts. Eine E-Mail an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a> genügt, und wir löschen Ihre Registrierung.</p>
           </div>
         </div>
-        <details class="ed-note eu-note eu-details" id="pilot-kurz">
+        <details class="ed-note ed-note--block eu-details" id="pilot-kurz">
           <summary>Das gilt im Pilot – Kurzfassung <span class="eu-entwurf">[ENTWURF]</span></summary>
           <div id="pilot-kurz-inhalt"></div>
         </details>
-        <div id="submit-error" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+        <div id="submit-error" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
       </section>
 
       <div class="eu-actions">

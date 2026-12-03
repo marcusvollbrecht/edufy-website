@@ -4,51 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Einladung zu Edufy – kostenlos Berufe und Studium entdecken</title>
-  <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="description" content="Dein Förderverein lädt dich zu Edufy ein: kostenlos Berufe, Ausbildungsvergütungen, Studiengänge und Förderungen entdecken. Mit Informationen für Eltern." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <!-- ED-SHELL:HEAD:START -->
+<meta name="theme-color" content="rgb(255 255 255)" media="(prefers-color-scheme: light)" data-ed-theme-color>
+<meta name="theme-color" content="rgb(16 36 61)" media="(prefers-color-scheme: dark)" data-ed-theme-color>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
   <link rel="stylesheet" href="css/edufy-foerderverein.css">
-  <style>
-    /* Seitenspezifisch (Rest in css/edufy-foerderverein.css) – freundlich für Schülerinnen, Schüler und Eltern */
-    .fv-einladung-hero { padding-block: clamp(2.25rem, 6vw, 4rem); }
-    .fv-einladung-hero .ed-container { max-width: calc(52rem + 2 * var(--ed-gutter)); display: grid; gap: var(--ed-space-6); align-items: center; }
-    .fv-einladung-hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: var(--ed-lh-tight); max-width: 18ch; }
-    .fv-einladung-hero .ed-bubble { margin-bottom: var(--ed-space-4); }
-    .fv-einladung-hero .ed-hero__lead { max-width: 40rem; }
-    .fv-hero-eltern { margin-top: var(--ed-space-4); }
-    .fv-hero-eltern a { display: inline-flex; align-items: center; gap: .4em; min-height: var(--ed-tap); }
-    .fv-hero-art { display: none; }
-    @media (min-width: 52rem) {
-      .fv-einladung-hero .ed-container { grid-template-columns: 1fr auto; }
-      .fv-hero-art { display: grid; place-items: center; width: 13rem; height: 13rem; border-radius: 50%; border: 2px dashed var(--ed-dark-deco); color: var(--ed-dark-text); --ed-icon-accent: var(--ed-dark-accent); }
-      .fv-hero-art .ed-icon { width: 7rem; height: 7rem; }
-    }
-    .fv-kachel { text-decoration: none; }
-    .ed-root .fv-kachel, .ed-root .fv-kachel:hover { color: var(--ed-text); text-decoration: none; }
-    .fv-kachel:hover { border-color: var(--ed-control); box-shadow: var(--ed-shadow); }
-    .fv-kachel h3 { font-size: var(--ed-fs-lg); }
-    .fv-kachel__mehr { display: inline-flex; align-items: center; gap: .3em; margin-top: auto; color: var(--ed-link); font-weight: var(--ed-fw-semibold); text-decoration: underline; text-underline-offset: .2em; }
-    .fv-kachel:hover .fv-kachel__mehr { text-decoration-thickness: 2px; }
-    .fv-kachel__mehr .ed-icon { width: 1.1em; height: 1.1em; --ed-icon-accent: currentColor; }
-    .fv-code-form { display: flex; flex-wrap: wrap; gap: var(--ed-space-3); align-items: flex-end; }
-    .fv-code-form .ed-field { flex: 1 1 14rem; }
-    .fv-code-form .ed-input { font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; }
-    .fv-code-form .ed-btn { min-height: 3rem; }
-    .fv-eltern { border-inline-start: 4px solid var(--ed-accent); }
-    .fv-cta { text-align: center; display: grid; justify-items: center; gap: var(--ed-space-2); padding-top: var(--ed-space-4); }
-    .fv-cta p { max-width: 36rem; }
-    @media (max-width: 39.99rem) {
-      .fv-einladung-hero .ed-hero__actions .ed-btn, .fv-cta .ed-btn { flex: 1 1 100%; width: 100%; }
-    }
-  </style>
 </head>
 <body class="ed-root fv-seite">
   <a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
@@ -141,12 +110,12 @@
   </section>
 
   <main id="inhalt" class="fv-main fv-main--breit">
-    <div id="status" class="ed-note fv-note" role="status" aria-live="polite" hidden></div>
+    <div id="status" class="ed-note ed-note--symbol" role="status" aria-live="polite" hidden></div>
 
     <!-- F-014: Code vom Aushang/Handzettel abtippen (8 Zeichen) -->
     <section class="ed-card" id="code-karte" aria-labelledby="h-code" hidden>
       <h2 id="h-code" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-qr"/></svg>Du hast einen Einladungscode?</h2>
-      <p>Den Code findest du auf dem Aushang oder Handzettel deines Fördervereins, zum Beispiel <span style="white-space:nowrap">ACDE-FHJK</span>.</p>
+      <p>Den Code findest du auf dem Aushang oder Handzettel deines Fördervereins, zum Beispiel <span class="fv-nowrap">ACDE-FHJK</span>.</p>
       <form class="fv-code-form" id="code-form" novalidate>
         <div class="ed-field">
           <label class="ed-label" for="code-eingabe">Einladungscode</label>
@@ -292,7 +261,7 @@
     }
     function zeigeHinweis(text) {
       var s = $('status');
-      s.className = 'ed-note ed-note--warn fv-note';
+      s.className = 'ed-note ed-note--warn ed-note--symbol';
       s.textContent = '';
       var st = document.createElement('strong');
       st.textContent = 'Dieser Einladungslink oder Code ist nicht (mehr) gültig.';

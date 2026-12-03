@@ -113,8 +113,8 @@ async function zeigeAlles(page) {
           const fehlend = [];
           for (const h of toc) { if ((await p.locator(h).count()) !== 1) fehlend.push(h); }
           ok(toc.length >= 5 && fehlend.length === 0, s + ': Inhaltsverzeichnis (' + toc.length + ' Einträge), alle Ziele vorhanden ' + fehlend.join());
-          ok((await p.locator('.lp-draft').count()) === 1 && (await p.locator('.ph').count()) > 3, s + ': Entwurfsbanner + Platzhalter markiert');
-          const ph = await p.evaluate(() => { const e = document.querySelector('.ph'); const st = getComputedStyle(e); return [st.backgroundColor, st.fontWeight]; });
+          ok((await p.locator('.ed-draft').count()) === 1 && (await p.locator('.ed-ph').count()) > 3, s + ': Entwurfsbanner + Platzhalter markiert');
+          const ph = await p.evaluate(() => { const e = document.querySelector('.ed-ph'); const st = getComputedStyle(e); return [st.backgroundColor, st.fontWeight]; });
           ok(ph[0] !== 'rgba(0, 0, 0, 0)' && Number(ph[1]) >= 700, s + ': Platzhalter mit Fläche und fett ' + JSON.stringify(ph));
           const zeile = await p.evaluate(() => {
             const el = Array.from(document.querySelectorAll('main p')).find((x) => x.textContent.length > 400);

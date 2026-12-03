@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <title>Stand Ihrer Registrierung – Unternehmen – Edufy</title>
-  <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="robots" content="noindex" />
   <!-- ED-SHELL:HEAD:START -->
+<meta name="theme-color" content="rgb(255 255 255)" media="(prefers-color-scheme: light)" data-ed-theme-color>
+<meta name="theme-color" content="rgb(16 36 61)" media="(prefers-color-scheme: dark)" data-ed-theme-color>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
@@ -95,7 +97,7 @@
     <h1 id="title" class="eu-title">Stand Ihrer Registrierung</h1>
     <p class="ed-lead" id="lead">Einen Moment bitte – wir prüfen den Stand Ihrer Registrierung.</p>
 
-    <div id="status" class="ed-note eu-note" role="status" aria-live="polite" tabindex="-1">
+    <div id="status" class="ed-note ed-note--symbol" role="status" aria-live="polite" tabindex="-1">
       <strong>Einen Moment bitte …</strong>
       Wir prüfen den Stand Ihrer Registrierung.
     </div>
@@ -104,7 +106,7 @@
     <section class="ed-card eu-card" id="neues-passwort" aria-labelledby="h-neues-passwort" hidden>
       <h2 id="h-neues-passwort" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-datenschutz"/></svg>Neues Passwort festlegen</h2>
       <form id="recovery-form" class="eu-form" novalidate>
-        <div id="recovery-error" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+        <div id="recovery-error" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
         <div class="ed-field">
           <label class="ed-label" for="neues-passwort-feld">Neues Passwort</label>
           <span class="ed-hint" id="neues-passwort-hint">Mindestens 8 Zeichen.</span>
@@ -118,13 +120,13 @@
     <!-- Nächste Schritte -->
     <section class="ed-card eu-card" id="schritte" aria-labelledby="h-next" hidden>
       <h2 id="h-next" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-kalender"/></svg>So geht es weiter</h2>
-      <ol class="eu-timeline">
+      <ol class="ed-steps ed-steps--vertical">
         <li id="step-email">
-          <h3>E-Mail-Adresse bestätigen <span class="ed-pill eu-pill--neutral" id="badge-email">offen</span></h3>
+          <h3>E-Mail-Adresse bestätigen <span class="ed-pill ed-pill--neutral" id="badge-email">offen</span></h3>
           <p id="step-email-text">Wir haben Ihnen eine E-Mail mit einem Bestätigungslink geschickt<span id="email-target"></span>. Bitte klicken Sie auf den Link. Keine E-Mail bekommen? Schauen Sie bitte auch im Spam-Ordner nach oder <a href="#erneut-senden">lassen Sie sich die E-Mail erneut schicken</a>.</p>
         </li>
         <li id="step-pruefung">
-          <h3>Prüfung durch Edufy <span class="ed-pill eu-pill--neutral" id="badge-pruefung">offen</span></h3>
+          <h3>Prüfung durch Edufy <span class="ed-pill ed-pill--neutral" id="badge-pruefung">offen</span></h3>
           <p id="step-pruefung-text">Wir prüfen Ihre Angaben und melden uns per E-Mail oder Telefon. Die Pilotphase ist auf 20 Unternehmen begrenzt – die Aufnahme ist deshalb nicht garantiert.</p>
         </li>
         <li id="step-bedingungen">
@@ -133,7 +135,7 @@
           <p>Laut Entwurf <span class="eu-entwurf">[ENTWURF]</span>: Preise und Bedingungen für die Zeit danach erfahren Sie spätestens 4 Wochen vor dem Ende; ein Folgevertrag entsteht nur, wenn Sie ihn ausdrücklich abschließen. Ohne Folgevertrag nehmen wir Profil und Angebote innerhalb von 7 Tagen offline und löschen Ihre Kontodaten innerhalb von 30 Tagen.</p>
         </li>
         <li id="step-pilot">
-          <h3>Pilotphase: Angebote veröffentlichen <span class="ed-pill eu-pill--neutral" id="badge-pilot">noch nicht</span></h3>
+          <h3>Pilotphase: Angebote veröffentlichen <span class="ed-pill ed-pill--neutral" id="badge-pilot">noch nicht</span></h3>
           <p id="step-pilot-text">Im Unternehmensbereich legen Sie Praktika, Ausbildungsplätze, duale Studiengänge und Schnuppertage an. Entwürfe können Sie schon jetzt vorbereiten. Veröffentlichen und anonyme Schulstatistiken gibt es ab der Aufnahme in den Pilot.</p>
         </li>
       </ol>
@@ -145,7 +147,7 @@
       <h2 id="h-login" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-nutzer"/></svg>Anmelden</h2>
       <p>Sie haben Ihre E-Mail-Adresse bestätigt? Dann melden Sie sich hier an – auch von einem anderen Gerät aus. Eine noch offene Registrierung schließen wir dabei automatisch ab.</p>
       <form id="login-form" class="eu-form" novalidate>
-        <div id="login-error" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+        <div id="login-error" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
         <div class="ed-field">
           <label class="ed-label" for="login-email">E-Mail-Adresse</label>
           <input class="ed-input" type="email" id="login-email" autocomplete="email" required />
@@ -166,7 +168,7 @@
             <input class="ed-input" type="email" id="reset-email" autocomplete="email" required />
           </div>
           <button type="submit" class="ed-btn ed-btn--secondary" id="btn-reset">Link zum Zurücksetzen senden</button>
-          <div id="reset-status" class="ed-note eu-note eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <div id="reset-status" class="ed-note ed-note--symbol eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
       </div>
       <p>Noch nicht registriert? <a href="registrierung-unternehmen.html">Unternehmen registrieren</a></p>
@@ -182,7 +184,7 @@
           <input class="ed-input" type="email" id="resend-email" autocomplete="email" required />
         </div>
         <button type="submit" class="ed-btn ed-btn--secondary" id="btn-resend">Bestätigungs-E-Mail erneut senden</button>
-        <div id="resend-status" class="ed-note eu-note eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <div id="resend-status" class="ed-note ed-note--symbol eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </form>
     </section>
 
@@ -288,7 +290,7 @@
 
     function setStatus(type, title, text, focus) {
       statusEl.hidden = false;
-      statusEl.className = 'ed-note eu-note ed-note--' + (type === 'error' ? 'bad' : type);
+      statusEl.className = 'ed-note ed-note--symbol ed-note--' + (type === 'error' ? 'bad' : type);
       statusEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
       statusEl.textContent = '';
       var strong = document.createElement('strong');
@@ -318,7 +320,7 @@
     }
     function setBox(id, type, text) {
       var box = $(id);
-      box.className = 'ed-note eu-note eu-mt ed-note--' + (type === 'error' ? 'bad' : type);
+      box.className = 'ed-note ed-note--symbol eu-mt ed-note--' + (type === 'error' ? 'bad' : type);
       box.setAttribute('role', type === 'error' ? 'alert' : 'status');
       box.textContent = text;
       box.hidden = false;
@@ -330,11 +332,11 @@
       if (!email) return;
       ['login-email', 'resend-email', 'reset-email'].forEach(function (id) { if (!$(id).value) $(id).value = email; });
     }
-    function setBadge(id, text, cls) { var b = $(id); b.textContent = text; b.className = 'ed-pill ' + (cls || 'eu-pill--neutral'); }
+    function setBadge(id, text, cls) { var b = $(id); b.textContent = text; b.className = 'ed-pill ' + (cls || 'ed-pill--neutral'); }
     function markStep(id, state) {
       var li = $(id);
-      li.classList.toggle('done', state === 'done');
-      li.classList.toggle('current', state === 'current');
+      li.classList.toggle('is-done', state === 'done');
+      li.classList.toggle('is-current', state === 'current');
     }
 
     // Identisch zur Registrierungsseite: explizite Feldzuordnung, kein Spread

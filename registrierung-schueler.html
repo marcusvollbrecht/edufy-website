@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kostenloses Schülerkonto anlegen – Edufy</title>
-  <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="description" content="Leg dir dein kostenloses Edufy-Konto an: Berufe, Studium und Förderungen merken, vergleichen und deinen Weg planen. In etwa 2 Minuten erledigt." />
   <meta name="robots" content="noindex" />
   <!-- ED-SHELL:HEAD:START -->
+<meta name="theme-color" content="rgb(255 255 255)" media="(prefers-color-scheme: light)" data-ed-theme-color>
+<meta name="theme-color" content="rgb(16 36 61)" media="(prefers-color-scheme: dark)" data-ed-theme-color>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
@@ -127,11 +129,11 @@
         <ol class="ed-steps" id="wizard-steps" aria-hidden="true">
           <li data-schritt="ich" aria-current="step"><span class="ed-steps__label">Über dich</span></li>
           <li data-schritt="schule"><span class="ed-steps__label">Deine Schule</span></li>
-          <li data-schritt="eltern" class="konto-steps__zwischen" hidden><span class="ed-steps__label">Deine Eltern</span></li>
+          <li data-schritt="eltern" class="ed-steps__zwischen" hidden><span class="ed-steps__label">Deine Eltern</span></li>
           <li data-schritt="zugang"><span class="ed-steps__label">Dein Zugang</span></li>
         </ol>
         <p class="konto-fortschritt__label" id="progress-label" aria-live="polite">Schritt 1 von 3: Über dich</p>
-        <div class="ed-progress" aria-hidden="true"><div class="ed-progress__bar"><span id="progress-fill" style="width:33%"></span></div></div>
+        <div class="ed-progress" aria-hidden="true"><div class="ed-progress__bar"><span id="progress-fill"></span></div></div>
         <p class="ed-hint" id="progress-hint">3 Schritte. Wenn du unter 16 bist, kommt vor dem letzten Schritt ein kurzer Zwischenschritt für deine Eltern dazu.</p>
       </div>
 
@@ -156,7 +158,7 @@
         <div class="ed-field">
           <label class="ed-label" for="vorname">Vorname</label>
           <input class="ed-input" type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="50" required aria-describedby="vorname-err" />
-          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="vorname-err"></span></span>
+          <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="vorname-err"></span></span>
         </div>
         <fieldset class="ed-fieldset" aria-describedby="geburt-hint geburt-err">
           <legend>Wann bist du geboren?</legend>
@@ -179,7 +181,7 @@
               </select>
             </div>
           </div>
-          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="geburt-err"></span></span>
+          <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="geburt-err"></span></span>
         </fieldset>
       </section>
 
@@ -197,7 +199,7 @@
               <option value="11">11</option><option value="12">12</option><option value="13">13</option>
               <option value="fertig">Ich bin schon fertig mit der Schule</option>
             </select>
-            <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="klassenstufe-err"></span></span>
+            <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="klassenstufe-err"></span></span>
           </div>
           <div class="ed-field">
             <label class="ed-label" for="schulform">Schulform</label>
@@ -216,7 +218,7 @@
               <option value="berufliches_gymnasium">Berufliches Gymnasium / Fachgymnasium</option>
               <option value="sonstige">Andere Schulform</option>
             </select>
-            <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="schulform-err"></span></span>
+            <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="schulform-err"></span></span>
           </div>
         </div>
         <p class="ed-note ed-note--warn" id="klasse-hinweis" role="status" hidden></p>
@@ -231,12 +233,12 @@
           <div class="ed-field">
             <label class="ed-label" for="schule_name">Name deiner Schule <span class="ed-opt">(freiwillig)</span></label>
             <input class="ed-input" type="text" id="schule_name" name="schule_name" autocomplete="off" maxlength="200" aria-describedby="schule-hint schule_name-err" />
-            <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="schule_name-err"></span></span>
+            <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="schule_name-err"></span></span>
           </div>
           <div class="ed-field">
             <label class="ed-label" for="plz">PLZ der Schule <span class="ed-opt">(freiwillig)</span></label>
             <input class="ed-input" type="text" id="plz" name="plz" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="schule-hint plz-err" />
-            <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="plz-err"></span></span>
+            <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="plz-err"></span></span>
           </div>
         </div>
         <p class="ed-hint" id="schule-hint">Freiwillig. Hilft uns, dich später deiner Schule zuzuordnen, wenn der Förderverein deiner Schule bei Edufy mitmacht.</p>
@@ -264,7 +266,7 @@
           <label class="ed-label" for="eltern_email">E-Mail-Adresse deiner Mutter, deines Vaters oder einer anderen sorgeberechtigten Person</label>
           <span class="ed-hint" id="eltern-hint">Bitte nicht deine eigene Adresse und keine Adresse, die du selbst liest. Sag deinen Eltern am besten gleich Bescheid, dass eine E-Mail von Edufy kommt.</span>
           <input class="ed-input" type="email" id="eltern_email" name="eltern_email" autocomplete="off" maxlength="254" required aria-describedby="eltern-hint eltern_email-err" />
-          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="eltern_email-err"></span></span>
+          <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="eltern_email-err"></span></span>
         </div>
       </section>
 
@@ -276,14 +278,14 @@
           <label class="ed-label" for="email">Deine E-Mail-Adresse</label>
           <span class="ed-hint" id="email-hint">Hierhin schicken wir dir einen Link zum Bestätigen. Öffne die E-Mail am besten auf diesem Gerät, dann geht es direkt weiter.</span>
           <input class="ed-input" type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint email-err" />
-          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="email-err"></span></span>
+          <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="email-err"></span></span>
         </div>
         <div class="ed-field">
           <label class="ed-label" for="passwort">Passwort wählen</label>
           <span class="ed-hint" id="passwort-hint">Mindestens 8 Zeichen. Tipp: ein kurzer Satz lässt sich gut merken.</span>
           <input class="ed-input" type="password" id="passwort" name="passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="passwort-hint passwort-err" />
           <label class="ed-check"><input type="checkbox" id="passwort-zeigen" /> Passwort anzeigen</label>
-          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="passwort-err"></span></span>
+          <span class="ed-error"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="passwort-err"></span></span>
         </div>
         <div class="konto-ds" id="datenschutz-hinweis">
           <strong>Kurz zum Datenschutz</strong>

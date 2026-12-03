@@ -1,7 +1,7 @@
 // Gemeinsame Hilfen für die Playwright-Tests (Node, CommonJS).
 // - mod(name): Modul aus tests/e2e/node_modules, sonst aus dem globalen npm-Verzeichnis (z. B. playwright)
-// - startServer(): statischer Server für das Repo (kein Build), Port über EDUFY_TEST_PORT (Standard 18900)
-//   bzw. eigenen Versatz je Testdatei, damit Tests parallel laufen können
+// - startServer(): statischer Server für das Repo (kein Build) im festen Port-Bereich der Testdatei
+//   (lib/ports.json, Basis EDUFY_TEST_PORT = 18900), bei belegtem Port der nächste freie im Bereich
 // - Pruefer: ok()/ende() mit einheitlicher Ausgabe "ERGEBNIS <bestanden> <fehlgeschlagen>"
 // - axeQuelle(): axe-core (optional; fehlt es, werden Barrierefreiheitsprüfungen übersprungen)
 'use strict';
@@ -42,9 +42,25 @@ const TYPEN = { html: 'text/html; charset=utf-8', js: 'application/javascript; c
   css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', woff2: 'font/woff2', woff: 'font/woff',
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', ico: 'image/x-icon', txt: 'text/plain; charset=utf-8', xml: 'application/xml', pdf: 'application/pdf' };
 
-// Statischer Server für das Repo-Verzeichnis. versatz: Port = EDUFY_TEST_PORT (18900) + versatz.
-function startServer(versatz) {
-  const port = Number(process.env.EDUFY_TEST_PORT || 18900) + (versatz || 0);
+// Port-Bereich der aufrufenden Testdatei aus lib/ports.json (feste, eindeutige Blöcke à 10 Ports).
+function portBereich() {
+  const tab = JSON.parse(fs.readFileSync(path.join(__dirname, 'ports.json'), 'utf8'));
+  const name = path.basename(process.argv[1] || '').replace(/\.test\.(js|py)$/, '');
+  if (!(name in tab) || name.startsWith('_')) throw new Error('Kein Port-Bereich für "' + name + '" – in tests/e2e/lib/ports.json eintragen');
+  return Number(process.env.EDUFY_TEST_PORT || 18900) + 10 * tab[name];
+}
+
+// Statischer Server für das Repo-Verzeichnis auf dem ersten freien Port des eigenen Bereichs
+// (Argument früherer Versionen wird ignoriert – die Zuordnung steht nur noch in lib/ports.json).
+async function startServer() {
+  const start = portBereich();
+  let letzter = null;
+  for (let port = start; port < start + 10; port++) {
+    try { return await serverAuf(port); } catch (e) { letzter = e; if (e.code !== 'EADDRINUSE') break; }
+  }
+  throw new Error('Ports ' + start + '–' + (start + 9) + ' belegt? EDUFY_TEST_PORT setzen. ' + (letzter && letzter.message));
+}
+function serverAuf(port) {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p.endsWith('/')) p += 'index.html';
@@ -57,7 +73,7 @@ function startServer(versatz) {
     });
   });
   return new Promise((resolve, reject) => {
-    server.once('error', (e) => reject(new Error('Port ' + port + ' belegt? EDUFY_TEST_PORT setzen. ' + e.message)));
+    server.once('error', reject);
     server.listen(port, '127.0.0.1', () => resolve({ base: 'http://127.0.0.1:' + port + '/', port, close: () => new Promise((r) => server.close(r)) }));
   });
 }
@@ -90,4 +106,4 @@ function shotDir(name) {
   return d;
 }
 
-module.exports = { REPO, E2E, mod, modPfad, startServer, pruefer, axeQuelle, stub, shotDir };
+module.exports = { REPO, E2E, mod, modPfad, startServer, portBereich, pruefer, axeQuelle, stub, shotDir };

@@ -1,26 +1,25 @@
 # Edufy Designsystem „Edufy 2.0“ (D-001)
 
-Stand 2026-12-02 · Owner: edufy-design · Status: **Entwurf, wartet auf Freigabe durch Marcus** (danach D-002 Rollout).
+Stand 2026-12-03 · Owner: edufy-design · Status: **freigegeben (Marcus 2026-12-03), Rollout D-002 abgeschlossen, Konsolidierung D-004 umgesetzt** (Abschnitt 10).
 Grundlage: Design-Entscheidung Marcus 2026-12-02 (`docs/BACKLOG.md`), Styleguide `docs/design/vorschlag-b-edufy-2.html`, Moodboard (Beschreibung durch PM). Vorschlag A (Grau/Gelb/Pink) ist verworfen und vollständig ersetzt.
 
 | Datei | Inhalt |
 |---|---|
 | `css/edufy-tokens.css` | Farb-, Typo-, Abstands-, Radius-, Schatten-Tokens (`--ed-*`), Hell + Dunkel |
 | `css/edufy-base.css` | Reset, Typografie, Komponenten (Klassen `ed-*`), keine Hex-Werte |
-| `fonts/fonts.css` | `@font-face` Montserrat + Inter (neu, lokal), DM-Schriften bleiben bis Ende D-002 |
+| `fonts/fonts.css` | `@font-face` Montserrat + Inter (lokal); DM-Schriften seit D-004 entfernt |
 | `assets/logo/*.svg` | Signet, Logo (mit/ohne Claim, hell/invers), App-Icon, Favicon |
-| `assets/icons/*.svg`, `assets/icons/sprite.svg` | 45 eigene Icons, einzeln und als Sprite `#ed-i-NAME`; Logo-Symbole `#ed-logo`, `#ed-logo-signet` |
+| `assets/icons/*.svg`, `assets/icons/sprite.svg` | 46 eigene Icons, einzeln und als Sprite `#ed-i-NAME`; Logo-Symbole `#ed-logo`, `#ed-logo-signet` |
 | `docs/design/vorschau.html` | Vorschau: Beispiel-Startseite (Header, Hero, Feature-Leiste), Logo, Farben, Typo, Icons, Komponenten, Berufe-Karte, Förderverein-Schritt, Hell/Dunkel-Umschalter |
 | `docs/design/kontrast-check.py` | Kontrastprüfung direkt aus `edufy-tokens.css` (hell + dunkel), Exit 1 bei Verstoß |
 | `tools/shell-head.html`, `tools/shell-header.html`, `tools/shell-footer.html`, `tools/shell.py` | Gemeinsamer Header/Footer aller Seiten (G-001), siehe Abschnitt 6a |
 | `js/edufy-shell.js` | Verhalten des Headers: Menüs, Mobilmenü, Darstellung Hell/Dunkel/System, Suche |
 
-Einbinden (Reihenfolge wichtig, Pfade relativ zur Seite):
+Einbinden (Reihenfolge wichtig, Pfade relativ zur Seite) – seit D-004 komplett über den Marker `ED-SHELL:HEAD` (`tools/shell-head.html`: theme-color, Favicon, Schriften, Tokens, Basis, Shell-Skript), danach **das Bereichs-CSS**:
 
 ```html
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/edufy-tokens.css">
-<link rel="stylesheet" href="css/edufy-base.css">
+<!-- ED-SHELL:HEAD:START --> … fonts.css, edufy-tokens.css, edufy-base.css, edufy-shell.js … <!-- ED-SHELL:HEAD:END -->
+<link rel="stylesheet" href="css/edufy-<bereich>.css">   <!-- landing | inhalte | konto | foerderverein | unternehmen -->
 <body class="ed-root">
 ```
 
@@ -43,7 +42,7 @@ Seit G-001 (2026-12-03) binden **alle Seiten** Tokens, Basis-CSS und `js/edufy-s
 | Überschriften, Wortmarke | **Montserrat** (variabel) | 600 SemiBold, 700 Bold, 800 ExtraBold | `fonts/montserrat-latin-wght-normal.woff2` (38 KB) |
 | Text, Formulare, Navigation | **Inter** (variabel) | 400 Regular, 500 Medium, 600 SemiBold, 700 Bold (Eyebrow) | `fonts/inter-latin-wght-normal.woff2` (48 KB) |
 
-Quelle: Fontsource `@fontsource-variable/montserrat` 5.3.0 und `@fontsource-variable/inter` 5.3.0 (npm), Teilmenge „latin“ (Deutsch inkl. Umlaute, ß, „ “, –, €). Lizenz SIL OFL 1.1: `fonts/OFL-Montserrat.txt`, `fonts/OFL-Inter.txt`. Kein Request an Google. DM Sans/DM Serif Display bleiben in `fonts/fonts.css`, bis alle Seiten umgestellt sind (danach Einträge + Dateien löschen, ca. 110 KB).
+Quelle: Fontsource `@fontsource-variable/montserrat` 5.3.0 und `@fontsource-variable/inter` 5.3.0 (npm), Teilmenge „latin“ (Deutsch inkl. Umlaute, ß, „ “, –, €). Lizenz SIL OFL 1.1: `fonts/OFL-Montserrat.txt`, `fonts/OFL-Inter.txt`. Kein Request an Google. DM Sans/DM Serif Display (Dateien, `@font-face`, Lizenztexte) sind seit D-004 entfernt; `datenschutz.html` Nr. 4 nennt Montserrat und Inter.
 
 Skala (`--ed-fs-*`): xs 13 · sm 14 · base 16 (Zeilenhöhe 1,62) · lg 18 · xl 22 · 2xl 28–46 (h2, fluid) · 3xl 34–64 (h1/Hero, fluid) · display 40–92 (nur Showcase). Überschriften Laufweite −0,025 em, h1 −0,03 em.
 
@@ -214,13 +213,13 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 | Wurzel | `.ed-root` | auf `<body>` – Reset + Element-Typo |
 | Layout | `.ed-container`, `.ed-section`, `--alt`, `__head`, `.ed-grid` (auto), `--2`, `--3`, `.ed-row`, `.ed-stack`, `.ed-divider` | Schwellen 40 rem / 64 rem |
 | Typo | `.ed-h1…h4`, `.ed-display`, `.ed-lead`, `.ed-muted`, `.ed-small`, `.ed-fine`, `.ed-eyebrow`, `.ed-hl` (Schlüsselwort Orange), `.ed-tabular` | `.ed-hl` auf Hell = #A84A00, auf Navy = #FF7A00 |
-| Buttons | `.ed-btn` (Primär blau), `--accent` (Orange, dunkler Text), `--secondary` (Rahmen), `--ghost`, `--sm`, `--lg`, `--block`, `--icon`, `[disabled]`, `[aria-pressed]` | Radius 8 px, min. 44 px; `--sm` (36 px) nur mit Abstand |
-| Formular | `.ed-field`, `.ed-label`, `.ed-opt`, `.ed-hint`, `.ed-input`, `.ed-select`, `.ed-textarea`, `.ed-error`, `.ed-field--error`/`[aria-invalid=true]`, `.ed-fieldset`, `.ed-choices`/`.ed-choice`, `.ed-check` | Felder 48 px; Fehler = 2-px-Rahmen + Fläche + Text mit Icon |
-| Hinweise | `.ed-note`, `--ok`, `--warn`, `--bad`, `__title` | Icon + Titel + Text, Randstreifen |
-| Karten | `.ed-card`, `--raised`, `--link`, `__head`, `__title`, `__meta`, `__foot`, `__stretch` | `__stretch` macht ganze Karte klickbar, Buttons bleiben bedienbar |
-| Bubbles/Pills/Chips | `.ed-bubble` (+ `--ausbildung/--studium/--foerderung/--verein/--unternehmen`), `.ed-pill` (+ `--ok/--warn/--bad`), `.ed-chip[aria-pressed]` | Pill mit Punkt, Chip mit gezeichnetem Haken – nie nur Farbe |
+| Buttons | `.ed-btn` (Primär blau), `--accent` (Orange, dunkler Text), `--secondary` (Rahmen), `--ghost`, `--danger` (Löschen/Kündigen/Ablehnen: Rahmen + Text Fehlerfarbe, Hover Fehlerfläche), `--sm`, `--lg`, `--block`, `--icon`, `[disabled]`, `[aria-pressed]`, `[aria-busy]` | Radius 8 px, min. 44 px; `--sm` (36 px) nur mit Abstand. Hover-Regeln stehen in `:where()` – Varianten gewinnen immer (D-004: Ghost-Hover war blau auf blau) |
+| Formular | `.ed-field`, `.ed-label`, `.ed-opt`, `.ed-hint`, `.ed-input`, `.ed-select`, `.ed-textarea`, `.ed-error`, `.ed-field--error`/`[aria-invalid=true]`, `.ed-fieldset`, `.ed-choices`/`.ed-choice`, `.ed-check` | Felder 48 px; Fehler = 2-px-Rahmen + Fläche + Text mit Icon. `.ed-error` leer = unsichtbar (auch Muster `<svg>` + leeres `<span>`); ohne `<svg>`-Kind (Text per JS) kommt das Warn-Symbol als CSS-Maske. Auf `.ed-on-dark`: Felder `--ed-dark-field`, Status-Tokens wie im Dunkelmodus |
+| Hinweise | `.ed-note`, `--ok`, `--warn`, `--bad`, `__title`, `--block`, `--symbol`, `--sm` | Mit `<svg>` + `<div>`: Flex mit Symbol. Ohne `<svg>` automatisch Block (Text und Links fließen). `--block`: ohne Symbol, erstes `<strong>` = Titel – für Inhalte per `textContent`. `--symbol`: wie `--block`, Symbol je Typ als Maske (info/haken/warnung). Randstreifen + Titeltext, nie nur Farbe |
+| Karten | `.ed-card`, `--raised`, `--link`, `__head`, `__title`, `__meta`, `__foot`, `__stretch` | `__stretch` macht ganze Karte klickbar, Buttons bleiben bedienbar; `__meta li` oben bündig (mehrzeilige Angaben) |
+| Bubbles/Pills/Chips | `.ed-bubble` (+ `--ausbildung/--studium/--foerderung/--verein/--unternehmen`), `.ed-pill` (+ `--ok/--warn/--bad/--neutral`; neutral = hohler Punkt + Rand für Entwurf/offen/beendet), `.ed-chip[aria-pressed]` | Pill mit Punkt, Chip mit gezeichnetem Haken – nie nur Farbe |
 | Tabs | `.ed-tabs[role=tablist]`, `.ed-tab[aria-selected]`, `.ed-tabpanel` | Pfeiltasten/Home/End-JS siehe Vorschau |
-| Fortschritt | `.ed-progress` + `__bar` (role=progressbar), `.ed-steps` (`li.is-done`, `aria-current="step"`, `.ed-steps__label`) | mobil nur aktueller Schritt beschriftet |
+| Fortschritt | `.ed-progress` + `__bar` (role=progressbar), `.ed-steps` (`li.is-done`, `aria-current="step"` bzw. `li.is-current`, `.ed-steps__label`), `li.ed-steps__zwischen`, `.ed-steps--vertical` (`.ed-steps__title`/`h3`, `.ed-steps__text`/`p`) | Zustände **nur** `is-done` (erledigt, gezeichneter Haken) und `aria-current="step"` (vorgelesen; `is-current` nur Optik) – kein `done`/`current`. Waagrecht: mobil nur aktueller Schritt beschriftet. Zwischenschritt: kleiner Punkt, zählt nicht mit. Senkrecht: Nummer links, Linie, Titel + Text |
 | Akkordeon | `.ed-details` | `<details>/<summary>` |
 | Tabelle | `.ed-table-wrap`, `.ed-table`, `.ed-num` | Zahlen rechtsbündig, tabellarische Ziffern |
 | Header/Nav | `.ed-header[data-ed-header]`, `__inner`, `__menu`, `__tools`, `__auth`, `__icon`, `__btn`, `__logout`, `.ed-logo`, `.ed-nav`, `__list`, `__item`, `__toggle[data-ed-current]`, `__panel`, `a[aria-current=page]`, `.ed-theme` (`__toggle`, `__panel`, `__opt`) | Disclosure-Muster, s. u.; Vorlage `tools/shell-header.html`. (`__actions`, `__cta`, `.ed-hide-mobile` nur noch in der Vorschau) |
@@ -231,7 +230,9 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 | Dunkle Fläche | `.ed-on-dark` | setzt Text-/Link-/Fokus-Tokens lokal um |
 | Icons | `.ed-icon`, `--sm`, `--lg`, `--xl`, `--plain`, `.ed-icon-tile`, `--accent` | |
 | Hilfen | `.ed-skip`, `.ed-visually-hidden` | |
-| Bewegung/Druck | `prefers-reduced-motion` schaltet Übergänge ab; Druck blendet Header/Footer aus | |
+| Lesetext | `.ed-prose` (+ `__wrap`, `--ed-measure` 36 rem ≈ 70 Zeichen), `.ed-draft` (mit `.ed-note--warn`), `.ed-ph` (Platzhalter) | Rechtsseiten; Platzhalter mit Fläche, Rahmen, fett, gestrichelt unterstrichen |
+| Fokus programmatisch | `[tabindex="-1"]` (Überschriften, Statusboxen) | nach Mausklick kein Rahmen, nach Tastatur 2 px gestrichelt `--ed-focus` (≥ 3 : 1); `main[tabindex=-1]` ohne Rahmen |
+| Bewegung/Druck | `prefers-reduced-motion` schaltet Übergänge ab; Druck: **helle Tokens global** (auch aus dem Dunkelmodus, Spezifität 0,2,1), dunkle Markenflächen werden helles Papier, Header/Footer/Skip-Link aus | Bereichs-CSS ergänzt nur Druckmodus/Briefkopf |
 
 ### Navigation (Header) – Verhalten
 
@@ -248,14 +249,16 @@ Aufbau Signet (64er Raster): vier Spitzen (oben/unten/links Navy, rechts Orange)
 
 **Header/Footer ändern = Vorlage ändern + `python3 tools/shell.py` ausführen** (danach `tests/run-all.sh e2e`, mindestens `node tests/e2e/shell.test.js`).
 
-- Vorlagen: `tools/shell-head.html` (Favicon, Tokens, Basis-CSS, `js/edufy-shell.js`), `tools/shell-header.html`, `tools/shell-footer.html`. `tools/` ist per `.vercelignore` vom Deployment ausgenommen.
+- Vorlagen: `tools/shell-head.html` (theme-color hell/dunkel, Favicon, `fonts/fonts.css`, Tokens, Basis-CSS, `js/edufy-shell.js`), `tools/shell-header.html`, `tools/shell-footer.html`. `tools/` ist per `.vercelignore` vom Deployment ausgenommen.
 - Jede Seite im Repo-Root enthält das Markup **statisch** (ohne JS sichtbar, SEO, kein Layoutsprung) zwischen `<!-- ED-SHELL:HEAD|HEADER|FOOTER:START … -->` und `<!-- ED-SHELL:…:END -->`. Nicht von Hand zwischen den Markern ändern – `tools/shell.py --check` (läuft in `tests/e2e/shell.test.js`) meldet jede Abweichung.
 - Seitenspezifisches steht als Option im START-Marker der Seite: `HEADER:START abmelden` (Knopf `#btn-logout`), `FOOTER:START datenschutz=#anker` (Datenschutz-Link mit Abschnitt), `hinweis=inhalte` (Zeile „Kostenlos … ohne Tracking, ohne Cookies“). Seitenspezifische Inhalte außerhalb der Marker (Quellen, Login-Hinweise) bleiben in der Seite.
 - Automatisch: `aria-current="page"` auf allen Links zur aktuellen Seite (ohne `?`/`#`), `data-ed-current` am Menüknopf, dessen Panel die Seite enthält (Unterstrich in Orange zusätzlich zur Schrift, nicht nur Farbe).
 - „Lernen“ ist in der Vorlage vorbereitet (`ED-SHELL:IF:LERNEN`) und per Konstante `ZEIGE_LERNEN = False` in `tools/shell.py` ausgeblendet (Freigabe Marcus 2026-12-03), bis Inhalte existieren.
 - Suche: Link `berufe.html#q` – `js/edufy-shell.js` setzt den Fokus ins Suchfeld `#q` (auch auf berufe.html selbst ohne Neuladen). Andere Seiten können später eigene Suchfelder als `input[type=search]` mit Anker anbieten.
 - `data-keep-qs` an Inhaltslinks: die Inhaltsseiten hängen im Beispielmodus `?beispiel=1` an (wie bisher).
-- Übergang (bis D-002 je Seite): `<html class="ed-legacy">`, Header/Footer tragen `.ed-root.ed-shell` selbst. Im Rollout Schritt 2 je Seite `ed-legacy` entfernen und `body class="ed-root"` setzen; Header/Footer bleiben unverändert.
+- Seit Abschluss von D-002 gibt es keine `ed-legacy`-Seiten mehr; die Regel `html.ed-legacy` ist aus der Basis entfernt. Header/Footer tragen weiterhin `.ed-root.ed-shell`.
+- **Bereichs-CSS** (`css/edufy-<bereich>.css`) steht **direkt nach** `<!-- ED-SHELL:HEAD:END -->` – nie davor, sonst gewinnen Basisregeln gleicher Spezifität. Seiten enthalten kein `<style>` und keine `style="…"`-Attribute (CSP `style-src 'self'`); Breiten per JS nur über `element.style.x = …` (CSSOM, von CSP nicht betroffen). Geprüft in `tests/e2e/design_konsistenz.test.js`.
+- **theme-color:** zwei Metas aus der Vorlage (`data-ed-theme-color`, Medienabfrage hell/dunkel, Werte = `--ed-theme-color` = Kopfzeilenfläche). `js/edufy-shell.js` setzt bei manueller Wahl beide auf den berechneten Token und stellt bei „Wie System“ die Vorlagenwerte wieder her – keine Farbwerte in Seiten oder Skript. Ändert sich `--ed-surface`, die beiden Werte in `tools/shell-head.html` anpassen (Test `shell.test.js` vergleicht).
 - Neue Seite: Marker aus einer bestehenden Seite kopieren (HEAD vor `</head>`, HEADER nach dem Skip-Link, FOOTER nach `</main>`), `python3 tools/shell.py`, Seite in den Footer/Header-Vorlagen verlinken, falls sie in die Navigation gehört.
 
 Kontraste der neuen Elemente (aus Abschnitt 4, hell/dunkel): Menütext `--ed-text` auf `--ed-surface` 13,60/14,60 · aktive Seite im Panel `--ed-text` auf `--ed-soft` 11,97/12,53 · Radio-Rand `--ed-control` auf `--ed-surface` 4,71/5,22 · Radio gewählt `--ed-action` 5,17/8,31 · Login-Rahmen `--ed-control` 4,71/5,22 · „Registrieren“ `--ed-on-accent` auf `--ed-accent` 6,54 (Fläche gegen dunklen Header 5,99; gegen weißen Header 2,61 – Knopf ist über seine Beschriftung erkennbar, wie in der Vorschau) · Footer-Links `--ed-dark-link` auf `--ed-footer-bg` 8,34/11,86 · Footer-Überschrift Weiß 13,60/≥ 15,9 · Fokusring `--ed-focus` ≥ 7,09 bzw. im Footer `--ed-dark-focus` 9,55/13,58. Geprüft zusätzlich mit axe (WCAG 2.1 AA) in Hell, Dunkel und System in `tests/e2e/shell.test.js`.
@@ -264,8 +267,8 @@ Kontraste der neuen Elemente (aus Abschnitt 4, hell/dunkel): Menütext `--ed-tex
 
 **Stil:** 24er Raster, 2 px Linie, runde Enden/Ecken in `currentColor`; **eine** Akzentfläche oder -linie in `var(--ed-icon-accent, #FF7A00)`. Der Akzent trägt nie Information – jedes Icon ist mit `ed-icon--plain` (ohne Akzent) verständlich. In Buttons, Hinweisen, Bubbles und Fehlermeldungen wird der Akzent automatisch zur Linienfarbe bzw. ausgeblendet.
 
-**Namen (45)** – Marken-/Themen-Icons: `orientierung` (Kompass), `bildung` (Doktorhut), `beruf` (Koffer), `white-collar` (Laptop mit Cursor), `blue-collar` (Schraubenschlüssel + Schraubendreher), `praxis` (Zahnrad), `unternehmen` (Personengruppe), `perspektive` (Balkendiagramm), `staerken` (Zielscheibe mit Pfeil), `weg` (Route), `durchstarten` (Rakete).
-Inhalt/UI (alle bisherigen Namen beibehalten): `studium`, `foerderung`, `navigator`, `vergleich`, `merken`, `plan`, `schule`, `foerderverein`, `eltern`, `datenschutz`, `mail`, `suche`, `filter`, `info`, `warnung`, `haken`, `schliessen`, `menue`, `pfeil-rechts`, `pfeil-links`, `kalender`, `ort`, `dauer`, `abschluss`, `interesse`, `stern`, `nutzer`, `abmelden`, `teilen`, `qr`. Neu: `pfeil-unten` (Dropdown), `extern` (externer Link), `sonne`, `mond` (Darstellung).
+**Namen (46)** – Marken-/Themen-Icons: `orientierung` (Kompass), `bildung` (Doktorhut), `beruf` (Koffer), `white-collar` (Laptop mit Cursor), `blue-collar` (Schraubenschlüssel + Schraubendreher), `praxis` (Zahnrad), `unternehmen` (Personengruppe), `perspektive` (Balkendiagramm), `staerken` (Zielscheibe mit Pfeil), `weg` (Route), `durchstarten` (Rakete).
+Inhalt/UI (alle bisherigen Namen beibehalten): `studium`, `foerderung`, `navigator`, `vergleich`, `merken`, `plan`, `schule`, `foerderverein`, `eltern`, `datenschutz`, `mail`, `suche`, `filter`, `info`, `warnung`, `haken`, `schliessen`, `menue`, `pfeil-rechts`, `pfeil-links`, `kalender`, `ort`, `dauer`, `abschluss`, `interesse`, `stern`, `nutzer`, `abmelden`, `teilen`, `qr`. Neu: `pfeil-unten` (Dropdown), `extern` (externer Link), `sonne`, `mond` (Darstellung), `lernen` (D-004: aufgeschlagenes Buch mit orangem Lesezeichen – Nachhilfe, Lernplattformen, später Navigationspunkt „Lernen“).
 Bedeutungswechsel gegenüber Vorschlag A: `beruf` = Koffer (vorher Werkzeugkoffer), `studium` = Hochschulgebäude (Doktorhut ist jetzt `bildung`), `unternehmen` = Personengruppe (laut Moodboard).
 
 ```html
@@ -292,7 +295,7 @@ Voraussetzungen: Freigabe D-001 durch Marcus, PM-Freigabe je Datei. **G-001 (gem
 
 1. **Einbinden + Alias:** (Tokens/Basis-CSS sind seit G-001 schon über `ED-SHELL:HEAD` eingebunden) im bestehenden `:root` der Seite die alten Variablen auf neue Tokens zeigen lassen (Tabellen unten). Sofort neue Farben bei minimalem Diff. Dark Mode bleibt in dieser Stufe aus: `<html data-theme="light">` setzen.
 2. **Umbauen:** (Header/Footer sind seit G-001 ersetzt) `class="ed-legacy"` von `<html>` entfernen, Komponenten auf `ed-`-Klassen umstellen, Unicode-/Emoji-Zeichen durch Sprite-Icons, `body class="ed-root"`.
-3. **Bereinigen:** lokale CSS-Duplikate und **alle Hex-Werte** aus der Seite entfernen (`grep -E '#[0-9A-Fa-f]{3,8}\b' seite.html` muss leer sein), `data-theme="light"` entfernen (Dark Mode an), Kontrast-Stichprobe in beiden Modi, `docs/validate.sh`, betroffene Tests aus `tests/run-all.sh`, Screenshots 390/1280 hell + dunkel.
+3. **Bereinigen:** lokale CSS-Duplikate und **alle Hex-Werte** aus der Seite entfernen (`grep -nE '(^|[^&[:alnum:]_/.#-])#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})([^[:alnum:]_-]|$)' seite.html` muss leer sein – das Muster ignoriert Bezeichner wie `#ed-i-…`, `#main`, `&#123;`; als Test: `tests/e2e/design_konsistenz.test.js`), `data-theme="light"` entfernen (Dark Mode an), Kontrast-Stichprobe in beiden Modi, `docs/validate.sh`, betroffene Tests aus `tests/run-all.sh`, Screenshots 390/1280 hell + dunkel.
 
 ### 8.3 Mapping alte Variablen → neue Tokens
 
@@ -353,7 +356,7 @@ Seiten-eigene Statusfarben (z. B. Badges in Dashboards) → `.ed-pill--ok/--warn
 | 4 | `registrierung-schueler.html`, `eltern-freigabe.html`, `dashboard-schueler.html` | Konto-Flow, `ed-steps`/`ed-progress` | 31 / 30 / 37 | 0,5 / 0,5 / 1 |
 | 5 | `registrierung-unternehmen.html`, `unternehmen-bestaetigung.html`, `dashboard-unternehmen.html` | Unternehmens-Pilot | 29 / 35 / 39 | 0,5 / 0,5 / 1 |
 | 6 | `datenschutz.html`, `impressum.html` | Textseiten | 18 / 18 | 0,25 + 0,25 |
-| 7 | Aufräumen: DM-Schriften aus `fonts/` entfernen, `og-image.png` neu (Navy/Kompass), alte Header-/Footer-/Burger-CSS-Reste in den Seiten löschen (Root-`favicon.svg` ist seit G-001 ersetzt) | nach letzter Seite | – | 0,5 |
+| 7 | ✓ D-004 (DM-Schriften entfernt); offen: `og-image.png` neu – Aufräumen: DM-Schriften aus `fonts/` entfernen, `og-image.png` neu (Navy/Kompass), alte Header-/Footer-/Burger-CSS-Reste in den Seiten löschen (Root-`favicon.svg` ist seit G-001 ersetzt) | nach letzter Seite | – | 0,5 |
 
 **Summe ca. 15–16 Personentage** (Design + jeweiliger Bereichsentwickler), danach je eine Testrunde der Test-User (Lena/Jonas, Petra, Unternehmen), Schwerpunkt Dark Mode und Mobilmenü.
 
@@ -363,3 +366,9 @@ Seiten-eigene Statusfarben (z. B. Badges in Dashboards) → `.ed-pill--ok/--warn
 - Hero-Illustration als SVG (Kompass + Weggabelung Büro/Handwerk) bis Fotos mit Bildrechten vorliegen – passt das, oder soll der Hero später ein Foto bekommen?
 - ~~Navigationspunkt „Lernen“~~ und ~~Dark Mode „wie System“~~: entschieden 2026-12-03 (ausblenden bzw. „wie System“), umgesetzt in G-001.
 - Markenrechtliche Prüfung „Edufy“-Wortmarke/Logo (Kollisionsrecherche) vor öffentlichem Start (edufy-legal).
+
+## 10 Konsolidierung nach dem Rollout (D-004, 2026-12-03)
+
+In die Basis übernommen und in den Bereichen gelöscht: `.ed-btn--danger` (ersetzt `lp-btn-danger`, `konto-btn--gefahr`, `fv-btn--gefahr`, `eu-btn--danger`), `.ed-pill--neutral` (`eu-pill--neutral`), `.ed-note--block`/`--symbol`/`--sm` und automatischer Block ohne Symbol (`fv-note`, `fv-note--kurz`, `eu-note`, `eu-note--icon`, `.konto .ed-note:not(:has(…))`, `.wl-form .ed-note`), Masken-Symbole `--ed-mask-*` (`--fv-i-*`), `.ed-error` leer/Symbol (`eu-err`, `konto-err`, `.fv-seite .ed-error::before`, `.form-error:empty`), `.ed-steps--vertical`, `.ed-steps__zwischen`, `is-current` (`fv-steps`, `eu-timeline`, `konto-steps__zwischen`, `.ed-steps li.done`), Rechtsseiten `.ed-prose`/`.ed-draft`/`.ed-ph` (`lp-legal`, `lp-draft`, `ph`), helle Druck-Tokens (Druckblöcke in `edufy-foerderverein.css` und `edufy-konto.css`), Fokus auf `[tabindex=-1]` (sieben Bereichsregeln), Ghost-Hover-Korrektur (`edufy-konto.css`), `[aria-busy]`. Die fünf `<style>`-Blöcke der Förderverein-Seiten stehen jetzt in `css/edufy-foerderverein.css`; damit enthält keine Seite mehr Inline-CSS und alle Seiten mit CSP-Meta haben `style-src 'self'`.
+
+Offene Konsistenzpunkte (bewusst nicht per CSS gelöst): siehe Abschlussbericht D-004 bzw. Backlog.

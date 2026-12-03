@@ -5,7 +5,7 @@
 # Umgebungsvariablen (alle optional):
 #   EDUFY_TEST_PGPORT      Port des temporären Postgres (Standard 54329)
 #   EDUFY_TEST_PGBIN       Verzeichnis mit initdb/pg_ctl (Standard: automatisch)
-#   EDUFY_TEST_PORT        Basisport der Test-Webserver (Standard 18900; je Testdatei +1…+9)
+#   EDUFY_TEST_PORT        Basisport der Test-Webserver (Standard 18900; je Testdatei fester Block à 10 Ports, tests/e2e/lib/ports.json)
 #   EDUFY_TEST_DENO_PORT   Basisport für Edge-Function-Tests (Standard 18780; +0…+22)
 #   EDUFY_TEST_JOBS        parallele Playwright-Dateien (Standard 3)
 #   EDUFY_TEST_STRICT=1    übersprungene Bereiche zählen als Fehler (Exit-Code 1)

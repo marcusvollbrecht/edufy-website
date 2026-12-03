@@ -9,6 +9,9 @@
  *  - Darstellung: localStorage „edufy-theme“ = light|dark, „Wie System“ = Eintrag gelöscht (try/catch:
  *    gesperrter Speicher → Einstellung gilt nur für diese Seite).
  *  - Suche: Link „berufe.html#q“ setzt den Fokus ins Suchfeld.
+ *  - Browserleiste: <meta name="theme-color" data-ed-theme-color> (aus tools/shell-head.html) folgt dem Token
+ *    --ed-theme-color. „Wie System“: beide Metas mit Medienabfrage (Hell/Dunkel); manuell: beide Metas auf den
+ *    Wert des gewählten Modus. Keine Farbwerte im Skript – gelesen wird der berechnete Token.
  */
 (function () {
   'use strict';
@@ -20,8 +23,20 @@
     try { v = window.localStorage.getItem(KEY); } catch (e) { v = null; }
     return (v === 'light' || v === 'dark') ? v : 'system';
   }
+  function themeFarbe() {
+    var metas = document.querySelectorAll('meta[data-ed-theme-color]');
+    if (!metas.length || !window.getComputedStyle) { return; }
+    var manuell = root.hasAttribute('data-theme');
+    var wert = manuell ? window.getComputedStyle(root).getPropertyValue('--ed-theme-color').trim() : '';
+    for (var i = 0; i < metas.length; i++) {
+      var m = metas[i];
+      if (!m.hasAttribute('data-ed-system')) { m.setAttribute('data-ed-system', m.getAttribute('content') || ''); }
+      m.setAttribute('content', (manuell && wert) ? wert : m.getAttribute('data-ed-system'));
+    }
+  }
   function anwenden(v) {
     if (v === 'light' || v === 'dark') { root.setAttribute('data-theme', v); } else { root.removeAttribute('data-theme'); }
+    themeFarbe();
   }
   function speichern(v) {
     try {

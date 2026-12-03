@@ -120,7 +120,7 @@ async function axe(page, label) {
   for (const s of SEITEN) {
     const html = fs.readFileSync(path.join(C.REPO, s), 'utf8');
     ok(!/class="(nav-toggle|nav-links|site-header|site-nav|btn-nav)[" ]/.test(html) && !html.includes('id="nav-menu"'), s + ': keine alte Navigation mehr im Markup');
-    ok(/<html[^>]*class="[^"]*ed-legacy/.test(html) || /<body[^>]*class="[^"]*ed-root/.test(html), s + ': Wurzelklasse ed-legacy (alt) oder body.ed-root (umgestellt)');
+    ok(!/<html[^>]*class="[^"]*ed-legacy/.test(html) && /<body[^>]*class="[^"]*ed-root/.test(html), s + ': body.ed-root, keine ed-legacy-Seite mehr (D-002 abgeschlossen)');
     ok(html.includes('href="fonts/fonts.css"') && html.includes('href="css/edufy-tokens.css"') && html.includes('href="css/edufy-base.css"') && html.includes('src="js/edufy-shell.js"'), s + ': Schriften, Tokens, Basis-CSS und Shell-Skript eingebunden');
     ok(!/\son[a-z]+="/i.test(html.split('<!-- ED-SHELL:HEADER:START')[1].split('<!-- ED-SHELL:HEADER:END')[0] + html.split('<!-- ED-SHELL:FOOTER:START')[1].split('<!-- ED-SHELL:FOOTER:END')[0]), s + ': keine Inline-Event-Handler im Header/Footer');
   }
@@ -281,12 +281,15 @@ async function axe(page, label) {
       const sys = await bg();
       ok(sys === (schema === 'dark' ? 'rgb(16, 36, 61)' : 'rgb(255, 255, 255)'), schema + ': Standard „wie System“ (' + sys + ')');
       ok(await p.evaluate(() => !document.documentElement.hasAttribute('data-theme') && document.querySelector('input[name="ed-theme"][value="system"]').checked), schema + ': „Wie System“ ausgewählt');
-      // berufe.html ist seit D-002 umgestellt (body.ed-root, kein ed-legacy) → color-scheme folgt dem System
-      ok(await p.evaluate((sc) => getComputedStyle(document.documentElement).colorScheme === sc, schema), schema + ': umgestellte Seite (berufe.html) folgt color-scheme ' + schema);
+      ok(await p.evaluate((sc) => getComputedStyle(document.documentElement).colorScheme === sc, schema), schema + ': Seite folgt color-scheme ' + schema);
+      const tc = () => p.evaluate(() => Array.from(document.querySelectorAll('meta[name="theme-color"]')).map((m) => (m.getAttribute('media') || '') + '=' + m.getAttribute('content')).join(' | '));
+      const tcSystem = await tc();
+      ok(tcSystem === '(prefers-color-scheme: light)=rgb(255 255 255) | (prefers-color-scheme: dark)=rgb(16 36 61)', schema + ': theme-color „wie System“ (' + tcSystem + ')');
       await p.click('.ed-theme__toggle');
       await p.click('label:has(input[value="dark"])');
       ok(await p.evaluate(() => document.documentElement.getAttribute('data-theme') === 'dark' && localStorage.getItem('edufy-theme') === 'dark'), schema + ': „Dunkel“ setzt data-theme + localStorage');
       ok((await bg()) === 'rgb(16, 36, 61)', schema + ': Header dunkel');
+      ok((await tc()) === '(prefers-color-scheme: light)=#10243D | (prefers-color-scheme: dark)=#10243D', schema + ': theme-color folgt „Dunkel“ (' + (await tc()) + ')');
       await p.keyboard.press('Escape');
       ok(await p.evaluate(() => document.activeElement.classList.contains('ed-theme__toggle')), schema + ': Escape → Fokus auf Darstellungs-Knopf');
       await axe(p, schema + ' / Dunkel');
@@ -297,9 +300,11 @@ async function axe(page, label) {
       await p.keyboard.press('ArrowUp');
       ok(await p.evaluate(() => document.documentElement.getAttribute('data-theme') === 'light' && localStorage.getItem('edufy-theme') === 'light'), schema + ': Pfeiltaste → „Hell“');
       ok((await bg()) === 'rgb(255, 255, 255)', schema + ': Header hell');
+      ok((await tc()) === '(prefers-color-scheme: light)=#FFFFFF | (prefers-color-scheme: dark)=#FFFFFF', schema + ': theme-color folgt „Hell“ (' + (await tc()) + ')');
       await axe(p, schema + ' / Hell');
       await p.click('label:has(input[value="system"])');
       ok(await p.evaluate(() => !document.documentElement.hasAttribute('data-theme') && localStorage.getItem('edufy-theme') === null), schema + ': „Wie System“ löscht den Eintrag');
+      ok((await tc()) === tcSystem, schema + ': theme-color wieder „wie System“');
       await axe(p, schema + ' / System');
       ok(s.fehler.length === 0 && s.extern.length === 0, schema + ': keine Fehler ' + s.fehler.join(' | '));
       await s.ctx.close();

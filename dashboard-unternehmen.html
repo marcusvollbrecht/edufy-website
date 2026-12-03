@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <title>Unternehmensbereich – Edufy</title>
-  <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="robots" content="noindex" />
   <!-- ED-SHELL:HEAD:START -->
+<meta name="theme-color" content="rgb(255 255 255)" media="(prefers-color-scheme: light)" data-ed-theme-color>
+<meta name="theme-color" content="rgb(16 36 61)" media="(prefers-color-scheme: dark)" data-ed-theme-color>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
@@ -95,7 +97,7 @@
     <h1 id="title" class="eu-title">Unternehmensbereich</h1>
     <p class="ed-lead" id="lead">Einen Moment bitte – wir laden Ihre Daten.</p>
 
-    <div id="page-status" class="ed-note eu-note" role="status" aria-live="polite" tabindex="-1">
+    <div id="page-status" class="ed-note ed-note--symbol" role="status" aria-live="polite" tabindex="-1">
       <strong>Einen Moment bitte …</strong> Wir laden Ihre Daten.
     </div>
 
@@ -111,14 +113,14 @@
       <section class="ed-card eu-card" id="status-card" aria-labelledby="h-status">
         <div class="eu-card-head">
           <h2 id="h-status"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-kalender"/></svg>Stand Ihrer Pilotphase</h2>
-          <span class="ed-pill eu-pill--neutral" id="status-badge"></span>
+          <span class="ed-pill ed-pill--neutral" id="status-badge"></span>
         </div>
         <div class="ed-progress eu-pilot-progress" id="pilot-progress" hidden>
           <div class="eu-pilot-progress__row"><span id="pilot-progress-label"></span><span id="pilot-progress-range"></span></div>
           <div class="ed-progress__bar" id="pilot-progress-bar" role="progressbar" aria-labelledby="pilot-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         </div>
         <div id="status-text"></div>
-        <details class="ed-note eu-note eu-details eu-mt" id="pilot-info">
+        <details class="ed-note ed-note--block eu-details eu-mt" id="pilot-info">
           <summary><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-info"/></svg>Das gilt im Pilot<span class="eu-entwurf">[ENTWURF]</span></summary>
           <p class="ed-small ed-muted">Kurzfassung des Entwurfs unserer Pilotbedingungen. Verbindlich ist nur die endgültige Fassung, die Sie vor dem Pilotstart in Textform erhalten.</p>
           <ul class="ed-small">
@@ -140,11 +142,11 @@
         </div>
         <p class="ed-muted ed-small" id="angebote-intro"></p>
         <dl class="eu-kpis" id="offer-kpis" hidden></dl>
-        <div id="offers-status" class="ed-note eu-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <div id="offers-status" class="ed-note ed-note--symbol" role="status" aria-live="polite" tabindex="-1" hidden></div>
 
         <form id="offer-form" class="ed-card eu-subcard eu-form eu-mt" novalidate hidden aria-labelledby="h-offer-form">
           <h3 id="h-offer-form" class="eu-h-icon" tabindex="-1">Neues Angebot</h3>
-          <details class="ed-note eu-note eu-details" id="offer-hinweise">
+          <details class="ed-note ed-note--block eu-details" id="offer-hinweise">
             <summary><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-info"/></svg>Hinweise zum Angebot</summary>
             <ul class="ed-small">
               <li>Bitte keine Namen oder privaten Kontaktdaten von Mitarbeitenden in Titel und Beschreibung. Wie man sich bewirbt, gehört ins Feld „So bewerben sich Interessierte“.</li>
@@ -153,7 +155,7 @@
               <li>Bei Minderjährigen gilt das Jugendarbeitsschutzgesetz (Arbeitszeiten, Pausen, keine gefährlichen Arbeiten, Gefährdungsbeurteilung). Allgemeiner Hinweis, keine Rechtsberatung.</li>
             </ul>
           </details>
-          <div id="offer-errors" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+          <div id="offer-errors" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
           <div class="eu-row-2">
             <div class="ed-field">
               <label class="ed-label" for="o-typ">Art des Angebots</label>
@@ -164,7 +166,7 @@
                 <option value="duales_studium">Duales Studium</option>
                 <option value="schnuppertag">Schnuppertag</option>
               </select>
-              <span class="ed-error eu-err" id="o-typ-err"></span>
+              <span class="ed-error" id="o-typ-err"></span>
             </div>
             <div class="ed-field">
               <label class="ed-label" for="o-beruf">Passender Beruf <span class="ed-opt">(freiwillig)</span></label>
@@ -178,25 +180,25 @@
             <label class="ed-label" for="o-titel">Titel</label>
             <span class="ed-hint" id="o-titel-hint">z. B. „Schülerpraktikum in der Elektrowerkstatt (m/w/d)“</span>
             <input class="ed-input" type="text" id="o-titel" maxlength="120" autocomplete="off" required aria-describedby="o-titel-hint o-titel-err" />
-            <span class="ed-error eu-err" id="o-titel-err"></span>
+            <span class="ed-error" id="o-titel-err"></span>
           </div>
           <div class="ed-field">
             <label class="ed-label" for="o-beschreibung">Beschreibung</label>
             <span class="ed-hint" id="o-beschreibung-hint">Was erwartet die Jugendlichen? Was lernen sie? Was sollten sie mitbringen? Mindestens 20 Zeichen.</span>
             <textarea class="ed-textarea" id="o-beschreibung" maxlength="3000" rows="6" autocomplete="off" required aria-describedby="o-beschreibung-hint o-beschreibung-count o-beschreibung-err"></textarea>
             <span class="eu-counter" id="o-beschreibung-count" aria-live="polite">0 von 3000 Zeichen</span>
-            <span class="ed-error eu-err" id="o-beschreibung-err"></span>
+            <span class="ed-error" id="o-beschreibung-err"></span>
           </div>
           <div class="eu-row">
             <div class="ed-field">
               <label class="ed-label" for="o-plz">PLZ des Einsatzorts</label>
               <input class="ed-input" type="text" id="o-plz" inputmode="numeric" maxlength="5" autocomplete="off" required aria-describedby="o-plz-err" />
-              <span class="ed-error eu-err" id="o-plz-err"></span>
+              <span class="ed-error" id="o-plz-err"></span>
             </div>
             <div class="ed-field">
               <label class="ed-label" for="o-ort">Einsatzort</label>
               <input class="ed-input" type="text" id="o-ort" maxlength="100" autocomplete="off" required aria-describedby="o-ort-err" />
-              <span class="ed-error eu-err" id="o-ort-err"></span>
+              <span class="ed-error" id="o-ort-err"></span>
             </div>
           </div>
           <div class="eu-row-2">
@@ -204,7 +206,7 @@
               <label class="ed-label" for="o-beginn">Beginn <span class="ed-opt">(freiwillig)</span></label>
               <span class="ed-hint" id="o-beginn-hint">Leer lassen = nach Absprache. Nach dem Beginn wird das Angebot nicht mehr öffentlich angezeigt.</span>
               <input class="ed-input" type="date" id="o-beginn" aria-describedby="o-beginn-hint o-beginn-err" />
-              <span class="ed-error eu-err" id="o-beginn-err"></span>
+              <span class="ed-error" id="o-beginn-err"></span>
             </div>
             <div class="ed-field">
               <label class="ed-label" for="o-dauer">Dauer <span class="ed-opt">(freiwillig)</span></label>
@@ -219,7 +221,7 @@
               <div class="ed-field eu-field-tight">
                 <label class="ed-label" for="o-verguetung-betrag">Euro pro Monat (brutto)</label>
                 <input class="ed-input" type="text" id="o-verguetung-betrag" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="o-verguetung-betrag-err" />
-                <span class="ed-error eu-err" id="o-verguetung-betrag-err"></span>
+                <span class="ed-error" id="o-verguetung-betrag-err"></span>
               </div>
               <div class="ed-field eu-field-last">
                 <label class="ed-label" for="o-verguetung-text">oder als Text</label>
@@ -240,7 +242,7 @@
               <option value="18">ab 18 Jahren</option>
             </select>
             <!-- ANWALT: Frage 44 (JArbSchG-Hinweis, Haftungsrisiko) – allgemeiner Hinweis, keine Prüfung durch Edufy -->
-            <div class="ed-note ed-note--warn eu-note eu-mt-sm" id="o-jarbsch" aria-live="polite" hidden>
+            <div class="ed-note ed-note--warn ed-note--symbol eu-mt-sm" id="o-jarbsch" aria-live="polite" hidden>
               <strong>Jugendarbeitsschutz: unter 15 Jahren nur als Schulpraktikum</strong>
               <p>Kinder unter 15 und Jugendliche in der Vollzeitschulpflicht dürfen grundsätzlich nicht beschäftigt werden. Zulässig ist vor allem ein Betriebspraktikum im Rahmen der Schule (z. B. Schülerpraktikum, Berufsorientierung) – mit Arbeitszeitgrenzen, Pausen, ohne gefährliche Arbeiten und mit Gefährdungsbeurteilung. Für Schulpraktika gelten zusätzlich die Vorgaben des Landes und der Schule.</p>
               <p>Allgemeiner Hinweis, keine Rechtsberatung. Die Einhaltung prüfen Sie in eigener Verantwortung. <!-- LINK-PLATZHALTER: offizielle Informationen zum Jugendarbeitsschutz (z. B. Bundesarbeitsministerium) – Link erst nach Freigabe durch Legal eintragen --><span id="o-jarbsch-link">Einen Link zu offiziellen Informationen ergänzen wir hier nach rechtlicher Prüfung.</span></p>
@@ -251,12 +253,12 @@
           <fieldset class="ed-field" aria-describedby="o-bewerbung-hint">
             <legend>So bewerben sich Interessierte <span class="ed-opt">(freiwillig)</span></legend>
             <span class="ed-hint" id="o-bewerbung-hint">Bis die Kontaktfunktion über Edufy kommt, zeigen wir bei Ihrem Angebot „So bewirbst du dich“ mit Ihrem Text und Link. Edufy gibt dabei keine Daten von Schülerinnen und Schülern weiter. Bitte keine Formulare, die mehr Daten abfragen als für eine Bewerbung nötig.</span>
-            <p class="ed-note ed-note--warn eu-note" id="o-bewerbung-aus" hidden>Diese Angaben werden zurzeit nicht öffentlich angezeigt. Sie können sie trotzdem schon eintragen.</p>
+            <p class="ed-note ed-note--warn ed-note--symbol" id="o-bewerbung-aus" hidden>Diese Angaben werden zurzeit nicht öffentlich angezeigt. Sie können sie trotzdem schon eintragen.</p>
             <div class="ed-field">
               <label class="ed-label" for="o-bewerbung-url">Link zur Bewerbung oder Karriereseite</label>
               <span class="ed-hint" id="o-bewerbung-url-hint">Nur sichere Adressen (https://), z. B. „https://www.ihre-firma.de/karriere“</span>
               <input class="ed-input" type="url" id="o-bewerbung-url" inputmode="url" maxlength="300" autocomplete="url" aria-describedby="o-bewerbung-url-hint o-bewerbung-url-err" />
-              <span class="ed-error eu-err" id="o-bewerbung-url-err"></span>
+              <span class="ed-error" id="o-bewerbung-url-err"></span>
             </div>
             <div class="ed-field eu-field-last">
               <label class="ed-label" for="o-bewerbung-hinweis">Kurzer Hinweis zur Bewerbung</label>
@@ -273,15 +275,15 @@
               <label class="ed-label" for="o-plz-bereiche">Postleitzahl-Bereiche</label>
               <span class="ed-hint" id="o-plz-bereiche-hint">Anfang der Postleitzahl, 2 bis 5 Ziffern, durch Komma getrennt – z. B. „44, 45, 58“. Höchstens 20.</span>
               <input class="ed-input" type="text" id="o-plz-bereiche" inputmode="numeric" autocomplete="off" aria-describedby="o-plz-bereiche-hint o-plz-bereiche-err" />
-              <span class="ed-error eu-err" id="o-plz-bereiche-err"></span>
+              <span class="ed-error" id="o-plz-bereiche-err"></span>
             </div>
             <label class="eu-check"><input type="radio" name="o-sicht" value="schulen" id="o-sicht-schulen" /> <span>Nur für bestimmte Partnerschulen – nur angemeldete Schülerinnen und Schüler dieser Schulen sehen es</span></label>
             <div class="eu-choice-sub" id="o-schulen-wrap" hidden>
               <p class="ed-hint" id="o-schulen-hint">Partnerschulen sind Schulen, deren Förderverein bei Edufy aktiv ist.</p>
               <div class="eu-school-list" id="o-schulen" role="group" aria-labelledby="o-schulen-hint"></div>
-              <span class="ed-error eu-err" id="o-schulen-err"></span>
+              <span class="ed-error" id="o-schulen-err"></span>
             </div>
-            <span class="ed-error eu-err" id="o-sicht-err"></span>
+            <span class="ed-error" id="o-sicht-err"></span>
           </fieldset>
           <p class="ed-hint" id="o-pub-hint"></p>
           <div class="eu-actions">
@@ -298,7 +300,7 @@
       <section class="ed-card eu-card" id="statistik" aria-labelledby="h-statistik">
         <h2 id="h-statistik" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-perspektive"/></svg>Schulstatistik</h2>
         <p class="ed-muted ed-small">Anonyme Zahlen je Partnerschule: wie viele Schülerinnen und Schüler Edufy nutzen und in welcher Klassenstufe. Werte unter 10 Personen zeigen wir nicht – auch keine, aus denen man sie zurückrechnen könnte. Namen oder Kontaktdaten gibt es hier nie.</p>
-        <div id="stats-locked" class="ed-note eu-note--icon eu-mt" hidden>
+        <div id="stats-locked" class="ed-note eu-mt" hidden>
           <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-schule"/></svg>
           <div><strong class="ed-note__title">Ab der Aufnahme in den Pilot verfügbar.</strong>
           Sobald Ihr Unternehmen in die Pilotphase aufgenommen ist, können Sie hier eine Partnerschule auswählen.</div>
@@ -321,11 +323,11 @@
         <h2 id="h-profil" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg>Firmenprofil</h2>
         <p class="ed-muted ed-small">Name, Ort, Branche, Größe, Website und Kurzbeschreibung erscheinen öffentlich bei Ihren veröffentlichten Angeboten. Die Straße nicht.</p>
         <form id="profil-form" class="eu-form eu-mt" novalidate>
-          <div id="profil-errors" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+          <div id="profil-errors" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
           <div class="ed-field">
             <label class="ed-label" for="p-name">Name des Unternehmens</label>
             <input class="ed-input" type="text" id="p-name" autocomplete="organization" maxlength="200" required aria-describedby="p-name-err" />
-            <span class="ed-error eu-err" id="p-name-err"></span>
+            <span class="ed-error" id="p-name-err"></span>
           </div>
           <div class="eu-row-2">
             <div class="ed-field">
@@ -378,24 +380,24 @@
           <div class="ed-field">
             <label class="ed-label" for="p-strasse">Straße und Hausnummer</label>
             <input class="ed-input" type="text" id="p-strasse" autocomplete="address-line1" maxlength="200" required aria-describedby="p-strasse-err" />
-            <span class="ed-error eu-err" id="p-strasse-err"></span>
+            <span class="ed-error" id="p-strasse-err"></span>
           </div>
           <div class="eu-row">
             <div class="ed-field">
               <label class="ed-label" for="p-plz">Postleitzahl</label>
               <input class="ed-input" type="text" id="p-plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="p-plz-err" />
-              <span class="ed-error eu-err" id="p-plz-err"></span>
+              <span class="ed-error" id="p-plz-err"></span>
             </div>
             <div class="ed-field">
               <label class="ed-label" for="p-ort">Ort</label>
               <input class="ed-input" type="text" id="p-ort" autocomplete="address-level2" maxlength="100" required aria-describedby="p-ort-err" />
-              <span class="ed-error eu-err" id="p-ort-err"></span>
+              <span class="ed-error" id="p-ort-err"></span>
             </div>
           </div>
           <div class="ed-field">
             <label class="ed-label" for="p-website">Website <span class="ed-opt">(freiwillig)</span></label>
             <input class="ed-input" type="url" id="p-website" inputmode="url" autocomplete="url" maxlength="200" aria-describedby="p-website-err" />
-            <span class="ed-error eu-err" id="p-website-err"></span>
+            <span class="ed-error" id="p-website-err"></span>
           </div>
           <div class="ed-field">
             <label class="ed-label" for="p-kurz">Kurzbeschreibung <span class="ed-opt">(freiwillig)</span></label>
@@ -405,7 +407,7 @@
           <div class="eu-actions">
             <button type="submit" class="ed-btn" id="btn-profil">Firmenprofil speichern</button>
           </div>
-          <div id="profil-status" class="ed-note eu-note eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <div id="profil-status" class="ed-note ed-note--symbol eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
       </section>
 
@@ -414,17 +416,17 @@
         <h2 id="h-daten" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-nutzer"/></svg>Ihre Daten als Ansprechperson</h2>
         <p class="ed-muted ed-small">Diese Angaben sind nicht öffentlich. Wir nutzen sie nur, um Sie zur Pilotphase zu kontaktieren.</p>
         <form id="daten-form" class="eu-form eu-mt" novalidate>
-          <div id="daten-errors" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+          <div id="daten-errors" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
           <div class="eu-row-2">
             <div class="ed-field">
               <label class="ed-label" for="m-vorname">Vorname</label>
               <input class="ed-input" type="text" id="m-vorname" autocomplete="given-name" maxlength="100" required aria-describedby="m-vorname-err" />
-              <span class="ed-error eu-err" id="m-vorname-err"></span>
+              <span class="ed-error" id="m-vorname-err"></span>
             </div>
             <div class="ed-field">
               <label class="ed-label" for="m-nachname">Nachname</label>
               <input class="ed-input" type="text" id="m-nachname" autocomplete="family-name" maxlength="100" required aria-describedby="m-nachname-err" />
-              <span class="ed-error eu-err" id="m-nachname-err"></span>
+              <span class="ed-error" id="m-nachname-err"></span>
             </div>
           </div>
           <div class="eu-row-2">
@@ -441,7 +443,7 @@
             <div class="ed-field">
               <label class="ed-label" for="m-telefon">Telefon <span class="ed-opt">(freiwillig)</span></label>
               <input class="ed-input" type="tel" id="m-telefon" autocomplete="tel" maxlength="40" aria-describedby="m-telefon-err" />
-              <span class="ed-error eu-err" id="m-telefon-err"></span>
+              <span class="ed-error" id="m-telefon-err"></span>
             </div>
           </div>
           <div class="ed-field">
@@ -453,7 +455,7 @@
             <button type="submit" class="ed-btn" id="btn-daten">Ihre Daten speichern</button>
             <a class="ed-btn ed-btn--secondary" href="unternehmen-bestaetigung.html#passwort-vergessen">Passwort ändern</a>
           </div>
-          <div id="daten-status" class="ed-note eu-note eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <div id="daten-status" class="ed-note ed-note--symbol eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
         <h3 class="eu-subbox">Registrierung löschen</h3>
         <p class="ed-small ed-muted">Eine E-Mail genügt: Wir löschen Ihr Konto, Ihr Firmenprofil und alle Angebote.</p>
@@ -670,7 +672,7 @@
 
     function setNotice(id, type, title, text, focus) {
       var box = $(id);
-      box.className = 'ed-note eu-note ed-note--' + (type === 'error' ? 'bad' : type);
+      box.className = 'ed-note ed-note--symbol ed-note--' + (type === 'error' ? 'bad' : type);
       box.setAttribute('role', type === 'error' ? 'alert' : 'status');
       box.textContent = '';
       if (title) box.appendChild(el('strong', null, title));
@@ -688,7 +690,7 @@
       var box = $(boxId);
       box.textContent = '';
       if (!errors.length) { box.hidden = true; return; }
-      box.className = 'ed-note ed-note--bad eu-note';
+      box.className = 'ed-note ed-note--bad ed-note--symbol';
       box.appendChild(el('strong', null, errors.length === 1 ? 'Bitte prüfen Sie eine Angabe:' : 'Bitte prüfen Sie ' + errors.length + ' Angaben:'));
       var ul = el('ul');
       errors.forEach(function (e) {
@@ -755,7 +757,7 @@
         p('Ihr Unternehmen wurde nicht in die Pilotphase aufgenommen. Fragen beantworten wir gerne unter ' + KONTAKT + '. Auf Wunsch löschen wir Ihre Registrierung.');
       } else {
         $('pilot-progress').hidden = true;
-        badge.textContent = 'Pilot beendet'; badge.className = 'ed-pill eu-pill--neutral';
+        badge.textContent = 'Pilot beendet'; badge.className = 'ed-pill ed-pill--neutral';
         p('Ihre Pilotphase ist beendet' + (c.pilot_ende ? ' (letzter Tag: ' + formatDate(c.pilot_ende) + ')' : '') + '. Ihre Angebote sind nicht mehr öffentlich. Es entstehen keine Kosten – es gibt keine automatische Verlängerung.');
         p('Angebote können Sie nicht mehr anlegen oder bearbeiten, nur noch löschen. Ohne Folgevertrag löschen wir die Daten Ihres Kontos laut Entwurf der Pilotbedingungen innerhalb von 30 Tagen.');
       }
@@ -837,7 +839,7 @@
         var li = el('li', 'offer');
         var top = el('div', 'offer-top');
         top.appendChild(el('span', 'ed-bubble ' + (o.typ === 'ausbildung' ? 'ed-bubble--ausbildung' : o.typ === 'duales_studium' ? 'ed-bubble--studium' : 'ed-bubble--unternehmen'), TYP[o.typ] || o.typ));
-        var st = o.veroeffentlicht ? (state.pilot ? el('span', 'ed-pill ed-pill--ok', 'Veröffentlicht') : el('span', 'ed-pill ed-pill--warn', 'Nicht sichtbar (Pilot läuft nicht)')) : el('span', 'ed-pill eu-pill--neutral', 'Entwurf');
+        var st = o.veroeffentlicht ? (state.pilot ? el('span', 'ed-pill ed-pill--ok', 'Veröffentlicht') : el('span', 'ed-pill ed-pill--warn', 'Nicht sichtbar (Pilot läuft nicht)')) : el('span', 'ed-pill ed-pill--neutral', 'Entwurf');
         top.appendChild(st);
         li.appendChild(top);
         li.appendChild(el('h3', null, o.titel));
@@ -869,7 +871,7 @@
             bPub.addEventListener('click', function () { togglePublish(o, bPub); });
             act.appendChild(bPub);
           }
-          var bDel = el('button', 'ed-btn eu-btn--danger', 'Löschen');
+          var bDel = el('button', 'ed-btn ed-btn--danger', 'Löschen');
           bDel.type = 'button';
           bDel.appendChild(el('span', 'ed-visually-hidden', ': ' + o.titel));
           bDel.addEventListener('click', function () { deleteOffer(o, bDel); });
@@ -877,7 +879,7 @@
           li.appendChild(act);
         } else {
           var act2 = el('div', 'offer-actions');
-          var bDel2 = el('button', 'ed-btn eu-btn--danger', 'Löschen');
+          var bDel2 = el('button', 'ed-btn ed-btn--danger', 'Löschen');
           bDel2.type = 'button';
           bDel2.appendChild(el('span', 'ed-visually-hidden', ': ' + o.titel));
           bDel2.addEventListener('click', function () { deleteOffer(o, bDel2); });
@@ -1164,7 +1166,7 @@
       h.tabIndex = -1;
       out.appendChild(h);
       if (data.status === 'zu_wenige') {
-        out.appendChild(el('p', 'ed-note eu-note', 'An dieser Schule nutzen noch weniger als ' + data.k + ' Schülerinnen und Schüler Edufy mit aktivem Konto. Damit niemand erkennbar wird, zeigen wir noch keine Zahlen.'));
+        out.appendChild(el('p', 'ed-note ed-note--symbol', 'An dieser Schule nutzen noch weniger als ' + data.k + ' Schülerinnen und Schüler Edufy mit aktivem Konto. Damit niemand erkennbar wird, zeigen wir noch keine Zahlen.'));
         h.focus();
         return;
       }
@@ -1217,7 +1219,7 @@
       if (!id) {
         $('stats-school').setAttribute('aria-invalid', 'true');
         out.textContent = '';
-        out.appendChild(el('p', 'ed-note ed-note--bad eu-note', 'Bitte wählen Sie zuerst eine Partnerschule aus.'));
+        out.appendChild(el('p', 'ed-note ed-note--bad ed-note--symbol', 'Bitte wählen Sie zuerst eine Partnerschule aus.'));
         $('stats-school').focus();
         return;
       }
@@ -1230,7 +1232,7 @@
         renderStats(r.data || {});
       } catch (e) {
         out.textContent = '';
-        out.appendChild(el('p', 'ed-note ed-note--bad eu-note', translateError(e)));
+        out.appendChild(el('p', 'ed-note ed-note--bad ed-note--symbol', translateError(e)));
       } finally { busy(btn, false); }
     });
 

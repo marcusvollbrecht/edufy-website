@@ -139,7 +139,7 @@ async function lauf(browser, schema, width) {
   await p.goto(BASE + 'unternehmen-bestaetigung.html');
   await p.waitForFunction(() => document.getElementById('badge-pruefung').textContent.includes('wartet'));
   ok(await p.evaluate(() => document.getElementById('badge-pruefung').className === 'ed-pill ed-pill--warn' && document.getElementById('badge-email').className === 'ed-pill ed-pill--ok'), 'Best.: Status als ed-pill ' + L);
-  ok(await p.evaluate(() => document.getElementById('step-email').classList.contains('done') && document.getElementById('step-pruefung').classList.contains('current')), 'Best.: Schritte erledigt/aktuell ' + L);
+  ok(await p.evaluate(() => document.getElementById('step-email').classList.contains('is-done') && document.getElementById('step-pruefung').classList.contains('is-current')), 'Best.: Schritte erledigt/aktuell ' + L);
   await axe(p, 'Bestätigung registriert ' + L);
   await layout(p, 'Bestätigung ' + L);
   await shot(p, 'best-' + schema + '-' + width);
@@ -166,7 +166,7 @@ async function lauf(browser, schema, width) {
   const kpi = await p.locator('#offer-kpis').innerText();
   ok(kpi.includes('1.234') && kpi.includes('56') && kpi.includes('Veröffentlichte Angebote'), 'Dash: Kennzahlen-Karten Aufrufe/Klicks ' + L + ' ' + kpi.split('\n').join(' / '));
   const pills = await p.evaluate(() => Array.from(document.querySelectorAll('#offers-list .offer .ed-pill')).map((e) => e.className + ':' + e.textContent));
-  ok(pills.join() === 'ed-pill ed-pill--ok:Veröffentlicht,ed-pill eu-pill--neutral:Entwurf', 'Dash: Status-Pills ' + L + ' ' + pills.join());
+  ok(pills.join() === 'ed-pill ed-pill--ok:Veröffentlicht,ed-pill ed-pill--neutral:Entwurf', 'Dash: Status-Pills ' + L + ' ' + pills.join());
   ok((await p.locator('#status-badge').getAttribute('class')) === 'ed-pill ed-pill--ok', 'Dash: Pilot-Status-Pill ' + L);
   await axe(p, 'Dashboard Pilot ' + L);
   await layout(p, 'Dashboard Pilot ' + L);

@@ -192,7 +192,6 @@
 .wl-form .ed-field + .ed-field { margin-top: 0; }
 .wl-form .ed-check { padding-block: .25rem; }
 .wl-form .ed-check a { overflow-wrap: anywhere; }
-.wl-form .ed-note, .lp-wl noscript .ed-note { display: block; }
 .wl-success { display: grid; justify-items: center; gap: var(--ed-space-3); text-align: center; }
 .wl-success p { max-width: 34rem; }
 .wl-success p + p { margin-top: 0; }
@@ -203,11 +202,8 @@
 /* ================= Bestätigungsseite Warteliste ================= */
 .lp-confirm { flex: 1; width: 100%; max-width: 44rem; margin-inline: auto; padding: var(--ed-space-6) var(--ed-gutter) var(--ed-space-7); }
 .lp-confirm h1 { font-size: var(--ed-fs-2xl); margin-bottom: var(--ed-space-3); }
-.lp-confirm h1:focus, .lp-confirm h2:focus, .lp-confirm .ed-error:focus { outline: none; }
 .lp-confirm .ed-lead { margin-bottom: var(--ed-space-5); }
-.lp-confirm #status, .lp-confirm noscript .ed-note { display: block; margin-bottom: var(--ed-space-5); }
-.lp-confirm #status:focus { outline: none; }
-.lp-confirm #status:focus-visible { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 2px; }
+.lp-confirm #status, .lp-confirm noscript .ed-note { margin-bottom: var(--ed-space-5); }
 .lp-confirm #status strong { display: block; color: var(--_fg); }
 .lp-confirm #status p { margin-top: var(--ed-space-2); }
 .lp-confirm .ed-card { margin-bottom: var(--ed-space-5); }
@@ -215,64 +211,23 @@
 .lp-confirm .ed-error { margin-top: var(--ed-space-1); }
 body.ed-root:has(.lp-confirm) { min-height: 100vh; display: flex; flex-direction: column; }
 @media (max-width: 34.99rem) { .lp-confirm .ed-row .ed-btn { flex: 1 1 100%; } }
-/* Gefährliche Aktion (Eintrag löschen) – Wunsch an edufy-design: .ed-btn--danger in die Basis */
-.lp-btn-danger { --_bg: var(--ed-bad); --_fg: var(--ed-bad-bg); --_bd: var(--ed-bad); }
-.lp-btn-danger:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-bad-bg); --_fg: var(--ed-bad); --_bd: var(--ed-bad); }
-.ed-root .lp-btn-danger:hover { color: var(--_fg); }
 
 /* ================= Rechtsseiten (Impressum, Datenschutz) =================
- * Lesetypografie: Zeilenlänge ca. 70 Zeichen, ruhige Überschriftenhierarchie.
- * Wunsch an edufy-design: .ph, Entwurfsbanner und Lesetypografie in edufy-base.css übernehmen. */
-.lp-legal { --lp-measure: 36rem; padding-block: var(--ed-space-6) var(--ed-space-8); }
-.lp-legal__wrap { max-width: calc(var(--lp-measure) + 2 * var(--ed-gutter) + 6rem); }
-.lp-legal :where(p, li, address, h1, h2, h3, h4, .ed-lead) { max-width: var(--lp-measure); }
-.lp-legal :where(p, li, address) { line-height: 1.7; }
-.lp-legal :where(p, ul, ol, address) { margin-bottom: var(--ed-space-3); }
-.lp-legal :where(p + p) { margin-top: 0; }
-.lp-legal address { font-style: normal; }
-.lp-legal :where(ul:not([class]), ol:not([class])) { padding-left: 1.25rem; }
-.lp-legal :where(li) + li { margin-top: var(--ed-space-1); }
-.lp-legal h1 { font-size: var(--ed-fs-2xl); margin-bottom: var(--ed-space-2); }
-.lp-legal .ed-lead { margin-bottom: var(--ed-space-5); }
-.lp-legal h2 {
-  font-size: var(--ed-fs-xl); margin: var(--ed-space-6) 0 var(--ed-space-3); padding-top: var(--ed-space-4);
-  border-top: 1px solid var(--ed-line);
-}
-.lp-legal h3 { font-size: var(--ed-fs-lg); margin: var(--ed-space-5) 0 var(--ed-space-2); }
-.lp-legal h4 {
-  font-size: var(--ed-fs-base); font-weight: var(--ed-fw-bold); margin: var(--ed-space-5) 0 var(--ed-space-2);
-  padding-left: var(--ed-space-3); border-left: 3px solid var(--ed-accent);
-}
-.lp-legal a { overflow-wrap: anywhere; }
-
-/* Entwurfsbanner */
-.lp-draft { margin-bottom: var(--ed-space-6); max-width: calc(var(--lp-measure) + 4rem); border: 2px solid var(--ed-warn); border-inline-start-width: 6px; }
-.lp-draft p { max-width: none; margin: 0; }
-
-/* Platzhalter: deutlich markiert (Fläche + gestrichelter Rahmen + fett, nicht nur Farbe) */
-.ph {
-  padding: 0 .3em; border-radius: 3px; background: var(--ed-warn-bg); color: var(--ed-warn);
-  font-weight: var(--ed-fw-bold); box-shadow: 0 0 0 1px var(--ed-warn); text-decoration: underline dashed var(--ed-warn) 1px;
-  text-underline-offset: .25em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
+ * Lesetypografie, Entwurfsbanner und Platzhalter stehen seit D-004 in edufy-base.css (.ed-prose, .ed-draft, .ed-ph).
+ * Hier nur Inhaltsverzeichnis und Kurzinfo. */
 
 /* Inhaltsverzeichnis */
 .lp-toc {
-  max-width: calc(var(--lp-measure) + 4rem); margin-bottom: var(--ed-space-5); padding: var(--ed-space-4) var(--ed-space-5);
+  max-width: calc(var(--ed-measure) + 4rem); margin-bottom: var(--ed-space-5); padding: var(--ed-space-4) var(--ed-space-5);
   background: var(--ed-surface); border: 1px solid var(--ed-line); border-radius: var(--ed-radius);
 }
 .lp-toc__title { margin: 0 0 var(--ed-space-2); font-family: var(--ed-font); font-size: var(--ed-fs-xs); font-weight: var(--ed-fw-bold); letter-spacing: .1em; text-transform: uppercase; color: var(--ed-text-muted); }
-.lp-legal .lp-toc :where(ol, ul) { margin: 0; padding-left: 1.4rem; }
-.lp-legal .lp-toc ul { margin-top: var(--ed-space-1); }
-.lp-legal .lp-toc li + li { margin-top: 0; }
+.ed-prose .lp-toc :where(ol, ul) { margin: 0; padding-left: 1.4rem; }
+.ed-prose .lp-toc ul { margin-top: var(--ed-space-1); }
+.ed-prose .lp-toc li + li { margin-top: 0; }
 .lp-toc a { display: inline-block; padding-block: .3rem; line-height: 1.45; }
 
 /* Kurzinfo für Schülerinnen und Schüler (Datenschutz) */
-.lp-kurz { max-width: calc(var(--lp-measure) + 4rem); margin-bottom: var(--ed-space-5); border-inline-start: 4px solid var(--ed-accent); }
-.lp-legal .lp-kurz h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.lp-kurz { max-width: calc(var(--ed-measure) + 4rem); margin-bottom: var(--ed-space-5); border-inline-start: 4px solid var(--ed-accent); }
+.ed-prose .lp-kurz h2 { margin-top: 0; padding-top: 0; border-top: 0; }
 .lp-kurz p:last-child { margin-bottom: 0; }
-
-@media print {
-  .lp-legal { padding: 0; }
-  .ph { box-shadow: none; }
-}

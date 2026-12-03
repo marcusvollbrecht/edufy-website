@@ -174,7 +174,7 @@ with sync_playwright() as p:
             fokus_sichtbar(page, '#btn-eltern-senden', t + 'dash')
             fokus_sichtbar(page, '#p0s0-notiz', t + 'dash')
             page.click('.konto-plan .konto-plan__aktionen .ed-btn--secondary')
-            pruef(t + 'dash: Löschen-Rückfrage mit Gefahr-Knopf', page.is_visible('text=Ja, Plan löschen') and 'konto-btn--gefahr' in page.get_attribute('text=Ja, Plan löschen', 'class'))
+            pruef(t + 'dash: Löschen-Rückfrage mit Gefahr-Knopf', page.is_visible('text=Ja, Plan löschen') and 'ed-btn--danger' in page.get_attribute('text=Ja, Plan löschen', 'class'))
             axe(page, t + 'dash Rückfrage')
             pruef(t + 'dash: keine Konsolenfehler', not page.errors, page.errors)
             ctx.close()

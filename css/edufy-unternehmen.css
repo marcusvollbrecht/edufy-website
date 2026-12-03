@@ -2,7 +2,7 @@
  * Edufy 2.0 – Bereich Unternehmen (D-002)
  * Gilt für: registrierung-unternehmen.html, unternehmen-bestaetigung.html, dashboard-unternehmen.html
  * Voraussetzung: css/edufy-tokens.css + css/edufy-base.css (über ED-SHELL:HEAD), danach diese Datei.
- * Präfix „eu-“ für Bereichsklassen; einige alte Klassennamen (.offer, .offer-stats, .empty, .done, .current)
+ * Präfix „eu-“ für Bereichsklassen; einige alte Klassennamen (.offer, .offer-stats, .empty)
  * bleiben, weil Seiten-JS und Tests sie verwenden. Farben ausschließlich über Tokens, keine Hex-Werte.
  * Zielgruppe: Personalverantwortliche (Desktop) und Handwerksbetriebe (Handy) – ruhig, sachlich, klare Zahlen.
  */
@@ -14,7 +14,6 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
   padding: var(--ed-space-6) var(--ed-gutter) var(--ed-space-7);
 }
 .eu-main--wide { max-width: calc(64rem + 2 * var(--ed-gutter)); }
-.eu-main:focus { outline: none; }
 .eu-title {
   display: flex; align-items: center; gap: var(--ed-space-3);
   font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); margin-bottom: var(--ed-space-3);
@@ -24,8 +23,6 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .eu-main .ed-lead { margin-bottom: var(--ed-space-5); }
 .eu-main h2 { font-size: var(--ed-fs-xl); margin-bottom: var(--ed-space-2); }
 .eu-main h3 { font-size: var(--ed-fs-lg); font-weight: var(--ed-fw-semibold); letter-spacing: -0.01em; }
-.eu-main h2:focus, .eu-main h3:focus { outline: none; }
-.eu-main h2:focus-visible, .eu-main h3:focus-visible { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 3px; }
 .eu-main :where(ul:not([class]), ol:not([class])) { padding-left: 1.25rem; }
 .eu-main :where(ul:not([class]) > li + li, ol:not([class]) > li + li) { margin-top: var(--ed-space-1); }
 .eu-mt { margin-top: var(--ed-space-4); }
@@ -45,20 +42,10 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .eu-subbox { border-top: 1px solid var(--ed-line); padding-top: var(--ed-space-4); }
 
 /* ================= Hinweise =================
- * .ed-note mit Icon braucht <svg> + <div>. Boxen, deren Inhalt JS per textContent setzt, nutzen
- * zusätzlich .eu-note (Blocklayout, kein Icon). Typ „error“ wird im JS auf ed-note--bad abgebildet. */
-.eu-note { display: block; margin-bottom: var(--ed-space-4); }
-.eu-note:focus { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 2px; }
-.eu-note > strong, .eu-note__title { display: block; color: var(--_fg); font-weight: var(--ed-fw-bold); margin-bottom: var(--ed-space-1); }
-.eu-note p { margin-top: var(--ed-space-2); }
-.eu-note p:first-child { margin-top: 0; }
-.eu-note :where(ul, ol) { margin-top: var(--ed-space-2); padding-left: 1.25rem; }
-.eu-note li + li { margin-top: var(--ed-space-1); }
-.eu-note a:not(.ed-btn) { font-weight: var(--ed-fw-semibold); }
-.eu-note .eu-actions-inline { margin-top: var(--ed-space-3); }
-.ed-note.eu-note--icon { margin-bottom: var(--ed-space-4); }
-.ed-note.eu-note--icon > div { min-width: 0; }
-.ed-note.eu-note--icon > div > * + * { margin-top: var(--ed-space-2); }
+ * Boxen, deren Inhalt JS per textContent setzt: .ed-note.ed-note--symbol (Basis, Symbol als Maske).
+ * Typ „error“ wird im JS auf ed-note--bad abgebildet. Hier nur Abstände. */
+.eu-main .ed-note { margin-bottom: var(--ed-space-4); }
+.ed-note .eu-actions-inline { margin-top: var(--ed-space-3); }
 /* Aufklappbare Hinweisbox (Pilot-Kurzfassung) */
 .eu-details { padding-block: 0; }
 .eu-details > summary {
@@ -82,8 +69,6 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
   font-family: var(--ed-font); font-size: var(--ed-fs-xs); font-weight: var(--ed-fw-bold); letter-spacing: .02em; vertical-align: .15em;
 }
 
-/* Neutrale Status-Pill (Entwurf, beendet, offen) */
-.ed-pill.eu-pill--neutral { --_fg: var(--ed-text-muted); --_bg: var(--ed-surface-alt); box-shadow: inset 0 0 0 1px var(--ed-line); }
 .ed-pill { white-space: nowrap; }
 @media (max-width: 30rem) { .ed-pill { white-space: normal; } }
 
@@ -104,9 +89,6 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .eu-field-tight { margin-bottom: var(--ed-space-2) !important; }
 .eu-field-last { margin-bottom: 0 !important; }
 .eu-counter { display: block; font-size: var(--ed-fs-sm); color: var(--ed-text-muted); text-align: right; }
-/* Fehlertext je Feld: Balken + fette Schrift (nicht nur Farbe); leer = unsichtbar */
-.ed-error.eu-err::before { content: ""; flex: none; align-self: stretch; width: .25rem; min-height: 1.2em; border-radius: 2px; background: currentColor; }
-.ed-error.eu-err:empty { display: none; }
 .eu-choices { display: grid; gap: var(--ed-space-2); }
 .eu-check { display: flex; gap: var(--ed-space-3); align-items: flex-start; min-height: var(--ed-tap); padding-block: .5rem; cursor: pointer; font-weight: var(--ed-fw-regular); }
 .eu-check input { width: 1.375rem; height: 1.375rem; margin: .1rem 0 0; flex: none; accent-color: var(--ed-action); cursor: pointer; }
@@ -120,10 +102,7 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .eu-actions { display: flex; flex-wrap: wrap; gap: var(--ed-space-3); align-items: center; margin-top: var(--ed-space-5); }
 .eu-actions .eu-spacer { flex: 1; }
 .eu-actions-inline { display: flex; flex-wrap: wrap; gap: var(--ed-space-2) var(--ed-space-4); align-items: center; }
-.ed-btn.eu-btn--danger { --_bg: var(--ed-surface); --_fg: var(--ed-bad); --_bd: var(--ed-bad); }
-.ed-btn.eu-btn--danger:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-bad-bg); --_bd: var(--ed-bad); }
 .ed-btn.eu-btn--link { min-height: var(--ed-tap); padding-inline: var(--ed-space-2); }
-.ed-btn[aria-busy="true"] { cursor: progress; }
 @media (max-width: 37.49rem) {
   .eu-actions .ed-btn { flex: 1 1 100%; }
   .eu-actions .eu-spacer { display: none; }
@@ -142,9 +121,6 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .eu-login-hint a { font-weight: var(--ed-fw-semibold); display: inline-flex; align-items: center; min-height: var(--ed-tap); padding-inline: var(--ed-space-1); }
 .eu-progress { margin-bottom: var(--ed-space-5); }
 .eu-progress-label { font-weight: var(--ed-fw-semibold); margin-bottom: var(--ed-space-3); }
-/* JS setzt „done“ statt „is-done“ – gleiche Darstellung wie .ed-steps li.is-done */
-.ed-steps li.done::before { content: ""; background: var(--ed-ok); border-color: var(--ed-ok); }
-.ed-steps li.done::after { content: ""; position: absolute; top: .42rem; left: 50%; width: .45rem; height: .8rem; border: solid var(--ed-ok-bg); border-width: 0 2.5px 2.5px 0; translate: -50% 0; rotate: 45deg; }
 .eu-step-intro { color: var(--ed-text-muted); margin-bottom: var(--ed-space-5); }
 .eu-summary-block { border: 1px solid var(--ed-line); border-radius: var(--ed-radius-sm); padding: var(--ed-space-3) var(--ed-space-4); margin-bottom: var(--ed-space-4); }
 .eu-summary-head { display: flex; justify-content: space-between; align-items: center; gap: var(--ed-space-3); margin-bottom: var(--ed-space-2); }
@@ -159,25 +135,6 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
   .eu-kurz, .eu-jump { display: block; }
   .eu-jump .ed-btn { width: 100%; }
 }
-
-/* ================= Bestätigung: Schritte (senkrecht) ================= */
-.eu-timeline { list-style: none; padding: 0; margin: 0; counter-reset: eu-s; }
-.eu-timeline > li { position: relative; counter-increment: eu-s; padding: 0 0 var(--ed-space-5) 3rem; max-width: none; }
-.eu-timeline > li:last-child { padding-bottom: 0; }
-.eu-timeline > li::before {
-  content: counter(eu-s); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%;
-  display: grid; place-items: center; border: 2px solid var(--ed-control); background: var(--ed-surface);
-  color: var(--ed-text); font-weight: var(--ed-fw-bold); font-size: var(--ed-fs-sm);
-}
-.eu-timeline > li:not(:last-child)::after { content: ""; position: absolute; left: calc(1rem - 1px); top: 2.25rem; bottom: .25rem; width: 2px; background: var(--ed-line); }
-.eu-timeline > li.done::before { content: ""; background: var(--ed-ok); border-color: var(--ed-ok); }
-.eu-timeline > li.done h3::before {
-  content: ""; position: absolute; left: .72rem; top: .42rem; width: .45rem; height: .8rem;
-  border: solid var(--ed-ok-bg); border-width: 0 2.5px 2.5px 0; rotate: 45deg;
-}
-.eu-timeline > li.current::before { background: var(--ed-accent); border-color: var(--ed-accent); color: var(--ed-on-accent); }
-.eu-timeline h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ed-space-2); line-height: 2rem; }
-.eu-timeline p { color: var(--ed-text-muted); margin-top: var(--ed-space-1); }
 
 /* ================= Dashboard ================= */
 .eu-page-nav { display: flex; flex-wrap: wrap; gap: var(--ed-space-2); margin: 0 0 var(--ed-space-5); padding: 0; list-style: none; }

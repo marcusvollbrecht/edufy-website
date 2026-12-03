@@ -15,8 +15,6 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .konto--breit { max-width: calc(52rem + 2 * var(--ed-gutter)); }
 .konto > * + * { margin-top: var(--ed-space-5); }
 .konto h1 { font-size: clamp(1.875rem, 1.4rem + 2.4vw, 2.75rem); }
-.konto h1:focus, .konto h2:focus, .konto h3:focus { outline: none; }
-.konto h1:focus-visible, .konto h2:focus-visible, .konto h3:focus-visible { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 3px; border-radius: 4px; }
 .konto .ed-lead { margin-top: var(--ed-space-3); }
 .konto h1 + .ed-lead { margin-top: var(--ed-space-3); }
 .konto-kopf > * + * { margin-top: var(--ed-space-3); }
@@ -34,16 +32,13 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 
 /* ================= Hinweise =================
  * Hinweise mit Symbol: <div class="ed-note"><svg class="ed-icon">…</svg><div>…</div></div> (Basis).
- * Hinweise, die das Skript füllt (strong + Text + Absätze), haben kein Symbol: Fließtext statt Flex,
- * erste <strong> wirkt als Titel. Zustand über Titeltext + Randstreifen, nie nur über Farbe. */
-.konto .ed-note:not(:has(> .ed-icon)) { display: block; }
+ * Hinweise, die das Skript füllt, haben kein Symbol – die Basis schaltet sie automatisch auf Block.
+ * Im Konto wirkt das erste <strong> (direkt oder im div) als Titel. Zustand über Titeltext + Randstreifen. */
 .konto .ed-note > strong:first-child, .konto .ed-note > div > strong:first-child { display: block; color: var(--_fg); margin-bottom: var(--ed-space-1); }
 .konto .ed-note :where(p, ul, ol) { margin-top: var(--ed-space-2); }
 .konto .ed-note :where(ul, ol):not([class]) { padding-left: 1.25rem; display: grid; gap: var(--ed-space-1); }
 .konto .ed-note .konto-haken { margin-top: 0; }
 .konto .ed-note a { color: var(--ed-text); font-weight: var(--ed-fw-semibold); }
-.konto .ed-note:focus { outline: none; }
-.konto .ed-note:focus-visible { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 2px; }
 .konto .ed-note .ed-row { margin-top: var(--ed-space-3); }
 /* Status-Banner im Dashboard: etwas kräftiger als ein normaler Hinweis */
 .konto-banner { padding: var(--ed-space-4); border-inline-start-width: 6px; }
@@ -52,7 +47,6 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .konto-banner > div > strong:first-child { font-size: var(--ed-fs-lg); font-family: var(--ed-font-head); }
 
 /* ================= Formulare ================= */
-.konto-err:has(> span:empty) { display: none; }
 .konto .ed-field > .ed-hint { margin-top: -.15rem; }
 .konto-zeile { display: grid; gap: var(--ed-space-4); grid-template-columns: 1fr; }
 .konto-zeile > .ed-field + .ed-field { margin-top: 0; }
@@ -64,16 +58,8 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .konto .ed-check { cursor: pointer; }
 .konto .ed-check input { cursor: pointer; }
 
-/* ================= Buttons ================= */
-/* Löschen/Ablehnen: Fehlerfarbe, Text in Kartenfarbe (hell 7,47 : 1, dunkel 8,73 : 1) – Wunsch an Design: .ed-btn--danger */
-.ed-btn.konto-btn--gefahr { --_bg: var(--ed-bad); --_fg: var(--ed-surface); --_bd: var(--ed-bad); }
-.ed-btn.konto-btn--gefahr:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-bad); --_bd: var(--ed-text); box-shadow: inset 0 0 0 2px var(--ed-surface); }
-.ed-root .ed-btn.konto-btn--gefahr:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .2em; }
-.ed-btn.konto-btn--gefahr:disabled { --_bg: var(--ed-soft); --_fg: var(--ed-text-muted); --_bd: var(--ed-line); }
-.konto .ed-btn[aria-busy="true"] { cursor: progress; }
+/* ================= Buttons (Gefahr: .ed-btn--danger aus der Basis) ================= */
 .konto .ed-btn--ghost.konto-btn--klein { min-height: var(--ed-tap); padding-inline: .5rem; }
-/* Ghost-Hover: allgemeiner .ed-btn-Hover (Aktionsblau) würde sonst gewinnen – Text wäre unlesbar. Wunsch an Design: in der Basis beheben */
-.ed-btn.ed-btn--ghost:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-soft); --_bd: transparent; }
 .konto-aktionen { display: flex; flex-wrap: wrap; gap: var(--ed-space-3); align-items: center; justify-content: space-between; }
 .konto-aktionen .konto-platz { flex: 1; }
 @media (max-width: 35.99rem) {
@@ -90,12 +76,8 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 /* ================= Registrierung (Wizard) ================= */
 .konto-wizard { gap: var(--ed-space-5); }
 .konto-wizard .ed-steps { margin-bottom: var(--ed-space-1); }
-/* Zwischenschritt „Eltern“: zählt nicht mit, kleiner Punkt statt Nummer */
-.ed-steps li.konto-steps__zwischen { counter-increment: none; flex: .7; }
-.ed-steps li.konto-steps__zwischen::before { content: ""; width: 1.25rem; height: 1.25rem; margin-block: .375rem; }
-.ed-steps li.konto-steps__zwischen.is-done::after { top: .62rem; width: .3rem; height: .55rem; border-width: 0 2px 2px 0; }
-.ed-steps li.konto-steps__zwischen[aria-current="step"]::before { content: ""; }
 .konto-fortschritt { display: grid; gap: var(--ed-space-2); }
+#progress-fill { width: 33%; }  /* Startwert Schritt 1 von 3; JS setzt danach die Breite */
 .konto-fortschritt__label { font-weight: var(--ed-fw-semibold); color: var(--ed-heading); }
 .konto-schritt > * + * { margin-top: var(--ed-space-4); }
 .konto-schritt > h2 { font-size: var(--ed-fs-xl); }
@@ -175,18 +157,11 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
   .konto *, .konto *::before, .konto *::after { transition: none !important; animation: none !important; }
 }
 
-/* ================= Druck: Info und Angaben lesbar, keine Bedienelemente ================= */
+/* ================= Druck: Info und Angaben lesbar, keine Bedienelemente (helle Tokens: edufy-base.css) ================= */
 @media print {
-  body.ed-root {
-    --ed-bg: white; --ed-surface: white; --ed-surface-alt: white; --ed-soft: white;
-    --ed-text: black; --ed-heading: black; --ed-text-muted: black; --ed-link: black; --ed-link-hover: black;
-    --ed-line: gray; --ed-control: gray;
-    --ed-ok: black; --ed-warn: black; --ed-bad: black; --ed-info: black;
-    --ed-ok-bg: white; --ed-warn-bg: white; --ed-bad-bg: white; --ed-info-bg: white;
-    display: block; background: white; color: black;
-  }
+  body.ed-root { display: block; }
   .konto { max-width: none; padding: 0; }
   .konto .ed-card { break-inside: avoid; box-shadow: none; }
-  .konto form, .konto .ed-btn, .konto .konto-entscheidung, .ed-skip { display: none !important; }
+  .konto form, .konto .ed-btn, .konto .konto-entscheidung { display: none !important; }
   .konto a[href^="datenschutz"]::after, .konto a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-weight: normal; }
 }

@@ -1,6 +1,6 @@
 """Gemeinsame Hilfen für die Python-Playwright-Tests (Schülerbereich).
 
-- server(versatz): statischer Server fürs Repo auf 127.0.0.1:(EDUFY_TEST_PORT or 18900) + versatz
+- server(): statischer Server fürs Repo im festen Port-Bereich der Testdatei (lib/ports.json), nächster freier bei Belegung
 - browser(p): Chromium starten; nutzt EDUFY_TEST_CHROMIUM, sonst Playwright-Standard, sonst einen
   passenden Browser unter PLAYWRIGHT_BROWSERS_PATH (z. B. wenn Python- und Node-Playwright verschiedene Versionen haben)
 - Pruefer: pruef(name, ok, info) und ende(titel) mit Ausgabe "ERGEBNIS <bestanden> <fehlgeschlagen>"
@@ -26,13 +26,31 @@ class _Leise(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-def server(versatz=0, root=REPO):
-    port = int(os.environ.get('EDUFY_TEST_PORT', '18900')) + versatz
+def port_bereich():
+    """Erster Port des festen Bereichs der aufrufenden Testdatei (lib/ports.json, 10 Ports je Datei)."""
+    import json
+    with open(os.path.join(os.path.dirname(__file__), 'ports.json'), encoding='utf-8') as f:
+        tab = json.load(f)
+    name = os.path.basename(sys.argv[0]).replace('.test.py', '')
+    if name not in tab or name.startswith('_'):
+        raise SystemExit('Kein Port-Bereich für "%s" – in tests/e2e/lib/ports.json eintragen' % name)
+    return int(os.environ.get('EDUFY_TEST_PORT', '18900')) + 10 * tab[name]
+
+
+def server(versatz=None, root=REPO):
+    """Statischer Server auf dem ersten freien Port des eigenen Bereichs (versatz wird ignoriert, siehe ports.json)."""
+    start = port_bereich()
     handler = functools.partial(_Leise, directory=root)
-    http.server.ThreadingHTTPServer.allow_reuse_address = True
-    srv = http.server.ThreadingHTTPServer(('127.0.0.1', port), handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return srv, 'http://127.0.0.1:%d/' % port
+    letzter = None
+    for port in range(start, start + 10):
+        try:
+            srv = http.server.ThreadingHTTPServer(('127.0.0.1', port), handler)
+        except OSError as e:
+            letzter = e
+            continue
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        return srv, 'http://127.0.0.1:%d/' % port
+    raise SystemExit('Ports %d–%d belegt? EDUFY_TEST_PORT setzen. %s' % (start, start + 9, letzter))
 
 
 def browser(p):

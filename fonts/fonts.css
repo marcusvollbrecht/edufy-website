@@ -1,44 +1,9 @@
 /*
- * Selbst gehostete Schriften (kein Request an Google, DSGVO).
- * Quelle: Fontsource (@fontsource-variable/dm-sans 5.3.0, @fontsource/dm-serif-display 5.3.0),
- * Teilmenge "latin". Lizenz: SIL Open Font License 1.1 – siehe OFL-*.txt in diesem Ordner.
- * Einbinden: <link rel="stylesheet" href="fonts/fonts.css">
- * Hinweis: Pfade sind relativ zu dieser CSS-Datei.
- */
-
-/* DM Sans – variable Schrift (Achsen opsz + wght), deckt Gewichte 100–1000 ab */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('dm-sans-latin-opsz-normal.woff2') format('woff2-variations'),
-       url('dm-sans-latin-opsz-normal.woff2') format('woff2');
-}
-
-/* DM Serif Display – Überschriften */
-@font-face {
-  font-family: 'DM Serif Display';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('dm-serif-display-latin-400-normal.woff2') format('woff2');
-}
-
-/* DM Serif Display kursiv – nur für <em> in der Hero-Überschrift */
-@font-face {
-  font-family: 'DM Serif Display';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('dm-serif-display-latin-400-italic.woff2') format('woff2');
-}
-
-/*
- * ---- Edufy 2.0 (D-001, 2026-12-02) ----
+ * Selbst gehostete Schriften „Edufy 2.0“ (kein Request an Google, DSGVO).
  * Quelle: Fontsource @fontsource-variable/montserrat 5.3.0 und @fontsource-variable/inter 5.3.0,
  * Teilmenge "latin" (deckt Deutsch inkl. Umlaute, ß, „ “, –, €). Lizenz: SIL OFL 1.1 – OFL-Montserrat.txt, OFL-Inter.txt.
- * Die DM-Einträge oben bleiben, bis der Rollout D-002 abgeschlossen ist.
+ * Eingebunden über tools/shell-head.html (ED-SHELL:HEAD) auf allen Seiten. Pfade relativ zu dieser CSS-Datei.
+ * Die früheren Schriften (DM-Familie) wurden nach Abschluss von D-002 entfernt (D-004, 2026-12-03).
  */
 
 /* Montserrat – variable Schrift (wght 100–900), Überschriften und Wortmarke */

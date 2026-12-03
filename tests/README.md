@@ -48,7 +48,7 @@ passenden Chromium unter `PLAYWRIGHT_BROWSERS_PATH` (oder `EDUFY_TEST_CHROMIUM` 
 | `EDUFY_TEST_PGPORT` | 54329 | Port des Test-Postgres |
 | `EDUFY_TEST_PGBIN` | automatisch | Verzeichnis mit `initdb`/`pg_ctl` |
 | `EDUFY_TEST_NO_PG` | – | `1` = kein Postgres starten |
-| `EDUFY_TEST_PORT` | 18900 | Basisport der Test-Webserver (je Testdatei +1 … +9) |
+| `EDUFY_TEST_PORT` | 18900 | Basisport der Test-Webserver; je Testdatei ein fester Block à 10 Ports (`tests/e2e/lib/ports.json`), bei belegtem Port nimmt der Test den nächsten freien seines Blocks – zwei Läufe parallel kollidieren nicht |
 | `EDUFY_TEST_DENO_PORT` | 18780 | Basisport für Edge-Function-Tests (+0 … +22) |
 | `EDUFY_TEST_JOBS` | 3 | parallel laufende Playwright-Dateien |
 | `EDUFY_TEST_VERBOSE` | – | `1` = auch bestandene Einzelprüfungen ausgeben |
@@ -75,6 +75,7 @@ tests/
     warteliste_doi_e2e.sh    warteliste-doi → Mock → Postgres (Double-Opt-In, Limit, Abmelden)
   e2e/
     lib/common.js, lib/edufy_pw.py   Server-Start im Skript, Modulsuche, Prüf-/Ergebnis-Helfer
+    lib/ports.json           feste Port-Blöcke je Testdatei (neue Testdatei = neuer Block eintragen)
     stubs/supabase-*.js      ersetzen js/vendor/supabase-js im Browser (Szenario über window.__STUB)
     *.test.js / *.test.py    Playwright, Chromium 390 px und 1280 px
 ```
@@ -107,6 +108,9 @@ jede Reihenfolge wird **zweimal** eingespielt (Idempotenz). Kopfzeile `-- @schem
 | e2e/foerderverein*.test.js | Registrierung + Bestätigungsseite (echte supabase-js gegen nachgebildetes Backend), Dashboard in allen Status, Schulleitungsseite, Einladung, QR, Druck/PDF |
 | e2e/unternehmen.test.js | Registrierung, Bestätigung, Dashboard (Pilot, Angebote, Statistik), öffentliche Angebote |
 | e2e/landing.test.js | Landingpage, Warteliste über Edge Function (Stub), Bestätigungsseite, Navigation, lokale Schriften, Rechtsseiten |
+| e2e/*_design.test.* | Design „Edufy 2.0“ je Bereich: axe hell/dunkel, 320/390/1280, Tippziele, Fokus, Druck |
+| e2e/shell.test.js | Header/Footer = Vorlage (`tools/shell.py --check`), Menüs, Mobilmenü, Darstellung inkl. theme-color, axe |
+| e2e/design_konsistenz.test.js | D-004 über alle 21 Seiten: keine Hex-Farben/`<style>`/`style="…"` in *.html, CSP `style-src 'self'`, Bereichs-CSS nach `ED-SHELL:HEAD:END`, keine DM-Schriften, keine Hex-Werte in Basis-/Bereichs-CSS; Browser: 390/1280 × hell/dunkel ohne horizontales Scrollen und ohne CSP-/JS-Fehler, genau eine h1, Druck aus dem Dunkelmodus hell; Proben Ghost-/Danger-Hover, Hinweis ohne Symbol, Fehlertext per JS, Felder auf Navy, Fokus programmatisch. Screenshots + Druck-PDFs aller Seiten in `$EDUFY_TEST_SHOTS/design_konsistenz` |
 
 Die Playwright-Tests prüfen zusätzlich kein horizontales Scrollen und keine JS-/Konsolenfehler; die meisten auch
 keine externen Requests. Förderverein- und Unternehmenstests laufen außerdem mit axe-core (WCAG 2.1 AA).
