@@ -92,8 +92,8 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .konto-einladung > legend + * { clear: both; }
 .konto-einladung .ed-check { font-weight: var(--ed-fw-semibold); }
 /* S-017: kompakter Einstieg – Nutzen in Kurzform, Datenschutz-Punkte eingeklappt (<details>), Login-Link im Seitenkopf */
-.konto-kopf-login { margin: var(--ed-space-2) 0 0; color: var(--ed-text-muted); }
-.konto-kopf-login a { display: inline-flex; align-items: center; min-height: var(--ed-tap); font-weight: var(--ed-fw-semibold); }
+.konto-anmelden-hinweis { margin: var(--ed-space-2) 0 0; color: var(--ed-text-muted); }
+.konto-anmelden-hinweis a { display: inline-flex; align-items: center; min-height: var(--ed-tap); font-weight: var(--ed-fw-semibold); }
 .konto .konto-kurz { gap: var(--ed-space-3); padding-block: var(--ed-space-4) var(--ed-space-2); }
 .konto .konto-kurz > .konto-kurz__titel { font-size: var(--ed-fs-lg); }
 .konto-haken--kompakt { display: flex; flex-wrap: wrap; gap: var(--ed-space-2) var(--ed-space-4); }
