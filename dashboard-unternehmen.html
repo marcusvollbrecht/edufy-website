@@ -107,6 +107,7 @@
     <div id="app" hidden>
       <ul class="eu-page-nav" aria-label="Bereiche dieser Seite">
         <li><a href="#angebote"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-beruf"/></svg>Angebote</a></li>
+        <li id="nav-kennzahlen" hidden><a href="#kennzahlen"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-perspektive"/></svg>Kennzahlen</a></li>
         <li><a href="#statistik"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-perspektive"/></svg>Schulstatistik</a></li>
         <li><a href="#profil"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg>Firmenprofil</a></li>
         <li><a href="#meine-daten"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-nutzer"/></svg>Ihre Daten</a></li>
@@ -158,6 +159,7 @@
               <li>Bei Minderjährigen gilt das Jugendarbeitsschutzgesetz (Arbeitszeiten, Pausen, keine gefährlichen Arbeiten, Gefährdungsbeurteilung). Allgemeiner Hinweis, keine Rechtsberatung.</li>
             </ul>
           </details>
+          <p class="eu-pflicht" id="o-pflicht"><strong>Pflicht sind nur 4 Angaben:</strong> Art, Titel, Beschreibung und Einsatzort. Alles Weitere ist freiwillig – tippen Sie auf einen Abschnitt, um ihn zu öffnen.</p>
           <div id="offer-errors" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
           <div class="eu-row-2">
             <div class="ed-field">
@@ -170,13 +172,6 @@
                 <option value="schnuppertag">Schnuppertag</option>
               </select>
               <span class="ed-error" id="o-typ-err"></span>
-            </div>
-            <div class="ed-field">
-              <label class="ed-label" for="o-beruf">Passender Beruf <span class="ed-opt">(freiwillig)</span></label>
-              <select class="ed-select" id="o-beruf" aria-describedby="o-beruf-hint">
-                <option value="">Kein bestimmter Beruf</option>
-              </select>
-              <span class="ed-hint" id="o-beruf-hint">Verlinkt Ihr Angebot mit der Berufsbeschreibung bei Edufy.</span>
             </div>
           </div>
           <div class="ed-field">
@@ -204,6 +199,10 @@
               <span class="ed-error" id="o-ort-err"></span>
             </div>
           </div>
+          <!-- U-008: freiwillige Angaben als aufklappbare Abschnitte (mobil kürzer); Kurzstatus im Titel per JS -->
+          <details class="eu-opt-group" id="o-grp-details">
+            <summary><span class="eu-opt-group__title">Beginn, Dauer, Mindestalter, Beruf <span class="ed-opt">(freiwillig)</span></span><span class="eu-opt-group__status" id="o-grp-details-status">keine Angaben</span></summary>
+            <div class="eu-opt-group__body">
           <div class="eu-row-2">
             <div class="ed-field">
               <label class="ed-label" for="o-beginn">Beginn <span class="ed-opt">(freiwillig)</span></label>
@@ -217,8 +216,40 @@
               <input class="ed-input" type="text" id="o-dauer" maxlength="60" autocomplete="off" aria-describedby="o-dauer-hint" />
             </div>
           </div>
-          <fieldset class="ed-field" aria-describedby="o-verguetung-hint">
-            <legend>Vergütung <span class="ed-opt">(freiwillig)</span></legend>
+          <div class="ed-field">
+            <label class="ed-label" for="o-alter">Mindestalter <span class="ed-opt">(freiwillig)</span></label>
+            <select class="ed-select" id="o-alter" aria-describedby="o-jarbsch">
+              <option value="">Kein Mindestalter</option>
+              <option value="12">ab 12 Jahren</option>
+              <option value="13">ab 13 Jahren</option>
+              <option value="14">ab 14 Jahren</option>
+              <option value="15">ab 15 Jahren</option>
+              <option value="16">ab 16 Jahren</option>
+              <option value="17">ab 17 Jahren</option>
+              <option value="18">ab 18 Jahren</option>
+            </select>
+          </div>
+          <div class="ed-field eu-field-last">
+            <label class="ed-label" for="o-beruf">Passender Beruf <span class="ed-opt">(freiwillig)</span></label>
+            <select class="ed-select" id="o-beruf" aria-describedby="o-beruf-hint">
+              <option value="">Kein bestimmter Beruf</option>
+            </select>
+            <span class="ed-hint" id="o-beruf-hint">Verlinkt Ihr Angebot mit der Berufsbeschreibung bei Edufy.</span>
+          </div>
+            </div>
+          </details>
+          <!-- U-008: JArbSchG-Hinweis außerhalb des eingeklappten Abschnitts, damit er auch bei geschlossenem Abschnitt sichtbar ist -->
+          <!-- ANWALT: Frage 44 (JArbSchG-Hinweis, Haftungsrisiko) – allgemeiner Hinweis, keine Prüfung durch Edufy -->
+          <div class="ed-note ed-note--warn ed-note--symbol eu-mt-sm" id="o-jarbsch" aria-live="polite" hidden>
+            <strong>Jugendarbeitsschutz: unter 15 Jahren nur als Schulpraktikum</strong>
+            <p>Kinder unter 15 und Jugendliche in der Vollzeitschulpflicht dürfen grundsätzlich nicht beschäftigt werden. Zulässig ist vor allem ein Betriebspraktikum im Rahmen der Schule (z. B. Schülerpraktikum, Berufsorientierung) – mit Arbeitszeitgrenzen, Pausen, ohne gefährliche Arbeiten und mit Gefährdungsbeurteilung. Für Schulpraktika gelten zusätzlich die Vorgaben des Landes und der Schule.</p>
+            <p>Allgemeiner Hinweis, keine Rechtsberatung. Die Einhaltung prüfen Sie in eigener Verantwortung. <!-- LINK-PLATZHALTER: offizielle Informationen zum Jugendarbeitsschutz (z. B. Bundesarbeitsministerium) – Link erst nach Freigabe durch Legal eintragen --><span id="o-jarbsch-link">Einen Link zu offiziellen Informationen ergänzen wir hier nach rechtlicher Prüfung.</span></p>
+          </div>
+          <details class="eu-opt-group" id="o-grp-verguetung">
+            <summary><span class="eu-opt-group__title">Vergütung <span class="ed-opt">(freiwillig)</span></span><span class="eu-opt-group__status" id="o-grp-verguetung-status">nicht angegeben</span></summary>
+            <div class="eu-opt-group__body">
+          <fieldset class="ed-field eu-field-last" aria-describedby="o-verguetung-hint">
+            <legend class="ed-visually-hidden">Vergütung (freiwillig)</legend>
             <span class="ed-hint" id="o-verguetung-hint">Betrag pro Monat, als Text oder beides. Bei Ausbildungen gilt mindestens die Mindestausbildungsvergütung (§ 17 BBiG), soweit kein Tarifvertrag gilt.</span>
             <div class="eu-row">
               <div class="ed-field eu-field-tight">
@@ -232,29 +263,15 @@
               </div>
             </div>
           </fieldset>
-          <div class="ed-field">
-            <label class="ed-label" for="o-alter">Mindestalter <span class="ed-opt">(freiwillig)</span></label>
-            <select class="ed-select" id="o-alter" aria-describedby="o-jarbsch">
-              <option value="">Kein Mindestalter</option>
-              <option value="12">ab 12 Jahren</option>
-              <option value="13">ab 13 Jahren</option>
-              <option value="14">ab 14 Jahren</option>
-              <option value="15">ab 15 Jahren</option>
-              <option value="16">ab 16 Jahren</option>
-              <option value="17">ab 17 Jahren</option>
-              <option value="18">ab 18 Jahren</option>
-            </select>
-            <!-- ANWALT: Frage 44 (JArbSchG-Hinweis, Haftungsrisiko) – allgemeiner Hinweis, keine Prüfung durch Edufy -->
-            <div class="ed-note ed-note--warn ed-note--symbol eu-mt-sm" id="o-jarbsch" aria-live="polite" hidden>
-              <strong>Jugendarbeitsschutz: unter 15 Jahren nur als Schulpraktikum</strong>
-              <p>Kinder unter 15 und Jugendliche in der Vollzeitschulpflicht dürfen grundsätzlich nicht beschäftigt werden. Zulässig ist vor allem ein Betriebspraktikum im Rahmen der Schule (z. B. Schülerpraktikum, Berufsorientierung) – mit Arbeitszeitgrenzen, Pausen, ohne gefährliche Arbeiten und mit Gefährdungsbeurteilung. Für Schulpraktika gelten zusätzlich die Vorgaben des Landes und der Schule.</p>
-              <p>Allgemeiner Hinweis, keine Rechtsberatung. Die Einhaltung prüfen Sie in eigener Verantwortung. <!-- LINK-PLATZHALTER: offizielle Informationen zum Jugendarbeitsschutz (z. B. Bundesarbeitsministerium) – Link erst nach Freigabe durch Legal eintragen --><span id="o-jarbsch-link">Einen Link zu offiziellen Informationen ergänzen wir hier nach rechtlicher Prüfung.</span></p>
             </div>
-          </div>
+          </details>
+          <details class="eu-opt-group" id="o-grp-bewerbung">
+            <summary><span class="eu-opt-group__title">So bewerben sich Interessierte <span class="ed-opt">(freiwillig)</span></span><span class="eu-opt-group__status" id="o-grp-bewerbung-status">nicht angegeben</span></summary>
+            <div class="eu-opt-group__body">
           <!-- ANWALT: Frage 4 (Unternehmen) – externer Bewerbungsweg je Angebot (Übergang bis S-008);
                öffentlich nur, wenn unternehmen_einstellungen.bewerbung_extern_erlaubt = true -->
-          <fieldset class="ed-field" aria-describedby="o-bewerbung-hint">
-            <legend>So bewerben sich Interessierte <span class="ed-opt">(freiwillig)</span></legend>
+          <fieldset class="ed-field eu-field-last" aria-describedby="o-bewerbung-hint">
+            <legend class="ed-visually-hidden">So bewerben sich Interessierte (freiwillig)</legend>
             <span class="ed-hint" id="o-bewerbung-hint">Bis die Kontaktfunktion über Edufy kommt, zeigen wir bei Ihrem Angebot „So bewirbst du dich“ mit Ihrem Text und Link. Edufy gibt dabei keine Daten von Schülerinnen und Schülern weiter. Bitte keine Formulare, die mehr Daten abfragen als für eine Bewerbung nötig.</span>
             <p class="ed-note ed-note--warn ed-note--symbol" id="o-bewerbung-aus" hidden>Diese Angaben werden zurzeit nicht öffentlich angezeigt. Sie können sie trotzdem schon eintragen.</p>
             <div class="ed-field">
@@ -262,6 +279,12 @@
               <span class="ed-hint" id="o-bewerbung-url-hint">Nur sichere Adressen (https://), z. B. „https://www.ihre-firma.de/karriere“</span>
               <input class="ed-input" type="url" id="o-bewerbung-url" inputmode="url" maxlength="300" autocomplete="url" aria-describedby="o-bewerbung-url-hint o-bewerbung-url-err" />
               <span class="ed-error" id="o-bewerbung-url-err"></span>
+              <div class="ed-note ed-note--symbol eu-mt-sm eu-tipp" id="o-quelle-tipp">
+                <strong>Tipp: Bewerbungen über Edufy erkennen.</strong>
+                <p>Hängen Sie an Ihren Link ein Kennzeichen wie <code>?quelle=edufy</code> an, z. B. <span class="eu-nowrap">„https://www.ihre-firma.de/karriere?quelle=edufy“</span>. Dann sehen Sie in Ihrem Bewerbermanagement oder Ihrer Website-Statistik, welche Bewerbungen über Edufy kommen. Das Kennzeichen ist für alle gleich und enthält keine Daten über Schülerinnen und Schüler.</p>
+                <p><button type="button" class="ed-btn ed-btn--secondary" id="btn-quelle">Kennzeichen „quelle=edufy“ anhängen</button></p>
+                <p class="ed-small" id="o-quelle-status" role="status" aria-live="polite"></p>
+              </div>
             </div>
             <div class="ed-field eu-field-last">
               <label class="ed-label" for="o-bewerbung-hinweis">Kurzer Hinweis zur Bewerbung</label>
@@ -270,8 +293,13 @@
               <span class="eu-counter" id="o-bewerbung-hinweis-count" aria-live="polite">0 von 300 Zeichen</span>
             </div>
           </fieldset>
-          <fieldset class="ed-field" aria-describedby="o-sicht-err">
-            <legend>Für wen ist das Angebot gedacht?</legend>
+            </div>
+          </details>
+          <details class="eu-opt-group" id="o-grp-sicht">
+            <summary><span class="eu-opt-group__title">Für wen ist das Angebot gedacht?</span><span class="eu-opt-group__status" id="o-grp-sicht-status">Für alle</span></summary>
+            <div class="eu-opt-group__body">
+          <fieldset class="ed-field eu-field-last" aria-describedby="o-sicht-err">
+            <legend class="ed-visually-hidden">Für wen ist das Angebot gedacht?</legend>
             <label class="eu-check"><input type="radio" name="o-sicht" value="alle" checked /> <span>Für alle – öffentlich auf der Angebotsseite</span></label>
             <label class="eu-check"><input type="radio" name="o-sicht" value="region" /> <span>Für eine Region – öffentlich, mit Hinweis auf Ihre Postleitzahl-Bereiche</span></label>
             <div class="eu-choice-sub" id="o-region-wrap" hidden>
@@ -288,7 +316,9 @@
             </div>
             <span class="ed-error" id="o-sicht-err"></span>
           </fieldset>
-          <p class="ed-hint" id="o-pub-hint"></p>
+            </div>
+          </details>
+          <p class="ed-hint eu-mt" id="o-pub-hint"></p>
           <div class="eu-actions">
             <button type="submit" class="ed-btn ed-btn--secondary" id="btn-offer-draft" data-publish="0" aria-describedby="o-pub-hint">Als Entwurf speichern</button>
             <button type="submit" class="ed-btn ed-btn--accent" id="btn-offer-publish" data-publish="1" aria-describedby="o-pub-hint">Veröffentlichen</button>
@@ -297,6 +327,48 @@
         </form>
 
         <div id="offers-list" class="eu-offers-list eu-mt"></div>
+      </section>
+
+      <!-- Kennzahlen (U-008): nur anonyme Zähler je Angebot und Monat, keine Schülerdaten -->
+      <section class="ed-card eu-card" id="kennzahlen" aria-labelledby="h-kennzahlen" hidden>
+        <p class="eu-print-only" id="kz-print-kopf"></p>
+        <h2 id="h-kennzahlen" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-perspektive"/></svg>Kennzahlen Ihrer Angebote</h2>
+        <p id="kz-zeitraum"></p>
+        <dl class="eu-kz-def">
+          <div>
+            <dt>Beschreibung geöffnet</dt>
+            <dd>Wie oft jemand auf der Angebotsseite „Beschreibung lesen“ bei Ihrem Angebot aufgeklappt hat (höchstens einmal je Seitenaufruf). Wie oft Ihr Angebot nur in der Liste zu sehen war, zählen wir nicht.</dd>
+          </div>
+          <div>
+            <dt>Klicks auf „Zur Bewerbung“</dt>
+            <dd>Wie oft jemand den Link zu Ihrer Bewerbungs- oder Karriereseite angetippt hat. Ein Klick ist noch keine Bewerbung. Ohne hinterlegten Link zählen wir keine Klicks – Anrufe oder E-Mails sehen nur Sie selbst.</dd>
+          </div>
+        </dl>
+        <p class="ed-small ed-muted">Alle Zahlen sind anonym: keine Namen, keine IP-Adressen, keine Cookies. Gelöschte Angebote zählen nicht mehr mit. Tipp: Mit einem Kennzeichen wie <code>?quelle=edufy</code> an Ihrem Bewerbungslink erkennen Sie Bewerbungen über Edufy in Ihrem eigenen System.</p>
+        <div class="ed-table-wrap eu-kz-wrap" role="region" aria-labelledby="kz-monate-cap" tabindex="0">
+          <table class="ed-table eu-kz-table" id="kz-monate">
+            <caption id="kz-monate-cap">Monatsverlauf – alle Angebote zusammen</caption>
+            <thead><tr><th scope="col">Monat</th><th scope="col">Beschreibung geöffnet</th><th scope="col">Klicks auf „Zur Bewerbung“</th></tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="ed-table-wrap eu-kz-wrap" role="region" aria-labelledby="kz-angebote-cap" tabindex="0">
+          <table class="ed-table eu-kz-table" id="kz-angebote">
+            <caption id="kz-angebote-cap">Je Angebot</caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">Angebot</th><th scope="colgroup" colspan="2">Beschreibung geöffnet</th><th scope="colgroup" colspan="2">Klicks auf „Zur Bewerbung“</th></tr>
+              <tr><th scope="col">seit Pilot&shy;start</th><th scope="col">letzte 30 Tage</th><th scope="col">seit Pilot&shy;start</th><th scope="col">letzte 30 Tage</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="eu-actions eu-no-print">
+          <button type="button" class="ed-btn ed-btn--secondary" id="btn-kz-print">Drucken oder als PDF speichern</button>
+          <button type="button" class="ed-btn ed-btn--secondary" id="btn-kz-csv" aria-describedby="kz-csv-hint">Als CSV-Datei herunterladen</button>
+        </div>
+        <p class="ed-hint eu-no-print" id="kz-csv-hint">CSV für Excel (Semikolon getrennt): je Angebot und Monat, dazu die Summe seit Pilotstart. Enthält nur diese anonymen Zahlen und die Titel Ihrer Angebote.</p>
+        <p class="ed-small eu-no-print" id="kz-status" role="status" aria-live="polite"></p>
       </section>
 
       <!-- Schulstatistik -->
@@ -536,7 +608,8 @@
     var GRUPPE = { '5-7': 'Klasse 5 bis 7', '8': 'Klasse 8', '9': 'Klasse 9', '10': 'Klasse 10', '11-13': 'Klasse 11 bis 13', 'fertig': 'Schule abgeschlossen' };
     var OFFER_COLS = 'id, typ, titel, beschreibung, beruf_id, plz, ort, beginn, dauer, mindestalter, veroeffentlicht, veroeffentlicht_am, sichtbarkeit, sichtbar_plz_bereiche, sichtbar_fuer_schulen, bewerbung_url, bewerbung_hinweis, verguetung_euro_monat, verguetung_text, updated_at';
 
-    var state = { user: null, info: null, pilot: false, offers: [], stats: null, schools: null, berufe: {}, studium: {}, editId: null, publish: false };
+    var state = { user: null, info: null, pilot: false, offers: [], stats: null, verlauf: null, summen: null, schools: null, berufe: {}, studium: {}, editId: null, publish: false };
+    var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
     // ---------- Hilfsfunktionen (ohne Regex, CLAUDE.md Regel 3) ----------
     function $(id) { return document.getElementById(id); }
@@ -752,7 +825,8 @@
       } else if (c.status === 'registriert') {
         $('pilot-progress').hidden = true;
         badge.textContent = 'Wartet auf Freigabe durch Edufy'; badge.className = 'ed-pill ed-pill--warn';
-        p('Vielen Dank für Ihre Registrierung. Wir prüfen Ihre Angaben und melden uns bei Ihnen. Die Pilotphase ist auf 20 Unternehmen begrenzt.');
+        // PRUEFDAUER: Zusage zur Prüfdauer hier ergänzen, sobald Marcus sie entschieden hat – bis dahin keine Frist nennen.
+        p('Vielen Dank für Ihre Registrierung. Wir prüfen Ihre Angaben und melden uns per E-Mail, sobald Ihr Zugang freigeschaltet ist. Die Pilotphase ist auf 20 Unternehmen begrenzt.');
         p('Bis dahin können Sie Ihr Firmenprofil vervollständigen und Angebote als Entwurf vorbereiten. Veröffentlichen und Schulstatistiken sind ab der Aufnahme in den Pilot möglich.');
       } else if (c.status === 'abgelehnt') {
         $('pilot-progress').hidden = true;
@@ -765,7 +839,7 @@
         p('Angebote können Sie nicht mehr anlegen oder bearbeiten, nur noch löschen. Ohne Folgevertrag löschen wir die Daten Ihres Kontos laut Entwurf der Pilotbedingungen innerhalb von 30 Tagen.');
       }
       $('angebote-intro').textContent = state.pilot
-        ? 'Veröffentlichte Angebote erscheinen auf der öffentlichen Angebotsseite. Eine Kontaktfunktion über Edufy gibt es noch nicht – geben Sie deshalb bei jedem Angebot an, wie man sich direkt bei Ihnen bewirbt. Aufrufe zählen wir anonym: wie oft die Beschreibung geöffnet und wie oft auf „Zur Bewerbung“ getippt wurde (ohne IP-Adresse, ohne Cookies).'
+        ? 'Veröffentlichte Angebote erscheinen auf der öffentlichen Angebotsseite. Eine Kontaktfunktion über Edufy gibt es noch nicht – geben Sie deshalb bei jedem Angebot an, wie man sich direkt bei Ihnen bewirbt. Wir zählen anonym, wie oft die Beschreibung Ihres Angebots geöffnet und wie oft auf „Zur Bewerbung“ getippt wurde (ohne IP-Adresse, ohne Cookies) – Details unter „Kennzahlen“.'
         : (canEdit() ? 'Entwürfe sehen nur Sie. Veröffentlichen können Sie ab der Aufnahme in den Pilot.' : 'Ihre Angebote sind nicht öffentlich.');
       $('btn-new-offer').hidden = !canEdit();
       if (!canEdit()) closeOfferForm(false);
@@ -790,28 +864,194 @@
       wrap.hidden = false;
     }
 
-    // Kennzahlen-Karten: Summe der anonymen Zähler (letzte 30 Tage) über alle Angebote
+    // ---------- Kennzahlen (U-008) ----------
+    // Summen je Angebot: seit Pilotstart (aus offer_stats_monate) und letzte 30 Tage (offer_stats)
+    function summe(id) { return state.summen && state.summen[id] ? state.summen[id] : { aufrufe: 0, bewerbung_klicks: 0 }; }
+    function letzte30(id) { return state.stats && state.stats[id] ? state.stats[id] : { aufrufe: 0, bewerbung_klicks: 0 }; }
+    function hatLink(o) { return !!o.bewerbung_url; }
+    function zahl(n) { return Number(n || 0).toLocaleString('de-DE'); }
+    function seitText() {
+      var c = state.info && state.info.company;
+      return c && c.pilot_start ? 'seit Pilotstart' : 'bisher';
+    }
+
+    // Kennzahlen-Karten über alle Angebote; „seit Pilotstart“, wenn die Monatswerte da sind, sonst 30 Tage
     function renderKpis() {
       var box = $('offer-kpis');
       box.textContent = '';
       if (!state.stats || !state.offers.length) { box.hidden = true; return; }
-      var pub = 0, auf = 0, kl = 0;
+      var gesamt = !!state.summen;
+      var pub = 0, auf = 0, kl = 0, auf30 = 0, kl30 = 0, mitLink = 0;
       state.offers.forEach(function (o) {
         if (o.veroeffentlicht) pub++;
-        var s = state.stats[o.id];
-        if (s) { auf += s.aufrufe; kl += s.bewerbung_klicks; }
+        if (hatLink(o)) mitLink++;
+        var t = letzte30(o.id), g = summe(o.id);
+        auf30 += t.aufrufe; kl30 += t.bewerbung_klicks;
+        auf += gesamt ? g.aufrufe : t.aufrufe; kl += gesamt ? g.bewerbung_klicks : t.bewerbung_klicks;
       });
-      [['beruf', 'Veröffentlichte Angebote', pub], ['perspektive', 'Aufrufe (letzte 30 Tage)', auf], ['extern', 'Klicks auf „Zur Bewerbung“ (letzte 30 Tage)', kl]].forEach(function (k) {
+      var zeit = gesamt ? ' (' + seitText() + ')' : ' (letzte 30 Tage)';
+      var keinLink = mitLink === 0 && kl === 0;
+      [
+        ['beruf', 'Veröffentlichte Angebote', zahl(pub), null],
+        ['perspektive', 'Beschreibung geöffnet' + zeit, zahl(auf), gesamt ? 'letzte 30 Tage: ' + zahl(auf30) : null],
+        ['extern', 'Klicks auf „Zur Bewerbung“' + zeit, keinLink ? '–' : zahl(kl),
+          keinLink ? 'Kein Bewerbungslink hinterlegt – ohne Link zählen wir keine Klicks.' : (gesamt ? 'letzte 30 Tage: ' + zahl(kl30) + ' · ' : '') + mitLink + ' von ' + state.offers.length + (state.offers.length === 1 ? ' Angebot' : ' Angeboten') + ' mit Link']
+      ].forEach(function (k) {
         var item = el('div', 'eu-kpi');
         var dt = el('dt');
         dt.appendChild(icon(k[0]));
         dt.appendChild(document.createTextNode(k[1]));
         item.appendChild(dt);
-        item.appendChild(el('dd', null, Number(k[2]).toLocaleString('de-DE')));
+        item.appendChild(el('dd', 'eu-kpi__wert', k[2]));
+        if (k[3]) item.appendChild(el('dd', 'eu-kpi__sub', k[3]));
         box.appendChild(item);
       });
       box.hidden = false;
     }
+
+    // Monate von Pilotstart bis heute (bzw. Pilotende), höchstens die gespeicherten 400 Tage
+    function monatsListe() {
+      var c = state.info.company, heute = String(state.info.heute || new Date().toISOString()).slice(0, 10);
+      var start = c.pilot_start ? String(c.pilot_start).slice(0, 10) : null;
+      var ende = c.pilot_ende && String(c.pilot_ende).slice(0, 10) < heute ? String(c.pilot_ende).slice(0, 10) : heute;
+      var grenze = minusDays(heute, 399);
+      if (!start || start < grenze) start = grenze;
+      if (start > ende) start = ende;
+      var y = Number(start.slice(0, 4)), m = Number(start.slice(5, 7));
+      var ey = Number(ende.slice(0, 4)), em = Number(ende.slice(5, 7));
+      var out = [];
+      while ((y < ey || (y === ey && m <= em)) && out.length < 15) {
+        var key = y + '-' + (m < 10 ? '0' : '') + m;
+        var label = MONATE[m - 1] + ' ' + y;
+        if (key === start.slice(0, 7) && start.slice(8, 10) !== '01' && c.pilot_start) label += ' (ab ' + formatDate(start).slice(0, 6) + ')';
+        if (key === ende.slice(0, 7) && ende === heute) label += ' (bis heute)';
+        out.push({ key: key, label: label });
+        m++; if (m > 12) { m = 1; y++; }
+      }
+      return out;
+    }
+    // Werte je Monat (alle Angebote bzw. ein Angebot)
+    function monatsWerte(offerId) {
+      var map = {};
+      (state.verlauf || []).forEach(function (r) {
+        if (offerId && r.offer_id !== offerId) return;
+        var k = r.monat.slice(0, 7);
+        if (!map[k]) map[k] = { aufrufe: 0, bewerbung_klicks: 0 };
+        map[k].aufrufe += r.aufrufe; map[k].bewerbung_klicks += r.bewerbung_klicks;
+      });
+      return map;
+    }
+    // Zahl + dekorativer Balken (Tabelle bleibt die zugängliche Quelle)
+    function balkenZelle(n, max) {
+      var td = el('td', 'ed-num eu-kz-cell');
+      td.appendChild(el('span', 'eu-kz-zahl', zahl(n)));
+      var bar = el('span', 'eu-kz-bar');
+      bar.setAttribute('aria-hidden', 'true');
+      var fill = el('span');
+      fill.style.width = (max > 0 ? Math.round((n / max) * 100) : 0) + '%';
+      bar.appendChild(fill);
+      td.appendChild(bar);
+      return td;
+    }
+    function renderKennzahlen() {
+      var sec = $('kennzahlen'), c = state.info.company;
+      var zeigen = !!state.summen && !!state.stats && state.offers.length > 0 && !!c.pilot_start;
+      sec.hidden = !zeigen;
+      $('nav-kennzahlen').hidden = !zeigen;
+      if (!zeigen) return;
+      var heute = String(state.info.heute || '').slice(0, 10);
+      var bisPilot = c.pilot_ende && String(c.pilot_ende).slice(0, 10) < heute;
+      $('kz-zeitraum').textContent = 'Zeitraum: seit Pilotstart am ' + formatDate(c.pilot_start) + (bisPilot ? ' bis Pilotende am ' + formatDate(c.pilot_ende) : ' bis heute') +
+        ' · Stand: ' + formatDate(heute) + '. Die Zahlen werden täglich fortgeschrieben.';
+      $('kz-print-kopf').textContent = c.name + ' · Anonyme Kennzahlen aus Edufy · Stand ' + formatDate(heute);
+      // Monatsverlauf
+      var monate = monatsListe(), werte = monatsWerte(null), maxA = 0, maxK = 0, sumA = 0, sumK = 0;
+      monate.forEach(function (mo) { var w = werte[mo.key]; if (w) { maxA = Math.max(maxA, w.aufrufe); maxK = Math.max(maxK, w.bewerbung_klicks); } });
+      var tb = document.querySelector('#kz-monate tbody'), tf = document.querySelector('#kz-monate tfoot');
+      tb.textContent = ''; tf.textContent = '';
+      monate.forEach(function (mo) {
+        var w = werte[mo.key] || { aufrufe: 0, bewerbung_klicks: 0 };
+        sumA += w.aufrufe; sumK += w.bewerbung_klicks;
+        var tr = el('tr');
+        var th = el('th', null, mo.label); th.scope = 'row'; tr.appendChild(th);
+        tr.appendChild(balkenZelle(w.aufrufe, maxA));
+        tr.appendChild(balkenZelle(w.bewerbung_klicks, maxK));
+        tb.appendChild(tr);
+      });
+      var trS = el('tr', 'eu-kz-summe');
+      var thS = el('th', null, 'Summe ' + seitText()); thS.scope = 'row'; trS.appendChild(thS);
+      trS.appendChild(el('td', 'ed-num', zahl(sumA)));
+      trS.appendChild(el('td', 'ed-num', zahl(sumK)));
+      tf.appendChild(trS);
+      // Je Angebot
+      var tb2 = document.querySelector('#kz-angebote tbody');
+      tb2.textContent = '';
+      state.offers.forEach(function (o) {
+        var g = summe(o.id), t = letzte30(o.id);
+        var tr = el('tr');
+        var th = el('th', null, o.titel); th.scope = 'row';
+        th.appendChild(el('span', 'eu-kz-sub', o.veroeffentlicht ? (state.pilot ? 'veröffentlicht' : 'nicht mehr sichtbar') : 'Entwurf'));
+        tr.appendChild(th);
+        tr.appendChild(el('td', 'ed-num', zahl(g.aufrufe)));
+        tr.appendChild(el('td', 'ed-num', zahl(t.aufrufe)));
+        if (!hatLink(o) && !g.bewerbung_klicks) {
+          var td = el('td', 'eu-kz-keinlink', 'kein Link hinterlegt'); td.colSpan = 2; tr.appendChild(td);
+        } else {
+          tr.appendChild(el('td', 'ed-num', zahl(g.bewerbung_klicks)));
+          tr.appendChild(el('td', 'ed-num', zahl(t.bewerbung_klicks)));
+        }
+        tb2.appendChild(tr);
+      });
+    }
+
+    // Drucken: nur den Kennzahlen-Abschnitt (Klasse am body, CSS @media print)
+    $('btn-kz-print').addEventListener('click', function () {
+      document.body.classList.add('eu-print-kz');
+      var weg = function () { document.body.classList.remove('eu-print-kz'); window.removeEventListener('afterprint', weg); };
+      window.addEventListener('afterprint', weg);
+      try { window.print(); } finally { setTimeout(weg, 1000); }
+    });
+
+    // CSV (Semikolon, UTF-8 mit BOM für Excel). Textfelder gegen Formel-Injektion absichern (CSV-Injection).
+    function csvFeld(v, text) {
+      var s = v === null || v === undefined ? '' : String(v);
+      if (text && s && '=+-@'.indexOf(s.charAt(0)) !== -1) s = "'" + s;
+      if (s.indexOf(';') !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1 || s.indexOf('\r') !== -1) s = '"' + s.split('"').join('""') + '"';
+      return s;
+    }
+    function csvInhalt() {
+      var zeilen = [['Monat', 'Angebot', 'Art', 'Status', 'Beschreibung geöffnet', 'Klicks auf „Zur Bewerbung“', 'Bewerbungslink hinterlegt']];
+      var monate = monatsListe();
+      state.offers.forEach(function (o) {
+        var werte = monatsWerte(o.id);
+        var status = o.veroeffentlicht ? 'veröffentlicht' : 'Entwurf';
+        monate.forEach(function (mo) {
+          var w = werte[mo.key] || { aufrufe: 0, bewerbung_klicks: 0 };
+          zeilen.push([mo.key, o.titel, TYP[o.typ] || o.typ, status, w.aufrufe, w.bewerbung_klicks, hatLink(o) ? 'ja' : 'nein']);
+        });
+      });
+      state.offers.forEach(function (o) {
+        var g = summe(o.id);
+        zeilen.push(['Summe ' + seitText() + ' (' + formatDate(state.info.company.pilot_start) + ')', o.titel, TYP[o.typ] || o.typ, o.veroeffentlicht ? 'veröffentlicht' : 'Entwurf', g.aufrufe, g.bewerbung_klicks, hatLink(o) ? 'ja' : 'nein']);
+      });
+      return '﻿' + zeilen.map(function (z) { return z.map(function (f, i) { return csvFeld(f, i < 4); }).join(';'); }).join('\r\n') + '\r\n';
+    }
+    $('btn-kz-csv').addEventListener('click', function () {
+      try {
+        var blob = new Blob([csvInhalt()], { type: 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'edufy-kennzahlen-' + String(state.info.heute || '').slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        $('kz-status').textContent = 'Die CSV-Datei wurde erstellt (' + a.download + ').';
+      } catch (e) {
+        $('kz-status').textContent = 'Die CSV-Datei konnte nicht erstellt werden. Bitte nutzen Sie „Drucken oder als PDF speichern“.';
+      }
+    });
 
     // ---------- Angebote ----------
     async function loadOffers() {
@@ -832,6 +1072,7 @@
       var wrap = $('offers-list');
       wrap.textContent = '';
       renderKpis();
+      renderKennzahlen();
       var editable = canEdit();
       if (!state.offers.length) {
         wrap.appendChild(el('p', 'empty', editable ? 'Noch keine Angebote. Legen Sie mit „Neues Angebot“ Ihr erstes Angebot an.' : 'Keine Angebote vorhanden.'));
@@ -855,11 +1096,7 @@
         else if (o.verguetung_text) meta.push('Vergütung: ' + o.verguetung_text);
         meta.push(o.bewerbung_url || o.bewerbung_hinweis ? 'Bewerbungsweg angegeben' : 'Kein Bewerbungsweg angegeben');
         li.appendChild(el('p', 'offer-meta', meta.join(' · ')));
-        var st30 = state.stats ? state.stats[o.id] : null;
-        if (state.stats && (o.veroeffentlicht || st30)) {
-          var a30 = st30 ? st30.aufrufe : 0, k30 = st30 ? st30.bewerbung_klicks : 0;
-          li.appendChild(el('p', 'offer-stats', 'Aufrufe letzte 30 Tage: ' + a30 + ' · Klicks auf „Zur Bewerbung“: ' + k30));
-        }
+        if (state.stats && (o.veroeffentlicht || state.stats[o.id])) li.appendChild(offerStatsZeile(o));
         if (editable) {
           var act = el('div', 'offer-actions');
           var bEdit = el('button', 'ed-btn ed-btn--secondary', 'Bearbeiten');
@@ -894,7 +1131,19 @@
       wrap.appendChild(ul);
     }
 
-    // Anonyme Zähler der letzten 30 Tage (U-006). Fehlt die Funktion noch (SQL nicht eingespielt), ohne Zahlen weiter.
+    // Zahlen je Angebot in der Liste: „Beschreibung geöffnet“ und Klicks – ohne Link kein „0 Klicks“
+    function offerStatsZeile(o) {
+      var p = el('p', 'offer-stats');
+      var t = letzte30(o.id), g = summe(o.id), mit = !!state.summen;
+      function teil(z) { return mit ? zahl(z[0]) + ' ' + seitText() + ' · ' + zahl(z[1]) + ' in den letzten 30 Tagen' : zahl(z[1]) + ' in den letzten 30 Tagen'; }
+      p.appendChild(el('span', null, 'Beschreibung geöffnet: ' + teil([g.aufrufe, t.aufrufe])));
+      var keinLink = !hatLink(o) && !g.bewerbung_klicks && !t.bewerbung_klicks;
+      p.appendChild(el('span', null, 'Klicks auf „Zur Bewerbung“: ' + (keinLink ? 'kein Link hinterlegt' : teil([g.bewerbung_klicks, t.bewerbung_klicks]) + (hatLink(o) ? '' : ' (zurzeit kein Link hinterlegt)'))));
+      return p;
+    }
+
+    // Anonyme Zähler (U-006): letzte 30 Tage; dazu Monatssummen seit Pilotstart (U-008).
+    // Fehlt eine Funktion noch (SQL nicht eingespielt), ohne diese Zahlen weiter.
     async function loadStats() {
       try {
         var r = await db.rpc('offer_stats', { p_tage: 30 });
@@ -903,6 +1152,19 @@
         (r.data || []).forEach(function (x) { if (x && x.offer_id) map[x.offer_id] = { aufrufe: Number(x.aufrufe) || 0, bewerbung_klicks: Number(x.bewerbung_klicks) || 0 }; });
         state.stats = map;
       } catch (e) { state.stats = null; }
+      try {
+        var r2 = await db.rpc('offer_stats_monate');
+        if (r2.error) throw r2.error;
+        var rows = [], summen = {};
+        (r2.data || []).forEach(function (x) {
+          if (!x || !x.offer_id || !x.monat) return;
+          var row = { offer_id: x.offer_id, monat: String(x.monat).slice(0, 10), aufrufe: Number(x.aufrufe) || 0, bewerbung_klicks: Number(x.bewerbung_klicks) || 0 };
+          rows.push(row);
+          if (!summen[row.offer_id]) summen[row.offer_id] = { aufrufe: 0, bewerbung_klicks: 0 };
+          summen[row.offer_id].aufrufe += row.aufrufe; summen[row.offer_id].bewerbung_klicks += row.bewerbung_klicks;
+        });
+        state.verlauf = rows; state.summen = summen;
+      } catch (e2) { state.verlauf = null; state.summen = null; }
     }
     async function refreshOffers() {
       try { await loadOffers(); renderOffers(); }

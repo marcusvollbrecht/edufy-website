@@ -96,18 +96,18 @@
     <div class="ed-pagehead">
       <span class="ed-eyebrow">Schülerkonto</span>
       <h1>Dein kostenloses Edufy-Konto</h1>
-      <p class="ed-lead">Ansehen kannst du alles auch ohne Konto. Mit Konto behältst du den Überblick. Das Anlegen dauert etwa 2 Minuten.</p>
+      <p class="ed-lead">Kostenlos, in etwa 2 Minuten angelegt. Ansehen kannst du alles auch ohne Konto.</p>
+      <p class="konto-kopf-login">Du hast schon ein Konto? <a href="dashboard-schueler.html#anmelden">Anmelden</a></p>
     </div>
-    <section class="ed-card" aria-labelledby="h-nutzen">
-      <h2 id="h-nutzen" class="ed-card__title">Das bringt dir dein Konto heute</h2>
-      <ul class="konto-haken">
-        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-merken"/></svg><span>Berufe, Studiengänge und Förderungen auf deine <strong>Merkliste</strong> setzen</span></li>
-        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-vergleich"/></svg><span>gemerkte Berufe und Studiengänge <strong>nebeneinander vergleichen</strong></span></li>
-        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-plan"/></svg><span>bis zu 3 <strong>persönliche Pläne</strong> mit Schritten, Terminen und Notizen</span></li>
+    <section class="ed-card konto-kurz" aria-labelledby="h-nutzen">
+      <h2 id="h-nutzen" class="konto-kurz__titel">Das bringt dir dein Konto</h2>
+      <ul class="konto-haken konto-haken--kompakt">
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-merken"/></svg><span><strong>Merkliste</strong> für Berufe und Studium</span></li>
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-vergleich"/></svg><span><strong>Vergleich</strong> nebeneinander</span></li>
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-plan"/></svg><span>bis zu 3 <strong>eigene Pläne</strong></span></li>
       </ul>
-    </section>
-    <div class="ed-note ed-note--ok" role="note">
-      <div>
+      <details class="ed-details konto-kurz__ds" id="datenschutz-kurz">
+        <summary>Was passiert mit meinen Daten?</summary>
         <ul class="konto-haken">
           <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Kostenlos:</strong> Für Schülerinnen und Schüler kostet Edufy nichts.</span></li>
           <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Wenig Daten:</strong> Wir fragen nur deinen Vornamen, Geburtsmonat und -jahr, Klasse, Schulform und deine E-Mail-Adresse. Keinen Nachnamen, keine Adresse, keine Noten.</span></li>
@@ -115,13 +115,8 @@
           <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Unter 16?</strong> Dann fragen wir deine Eltern kurz per E-Mail, ob sie einverstanden sind. Du kannst trotzdem sofort loslegen.</span></li>
         </ul>
         <p><a href="datenschutz.html#kurz-fuer-schueler">Datenschutz kurz erklärt</a></p>
-      </div>
-    </div>
-
-    <div id="config-warning" class="ed-note ed-note--warn" role="status" hidden>
-      <strong>Hinweis: Das Anlegen von Konten ist gerade noch nicht freigeschaltet.</strong>
-      Du kannst das Formular schon ansehen, aber noch nicht absenden. Fragen? Schreib uns: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.
-    </div>
+      </details>
+    </section>
 
     <div id="einladung-hinweis" class="ed-note ed-note--symbol ed-note--info" role="status" hidden></div>
 
@@ -135,7 +130,7 @@
         </ol>
         <p class="konto-fortschritt__label" id="progress-label" aria-live="polite">Schritt 1 von 3: Über dich</p>
         <div class="ed-progress" aria-hidden="true"><div class="ed-progress__bar"><span id="progress-fill"></span></div></div>
-        <p class="ed-hint" id="progress-hint">3 Schritte. Wenn du unter 16 bist, kommt vor dem letzten Schritt ein kurzer Zwischenschritt für deine Eltern dazu.</p>
+        <p class="ed-hint" id="progress-hint">Unter 16? Dann kommt ein kurzer Zwischenschritt für deine Eltern dazu.</p>
       </div>
 
       <div id="error-summary" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
@@ -143,7 +138,7 @@
       <!-- Schritt: Über dich -->
       <section class="step konto-schritt" data-step="ich" aria-labelledby="h-ich">
         <h2 id="h-ich" tabindex="-1">Erzähl uns kurz von dir</h2>
-        <p class="ed-muted">Deinen Vornamen brauchen wir für die Begrüßung. Dein Alter brauchen wir, weil bei unter 16-Jährigen die Eltern zustimmen müssen.</p>
+        <p class="ed-muted">Vorname für die Begrüßung, Alter, weil unter 16 die Eltern zustimmen müssen.</p>
         <div id="too-young" class="ed-note" role="alert" tabindex="-1" hidden>
           <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-info"/></svg>
           <div>
@@ -300,6 +295,9 @@
         <div id="submit-error" class="ed-note ed-note--bad ed-note--symbol" role="alert" tabindex="-1" hidden></div>
       </section>
 
+      <p id="config-warning" class="ed-note ed-note--warn ed-note--sm" role="status" hidden>
+        <strong>Noch nicht freigeschaltet:</strong> Absenden geht noch nicht. Fragen: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>
+      </p>
       <div class="konto-aktionen">
         <button type="button" class="ed-btn ed-btn--secondary" id="btn-back" hidden><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-links"/></svg>Zurück</button>
         <span class="konto-platz"></span>

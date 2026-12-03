@@ -89,6 +89,24 @@
     }));
   };
 
+  // U-008: Monatssummen je eigenem Angebot. Frühere Monate aus s.verlauf ([{offer_id, monat, aufrufe, bewerbung_klicks}]),
+  // der laufende Monat aus den Zählern in s.views (wie offer_stats).
+  RPC.offer_stats_monate = function (s) {
+    var c = myCompany(s);
+    if (!s.session) return err('EDUFY:NICHT_ANGEMELDET');
+    if (!c) return err('EDUFY:KEIN_UNTERNEHMEN');
+    var v = s.views || {}, monat = today().slice(0, 8) + '01';
+    var eigene = s.offers.filter(function (o) { return o.company_id === c.id; }).map(function (o) { return o.id; });
+    var rows = (s.verlauf || []).filter(function (r) { return eigene.indexOf(r.offer_id) !== -1; }).map(function (r) {
+      return { offer_id: r.offer_id, monat: r.monat, aufrufe: r.aufrufe || 0, bewerbung_klicks: r.bewerbung_klicks || 0 };
+    });
+    eigene.forEach(function (id) {
+      var a = v[id + ':detail'] || 0, k = v[id + ':bewerbung'] || 0;
+      if (a || k) rows.push({ offer_id: id, monat: monat, aufrufe: a, bewerbung_klicks: k });
+    });
+    return ok(rows);
+  };
+
   function Query(table, anon) {
     this.table = table; this.anon = anon; this.op = 'select'; this.filters = []; this.payload = null; this.single = false;
   }

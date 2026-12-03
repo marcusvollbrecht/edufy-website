@@ -130,7 +130,8 @@
         </li>
         <li id="step-pruefung">
           <h3>Prüfung durch Edufy <span class="ed-pill ed-pill--neutral" id="badge-pruefung">offen</span></h3>
-          <p id="step-pruefung-text">Wir prüfen Ihre Angaben und melden uns per E-Mail oder Telefon. Die Pilotphase ist auf 20 Unternehmen begrenzt – die Aufnahme ist deshalb nicht garantiert.</p>
+          <!-- PRUEFDAUER: Hier die Zusage zur Prüfdauer ergänzen, sobald Marcus sie entschieden hat (z. B. „Das dauert in der Regel höchstens X Werktage.“). Bis dahin KEINE Frist nennen. -->
+          <p id="step-pruefung-text">Wir prüfen Ihre Angaben und melden uns per E-Mail, sobald Ihr Zugang freigeschaltet ist – oder falls wir Sie nicht aufnehmen können. Die Pilotphase ist auf 20 Unternehmen begrenzt – die Aufnahme ist deshalb nicht garantiert.</p>
         </li>
         <li id="step-bedingungen">
           <h3>Pilotbedingungen</h3>
@@ -434,8 +435,9 @@
         markStep('step-pruefung', 'current');
         setBadge('badge-pruefung', 'wartet auf Freigabe durch Edufy', 'ed-pill--warn');
         setHeading('Ihr Unternehmen ist registriert!', 'Vielen Dank. Die Registrierung ist kostenlos und verpflichtet Sie zu nichts.');
+        // PRUEFDAUER: Zusage zur Prüfdauer hier ergänzen, sobald Marcus sie entschieden hat – bis dahin keine Frist nennen.
         setStatus('ok', 'Registrierung abgeschlossen – wartet auf Freigabe durch Edufy.',
-          name + ' ist bei Edufy registriert. Wir prüfen Ihre Angaben und melden uns in Kürze. Entwürfe für Ihre Angebote können Sie schon jetzt im Unternehmensbereich vorbereiten.', true);
+          name + ' ist bei Edufy registriert. Wir prüfen Ihre Angaben und melden uns per E-Mail, sobald Ihr Zugang freigeschaltet ist. Entwürfe für Ihre Angebote können Sie schon jetzt im Unternehmensbereich vorbereiten.', true);
       }
     }
 

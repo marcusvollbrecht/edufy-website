@@ -42,6 +42,11 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .konto-banner > .ed-icon { width: 1.75rem; height: 1.75rem; margin-top: 0; }
 .konto-banner > div { flex: 1; min-width: 0; }
 .konto-banner > div > strong:first-child { font-size: var(--ed-fs-lg); font-family: var(--ed-font-head); }
+/* S-017: Absender/Betreff der Eltern-Mail, Zusatzfrage eingeklappt */
+.konto-mail-erkennen strong { color: var(--ed-text); }
+.konto .konto-banner__mehr { margin-top: var(--ed-space-2); border-color: var(--_fg); }
+.konto .konto-banner__mehr:last-child { border-bottom: 1px solid var(--_fg); }
+.konto .konto-banner__mehr > p { margin-top: 0; }
 
 /* ================= Formulare ================= */
 .konto .ed-field > .ed-hint { margin-top: -.15rem; }
@@ -86,6 +91,22 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .konto-einladung > legend { float: left; width: 100%; padding: 0; margin-bottom: var(--ed-space-2); font-weight: var(--ed-fw-bold); }
 .konto-einladung > legend + * { clear: both; }
 .konto-einladung .ed-check { font-weight: var(--ed-fw-semibold); }
+/* S-017: kompakter Einstieg – Nutzen in Kurzform, Datenschutz-Punkte eingeklappt (<details>), Login-Link im Seitenkopf */
+.konto-kopf-login { margin: var(--ed-space-2) 0 0; color: var(--ed-text-muted); }
+.konto-kopf-login a { display: inline-flex; align-items: center; min-height: var(--ed-tap); font-weight: var(--ed-fw-semibold); }
+.konto .konto-kurz { gap: var(--ed-space-3); padding-block: var(--ed-space-4) var(--ed-space-2); }
+.konto .konto-kurz > .konto-kurz__titel { font-size: var(--ed-fs-lg); }
+.konto-haken--kompakt { display: flex; flex-wrap: wrap; gap: var(--ed-space-2) var(--ed-space-4); }
+.konto-haken--kompakt li { align-items: center; gap: var(--ed-space-2); }
+/* Handy: Schrittpunkte ausblenden – „Schritt 1 von 3“ + Balken zeigen den Fortschritt (Punkte sind ohnehin aria-hidden) */
+@media (max-width: 35.99rem) { .konto-wizard .ed-steps { display: none; } }
+.konto-kurz__ds { margin-top: var(--ed-space-1); }
+.konto-kurz__ds:last-child { border-bottom: 0; }
+.konto-kurz__ds > :not(summary) { font-size: var(--ed-fs-sm); }
+.konto-kurz__ds > .konto-haken { gap: var(--ed-space-2); }
+.konto-kurz__ds > p { margin-top: var(--ed-space-2); }
+.konto-kurz__ds .konto-haken .ed-icon { color: var(--ed-ok); --ed-icon-accent: transparent; }
+#config-warning { margin-top: 0; }
 .konto-ds { padding: var(--ed-space-4); border-radius: var(--ed-radius-sm); background: var(--ed-surface-alt); font-size: var(--ed-fs-sm); }
 .konto-ds > * + * { margin-top: var(--ed-space-2); }
 .konto-ds ul { padding-left: 1.25rem; display: grid; gap: var(--ed-space-1); }
@@ -119,10 +140,29 @@ body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
 .konto-plan + .konto-plan { margin-top: var(--ed-space-4); }
 .konto-plan__meta { font-size: var(--ed-fs-sm); color: var(--ed-text-muted); }
 .konto-plan__fortschritt { font-weight: var(--ed-fw-semibold); }
-.konto-schritt-fs { border: 0; border-top: 1px solid var(--ed-line); margin: 0; padding: var(--ed-space-3) 0 var(--ed-space-1); min-width: 0; }
-.konto-schritt-fs > legend { float: left; width: 100%; padding: 0; font-weight: var(--ed-fw-bold); color: var(--ed-heading); overflow-wrap: anywhere; }
-.konto-schritt-fs:has(input[data-feld="erledigt"]:checked) > legend { text-decoration: line-through; text-decoration-thickness: 2px; }
-.konto-schritt-fs > legend + * { clear: both; }
+/* S-017: Plan-Schritt kompakt – Haken + Titel, „Erledigt“-Badge (Symbol + Text), Termin/Notiz aufklappbar */
+.konto-schritt-zeile { border-top: 1px solid var(--ed-line); padding-block: var(--ed-space-2); min-width: 0; }
+.konto-schritt-zeile__kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ed-space-1) var(--ed-space-3); }
+.konto-schritt-zeile__check { flex: 1 1 14rem; min-height: var(--ed-tap); align-items: center; font-weight: var(--ed-fw-semibold); color: var(--ed-heading); }
+.konto-schritt-zeile__titel { overflow-wrap: anywhere; }
+.konto-schritt-zeile:has(input[data-feld="erledigt"]:checked) .konto-schritt-zeile__titel { color: var(--ed-text-muted); font-weight: var(--ed-fw-medium); }
+.konto-badge-erledigt {
+  display: inline-flex; align-items: center; gap: var(--ed-space-1); padding: .15rem .6rem .15rem .4rem;
+  border-radius: var(--ed-radius-pill); background: var(--ed-ok-bg); color: var(--ed-ok);
+  font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-semibold); white-space: nowrap;
+}
+.konto-badge-erledigt[hidden] { display: none; }
+.konto-badge-erledigt .ed-icon { width: 1.1rem; height: 1.1rem; color: var(--ed-ok); --ed-icon-accent: transparent; }
+.konto-schritt-zeile__mehr > summary {
+  display: inline-flex; align-items: center; gap: var(--ed-space-2); min-height: var(--ed-tap); cursor: pointer;
+  color: var(--ed-link); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-semibold); text-decoration: underline; text-underline-offset: .15em;
+}
+.konto-schritt-zeile__mehr > summary { list-style: none; }
+.konto-schritt-zeile__mehr > summary::-webkit-details-marker { display: none; }
+.konto-schritt-zeile__mehr > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; translate: 0 -.15rem; flex: none; }
+.konto-schritt-zeile__mehr[open] > summary::after { rotate: 225deg; translate: 0 .1rem; }
+.konto-schritt-zeile__mehr > summary:hover { color: var(--ed-link-hover); }
+.konto-schritt-zeile__mehr[open] > summary { margin-bottom: var(--ed-space-1); }
 .konto-schritt__felder { display: grid; gap: var(--ed-space-2) var(--ed-space-4); align-items: start; grid-template-columns: 1fr; margin-top: var(--ed-space-2); }
 .konto-schritt__felder > .ed-field + .ed-field { margin-top: 0; }
 .konto-schritt__notiz { grid-column: 1 / -1; }

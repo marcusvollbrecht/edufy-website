@@ -344,6 +344,39 @@ select t.fehler($$select * from public.offer_aufrufe$$, 'permission denied', 'U-
 select t.fehler($$select public.edufy_offer_aufrufe_aufraeumen()$$, 'permission denied', 'U-006 Aufräumen nur Edufy');
 select set_config('request.jwt.claim.sub', 'b0000000-0000-0000-0000-00000000000b', false);
 select t.ok(not exists (select 1 from public.offer_stats() s join ids6 i on i.id = s.offer_id where i.titel = 'Schülerpraktikum Mechatronik'), 'U-006 offer_stats: B sieht Zahlen von A nicht');
+-- U-008: Monatssummen seit Pilotstart (offer_stats_monate)
+select t.ok(not exists (select 1 from public.offer_stats_monate() s join ids6 i on i.id = s.offer_id where i.titel = 'Schülerpraktikum Mechatronik'), 'U-008 offer_stats_monate: B sieht Zahlen von A nicht');
+reset role;
+-- Pilotstart von A vorübergehend 29 Tage zurück: Tag −30 liegt davor (zählt nicht), Tag −29 zählt
+update public.companies set pilot_start = public.edufy_heute() - 29 where id = (select id from t.ids where name = 'firma_a');
+set role anon;
+select set_config('request.jwt.claim.sub', '', false);
+select t.fehler($$select * from public.offer_stats_monate()$$, 'permission denied', 'U-008 offer_stats_monate: anon gesperrt');
+set role authenticated;
+select set_config('request.jwt.claim.sub', (select id::text from t.ids where name = 'schueler_s1'), false);
+select t.fehler($$select * from public.offer_stats_monate()$$, 'EDUFY:KEIN_UNTERNEHMEN', 'U-008 offer_stats_monate: Schüler → KEIN_UNTERNEHMEN');
+select set_config('request.jwt.claim.sub', 'a0000000-0000-0000-0000-00000000000a', false);
+select t.ok((select sum(aufrufe) = 13 and sum(bewerbung_klicks) = 1 from public.offer_stats_monate() s join ids6 i on i.id = s.offer_id where i.titel = 'Schülerpraktikum Mechatronik'),
+  'U-008 offer_stats_monate: Summe seit Pilotstart (Tag vor Pilotstart nicht gezählt)', (select string_agg(monat || ':' || aufrufe || '/' || bewerbung_klicks, ',') from public.offer_stats_monate()));
+select t.ok((select count(*) from public.offer_stats_monate() s join ids6 i on i.id = s.offer_id where i.titel = 'Schülerpraktikum Mechatronik')
+            = case when date_trunc('month', (public.edufy_heute() - 29)::timestamp) = date_trunc('month', public.edufy_heute()::timestamp) then 1 else 2 end,
+  'U-008 offer_stats_monate: eine Zeile je Angebot und Monat');
+select t.ok(not exists (select 1 from public.offer_stats_monate() where extract(day from monat) <> 1), 'U-008 offer_stats_monate: Monat = erster Tag des Monats');
+select t.ok((select aufrufe >= 3 and bewerbung_klicks = 1 from public.offer_stats_monate() s join ids6 i on i.id = s.offer_id
+             where i.titel = 'Schülerpraktikum Mechatronik' and s.monat = date_trunc('month', public.edufy_heute()::timestamp)::date), 'U-008 offer_stats_monate: laufender Monat enthält heutige Zählungen');
+select t.ok((select pg_get_function_result('public.offer_stats_monate()'::regprocedure)) = 'TABLE(offer_id uuid, monat date, aufrufe integer, bewerbung_klicks integer)',
+  'U-008 offer_stats_monate: nur Angebot, Monat und zwei Zähler (keine Personendaten)');
+select t.ok((select prosecdef and proconfig::text like '%search_path=%' from pg_proc where oid = 'public.offer_stats_monate()'::regprocedure), 'U-008 offer_stats_monate: security definer mit festem search_path');
+reset role;
+-- ohne Einschränkung durch den Pilotstart zählt auch Tag −30
+update public.companies set pilot_start = public.edufy_heute() - 40 where id = (select id from t.ids where name = 'firma_a');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'a0000000-0000-0000-0000-00000000000a', false);
+select t.ok((select sum(aufrufe) = 113 from public.offer_stats_monate() s join ids6 i on i.id = s.offer_id where i.titel = 'Schülerpraktikum Mechatronik'), 'U-008 offer_stats_monate: früherer Pilotstart → ältere Tage zählen');
+reset role;
+update public.companies set pilot_start = public.edufy_heute() where id = (select id from t.ids where name = 'firma_a');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'b0000000-0000-0000-0000-00000000000b', false);
 -- Schalter aus
 reset role;
 update public.unternehmen_einstellungen set bewerbung_extern_erlaubt = false, aufrufe_max_pro_tag = 500;

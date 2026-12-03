@@ -76,7 +76,7 @@
           "haupt": true
         },
         {
-          "frage": "Wirst du während der Ausbildung nicht mehr bei deinen Eltern wohnen?",
+          "frage": "Wirst du für die Ausbildung bei deinen Eltern ausziehen?",
           "haupt": true
         },
         {
@@ -84,7 +84,7 @@
           "haupt": true
         },
         {
-          "frage": "Wird das Geld von dir und deinen Eltern voraussichtlich nicht für Wohnen und Leben reichen?"
+          "frage": "Wird das Geld knapp? Also: Brauchst du für Miete und Leben mehr, als deine Ausbildungsvergütung und deine Eltern hergeben?"
         }
       ],
       "selbstcheck_vorhaben": [
@@ -238,7 +238,7 @@
           "haupt": true
         },
         {
-          "frage": "Wird das Geld von dir und deinen Eltern voraussichtlich nicht für Wohnen und Leben reichen?"
+          "frage": "Wird das Geld knapp? Also: Brauchst du für Miete und Leben mehr, als deine Ausbildungsvergütung und deine Eltern hergeben?"
         }
       ],
       "selbstcheck_vorhaben": [
@@ -365,7 +365,7 @@
       ],
       "selbstcheck": [
         {
-          "frage": "Wird deine Ausbildung oder dein Studium grundsätzlich mit BAB oder BAföG gefördert werden können – auch wenn du wegen des Einkommens nichts bekommst?",
+          "frage": "Erfüllst du für deine Ausbildung oder dein Studium die Voraussetzungen für BAB oder BAföG? Das Einkommen zählt hier nicht mit.",
           "erwartet": "nein",
           "haupt": true
         },
@@ -374,7 +374,7 @@
           "haupt": true
         },
         {
-          "frage": "Wird dein Einkommen niedrig sein?"
+          "frage": "Wirst du wenig Geld im Monat haben (zum Beispiel aus Ausbildungsvergütung, Job oder Unterhalt), sodass die Miete schwer zu bezahlen ist?"
         }
       ],
       "selbstcheck_vorhaben": [

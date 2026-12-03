@@ -116,7 +116,11 @@ with sync_playwright() as pw:
             p.goto(BASE + 'berufe.html#friseur'); p.wait_for_timeout(250)
             t = p.inner_text('#detail-view')
             check('vorläufig – Quelle BIBB 2025, Prüfung läuft' in t and '623' in t, L + ' vorläufige Werte mit Kennzeichnung')
-            check('Achtung: Diese tariflichen Durchschnittswerte liegen unter der gesetzlichen Mindestausbildungsvergütung' in t, L + ' E-SC-3 Mindestvergütung')
+            check('Gesetzliches Minimum: 724 € im 1. Jahr' in t and 'So viel muss dir ein Betrieb ohne Tarifvertrag mindestens zahlen' in t, L + ' E-SC-3/S-017 Mindestvergütung zuerst als Betrag')
+            mb = p.locator('#detail-view .mindest-box')
+            check(mb.count() == 1 and 'ed-note--warn' not in (mb.get_attribute('class') or '') and mb.locator('details:not([open])').count() == 1, L + ' S-017 Mindest-Hinweis dezent (ed-note, Erklärung eingeklappt)')
+            mb.locator('summary').click()
+            check('Diese tariflichen Durchschnittswerte liegen unter der gesetzlichen Mindestausbildungsvergütung' in p.inner_text('#detail-view'), L + ' S-017 Erklärung aufklappbar')
             check('Bereich Handwerk (Hw)' in t and 'höchstens 20 % unter dem Tarif' in t, L + ' E-SC-2 Text')
             p.click('.btn-merken'); p.wait_for_timeout(250)
             st = p.inner_text('.merken-status')
@@ -128,7 +132,7 @@ with sync_playwright() as pw:
             else:
                 check('Zum Merken anmelden oder Konto anlegen' in st and p.locator('.merken-status a[href="registrierung-schueler.html"]').count() == 1, L + ' Merken ohne Anmeldung → Hinweis + Links')
             p.goto(BASE + 'berufe.html#fachinformatiker'); p.wait_for_timeout(200)
-            check('Achtung: Diese tariflichen' not in p.inner_text('#detail-view'), L + ' kein Mindest-Hinweis bei Fachinformatiker')
+            check(p.locator('#detail-view .mindest-box').count() == 0, L + ' kein Mindest-Hinweis bei Fachinformatiker')
             common(c, L + ' berufe')
             # ---------------- Studium
             c.goto('studium.html#dual-informatik'); p.wait_for_timeout(200)
@@ -159,7 +163,7 @@ with sync_playwright() as pw:
                     if text_part in lg:
                         p.locator('#questions fieldset').nth(i).locator(f'input[value="{val}"]').check(); return
                 raise Exception('Frage fehlt: ' + text_part)
-            ans('Vollzeit', 'ja'); ans('gute Noten', 'ja'); ans('jünger als 25', 'ja'); ans('grundsätzlich mit BAB oder BAföG', 'ja')
+            ans('Vollzeit', 'ja'); ans('gute Noten', 'ja'); ans('jünger als 25', 'ja'); ans('Voraussetzungen für BAB oder BAföG', 'ja')
             p.click('#check-form button[type="submit"]'); p.wait_for_timeout(200)
             r = p.inner_text('#check-result')
             passt = r.split('Könnte zu dir passen')[1].split('Unklar')[0].split('Passt nach')[0] if 'Könnte zu dir passen' in r else ''
@@ -260,7 +264,7 @@ with sync_playwright() as pw:
         check('wird noch geprüft' in p.inner_text('#list') and '(vorläufig)' not in p.inner_text('#list'), f'[{width}] aus: Karten ohne Beträge')
         p.goto(BASE + 'berufe.html#friseur'); p.wait_for_timeout(200)
         t = p.inner_text('#detail-view')
-        check('623' not in t and 'Wir prüfen die Zahlen gerade' in t and 'Achtung: Diese' not in t, f'[{width}] aus: Detail ohne Beträge')
+        check('623' not in t and 'Wir prüfen die Zahlen gerade' in t and 'Gesetzliches Minimum: 724' not in t, f'[{width}] aus: Detail ohne Beträge')
         c.goto('foerderungen.html')
         check('992' not in p.inner_text('#f-bafoeg-studium') and 'wird noch geprüft' in p.inner_text('#f-bafoeg-studium'), f'[{width}] aus: Förderbetrag verborgen')
         c.goto('vergleich.html#beruf=friseur')

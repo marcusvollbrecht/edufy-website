@@ -109,15 +109,25 @@
   </div>
 </div>
 <div class="ed-container wrap">
-  <form class="filters f-add" id="add-form" aria-label="Eintrag zum Vergleich hinzufügen" hidden>
+  <form class="filters f-add" id="add-form" role="search" aria-label="Eintrag zum Vergleich hinzufügen" hidden>
     <div class="field">
-      <label class="ed-label" for="add-select">Beruf oder Studiengang hinzufügen</label>
-      <select class="ed-select" id="add-select" name="eintrag" autocomplete="off" aria-describedby="add-hint"><option value="">Bitte wählen</option></select>
+      <label class="ed-label" for="add-suche">Beruf oder Studiengang hinzufügen</label>
+      <input class="ed-input" type="search" id="add-suche" name="suche" autocomplete="off" enterkeyhint="search" placeholder="z. B. Koch, Pflege, Informatik" aria-describedby="add-hint" aria-controls="add-treffer" />
     </div>
-    <div class="field field-btn">
-      <button type="submit" class="ed-btn" id="add-btn">Hinzufügen</button>
-    </div>
+    <fieldset class="add-art">
+      <legend class="ed-label">Zeigen</legend>
+      <div class="add-art__wahl">
+        <label class="add-art__opt"><input type="radio" name="add-art" value="alle" checked /> <span>Alle</span></label>
+        <label class="add-art__opt"><input type="radio" name="add-art" value="ausbildung" /> <span>Ausbildung</span></label>
+        <label class="add-art__opt"><input type="radio" name="add-art" value="studium" /> <span>Studium</span></label>
+        <label class="add-art__opt"><input type="radio" name="add-art" value="dual" /> <span>Duales Studium</span></label>
+      </div>
+    </fieldset>
   </form>
+  <div class="add-treffer-wrap">
+    <p class="small" id="add-status" role="status" aria-live="polite"></p>
+    <ul class="add-treffer" id="add-treffer" aria-label="Treffer zum Hinzufügen"></ul>
+  </div>
   <p class="small hint" id="add-hint" aria-live="polite"></p>
   <div id="status-box" hidden></div>
   <div id="cmp-empty" class="empty" hidden></div>
@@ -300,34 +310,43 @@ var Edufy = (function () {
   /* Gesetzliche Mindestausbildungsvergütung nach § 17 Abs. 2 BBiG je Jahr des Ausbildungsbeginns (1.–4. Jahr).
      Wiedervorlage jährlich zum 1. November (QUELLEN.md). */
   var MINDESTVERGUETUNG = { 2026: [724, 854, 977, 1014], 2027: [764, 902, 1031, 1070] };
-  var MINDEST_TEXT = 'Achtung: Diese tariflichen Durchschnittswerte liegen unter der gesetzlichen Mindestausbildungsvergütung. Für Ausbildungen, die 2026 beginnen, sind das mindestens 724 € im 1., 854 € im 2. und 977 € im 3. Jahr; für Beginn 2027 mindestens 764 €, 902 € und 1.031 €. Weniger darf nur ein Betrieb zahlen, der an einen Tarifvertrag gebunden ist. Betriebe ohne Tarifvertrag müssen mindestens die Mindestvergütung zahlen.';
+  var MINDEST_TEXT = 'Diese tariflichen Durchschnittswerte liegen unter der gesetzlichen Mindestausbildungsvergütung. Für Ausbildungen, die 2026 beginnen, sind das mindestens 724 € im 1., 854 € im 2. und 977 € im 3. Jahr; für Beginn 2027 mindestens 764 €, 902 € und 1.031 €. Weniger darf nur ein Betrieb zahlen, der an einen Tarifvertrag gebunden ist. Betriebe ohne Tarifvertrag müssen mindestens die Mindestvergütung zahlen.';
   var MINDEST_QUELLE = 'Quelle: § 17 Berufsbildungsgesetz; Bekanntmachungen der Mindestvergütung für 2026 und 2027 (Bundesgesetzblatt).';
 
   function tarifText(code) {
     var b = TARIFBEREICHE[str(code)];
     return 'Tariflicher Durchschnitt laut BIBB (Stand 1. Oktober 2025' + (b ? ', Bereich ' + b : '') + '). Was du wirklich bekommst, steht in deinem Ausbildungsvertrag. Betriebe ohne Tarifvertrag dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, und müssen mindestens die gesetzliche Mindestausbildungsvergütung zahlen.';
   }
-  function mindestTabelle() {
+  /* Jahr des Ausbildungsbeginns, dessen Mindestvergütung heute gilt (neuestes bekanntes Jahr bis einschließlich heute) */
+  function mindestTabelleJahr() {
     var jahr = new Date().getFullYear(), best = null;
     Object.keys(MINDESTVERGUETUNG).forEach(function (j) {
       var n = Number(j);
       if (n <= jahr && (best === null || n > best)) { best = n; }
     });
     if (best === null) { best = Math.min.apply(null, Object.keys(MINDESTVERGUETUNG).map(Number)); }
-    return MINDESTVERGUETUNG[best];
+    return best;
   }
+  function mindestTabelle() { return MINDESTVERGUETUNG[mindestTabelleJahr()]; }
   /* true, wenn ein Lehrjahreswert unter der Mindestvergütung des laufenden Jahres liegt */
   function unterMindest(v) {
     if (!v || typeof v !== 'object') { return false; }
     var t = mindestTabelle();
     return ['jahr1', 'jahr2', 'jahr3', 'jahr4'].some(function (k, i) { return isNum(v[k]) && v[k] < t[i]; });
   }
+  /* S-017: dezenter Hinweis (ed-note, Info) – zuerst die Untergrenze in einem Satz, Erklärung eingeklappt */
   function mindestBox() {
-    return note('warn', 'warnung', [
-      el('p', null, [el('strong', { text: 'Achtung:' }), ' ' + MINDEST_TEXT.slice('Achtung: '.length)]),
-      el('p', { class: 'small', text: MINDEST_QUELLE })
-    ], { role: 'note', 'class': 'mindest-box' });
+    var jahr = mindestTabelleJahr(), t = MINDESTVERGUETUNG[jahr];
+    return note('', 'info', [
+      el('p', null, [el('strong', { text: 'Gesetzliches Minimum: ' + euro.format(t[0]) + ' im 1. Jahr' }), ' (Ausbildungsbeginn ' + jahr + '). So viel muss dir ein Betrieb ohne Tarifvertrag mindestens zahlen.']),
+      el('details', { class: 'ed-details mindest-details' }, [
+        el('summary', { text: 'Warum liegen die Werte oben darunter?' }),
+        el('p', { class: 'small', text: MINDEST_TEXT }),
+        el('p', { class: 'small', text: MINDEST_QUELLE })
+      ])
+    ], { role: 'note', 'class': 'ed-note--sm mindest-box' });
   }
+
 
   /* ---------- S-013: Art der Ausbildung und gesetzliches Minimum ohne Tarifwert ---------- */
   var ART_TEXT = { dual: 'Duale Ausbildung (Betrieb und Berufsschule)', schulisch: 'Schulische Ausbildung', beamtenausbildung: 'Ausbildung im öffentlichen Dienst (Beamtenausbildung)' };
@@ -775,32 +794,28 @@ var Edufy = (function () {
   /* Auswahl nur im URL-Fragment (#beruf=a,b&studium=c) – nichts wird gespeichert oder gesendet */
   var E = Edufy, el = E.el;
   function $(id) { return document.getElementById(id); }
-  var addForm = $('add-form'), addSel = $('add-select'), addHint = $('add-hint'), listEl = $('cmp-list');
+  var addForm = $('add-form'), addSuche = $('add-suche'), addHint = $('add-hint'), listEl = $('cmp-list');
+  var trefferEl = $('add-treffer'), addStatus = $('add-status'), suchIdx = {};
+  var MAX_TREFFER = 8;
   var emptyBox = $('cmp-empty'), moreList = $('cmp-more');
   var berufe = {}, studium = {}, sel = { beruf: [], studium: [] };
   var TYP = { beruf: 'Ausbildung' };
 
   Promise.all([E.loadJson('berufe').catch(function () { return null; }), E.loadJson('studium').catch(function () { return null; })]).then(init, fail);
 
-  function fail() { addForm.hidden = true; E.unavailable($('status-box'), 'Berufe und Studiengänge'); }
+  function fail() { addForm.hidden = true; trefferEl.hidden = true; E.unavailable($('status-box'), 'Berufe und Studiengänge'); }
 
   function init(res) {
     var bd = res[0], sd = res[1];
     E.arr(bd && bd.berufe).forEach(function (b) { if (b && E.isId(b.id) && b.name) { berufe[b.id] = b; } });
     E.arr(sd && sd.studiengaenge).forEach(function (s) { if (s && E.isId(s.id) && s.name) { studium[s.id] = s; } });
     if (!Object.keys(berufe).length && !Object.keys(studium).length) { fail(); return; }
-    fillSelect();
+    baueIndex();
     addForm.hidden = false;
-    addForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = addSel.value;
-      if (!v) { addHint.textContent = 'Wähl zuerst einen Beruf oder Studiengang aus.'; addSel.focus(); return; }
-      var parts = v.split(':');
-      if (E.auswahlAnzahl(sel) >= E.MAX_VERGLEICH) { addHint.textContent = 'Du kannst höchstens ' + E.MAX_VERGLEICH + ' Einträge vergleichen. Entferne zuerst einen.'; return; }
-      if (sel[parts[0]].indexOf(parts[1]) === -1) { sel[parts[0]].push(parts[1]); }
-      addSel.value = '';
-      writeHash(); render(name(parts[0], parts[1]) + ' hinzugefügt.');
-    });
+    /* S-017: Suche + Gruppen statt <select> mit ~90 Einträgen; Treffer sind normale Buttons (Tab/Enter/Leertaste) */
+    addForm.addEventListener('submit', function (e) { e.preventDefault(); var b = trefferEl.querySelector('button:not(:disabled)'); if (b) { b.focus(); } });
+    addSuche.addEventListener('input', function () { zeigeTreffer(); });
+    Array.prototype.forEach.call(addForm.querySelectorAll('input[name="add-art"]'), function (r) { r.addEventListener('change', function () { zeigeTreffer(); }); });
     var merged = {
       stand: (bd && bd.stand) || (sd && sd.stand),
       quellen: E.arr(bd && bd.quellen).concat(E.arr(sd && sd.quellen)),
@@ -814,16 +829,54 @@ var Edufy = (function () {
 
   function name(typ, id) { var o = typ === 'beruf' ? berufe[id] : studium[id]; return o ? E.str(o.name) : id; }
 
-  function fillSelect() {
-    var gb = el('optgroup', { label: 'Ausbildungsberufe' }), gs = el('optgroup', { label: 'Studium und duales Studium' });
+  /* Einträge mit Gruppe (ausbildung | studium | dual) und Suchindex (Name, Stichworte, Bereich) */
+  var eintraege = [];
+  function baueIndex() {
     Object.keys(berufe).map(function (k) { return berufe[k]; }).sort(byName).forEach(function (b) {
-      gb.appendChild(el('option', { value: 'beruf:' + b.id, text: b.name + (E.artKurz(b) ? ' (' + E.artKurz(b) + ')' : '') }));
+      var w = 'beruf:' + b.id;
+      eintraege.push({ wert: w, typ: 'beruf', id: b.id, gruppe: 'ausbildung', name: E.str(b.name), sub: 'Ausbildung' + (E.artKurz(b) ? ', ' + E.artKurz(b) : '') });
+      suchIdx[w] = E.suchIndex({ name: b.name, stich: b.stichworte, text: [b.kurz, b.bereich] });
     });
     Object.keys(studium).map(function (k) { return studium[k]; }).sort(byName).forEach(function (s) {
-      gs.appendChild(el('option', { value: 'studium:' + s.id, text: s.name + (s.art === 'Duales Studium' && E.norm(s.name).indexOf('(dual)') === -1 ? ' (dual)' : '') }));
+      var w = 'studium:' + s.id, dual = s.art === 'Duales Studium';
+      eintraege.push({ wert: w, typ: 'studium', id: s.id, gruppe: dual ? 'dual' : 'studium', name: E.str(s.name), sub: dual ? 'Duales Studium' : 'Studium' });
+      suchIdx[w] = E.suchIndex({ name: s.name, stich: s.stichworte, text: [s.kurz, s.bereich] });
     });
-    if (gb.children.length) { addSel.appendChild(gb); }
-    if (gs.children.length) { addSel.appendChild(gs); }
+  }
+  function artWahl() { var r = addForm.querySelector('input[name="add-art"]:checked'); return r ? r.value : 'alle'; }
+  function zeigeTreffer() {
+    var q = E.str(addSuche.value).trim(), art = artWahl();
+    E.clear(trefferEl);
+    if (!q && art === 'alle') { addStatus.textContent = ''; trefferEl.hidden = true; return; }
+    var full = E.auswahlAnzahl(sel) >= E.MAX_VERGLEICH;
+    var liste = eintraege.filter(function (x) { return art === 'alle' || x.gruppe === art; })
+      .map(function (x) { return { x: x, p: q ? E.suchTreffer(suchIdx[x.wert], q) : 1 }; })
+      .filter(function (t) { return t.p > 0; });
+    liste.sort(function (a, b) { return b.p - a.p || a.x.name.localeCompare(b.x.name, 'de'); });
+    var zeigen = q ? liste.slice(0, MAX_TREFFER) : liste;
+    zeigen.forEach(function (t) {
+      var x = t.x, drin = sel[x.typ].indexOf(x.id) !== -1;
+      var b = el('button', { type: 'button', class: 'add-treffer__btn', 'data-wert': x.wert }, [
+        E.icon(drin ? 'haken' : 'vergleich'),
+        el('span', { class: 'add-treffer__name', text: x.name }),
+        el('span', { class: 'add-treffer__sub', text: drin ? 'schon im Vergleich' : x.sub })
+      ]);
+      b.disabled = drin || full;
+      if (!drin) { b.setAttribute('aria-label', x.name + ' (' + x.sub + ') zum Vergleich hinzufügen'); }
+      b.addEventListener('click', function () { hinzufuegen(x); });
+      trefferEl.appendChild(el('li', null, [b]));
+    });
+    trefferEl.hidden = !zeigen.length;
+    if (!liste.length) { addStatus.textContent = 'Nichts gefunden. Versuch ein anderes Wort oder wähle „Alle“.'; }
+    else if (liste.length > zeigen.length) { addStatus.textContent = liste.length + ' Treffer, die ersten ' + zeigen.length + ' stehen hier. Tipp weiter, um die Liste einzugrenzen.'; }
+    else { addStatus.textContent = liste.length + ' Treffer.'; }
+  }
+  function hinzufuegen(x) {
+    if (E.auswahlAnzahl(sel) >= E.MAX_VERGLEICH) { addHint.textContent = 'Du kannst höchstens ' + E.MAX_VERGLEICH + ' Einträge vergleichen. Entferne zuerst einen.'; return; }
+    if (sel[x.typ].indexOf(x.id) === -1) { sel[x.typ].push(x.id); }
+    addSuche.value = '';
+    writeHash(); render(x.name + ' hinzugefügt.');
+    addSuche.focus();
   }
   function byName(a, b) { return E.str(a.name).localeCompare(E.str(b.name), 'de'); }
 
@@ -848,18 +901,16 @@ var Edufy = (function () {
     listEl.className = 'cmp-grid n' + n;
     sel.beruf.forEach(function (id) { listEl.appendChild(el('li', null, [berufCol(berufe[id])])); });
     sel.studium.forEach(function (id) { listEl.appendChild(el('li', null, [studiumCol(studium[id])])); });
-    Array.prototype.forEach.call(addSel.querySelectorAll('option'), function (o) {
-      var p = o.value.split(':');
-      o.disabled = !!o.value && sel[p[0]] && sel[p[0]].indexOf(p[1]) !== -1;
-    });
     var full = n >= E.MAX_VERGLEICH;
-    addSel.disabled = full; $('add-btn').disabled = full;
+    addSuche.disabled = full;
+    Array.prototype.forEach.call(addForm.querySelectorAll('input[name="add-art"]'), function (r) { r.disabled = full; });
+    zeigeTreffer();
     addHint.textContent = (msg ? msg + ' ' : '') + capacity(n);
     E.clear(emptyBox);
     emptyBox.hidden = n > 0;
     if (!n) {
       emptyBox.appendChild(el('p', null, [el('strong', { text: 'Noch nichts ausgewählt.' })]));
-      emptyBox.appendChild(el('p', { text: 'Wähl oben bis zu drei Einträge aus oder setz auf den Listen ein Häkchen bei „Vergleichen“.' }));
+      emptyBox.appendChild(el('p', { text: 'Such oben nach bis zu drei Einträgen oder setz auf den Listen ein Häkchen bei „Vergleichen“.' }));
     }
     var frag = E.auswahlText(sel);
     E.clear(moreList);
@@ -873,7 +924,7 @@ var Edufy = (function () {
       var i = sel[typ].indexOf(id);
       if (i !== -1) { sel[typ].splice(i, 1); }
       writeHash(); render(nm + ' entfernt.');
-      addSel.focus();
+      addSuche.focus();
     });
     return b;
   }

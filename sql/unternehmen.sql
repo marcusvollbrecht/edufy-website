@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Edufy – Schema Unternehmen: Firmenprofil, Mitglieder, Angebote,
 --         Pilot-Freigabe (max. 20), Schulstatistik (k-anonym)
--- Datei: sql/unternehmen.sql   (Aufgaben U-001, U-002, U-006)
+-- Datei: sql/unternehmen.sql   (Aufgaben U-001, U-002, U-006, U-008)
 --
 -- Einspielen: Supabase → SQL Editor → kompletten Inhalt einfügen → „Run“.
 -- Die Datei ist idempotent (mehrfach ausführbar, ohne Daten zu löschen).
@@ -84,6 +84,10 @@
 --   (nur Angebot + Tag + Art + Anzahl; keine IP, keine Sitzung, kein Konto) über
 --   offer_view() / offer_bewerbung_klick() (anon), Auswertung offer_stats() (Unternehmen).
 --   Angebote anlegen/ändern nur, solange der Pilot nach DATUM läuft (oder Status registriert).
+-- U-008 (2026-12-03): offer_stats_monate() (Unternehmen) – Monatssummen der anonymen
+--   Zähler je eigenem Angebot seit Pilotstart (für Summe seit Pilotstart, Monatsverlauf,
+--   Druck und CSV-Export im Dashboard). Liest nur offer_aufrufe (Angebot/Tag/Art/Anzahl),
+--   keine Schülerdaten; keine neue Tabelle, keine neuen Tabellenrechte.
 -- =====================================================================
 
 begin;
@@ -1290,6 +1294,45 @@ begin
 end;
 $$;
 
+-- U-008: Monatssummen je eigenem Angebot seit Pilotstart (höchstens die
+-- gespeicherten 400 Tage). Nur Monate mit Zählungen; leere Monate ergänzt
+-- das Dashboard. Auch nach dem Pilot lesbar (eigene Zahlen). Gelöschte
+-- Angebote sind nicht enthalten (Zähler werden mit dem Angebot gelöscht).
+-- Rückgabe: offer_id, monat (erster Tag des Monats), aufrufe (= Beschreibung
+-- geöffnet), bewerbung_klicks (= Klicks auf „Zur Bewerbung“).
+create or replace function public.offer_stats_monate()
+returns table (offer_id uuid, monat date, aufrufe int, bewerbung_klicks int)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_company uuid := public.current_company_id();
+  v_start   date;
+begin
+  if auth.uid() is null then
+    raise exception 'EDUFY:NICHT_ANGEMELDET';
+  end if;
+  if v_company is null then
+    raise exception 'EDUFY:KEIN_UNTERNEHMEN';
+  end if;
+  select c.pilot_start into v_start from public.companies c where c.id = v_company;
+  return query
+    select a.offer_id,
+           date_trunc('month', a.tag::timestamp)::date,
+           coalesce(sum(a.anzahl) filter (where a.art = 'detail'), 0)::int,
+           coalesce(sum(a.anzahl) filter (where a.art = 'bewerbung'), 0)::int
+      from public.offer_aufrufe a
+      join public.offers o on o.id = a.offer_id
+     where o.company_id = v_company
+       and (v_start is null or a.tag >= v_start)
+       and a.tag > public.edufy_heute() - 400
+     group by a.offer_id, date_trunc('month', a.tag::timestamp)::date
+     order by 2, 1;
+end;
+$$;
+
 -- Aufräumen (Routine, nur Edufy): Tageszähler älter als 400 Tage löschen
 create or replace function public.edufy_offer_aufrufe_aufraeumen()
 returns int
@@ -1395,6 +1438,8 @@ revoke execute on function public.offer_bewerbung_klick(uuid) from public;
 grant  execute on function public.offer_bewerbung_klick(uuid) to anon, authenticated;
 revoke execute on function public.offer_stats(int) from public, anon;
 grant  execute on function public.offer_stats(int) to authenticated;
+revoke execute on function public.offer_stats_monate() from public, anon;
+grant  execute on function public.offer_stats_monate() to authenticated;
 revoke execute on function public.edufy_offer_aufrufe_aufraeumen() from public, anon, authenticated;
 grant  execute on function public.edufy_offer_aufrufe_aufraeumen() to service_role;
 

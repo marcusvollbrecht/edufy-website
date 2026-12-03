@@ -330,34 +330,43 @@ var Edufy = (function () {
   /* Gesetzliche Mindestausbildungsvergütung nach § 17 Abs. 2 BBiG je Jahr des Ausbildungsbeginns (1.–4. Jahr).
      Wiedervorlage jährlich zum 1. November (QUELLEN.md). */
   var MINDESTVERGUETUNG = { 2026: [724, 854, 977, 1014], 2027: [764, 902, 1031, 1070] };
-  var MINDEST_TEXT = 'Achtung: Diese tariflichen Durchschnittswerte liegen unter der gesetzlichen Mindestausbildungsvergütung. Für Ausbildungen, die 2026 beginnen, sind das mindestens 724 € im 1., 854 € im 2. und 977 € im 3. Jahr; für Beginn 2027 mindestens 764 €, 902 € und 1.031 €. Weniger darf nur ein Betrieb zahlen, der an einen Tarifvertrag gebunden ist. Betriebe ohne Tarifvertrag müssen mindestens die Mindestvergütung zahlen.';
+  var MINDEST_TEXT = 'Diese tariflichen Durchschnittswerte liegen unter der gesetzlichen Mindestausbildungsvergütung. Für Ausbildungen, die 2026 beginnen, sind das mindestens 724 € im 1., 854 € im 2. und 977 € im 3. Jahr; für Beginn 2027 mindestens 764 €, 902 € und 1.031 €. Weniger darf nur ein Betrieb zahlen, der an einen Tarifvertrag gebunden ist. Betriebe ohne Tarifvertrag müssen mindestens die Mindestvergütung zahlen.';
   var MINDEST_QUELLE = 'Quelle: § 17 Berufsbildungsgesetz; Bekanntmachungen der Mindestvergütung für 2026 und 2027 (Bundesgesetzblatt).';
 
   function tarifText(code) {
     var b = TARIFBEREICHE[str(code)];
     return 'Tariflicher Durchschnitt laut BIBB (Stand 1. Oktober 2025' + (b ? ', Bereich ' + b : '') + '). Was du wirklich bekommst, steht in deinem Ausbildungsvertrag. Betriebe ohne Tarifvertrag dürfen höchstens 20 % unter dem Tarif liegen, der für ihre Branche und Region gilt, und müssen mindestens die gesetzliche Mindestausbildungsvergütung zahlen.';
   }
-  function mindestTabelle() {
+  /* Jahr des Ausbildungsbeginns, dessen Mindestvergütung heute gilt (neuestes bekanntes Jahr bis einschließlich heute) */
+  function mindestTabelleJahr() {
     var jahr = new Date().getFullYear(), best = null;
     Object.keys(MINDESTVERGUETUNG).forEach(function (j) {
       var n = Number(j);
       if (n <= jahr && (best === null || n > best)) { best = n; }
     });
     if (best === null) { best = Math.min.apply(null, Object.keys(MINDESTVERGUETUNG).map(Number)); }
-    return MINDESTVERGUETUNG[best];
+    return best;
   }
+  function mindestTabelle() { return MINDESTVERGUETUNG[mindestTabelleJahr()]; }
   /* true, wenn ein Lehrjahreswert unter der Mindestvergütung des laufenden Jahres liegt */
   function unterMindest(v) {
     if (!v || typeof v !== 'object') { return false; }
     var t = mindestTabelle();
     return ['jahr1', 'jahr2', 'jahr3', 'jahr4'].some(function (k, i) { return isNum(v[k]) && v[k] < t[i]; });
   }
+  /* S-017: dezenter Hinweis (ed-note, Info) – zuerst die Untergrenze in einem Satz, Erklärung eingeklappt */
   function mindestBox() {
-    return note('warn', 'warnung', [
-      el('p', null, [el('strong', { text: 'Achtung:' }), ' ' + MINDEST_TEXT.slice('Achtung: '.length)]),
-      el('p', { class: 'small', text: MINDEST_QUELLE })
-    ], { role: 'note', 'class': 'mindest-box' });
+    var jahr = mindestTabelleJahr(), t = MINDESTVERGUETUNG[jahr];
+    return note('', 'info', [
+      el('p', null, [el('strong', { text: 'Gesetzliches Minimum: ' + euro.format(t[0]) + ' im 1. Jahr' }), ' (Ausbildungsbeginn ' + jahr + '). So viel muss dir ein Betrieb ohne Tarifvertrag mindestens zahlen.']),
+      el('details', { class: 'ed-details mindest-details' }, [
+        el('summary', { text: 'Warum liegen die Werte oben darunter?' }),
+        el('p', { class: 'small', text: MINDEST_TEXT }),
+        el('p', { class: 'small', text: MINDEST_QUELLE })
+      ])
+    ], { role: 'note', 'class': 'ed-note--sm mindest-box' });
   }
+
 
   /* ---------- S-013: Art der Ausbildung und gesetzliches Minimum ohne Tarifwert ---------- */
   var ART_TEXT = { dual: 'Duale Ausbildung (Betrieb und Berufsschule)', schulisch: 'Schulische Ausbildung', beamtenausbildung: 'Ausbildung im öffentlichen Dienst (Beamtenausbildung)' };

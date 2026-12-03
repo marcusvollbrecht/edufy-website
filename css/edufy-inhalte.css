@@ -52,6 +52,35 @@ main .konto-hint { margin: 0; }
   .filters.f-add { grid-template-columns: minmax(0, 2fr) auto; }
 }
 .field { display: grid; gap: var(--ed-space-1); min-width: 0; }
+
+/* S-017: Vergleich – Suche + Gruppen statt langer Auswahlliste */
+.add-art { border: 0; margin: 0; padding: 0; min-width: 0; }
+.add-art > legend { padding: 0; margin-bottom: var(--ed-space-1); }
+.add-art__wahl { display: flex; flex-wrap: wrap; gap: var(--ed-space-2); }
+.add-art__opt {
+  position: relative; display: inline-flex; align-items: center; min-height: var(--ed-tap); padding: 0 .9rem;
+  border: 1px solid var(--ed-control); border-radius: var(--ed-radius-pill); background: var(--ed-surface);
+  color: var(--ed-text); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-semibold); cursor: pointer;
+}
+.add-art__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.add-art__opt:has(input:checked) { background: var(--ed-primary); border-color: var(--ed-primary); color: var(--ed-on-primary); }
+.add-art__opt:has(input:focus-visible) { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 2px; }
+.add-art__opt:has(input:disabled) { opacity: .6; cursor: not-allowed; }
+.add-treffer-wrap { margin-bottom: var(--ed-space-3); }
+.add-treffer-wrap > p:empty { display: none; }
+.add-treffer { list-style: none; padding: 0; margin: var(--ed-space-2) 0 0; display: grid; gap: var(--ed-space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.add-treffer[hidden] { display: none; }
+.add-treffer li { max-width: none; min-width: 0; }
+.add-treffer__btn {
+  display: grid; grid-template-columns: auto 1fr; column-gap: var(--ed-space-2); align-items: center; width: 100%; min-height: var(--ed-tap);
+  padding: .5rem .75rem; text-align: left; font: inherit; cursor: pointer;
+  border: 1px solid var(--ed-control); border-radius: var(--ed-radius-sm); background: var(--ed-surface); color: var(--ed-text);
+}
+.add-treffer__btn > .ed-icon { grid-row: span 2; color: var(--ed-heading); }
+.add-treffer__name { font-weight: var(--ed-fw-semibold); overflow-wrap: anywhere; hyphens: manual; }
+.add-treffer__sub { font-size: var(--ed-fs-sm); color: var(--ed-text-muted); }
+.add-treffer__btn:hover:not(:disabled) { background: var(--ed-soft); border-color: var(--ed-text); }
+.add-treffer__btn:disabled { cursor: not-allowed; border-style: dashed; }
 .field-btn .ed-btn { width: 100%; min-height: 3rem; }
 .hint { margin: calc(-1 * var(--ed-space-1)) 0 var(--ed-space-3); }
 .filter-more .hint { grid-column: 1 / -1; margin: 0; }
@@ -165,6 +194,13 @@ main .konto-hint { margin: 0; }
 .begriffe dl { margin: 0; }
 .begriffe dt { font-weight: var(--ed-fw-bold); color: var(--ed-heading); margin-top: var(--ed-space-2); }
 .begriffe dd { margin: 0; }
+
+/* S-017: Mindestvergütung als dezenter Info-Hinweis, Erklärung eingeklappt */
+.mindest-box { margin-block: var(--ed-space-3); }
+.mindest-box .mindest-details { border: 0; margin-top: var(--ed-space-1); }
+.mindest-box .mindest-details > summary { min-height: var(--ed-tap); padding-block: .4rem; color: var(--ed-link); font-weight: var(--ed-fw-semibold); }
+.mindest-box .mindest-details > :not(summary) { padding-bottom: 0; }
+.mindest-box .mindest-details > p + p { margin-top: var(--ed-space-2); }
 
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ed-space-3); margin-top: var(--ed-space-6); padding-top: var(--ed-space-5); border-top: 1px solid var(--ed-line); }
 

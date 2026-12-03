@@ -308,6 +308,9 @@
     'use strict';
 
     var KONTAKT = 'hallo@edufy.world';
+    // S-017: muss zur Edge Function schueler-eltern-freigabe passen (EDUFY_MAIL_FROM_NAME „Edufy“, EDUFY_MAIL_FROM, Betreff in baueElternMail)
+    var ELTERN_MAIL_ABSENDER = '„Edufy“ (hallo@edufy.world)';
+    function elternMailBetreff(vorname) { return 'Bitte um Ihre Entscheidung: ' + (vorname || 'dein Vorname') + ' möchte Edufy nutzen'; }
     var FUNCTION_NAME = 'schueler-eltern-freigabe';
     var db = window.edufyDbReady ? window.edufyDb : null;
     var params = new URLSearchParams(window.location.search);
@@ -657,8 +660,19 @@
         n.appendChild(el('strong', 'Die E-Mail an deine Eltern ist noch nicht verschickt.'));
         n.appendChild(document.createTextNode('Erst wenn deine Eltern zustimmen, ist dein Konto freigegeben.'));
       }
+      if (!nurAndereAdresse) {
+        // S-017: So erkennen deine Eltern die Mail (Absender/Betreff wie in supabase/functions/schueler-eltern-freigabe)
+        var erkennen = el('p', '', 'konto-mail-erkennen');
+        erkennen.appendChild(el('strong', 'So erkennen deine Eltern die E-Mail: '));
+        erkennen.appendChild(document.createTextNode('Absender ' + ELTERN_MAIL_ABSENDER + ', Betreff „' + elternMailBetreff(a.vorname) + '“.'));
+        n.appendChild(erkennen);
+      }
       addP(n, 'Bis dahin kannst du alles ansehen, dir eine Merkliste anlegen und Pläne machen.');
-      addP(n, 'Und wenn deine Eltern nicht reagieren? Dann bleibt dein Konto eingeschränkt – es wird nicht gelöscht. Du kannst ihnen eine neue E-Mail schicken (bis zu 3 am Tag). Lehnen deine Eltern ab, löschen wir dein Konto; du bekommst vorher eine E-Mail.');
+      var faq = document.createElement('details');
+      faq.className = 'ed-details konto-banner__mehr';
+      faq.appendChild(el('summary', 'Und wenn deine Eltern nicht reagieren?'));
+      faq.appendChild(el('p', 'Dann bleibt dein Konto eingeschränkt – es wird nicht gelöscht. Du kannst ihnen eine neue E-Mail schicken (bis zu 3 am Tag). Lehnen deine Eltern ab, löschen wir dein Konto; du bekommst vorher eine E-Mail.'));
+      n.appendChild(faq);
       var left = typeof e.anfragen_moeglich === 'number' ? e.anfragen_moeglich : 3;
       var sendBtn = null;
       if (!nurAndereAdresse) {
@@ -986,20 +1000,38 @@
       var form = document.createElement('form');
       form.noValidate = true;
       schritte.forEach(function (s, k) {
-        var fs = el('fieldset', '', 'konto-schritt-fs');
-        fs.appendChild(el('legend', (k + 1) + '. ' + (s.titel || 'Schritt')));
-        var grid = el('div', '', 'konto-schritt__felder');
+        // S-017: pro Schritt nur Haken + Titel; Termin/Notiz aufklappbar; erledigt = Haken-Badge statt Durchstreichen
         var idp = 'p' + i + 's' + k;
-
-        var c = el('label', '', 'ed-check');
+        var box = el('div', '', 'konto-schritt-zeile');
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-labelledby', idp + '-titel');
+        var kopf = el('div', '', 'konto-schritt-zeile__kopf');
+        var c = el('label', '', 'ed-check konto-schritt-zeile__check');
         var cb = document.createElement('input');
         cb.type = 'checkbox'; cb.id = idp + '-erledigt'; cb.checked = s.erledigt === true;
         cb.setAttribute('data-feld', 'erledigt'); cb.setAttribute('data-k', String(k));
+        var titel = el('span', (k + 1) + '. ' + (s.titel || 'Schritt'), 'konto-schritt-zeile__titel');
+        titel.id = idp + '-titel';
+        c.appendChild(cb); c.appendChild(titel);
+        kopf.appendChild(c);
+        var badge = el('span', '', 'konto-badge-erledigt');
+        badge.appendChild(icon('haken'));
+        badge.appendChild(document.createTextNode('Erledigt'));
+        badge.setAttribute('aria-hidden', 'true');  // Zustand liest der Screenreader an der Checkbox
+        badge.hidden = !cb.checked;
+        kopf.appendChild(badge);
+        box.appendChild(kopf);
         cb.addEventListener('change', function () {
+          badge.hidden = !cb.checked;
           zeigeFortschritt(sammleSchritte(form, schritte));
         });
-        c.appendChild(cb); c.appendChild(document.createTextNode('Erledigt'));
-        grid.appendChild(c);
+
+        var mehr = document.createElement('details');
+        mehr.className = 'konto-schritt-zeile__mehr';
+        var sum = document.createElement('summary');
+        sum.id = idp + '-mehr';
+        mehr.appendChild(sum);
+        var grid = el('div', '', 'konto-schritt__felder');
 
         var f1 = el('div', '', 'ed-field');
         var l1 = el('label', 'Erledigen bis', 'ed-label'); l1.setAttribute('for', idp + '-datum');
@@ -1021,12 +1053,24 @@
         var z = el('span', '', 'ed-hint'); z.id = idp + '-zaehler';
         ta.setAttribute('aria-describedby', z.id);
         function zaehle() { z.textContent = ta.value.length + ' von 280 Zeichen'; }
-        ta.addEventListener('input', zaehle); zaehle();
         f2.appendChild(l2); f2.appendChild(ta); f2.appendChild(z);
         grid.appendChild(f2);
 
-        fs.appendChild(grid);
-        form.appendChild(fs);
+        // Zusammenfassung zeigt, ob schon etwas eingetragen ist (Daten nie „versteckt“)
+        function beschrifte() {
+          var teile = [];
+          if (d.value) teile.push('bis ' + datum(d.value + 'T12:00:00'));
+          if (ta.value.trim()) teile.push('Notiz');
+          sum.textContent = teile.length ? 'Termin/Notiz: ' + teile.join(' · ') : 'Termin oder Notiz hinzufügen';
+          sum.appendChild(el('span', ' (Schritt ' + (k + 1) + ')', 'ed-visually-hidden'));
+        }
+        ta.addEventListener('input', zaehle); zaehle();
+        ta.addEventListener('change', beschrifte);
+        d.addEventListener('change', beschrifte);
+        beschrifte();
+        mehr.appendChild(grid);
+        box.appendChild(mehr);
+        form.appendChild(box);
       });
 
       var akt = el('div', '', 'konto-plan__aktionen');
