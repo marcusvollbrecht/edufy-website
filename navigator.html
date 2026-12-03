@@ -124,7 +124,8 @@
       <legend>In welcher Klasse bist du?</legend>
       <div class="field">
         <label class="ed-label" for="klasse">Klasse oder Abschluss</label>
-        <select class="ed-select" id="klasse" name="klasse" autocomplete="off"><option value="">Bitte wählen</option></select>
+        <select class="ed-select" id="klasse" name="klasse" autocomplete="off" aria-describedby="klasse-hint"><option value="">Bitte wählen</option></select>
+        <p class="small klasse-hint" id="klasse-hint"></p>
       </div>
     </fieldset>
     <fieldset class="step" id="step3" aria-describedby="bereich-hint" hidden>
@@ -851,7 +852,11 @@ var Edufy = (function () {
     if (typeof s === 'string') { return { value: s, label: s }; }
     if (s && typeof s === 'object') {
       var v = E.str(s.id || s.name || s.titel), l = E.str(s.name || s.titel || s.id);
-      return v ? { value: v, label: l } : null;
+      /* S-017: Klassen je Schulform (navigator_klassen: [von, bis] oder [] = nur „fertig“); ohne Angabe 5–13 */
+      var nk = s.navigator_klassen, kl = [5, 13];
+      if (Array.isArray(nk) && !nk.length) { kl = null; }
+      else if (Array.isArray(nk) && nk.length === 2 && E.isNum(nk[0]) && E.isNum(nk[1]) && nk[0] <= nk[1]) { kl = [nk[0], nk[1]]; }
+      return v ? { value: v, label: l, klassen: kl } : null;
     }
     return null;
   }
@@ -907,8 +912,10 @@ var Edufy = (function () {
     total = interessen.length ? 3 : 2;
 
     schulformen.forEach(function (sf, i) { $('sf-opts').appendChild(radio('schulform', sf.value, sf.label, 'sf' + i)); });
-    for (var k = 5; k <= 13; k++) { klasseSel.appendChild(el('option', { value: String(k), text: 'Klasse ' + k })); }
-    klasseSel.appendChild(el('option', { value: FERTIG, text: 'Ich bin schon fertig mit der Schule' }));
+    fuelleKlassen(null);
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="schulform"]'), function (inp) {
+      inp.addEventListener('change', function () { fuelleKlassen(sfByValue(inp.value)); });
+    });
     interessen.forEach(function (it, i) { $('bereich-opts').appendChild(radio('bereich', it.id, it.name, 'b' + i)); });
     $('bereich-opts').appendChild(radio('bereich', '', 'Weiß ich noch nicht', 'b-x'));
 
@@ -926,6 +933,18 @@ var Edufy = (function () {
     window.addEventListener('hashchange', function () { if (restoreFromHash()) { form.hidden = true; } });
   }
 
+  function sfByValue(v) { return schulformen.filter(function (x) { return x.value === v; })[0] || null; }
+  /* S-017: nur Klassen anbieten, die es an der Schulform gibt; gewählte Klasse bleibt, wenn sie weiter passt */
+  function fuelleKlassen(sf) {
+    var alt = klasseSel.value, kl = sf ? sf.klassen : [5, 13];
+    while (klasseSel.options.length > 1) { klasseSel.remove(1); }
+    if (kl) { for (var k = kl[0]; k <= kl[1]; k++) { klasseSel.appendChild(el('option', { value: String(k), text: 'Klasse ' + k })); } }
+    klasseSel.appendChild(el('option', { value: FERTIG, text: 'Ich bin schon fertig mit der Schule' }));
+    klasseSel.value = Array.prototype.some.call(klasseSel.options, function (o) { return o.value === alt; }) ? alt : '';
+    var hint = $('klasse-hint');
+    hint.textContent = !sf ? '' : (kl ? 'Wir zeigen die Klassen ' + kl[0] + ' bis ' + kl[1] + ' – so ist es an dieser Schulform meistens, je nach Bundesland etwas anders.'
+      : 'Diese Schule besuchst du nach einer Ausbildung. Wähl „Ich bin schon fertig mit der Schule“.');
+  }
   function radio(name, value, label, id) {
     return el('label', { class: 'ed-choice opt', for: 'opt-' + id }, [el('input', { type: 'radio', name: name, value: value, id: 'opt-' + id }), label]);
   }
@@ -982,6 +1001,7 @@ var Edufy = (function () {
     var sfInput = null, bInput = null;
     Array.prototype.forEach.call(form.querySelectorAll('input[name="schulform"]'), function (inp) { if (inp.value === sf) { sfInput = inp; } });
     Array.prototype.forEach.call(form.querySelectorAll('input[name="bereich"]'), function (inp) { if (inp.value === b) { bInput = inp; } });
+    if (sfInput) { fuelleKlassen(sfByValue(sf)); }
     var kOk = Array.prototype.some.call(klasseSel.options, function (o) { return o.value === k && k !== ''; });
     if (!sfInput || !kOk) { return false; }
     sfInput.checked = true; klasseSel.value = k; if (bInput) { bInput.checked = true; }

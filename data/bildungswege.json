@@ -39,7 +39,11 @@
         "Erster Schulabschluss (Hauptschulabschluss) nach Klasse 9",
         "je nach Bundesland Mittlerer Schulabschluss nach Klasse 10"
       ],
-      "hinweis_laender": "In vielen Bundesländern gibt es die Hauptschule nicht mehr als eigene Schulform; sie ist in Schularten mit mehreren Bildungsgängen aufgegangen. In Bayern heißt sie Mittelschule."
+      "hinweis_laender": "In vielen Bundesländern gibt es die Hauptschule nicht mehr als eigene Schulform; sie ist in Schularten mit mehreren Bildungsgängen aufgegangen. In Bayern heißt sie Mittelschule.",
+      "navigator_klassen": [
+        5,
+        10
+      ]
     },
     {
       "id": "realschule",
@@ -50,7 +54,11 @@
         "Mittlerer Schulabschluss (Realschulabschluss) nach Klasse 10",
         "Erster Schulabschluss"
       ],
-      "hinweis_laender": "Nicht in allen Bundesländern als eigene Schulform vorhanden."
+      "hinweis_laender": "Nicht in allen Bundesländern als eigene Schulform vorhanden.",
+      "navigator_klassen": [
+        5,
+        10
+      ]
     },
     {
       "id": "schulart-mehrere-bildungsgaenge",
@@ -62,7 +70,11 @@
         "Mittlerer Schulabschluss",
         "teils Allgemeine Hochschulreife (wenn eine Oberstufe vorhanden ist)"
       ],
-      "hinweis_laender": "Name und Aufbau unterscheiden sich je nach Bundesland."
+      "hinweis_laender": "Name und Aufbau unterscheiden sich je nach Bundesland.",
+      "navigator_klassen": [
+        5,
+        13
+      ]
     },
     {
       "id": "gesamtschule",
@@ -75,7 +87,11 @@
         "Fachhochschulreife (schulischer Teil, je nach Land)",
         "Allgemeine Hochschulreife (mit Oberstufe)"
       ],
-      "hinweis_laender": "Name und Angebot je nach Bundesland unterschiedlich."
+      "hinweis_laender": "Name und Angebot je nach Bundesland unterschiedlich.",
+      "navigator_klassen": [
+        5,
+        13
+      ]
     },
     {
       "id": "gymnasium",
@@ -87,7 +103,26 @@
         "schulischer Teil der Fachhochschulreife (je nach Land)",
         "Mittlerer Schulabschluss bzw. gleichwertiger Abschluss nach Klasse 10"
       ],
-      "hinweis_laender": "Je nach Bundesland Abitur nach 12 (G8) oder 13 Schuljahren (G9). In einigen Ländern beginnt das Gymnasium erst nach Klasse 6."
+      "hinweis_laender": "Je nach Bundesland Abitur nach 12 (G8) oder 13 Schuljahren (G9). In einigen Ländern beginnt das Gymnasium erst nach Klasse 6.",
+      "navigator_klassen": [
+        5,
+        13
+      ]
+    },
+    {
+      "id": "foerderschule",
+      "name": "Förderschule / Förderzentrum",
+      "art": "allgemeinbildend",
+      "klassen": "1 bis 9 oder 10 (je nach Förderschwerpunkt und Bundesland)",
+      "abschluesse": [
+        "Abschluss der Förderschule (je nach Förderschwerpunkt)",
+        "je nach Förderschwerpunkt und Bundesland auch Erster Schulabschluss oder Mittlerer Schulabschluss"
+      ],
+      "hinweis_laender": "Name und Aufbau sind je nach Bundesland verschieden (z. B. Förderzentrum, Sonderpädagogisches Bildungs- und Beratungszentrum). Viele Kinder und Jugendliche mit Förderbedarf lernen auch an einer allgemeinen Schule (inklusiv).",
+      "navigator_klassen": [
+        5,
+        10
+      ]
     },
     {
       "id": "berufsfachschule",
@@ -98,7 +133,11 @@
         "schulische Berufsausbildung (z. B. Assistenzberufe)",
         "je nach Bildungsgang Mittlerer Schulabschluss oder Fachhochschulreife"
       ],
-      "hinweis_laender": "Bildungsgänge und Abschlüsse sehr unterschiedlich je nach Bundesland."
+      "hinweis_laender": "Bildungsgänge und Abschlüsse sehr unterschiedlich je nach Bundesland.",
+      "navigator_klassen": [
+        10,
+        12
+      ]
     },
     {
       "id": "fachoberschule",
@@ -109,7 +148,11 @@
         "Fachhochschulreife",
         "teils fachgebundene oder allgemeine Hochschulreife nach Klasse 13"
       ],
-      "hinweis_laender": "Voraussetzung ist meist der Mittlere Schulabschluss. Mit abgeschlossener Berufsausbildung reicht oft ein Jahr (Klasse 12). Aufbau je nach Bundesland unterschiedlich."
+      "hinweis_laender": "Voraussetzung ist meist der Mittlere Schulabschluss. Mit abgeschlossener Berufsausbildung reicht oft ein Jahr (Klasse 12). Aufbau je nach Bundesland unterschiedlich.",
+      "navigator_klassen": [
+        11,
+        13
+      ]
     },
     {
       "id": "berufsoberschule",
@@ -121,7 +164,11 @@
         "fachgebundene Hochschulreife",
         "mit zweiter Fremdsprache allgemeine Hochschulreife"
       ],
-      "hinweis_laender": "Nicht in allen Bundesländern unter diesem Namen; teils als Klasse 13 der FOS oder als Berufliches Gymnasium organisiert."
+      "hinweis_laender": "Nicht in allen Bundesländern unter diesem Namen; teils als Klasse 13 der FOS oder als Berufliches Gymnasium organisiert.",
+      "navigator_klassen": [
+        12,
+        13
+      ]
     },
     {
       "id": "berufliches-gymnasium",
@@ -131,7 +178,11 @@
       "abschluesse": [
         "Allgemeine Hochschulreife mit beruflichem Schwerpunkt (z. B. Wirtschaft, Technik, Gesundheit)"
       ],
-      "hinweis_laender": "Name je nach Bundesland unterschiedlich (z. B. Fachgymnasium). Voraussetzung meist Mittlerer Schulabschluss mit bestimmten Noten."
+      "hinweis_laender": "Name je nach Bundesland unterschiedlich (z. B. Fachgymnasium). Voraussetzung meist Mittlerer Schulabschluss mit bestimmten Noten.",
+      "navigator_klassen": [
+        11,
+        13
+      ]
     },
     {
       "id": "fachschule",
@@ -142,7 +193,8 @@
         "Staatlich geprüfte/-r Techniker/-in, Betriebswirt/-in oder Erzieher/-in (DQR 6)",
         "teils zusätzlich Fachhochschulreife"
       ],
-      "hinweis_laender": "Zugangsvoraussetzungen je nach Bundesland und Fachrichtung."
+      "hinweis_laender": "Zugangsvoraussetzungen je nach Bundesland und Fachrichtung.",
+      "navigator_klassen": []
     }
   ],
   "wege": [
@@ -1746,6 +1798,142 @@
       "basis_id": "schulische-ausbildung",
       "ziel_art": "schulisch",
       "zugang_stufe": 2
+    },
+    {
+      "id": "foerderschule-berufsvorbereitung",
+      "titel": "Förderschule → Berufsvorbereitung → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 1,
+      "von": {
+        "schulform": "foerderschule",
+        "klasse_min": 9
+      },
+      "schritte": [
+        {
+          "titel": "Abschluss der Förderschule",
+          "dauer_monate": null,
+          "abschluss": "Abschluss der Förderschule"
+        },
+        {
+          "titel": "Berufsvorbereitung, z. B. eine Berufsvorbereitende Bildungsmaßnahme (BvB) der Agentur für Arbeit oder ein Berufsvorbereitungsjahr an einer Berufsschule – oft kannst du dabei den Ersten Schulabschluss nachholen",
+          "dauer_monate": null,
+          "abschluss": "je nach Angebot Erster Schulabschluss"
+        },
+        {
+          "titel": "Duale Ausbildung im Betrieb und in der Berufsschule",
+          "dauer_monate": 36,
+          "abschluss": "Berufsabschluss vor der Kammer"
+        }
+      ],
+      "ziel_dqr": 4,
+      "ziel_beispiele": [
+        "fachkraft-lagerlogistik",
+        "koch",
+        "maler-lackierer"
+      ],
+      "hinweis_laender": "Angebote, Namen und Dauer der Berufsvorbereitung unterscheiden sich je nach Bundesland und Agentur für Arbeit. Die Berufsberatung der Agentur für Arbeit (auch die Reha-Beratung) hilft dir, das Passende zu finden.",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 1
+    },
+    {
+      "id": "esa-ausbildung--foerderschule",
+      "titel": "Erster Schulabschluss → duale Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 2,
+      "von": {
+        "schulform": "foerderschule",
+        "klasse_min": 9
+      },
+      "schritte": [
+        {
+          "titel": "Erster Schulabschluss (Hauptschulabschluss)",
+          "dauer_monate": null,
+          "abschluss": "Erster Schulabschluss"
+        },
+        {
+          "titel": "Duale Ausbildung im Betrieb und in der Berufsschule",
+          "dauer_monate": 36,
+          "abschluss": "Gesellen- oder Facharbeiterbrief bzw. Kaufmannsgehilfenbrief"
+        }
+      ],
+      "ziel_dqr": 4,
+      "ziel_beispiele": [
+        "maurer",
+        "maler-lackierer",
+        "fachkraft-lagerlogistik",
+        "koch",
+        "berufskraftfahrer"
+      ],
+      "hinweis_laender": "Ob du an deiner Förderschule den Ersten Schulabschluss machen kannst, hängt vom Förderschwerpunkt und vom Bundesland ab – frag deine Lehrkräfte. Für eine Ausbildung ist rechtlich meist kein bestimmter Schulabschluss vorgeschrieben – Betriebe entscheiden selbst. Zweijährige Ausbildungen (z. B. Verkäufer/-in, Fachlagerist/-in) liegen auf DQR-Niveau 3. Je nach Bundesland kann mit dem Berufsschulabschluss und der Ausbildung der Mittlere Schulabschluss zuerkannt werden.",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": 1,
+      "basis_id": "esa-ausbildung"
+    },
+    {
+      "id": "foerderschule-fachpraktiker",
+      "titel": "Förderschule → Fachpraktiker-Ausbildung",
+      "stufe": "einstieg",
+      "reihenfolge": 3,
+      "von": {
+        "schulform": "foerderschule",
+        "klasse_min": 9
+      },
+      "schritte": [
+        {
+          "titel": "Abschluss der Förderschule",
+          "dauer_monate": null,
+          "abschluss": "Abschluss der Förderschule"
+        },
+        {
+          "titel": "Fachpraktiker-Ausbildung für Menschen mit Behinderung (nach Berufsbildungsgesetz bzw. Handwerksordnung) – mit mehr Praxis und Unterstützung, im Betrieb oder in einem Berufsbildungswerk",
+          "dauer_monate": null,
+          "abschluss": "Abschluss als Fachpraktiker/-in vor der Kammer"
+        }
+      ],
+      "ziel_dqr": null,
+      "ziel_beispiele": [],
+      "hinweis_laender": "Ob eine Fachpraktiker-Ausbildung oder eine reguläre Ausbildung passt, klärst du mit der Reha-Beratung der Agentur für Arbeit. Ein späterer Wechsel in die reguläre Ausbildung ist oft möglich. Angebote je nach Kammer und Region.",
+      "ziel_art": "ausbildung",
+      "zugang_stufe": null
+    },
+    {
+      "id": "aufstieg-bachelor-professional--foerderschule",
+      "titel": "Ausbildung → Meister/-in, Fachwirt/-in oder Techniker/-in (Bachelor Professional)",
+      "stufe": "spaeter",
+      "reihenfolge": 101,
+      "von": {
+        "schulform": "foerderschule",
+        "klasse_min": 9
+      },
+      "schritte": [
+        {
+          "titel": "Duale Ausbildung",
+          "dauer_monate": 36,
+          "abschluss": "Berufsabschluss (DQR 4)"
+        },
+        {
+          "titel": "Berufserfahrung (je nach Fortbildung vorausgesetzt)",
+          "dauer_monate": null,
+          "abschluss": "Zulassung zur Fortbildungsprüfung"
+        },
+        {
+          "titel": "Aufstiegsfortbildung in Vollzeit oder berufsbegleitend (förderbar mit Aufstiegs-BAföG)",
+          "dauer_monate": null,
+          "abschluss": "Meister/-in, Fachwirt/-in (Bachelor Professional) oder Staatlich geprüfte/-r Techniker/-in"
+        }
+      ],
+      "ziel_dqr": 6,
+      "ziel_beispiele": [
+        "kfz-mechatroniker",
+        "elektroniker-handwerk",
+        "industriekaufmann",
+        "kaufmann-einzelhandel",
+        "industriemechaniker"
+      ],
+      "hinweis_laender": "Diese Abschlüsse liegen auf demselben DQR-Niveau 6 wie ein Bachelor. Seit 2020 tragen Fortbildungsabschlüsse nach BBiG/HwO zusätzlich Bezeichnungen wie „Bachelor Professional“. Dauer je nach Fortbildung und Vollzeit/Teilzeit sehr unterschiedlich. Meisterprämien gibt es je nach Bundesland.",
+      "ziel_art": "fortbildung",
+      "zugang_stufe": null,
+      "basis_id": "aufstieg-bachelor-professional"
     },
     {
       "id": "schulische-ausbildung--schulart-mehrere-bildungsgaenge",

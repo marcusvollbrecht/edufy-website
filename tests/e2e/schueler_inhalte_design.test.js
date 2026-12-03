@@ -166,7 +166,7 @@ async function axe(page, label) {
     await laden(p, 'berufe.html#friseur');
     ok(await p.locator('#detail-view table.ed-table caption .ed-pill--warn').count() === 1 && await p.locator('#detail-view td.ed-num').count() >= 3, 'Vergütungstabelle: ed-table, ed-num, „vorläufig“-Pill');
     ok(await p.locator('#detail-view .hinweis-box.ed-note .ed-note__title').innerText() === 'Gut zu wissen:', 'Hinweisbox „Gut zu wissen“ im ed-note-Stil');
-    ok(await p.locator('#detail-view .mindest-box.ed-note--warn').count() === 1, 'Mindestvergütung als Warnhinweis');
+    ok(await p.locator('#detail-view .mindest-box.ed-note:not(.ed-note--warn) details.ed-details:not([open])').count() === 1, 'S-017: Mindestvergütung als dezenter Hinweis (ed-note, Erklärung eingeklappt)');
     const merk = await p.locator('.btn-merken').innerText();
     ok(!/[☆★]/.test(merk) && await p.locator('.btn-merken svg use[href$="#ed-i-merken"]').count() === 1, 'Merken-Button mit Sprite-Icon statt Stern');
     // Filterknopf auf dem Handy

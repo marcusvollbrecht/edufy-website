@@ -75,6 +75,12 @@ with sync_playwright() as p:
         ctx, page = neue_seite(browser, W, configured=False)
         page.goto(BASE + 'registrierung-schueler.html')
         pruef(t + 'reg: Hinweis ohne Konfiguration', page.is_visible('#config-warning'))
+        # S-017: erstes Feld am Handy unter 900 px, Datenschutz-Punkte eingeklappt, Login-Link
+        top = page.evaluate("document.getElementById('vorname').getBoundingClientRect().top + window.scrollY")
+        if W == 390:
+            pruef(t + 'reg: S-017 erstes Feld unter 900 px (ohne Konfiguration)', top < 900, top)
+        pruef(t + 'reg: S-017 Datenschutz-Punkte als <details> eingeklappt', page.locator('details#datenschutz-kurz:not([open])').count() == 1 and 'Was passiert mit meinen Daten?' in page.inner_text('#datenschutz-kurz summary'))
+        pruef(t + 'reg: S-017 Login-Link oben', page.locator('.ed-pagehead a[href="dashboard-schueler.html#anmelden"]').count() == 1)
         pruef(t + 'reg: keine Konsolenfehler ohne Konfiguration', not page.errors, page.errors)
         ctx.close()
 
@@ -82,6 +88,9 @@ with sync_playwright() as p:
         ctx, page = neue_seite(browser, W, stub={'rpc': {'register_student': {'data': {'status': 'angelegt', 'eltern_mail_ausstehend': True}}}, 'signUpSession': True})
         page.goto(BASE + 'registrierung-schueler.html')
         pruef(t + 'reg: Fortschritt Start', page.inner_text('#progress-label') == 'Schritt 1 von 3: Über dich', page.inner_text('#progress-label'))
+        if W == 390:
+            top = page.evaluate("document.getElementById('vorname').getBoundingClientRect().top + window.scrollY")
+            pruef(t + 'reg: S-017 erstes Feld unter 900 px', top < 900, top)
         pruef(t + 'reg: Erklärung Zwischenschritt', 'Zwischenschritt' in page.inner_text('#progress-hint'))
         pruef(t + 'reg: Link Kurzinfo', page.locator('a[href="datenschutz.html#kurz-fuer-schueler"]').count() >= 2)
         page.fill('#vorname', 'Lena')

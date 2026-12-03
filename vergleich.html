@@ -876,7 +876,9 @@ var Edufy = (function () {
     if (sel[x.typ].indexOf(x.id) === -1) { sel[x.typ].push(x.id); }
     addSuche.value = '';
     writeHash(); render(x.name + ' hinzugefügt.');
-    addSuche.focus();
+    /* Ist der Vergleich jetzt voll, ist die Suche gesperrt → Fokus auf den Link des neuen Eintrags */
+    var ziel = addSuche.disabled ? document.querySelector('#cmp-' + x.typ + '-' + x.id + ' a') : addSuche;
+    if (ziel) { ziel.focus(); }
   }
   function byName(a, b) { return E.str(a.name).localeCompare(E.str(b.name), 'de'); }
 

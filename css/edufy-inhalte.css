@@ -63,7 +63,12 @@ main .konto-hint { margin: 0; }
   color: var(--ed-text); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-semibold); cursor: pointer;
 }
 .add-art__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.add-art__opt:has(input:checked) { background: var(--ed-primary); border-color: var(--ed-primary); color: var(--ed-on-primary); }
+.add-art__opt:has(input:checked) { background: var(--ed-action); border-color: var(--ed-action); color: var(--ed-on-action); }
+/* Zustand nicht nur über Farbe: Haken vor der gewählten Gruppe */
+.add-art__opt:has(input:checked) > span::before {
+  content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .35em; vertical-align: -.15em; background: currentColor;
+  -webkit-mask: var(--ed-mask-haken) center / contain no-repeat; mask: var(--ed-mask-haken) center / contain no-repeat;
+}
 .add-art__opt:has(input:focus-visible) { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 2px; }
 .add-art__opt:has(input:disabled) { opacity: .6; cursor: not-allowed; }
 .add-treffer-wrap { margin-bottom: var(--ed-space-3); }
@@ -261,6 +266,8 @@ main .konto-hint { margin: 0; }
 .step legend { font-family: var(--ed-font-head); font-size: var(--ed-fs-xl); font-weight: var(--ed-fw-bold); color: var(--ed-heading); line-height: var(--ed-lh-head); padding: 0; margin-bottom: var(--ed-space-3); }
 .navform .field { max-width: 22.5rem; }
 .step-hint { margin: calc(-1 * var(--ed-space-1)) 0 var(--ed-space-3); }
+.klasse-hint { margin: 0; color: var(--ed-text-muted); }
+.klasse-hint:empty { display: none; }
 .results > * + * { margin-top: var(--ed-space-3); }
 .results h2 { font-size: var(--ed-fs-2xl); }
 .weg { margin-block: var(--ed-space-4); }
