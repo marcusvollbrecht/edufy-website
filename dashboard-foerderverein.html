@@ -96,9 +96,15 @@
 <!-- ED-SHELL:HEADER:END -->
 
   <main id="inhalt" class="fv-main fv-main--breit">
-    <div class="ed-pagehead">
-      <h1 id="title" tabindex="-1">Förderverein-Dashboard</h1>
-      <p class="ed-lead" id="lead">Einen Moment bitte – wir laden die Daten Ihres Vereins.</p>
+    <!-- F-015: kompaktes Band, Status rechts – damit bei 150 % Zoom (853 × 480) „Ihre nächsten Schritte“ im ersten Bildschirm stehen -->
+    <div class="ed-pagehead fv-pagehead--kompakt">
+      <div class="ed-pagehead__inner">
+        <div class="ed-pagehead__body">
+          <h1 id="title" tabindex="-1">Förderverein-Dashboard</h1>
+          <p class="ed-lead" id="lead">Einen Moment bitte – wir laden die Daten Ihres Vereins.</p>
+        </div>
+        <div class="ed-pagehead__aside fv-pagehead-status"><span class="ed-visually-hidden">Stand Ihres Vereins: </span><span class="ed-pill" id="status-badge"></span></div>
+      </div>
     </div>
 
     <div id="status" class="ed-note ed-note--symbol" role="status" aria-live="polite" tabindex="-1">
@@ -125,9 +131,15 @@
     </section>
 
     <div id="dashboard" hidden>
-      <!-- 1. Stand -->
+      <!-- 1. Nächste Schritte (F-015: zuerst, Status steht im Seitenkopf) -->
+      <section class="ed-card" id="naechste" aria-labelledby="h-naechste">
+        <h2 id="h-naechste" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-weg"/></svg>Ihre nächsten Schritte</h2>
+        <ul class="fv-liste" id="naechste-liste"></ul>
+      </section>
+
+      <!-- 2. Stand -->
       <section class="ed-card" id="stand" aria-labelledby="h-stand">
-        <h2 id="h-stand" class="fv-titel-pill">Stand Ihres Vereins <span class="ed-pill" id="status-badge"></span></h2>
+        <h2 id="h-stand">Stand Ihres Vereins</h2>
         <p id="stand-verein"></p>
         <div id="stand-hinweis" class="ed-note ed-note--symbol" hidden></div>
         <div class="ed-progress fv-stand-fortschritt">
@@ -138,18 +150,12 @@
         <summary id="fs-summary">Fortschritt bis zur Aktivierung</summary>
         <ol class="ed-steps ed-steps--vertical" id="fortschritt" aria-label="Fortschritt bis zur Aktivierung">
           <li data-nr="1" id="fs-registriert"><span class="ed-steps__title">Registriert</span><span class="ed-steps__text" id="fs-registriert-text"></span></li>
-          <li data-nr="2" id="fs-schulleitung"><span class="ed-steps__title">Zustimmung der Schulleitung</span><span class="ed-steps__text" id="fs-schulleitung-text"></span></li>
+          <li data-nr="2" id="fs-schulleitung"><span class="ed-steps__title">Zustimmung der Schulleitung <span class="ed-pill" id="fs-schulleitung-pill"></span></span><span class="ed-steps__text" id="fs-schulleitung-text"></span></li>
           <li data-nr="3" id="fs-pilot"><span class="ed-steps__title">Pilotvereinbarung</span><span class="ed-steps__text" id="fs-pilot-text"></span></li>
           <li data-nr="4" id="fs-aktiv"><span class="ed-steps__title">Aktiv: Schülerinnen und Schüler einladen</span><span class="ed-steps__text" id="fs-aktiv-text"></span></li>
           <li data-nr="5" id="fs-jahr"><span class="ed-steps__title">Jahresvereinbarung nach der Pilotphase</span><span class="ed-steps__text">Erst wenn die Pilotphase endet und das erste Unternehmen zahlt. Erst ab dann wird Ihr Verein an den Einnahmen beteiligt.</span></li>
         </ol>
         </details>
-      </section>
-
-      <!-- 2. Nächste Schritte -->
-      <section class="ed-card" id="naechste" aria-labelledby="h-naechste">
-        <h2 id="h-naechste" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-weg"/></svg>Ihre nächsten Schritte</h2>
-        <ul class="fv-liste" id="naechste-liste"></ul>
       </section>
 
       <!-- 3. Schulleitung -->
@@ -195,6 +201,9 @@
           <li>Die Pilotvereinbarung ist kostenlos und jederzeit kündbar.</li>
           <li>Unternehmen testen Edufy zunächst kostenlos. In dieser Zeit gibt es noch keine Einnahmen und deshalb auch noch keine Auszahlung an Ihren Verein.</li>
           <li>Ihr Verein muss kein eigenes Geld für Edufy ausgeben. Material stellen wir.</li>
+          <!-- ENTSCHEIDUNG MARCUS (offen): Pilotdauer für Vereine. Nach der Entscheidung diesen Punkt ersetzen durch z. B.
+               „Die Pilotphase dauert voraussichtlich [DAUER] ab Pilotstart.“ – keine Dauer ohne Entscheidung eintragen. -->
+          <li>Wie lange die Pilotphase dauert, steht noch nicht fest. Wir nennen Ihnen die Dauer, sobald sie feststeht.</li>
           <li>Ihr Verein wird aktiv, sobald die Zustimmung der Schulleitung und die Pilotvereinbarung vorliegen. Müssen weitere Gremien zustimmen, wartet er außerdem auf die Bestätigung durch Edufy.</li>
           <li>Die Jahresvereinbarung folgt erst nach der Pilotphase und nur, wenn Ihr Vorstand sie ausdrücklich abschließt. Die Beteiligung ist keine Spende, sondern eine Vergütung und kann für Ihren Verein steuerliche Folgen haben. Bitte stimmen Sie das vor der Jahresvereinbarung mit Ihrer Steuerberatung oder Ihrem Finanzamt ab.</li>
         </ul>
@@ -202,7 +211,7 @@
         <div class="fv-platzhalter">
           <h3>Vertragstext der Pilotvereinbarung</h3>
           <p>Entwurf folgt. Der vollständige Text wird hier vor der Annahme angezeigt.</p>
-          <p class="ed-small ed-muted">Version: <span id="pilot-version"></span></p>
+          <p class="ed-small ed-muted">Fassung: <span id="pilot-version"></span></p>
         </div>
         <div class="ed-note ed-note--warn ed-note--symbol" id="pilot-test-hinweis">
           <strong>Interner Test</strong>
@@ -282,6 +291,10 @@
         <p>QR-Code scannen – oder <strong id="dv-adresse"></strong> öffnen und diesen Code eingeben:</p>
         <p class="dv-code" id="dv-code"></p>
         <p class="dv-klein">Informationen für Eltern und zum Datenschutz finden Sie auf derselben Seite. Edufy ist für Schülerinnen und Schüler kostenlos.</p>
+        <!-- ENTSCHEIDUNG MARCUS (offen): Eltern-Hinweis zur Beteiligung. Erst nach Entscheidung und Prüfung durch edufy-legal
+             einkommentieren (gleicher Stand wie der vorbereitete Punkt in einladung.html), ohne Prozentsatz:
+        <p class="dv-klein">Nach der Pilotphase wird der Förderverein an den Einnahmen beteiligt, die Edufy mit Unternehmen über diese Schule erzielt.</p>
+        -->
       </section>
 
       <!-- 6. Ansprechpersonen -->
@@ -802,6 +815,19 @@
       var dot = domain.lastIndexOf('.');
       return dot > 0 && dot < domain.length - 2;
     }
+    // F-015: technischen Versionsnamen (z. B. „pilotvereinbarung-entwurf-v0-2026-12-02“) lesbar machen:
+    // „Entwurf, Stand 2. Dezember 2026“ bzw. „Fassung vom 2. Dezember 2026“. Ohne Regex (CLAUDE.md Regel 3), ohne Zeitzonen-Versatz.
+    var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    function pilotFassung(version) {
+      var v = String(version || '');
+      var teile = v.slice(-10).split('-');
+      var j = Number(teile[0]), m = Number(teile[1]), t = Number(teile[2]);
+      var gueltig = teile.length === 3 && teile[0].length === 4 && j > 2000 && m >= 1 && m <= 12 && t >= 1 && t <= 31;
+      var entwurf = v.indexOf('entwurf') !== -1;
+      if (!gueltig) return entwurf ? 'Entwurf' : 'aktuelle Fassung';
+      var tag = t + '. ' + MONATE[m - 1] + ' ' + j;
+      return entwurf ? 'Entwurf, Stand ' + tag : 'Fassung vom ' + tag;
+    }
     function datum(iso) {
       if (!iso) return '';
       try { return new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' }); }
@@ -930,7 +956,8 @@
       badge.className = 'ed-pill' + (v.status === 'aktiv' ? ' ed-pill--ok' : (v.status === 'pausiert' || v.status === 'beendet') ? ' ed-pill--bad' : (v.status === 'zustimmung_liegt_vor' || v.status === 'gremien_in_klaerung') ? '' : ' ed-pill--warn');
       $('stand-verein').textContent = '„' + v.vereinsname + '“ – ' + s.name + ', ' + s.plz + ' ' + s.ort;
       $('title').textContent = v.vereinsname;
-      $('lead').textContent = 'Ihr Förderverein-Dashboard bei Edufy. Hier sehen Sie, wo Ihr Verein steht und was als Nächstes zu tun ist.';
+      // F-015: Band kompakt – kein Lead, der Status steht rechts im Band
+      $('lead').textContent = '';
 
       var hinweis = $('stand-hinweis');
       hinweis.hidden = true;
@@ -944,7 +971,9 @@
         hinweis.className = noteKlasse('info');
         hinweis.textContent = '';
         hinweis.appendChild(el('strong', '', 'Ihre Schulleitung hat zugestimmt – weitere Gremien werden geklärt.'));
-        hinweis.appendChild(document.createTextNode('Ihre Schulleitung hat angegeben, dass weitere Gremien oder Stellen zustimmen müssen bzw. dass sie das nicht weiß. Edufy klärt das mit ihr. Ihr Verein wird aktiv, sobald Edufy das bestätigt hat' + (pilotLaeuft() ? '.' : ' und die Pilotvereinbarung vorliegt.') + ' Sie müssen dafür nichts tun.'));
+        hinweis.appendChild(document.createTextNode('Ihre Schulleitung hat angegeben, dass weitere Gremien oder Stellen zustimmen müssen bzw. dass sie das nicht weiß. Edufy klärt das mit ihr. Ihr Verein wird aktiv, sobald Edufy das bestätigt hat' + (pilotLaeuft() ? '.' : ' und die Pilotvereinbarung vorliegt.') + ' Sie müssen dafür nichts tun. Wie lange die Klärung dauert, hängt auch davon ab, wann die zuständigen Gremien tagen.'));
+        // ENTSCHEIDUNG MARCUS (offen): Ablauf und Frist der Gremien-Klärung (BACKLOG „Offene Entscheidungen“). Erst nach der
+        // Entscheidung eine Frist bzw. „zuletzt Kontakt am …“ ergänzen – keine Frist ohne Entscheidung nennen.
         hinweis.hidden = false;
       } else if (v.status === 'pausiert') {
         hinweis.className = noteKlasse('error');
@@ -965,7 +994,7 @@
       var z = slZustand();
       var schritte = {
         registriert: { done: true, text: 'Seit ' + datum(v.registriert_am) + '.' },
-        schulleitung: { done: slErledigt(), text: slKurztext() },
+        schulleitung: { done: slErledigt(), klaerung: gremienOffen(), text: slKurztext() },
         pilot: { done: pilotLaeuft(), text: pilotLaeuft() ? 'Angenommen am ' + datum(data.pilot.angenommen_am) + ' von ' + data.pilot.angenommen_name + '.' : (data.pilot && data.pilot.gekuendigt_am ? 'Gekündigt am ' + datum(data.pilot.gekuendigt_am) + '.' : 'Noch nicht angenommen.') },
         aktiv: { done: v.status === 'aktiv', text: v.status === 'aktiv' ? 'Ihr Einladungslink ist freigeschaltet.' : 'Sobald die Zustimmung der Schulleitung und die Pilotvereinbarung vorliegen.' }
       };
@@ -975,12 +1004,16 @@
         var li = $('fs-' + k);
         li.classList.remove('erledigt', 'aktuell', 'is-done');
         li.removeAttribute('aria-current');
-        $('fs-' + k + '-text').textContent = (schritte[k].done ? 'Erledigt. ' : 'Offen. ') + schritte[k].text;
+        // F-015: Zustimmung mit offenen Gremien ist ein Zwischenstand („In Klärung“), nicht „Offen“
+        var praefix = schritte[k].done ? 'Erledigt. ' : (schritte[k].klaerung ? 'In Klärung. ' : 'Offen. ');
+        $('fs-' + k + '-text').textContent = praefix + schritte[k].text;
+        li.classList.toggle('fv-schritt--klaerung', !!schritte[k].klaerung);
         if (schritte[k].done) { li.classList.add('erledigt', 'is-done'); erledigt++; }
         else if (!aktuellGesetzt) { li.classList.add('aktuell'); li.setAttribute('aria-current', 'step'); aktuellGesetzt = true; }
       });
       // Fortschrittsbalken (Anzeige): erledigte der vier Schritte bis zur Aktivierung
-      $('fs-zaehler').textContent = erledigt + ' von 4 Schritten bis zur Aktivierung erledigt';
+      $('fs-schulleitung-pill').textContent = gremienOffen() ? 'Zugestimmt – Gremien in Klärung' : '';
+      $('fs-zaehler').textContent = erledigt + ' von 4 Schritten bis zur Aktivierung erledigt' + (gremienOffen() ? ', Zustimmung der Schulleitung liegt vor – weitere Gremien in Klärung' : '');
       $('fs-balken').style.width = (erledigt * 25) + '%';
       $('fs-balken').parentNode.setAttribute('aria-valuenow', String(erledigt));
     }
@@ -1062,7 +1095,7 @@
     }
 
     function renderPilot() {
-      $('pilot-version').textContent = data.pilot_version_aktuell || PILOT_VERSION;
+      $('pilot-version').textContent = pilotFassung(data.pilot_version_aktuell || PILOT_VERSION);
       var laeuft = pilotLaeuft(), v = data.verein;
       var st = $('pilot-stand');
       st.hidden = !data.pilot;
@@ -1071,7 +1104,7 @@
         st.textContent = '';
         st.appendChild(el('strong', '', laeuft ? 'Pilotvereinbarung angenommen.' : 'Pilotvereinbarung gekündigt.'));
         st.appendChild(document.createTextNode(laeuft
-          ? 'Am ' + datum(data.pilot.angenommen_am) + ' von ' + data.pilot.angenommen_name + ' (Version ' + data.pilot.version + ').'
+          ? 'Am ' + datum(data.pilot.angenommen_am) + ' von ' + data.pilot.angenommen_name + ' (' + pilotFassung(data.pilot.version) + ').'
           : 'Am ' + datum(data.pilot.gekuendigt_am) + (data.pilot.gekuendigt_name ? ' von ' + data.pilot.gekuendigt_name : '') + '.'));
       }
       var annehmbar = !laeuft && (v.status === 'registriert' || v.status === 'wartet_auf_schulleitung' || v.status === 'zustimmung_liegt_vor' || v.status === 'gremien_in_klaerung' || (v.status === 'pausiert' && v.status_grund === 'schulleitung_widerruf'));

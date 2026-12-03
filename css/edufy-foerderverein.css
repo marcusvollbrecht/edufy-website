@@ -236,3 +236,14 @@ body.fv-seite { min-height: 100vh; min-height: 100dvh; display: flex; flex-direc
     margin: 1mm auto 4mm; padding: 1.5mm 6mm; border: 1.5pt solid var(--ed-navy); border-radius: 3mm; }
   #druckvorlage .dv-klein { font-size: 10pt; color: var(--ed-slate); }
 }
+
+/* ================= F-015: Dashboard-Kopf kompakt, Zwischenschritt „Gremien in Klärung“ ================= */
+/* Band schmaler und Vereinsname kleiner, damit bei 150 % Zoom (853 × 480 CSS-px) „Ihre nächsten Schritte“ im ersten Bildschirm stehen */
+.ed-pagehead.fv-pagehead--kompakt { padding-block: clamp(1rem, .8rem + 1vw, 1.75rem); }
+.ed-root .fv-pagehead--kompakt h1 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); }
+.fv-pagehead--kompakt .ed-pagehead__aside { align-self: center; }
+.fv-pagehead--kompakt .ed-pill { font-family: var(--ed-font); letter-spacing: 0; }
+.fv-pagehead-status:has(.ed-pill:empty), body:has(#dashboard[hidden]) .fv-pagehead-status { display: none; }
+.ed-steps__title .ed-pill:empty { display: none; }
+/* Zwischenschritt: Schulleitung hat zugestimmt, weitere Gremien offen → eigene Markierung in Info-Farbe statt Akzent (plus Pill im Titel) */
+.ed-steps--vertical > li.fv-schritt--klaerung::before { background: var(--ed-info-bg); border-color: var(--ed-info); color: var(--ed-info); }

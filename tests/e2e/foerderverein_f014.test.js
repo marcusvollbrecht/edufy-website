@@ -46,8 +46,10 @@ const DASH_ZUSTAENDE = {
   pausiert: dash('pausiert', { grund: 'schulleitung_widerruf', sl: Object.assign(SL_ZU('nein', false, false), { zustand: 'widerrufen', widerrufen_am: iso(-1) }), pilot: PILOT })
 };
 
-async function neueSeite(browser, breite, stub) {
-  const ctx = await browser.newContext({ viewport: { width: breite, height: 900 } });
+const data_pilot = (d) => !!(d.pilot && !d.pilot.gekuendigt_am);
+
+async function neueSeite(browser, breite, stub, ctxOpt) {
+  const ctx = await browser.newContext(ctxOpt || { viewport: { width: breite, height: 900 } });
   const page = await ctx.newPage();
   const extern = [];
   const konsole = [];
@@ -127,7 +129,25 @@ async function grundchecks(r, name) {
         ok(info.naechste.indexOf('Sie müssen dafür nichts tun') !== -1, 'Nächste Schritte Gremien');
         const akt = await r.page.evaluate(() => document.querySelector('#fortschritt li.aktuell').id);
         ok(akt === 'fs-schulleitung', 'Fortschritt: Schulleitung noch aktuell bei offenen Gremien');
+        // F-015 (1): nicht gleichzeitig „Offen“ und „Zugestimmt am …“
+        const fs15 = await r.page.evaluate(() => ({ t: document.getElementById('fs-schulleitung-text').textContent, pill: document.getElementById('fs-schulleitung-pill').textContent, kl: document.getElementById('fs-schulleitung').classList.contains('fv-schritt--klaerung') }));
+        ok(fs15.t.indexOf('In Klärung. Zugestimmt am') === 0 && fs15.t.indexOf('Offen') === -1, 'F-015: Schritt 2 „In Klärung“ statt „Offen“ (' + fs15.t.slice(0, 40) + ')');
+        ok(fs15.pill === 'Zugestimmt – Gremien in Klärung' && fs15.kl, 'F-015: Zwischenschritt mit eigener Markierung');
+        ok(info.hinweis.indexOf('wann die zuständigen Gremien tagen') !== -1 && info.hinweis.indexOf('Werktag') === -1, 'F-015: Gremien-Hinweis neutral, ohne Frist');
       }
+      if (name !== 'gremien') {
+        const fs15 = await r.page.evaluate(() => ({ t: document.getElementById('fs-schulleitung-text').textContent, pill: document.getElementById('fs-schulleitung-pill').textContent }));
+        ok(fs15.t.indexOf('In Klärung') === -1 && fs15.pill === '' && !(fs15.t.indexOf('Offen.') === 0 && fs15.t.indexOf('Zugestimmt am') !== -1), name + ': F-015 Schritt 2 widerspruchsfrei');
+      }
+      // F-015 (2): kein technischer Versionsname der Pilotvereinbarung sichtbar
+      const sichtText = await r.page.evaluate(() => document.getElementById('dashboard').innerText + ' ' + document.querySelector('.ed-pagehead').innerText);
+      ok(sichtText.indexOf('pilotvereinbarung-entwurf') === -1, name + ': F-015 kein technischer Pilot-Versionsname');
+      ok((await r.page.textContent('#pilot-version')) === 'Entwurf, Stand 2. Dezember 2026', name + ': F-015 Fassung lesbar');
+      if (data_pilot(daten)) ok((await r.page.textContent('#pilot-stand')).indexOf('(Entwurf, Stand 2. Dezember 2026)') !== -1, name + ': F-015 angenommene Fassung lesbar');
+      // F-015 (4): keine Prozentangabe, Pilotdauer neutral
+      ok(sichtText.indexOf('%') === -1 && sichtText.indexOf('Prozent') === -1, name + ': F-015 keine Prozentangabe');
+      ok(sichtText.indexOf('6 Monate') === -1 && (await r.page.textContent('#pilot')).indexOf('Wie lange die Pilotphase dauert, steht noch nicht fest') !== -1, name + ': F-015 Pilotdauer neutral');
+      ok((await r.page.textContent('#status-badge')) === info.badge && info.badge.length > 0, name + ': F-015 Status im Seitenkopf');
       if (name === 'aktiv_ohne' || name === 'aktiv_mit') {
         ok(info.reihenfolge.indexOf('naechste,einladen') !== -1, name + ': Einladen direkt nach nächsten Schritten');
         ok(!info.slOffen && !info.pilotOffen && !info.fsOffen, name + ': erledigte Abschnitte eingeklappt');
@@ -179,6 +199,28 @@ async function grundchecks(r, name) {
       // axe mit aufgeklappter Vorschau
       await r.page.evaluate(() => { document.getElementById('sl-vorschau').open = true; });
       await axe(r.page, 'dashboard ' + name + ' ' + breite);
+      await r.ctx.close();
+    }
+  }
+
+  // ================= F-015 (3): 150 % Zoom – nächste Schritte im ersten Bildschirm =================
+  console.log('\n== Dashboard 150 % Zoom (853 × 480, Faktor 1,5)');
+  for (const name of Object.keys(DASH_ZUSTAENDE)) {
+    for (const theme of ['light', 'dark']) {
+      const r = await neueSeite(browser, 853, { user: { id: 'u1', user_metadata: {} }, rpc: { get_my_foerderverein: DASH_ZUSTAENDE[name] } }, { viewport: { width: 853, height: 480 }, deviceScaleFactor: 1.5 });
+      await r.page.addInitScript((t) => { try { localStorage.setItem('edufy-theme', t); } catch (e) {} }, theme);
+      await r.page.goto(BASE + 'dashboard-foerderverein.html');
+      await r.page.waitForSelector('#dashboard:not([hidden])');
+      const m = await r.page.evaluate(() => {
+        const h = document.getElementById('h-naechste').getBoundingClientRect();
+        const li = document.querySelector('#naechste-liste li').getBoundingClientRect();
+        const badge = document.getElementById('status-badge').getBoundingClientRect();
+        return { h: h.top >= 0 && h.bottom <= innerHeight, li: Math.round(li.bottom), vh: innerHeight, badge: badge.height > 0 && badge.bottom <= innerHeight };
+      });
+      ok(m.h && m.li <= m.vh && m.badge, name + ' ' + theme + ': nächste Schritte + Status im ersten Bildschirm (1. Punkt endet bei ' + m.li + ' von ' + m.vh + ' px)');
+      await grundchecks(r, '150 % ' + name + ' ' + theme);
+      if (theme === 'light' && name === 'gremien') await r.page.screenshot({ path: path.join(OUT, 'dash-gremien-zoom150.png') });
+      if (name === 'gremien' || name === 'registriert') await axe(r.page, 'dashboard 150 % ' + name + ' ' + theme);
       await r.ctx.close();
     }
   }
@@ -297,6 +339,8 @@ async function grundchecks(r, name) {
     const txt = await p.textContent('main');
     ok(txt.indexOf('keine persönlichen Daten') === -1 && txt.indexOf('Persönliche Angaben von dir erhalten sie nur, wenn du selbst Kontakt') !== -1, 'Schülerdaten-Satz nach K-2');
     ok(txt.indexOf('Für Eltern') !== -1 && (await p.getAttribute('#eltern a[href^="datenschutz.html"]', 'href')) === 'datenschutz.html#eltern-freigabe', 'Abschnitt Für Eltern mit Datenschutz-Link');
+    // F-015 (4): Eltern-Hinweis zur Beteiligung nur vorbereitet (Kommentar), bis Marcus entschieden hat; nie mit Prozentsatz
+    ok(txt.indexOf('Was hat der Förderverein davon') === -1 && txt.indexOf('%') === -1, 'F-015: Eltern-Hinweis zur Beteiligung nicht live, keine Prozentangabe');
     await p.fill('#code-eingabe', 'acde fhj');
     await p.click('#code-form button');
     ok((await p.textContent('#code-eingabe-err')).indexOf('8 Zeichen') !== -1, 'falscher Code: Feldfehler');
