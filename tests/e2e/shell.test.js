@@ -4,6 +4,7 @@
 // (Disclosure, Escape, Fokus-Rückgabe, nur ein Panel offen), Mobilmenü 390 px, kein Overflow, Klickflächen ≥ 44 px,
 // keine externen Requests, keine JS-Fehler, CSP-Verstöße = Fehler, Darstellung Hell/Dunkel/System (localStorage,
 // auch gesperrt), Suche → Fokus im Suchfeld, Abmelden-Knopf, ?beispiel=1 bleibt erhalten, „Lernen“ ausgeblendet,
+// G-010: kein Menü „Jobs & Ausbildung“, „Angebote“ nur einmal, „Darstellung“/„Abmelden“/Suche mit Text bzw. Namen + Tooltip,
 // ohne JavaScript bedienbar über den Footer, axe (WCAG 2.1 AA) für Header/Footer hell + dunkel.
 // Aufruf: node tests/e2e/shell.test.js
 'use strict';
@@ -22,8 +23,8 @@ const SEITEN = fs.readdirSync(C.REPO).filter((f) => f.endsWith('.html')).sort();
 // Menüknöpfe mit data-ed-current je Seite (Panel enthält die aktuelle Seite)
 const BEREICH = {
   'berufe.html': 'ed-nav-entdecken', 'studium.html': 'ed-nav-entdecken', 'foerderungen.html': 'ed-nav-entdecken',
-  'angebote.html': 'ed-nav-entdecken,ed-nav-jobs', 'navigator.html': 'ed-nav-orientieren', 'vergleich.html': 'ed-nav-orientieren',
-  'registrierung-unternehmen.html': 'ed-nav-jobs,ed-registrieren', 'registrierung-schueler.html': 'ed-registrieren',
+  'angebote.html': 'ed-nav-entdecken', 'navigator.html': 'ed-nav-orientieren', 'vergleich.html': 'ed-nav-orientieren',
+  'registrierung-unternehmen.html': 'ed-registrieren', 'registrierung-schueler.html': 'ed-registrieren',
   'registrierung-foerderverein.html': 'ed-registrieren', 'dashboard-schueler.html': 'ed-login', 'dashboard-foerderverein.html': 'ed-login'
 };
 // bekannte, nicht durch den Header verursachte Konsolenmeldungen ohne Supabase-Konfiguration
@@ -214,10 +215,11 @@ async function axe(page, label) {
       for (let i = 0; i < 5; i++) await p.keyboard.press('Tab');
       ok(await p.evaluate(() => document.activeElement.getAttribute('aria-controls') === 'ed-nav-orientieren') && !(await p.locator('#ed-nav-entdecken').isVisible()), 'Fokus verlässt Panel → Panel schließt');
       await p.keyboard.press('Enter');
-      await p.click('[aria-controls="ed-nav-jobs"]');
-      ok(!(await p.locator('#ed-nav-orientieren').isVisible()) && await p.locator('#ed-nav-jobs').isVisible(), 'immer nur ein Panel offen');
+      ok(await p.locator('#ed-nav-orientieren').isVisible(), 'Enter öffnet „Orientieren“');
+      await p.click('[aria-controls="ed-nav-entdecken"]');
+      ok(!(await p.locator('#ed-nav-orientieren').isVisible()) && await p.locator('#ed-nav-entdecken').isVisible(), 'immer nur ein Panel offen');
       await p.mouse.click(8, 700); // neutrale Stelle am Rand (Klick auf eine Karte würde die Detailansicht öffnen)
-      ok(!(await p.locator('#ed-nav-jobs').isVisible()), 'Klick außerhalb schließt');
+      ok(!(await p.locator('#ed-nav-entdecken').isVisible()), 'Klick außerhalb schließt');
       // Login-/Registrieren-Menü
       await p.focus('[aria-controls="ed-login"]');
       await p.keyboard.press('Enter');
@@ -352,13 +354,50 @@ async function axe(page, label) {
       ok(!(await p.locator('#btn-logout').isVisible()), 'Abmelden unsichtbar, solange abgemeldet');
       await p.evaluate(() => { document.getElementById('btn-logout').hidden = false; });
       ok(await p.locator('#btn-logout').isVisible() && !(await p.locator('[aria-controls="ed-login"]').isVisible()), 'angemeldet: Abmelden sichtbar, Login/Registrieren ausgeblendet');
+      ok((await p.locator('#btn-logout').innerText()).trim() === 'Abmelden', 'Desktop: Abmelden mit sichtbarem Text (G-010)');
       for (const w of [390, 320]) {
         await p.setViewportSize({ width: w, height: 800 });
+        ok(!(await p.locator('#btn-logout').isVisible()), w + ' px angemeldet: Abmelden im Menü (nicht als Nur-Symbol im Kopf)');
+        await p.click('[data-ed-menu]');
         const ov = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         const r = await p.locator('#btn-logout').boundingBox();
-        ok(ov <= 0 && r && r.height >= 44 && r.x + r.width <= w, w + ' px angemeldet: Abmelden im Fenster, ≥ 44 px, kein Overflow');
+        const txt = (await p.locator('#btn-logout').innerText()).trim();
+        ok(ov <= 0 && r && r.height >= 44 && r.x + r.width <= w && txt === 'Abmelden', w + ' px angemeldet: Abmelden im Menü sichtbar mit Text, ≥ 44 px, kein Overflow');
+        await p.click('[data-ed-menu]');
       }
       ok(s.fehler.length === 0 && s.extern.length === 0, 'Seitenbezogenes: keine Fehler/externen Requests ' + s.fehler.join(' | '));
+      await s.ctx.close();
+    }
+
+    // ---------- G-010: Menü ohne Doppelungen, Kopf-Knöpfe mit sichtbarem Text ----------
+    console.log('\n== G-010 Menü/Kopf');
+    {
+      const s = await neueSeite(browser);
+      const p = s.page;
+      await laden(p, 'berufe.html');
+      ok((await p.locator('#ed-nav-jobs').count()) === 0, 'kein Menü „Jobs & Ausbildung“ mehr');
+      const navAngebote = await p.$$eval('#ed-nav a[href="angebote.html"]', (as) => as.length);
+      ok(navAngebote === 1, 'Hauptnavigation: „Angebote“ genau einmal (' + navAngebote + ')');
+      ok((await p.$$eval('#ed-nav a[href="registrierung-unternehmen.html"]', (as) => as.length)) === 0, 'Hauptnavigation ohne „Für Unternehmen“');
+      ok((await p.$$eval('#ed-registrieren a[href="registrierung-unternehmen.html"], .ed-footer a[href="registrierung-unternehmen.html"]', (as) => as.length)) === 2, '„Unternehmen“ im Registrieren-Menü und im Footer');
+      for (const w of [1152, 1280, 1440]) {
+        await p.setViewportSize({ width: w, height: 800 });
+        const t = await p.locator('.ed-theme__toggle').innerText();
+        ok(t.trim() === 'Darstellung' && (await p.locator('.ed-theme__label').boundingBox()).width > 40, w + ' px: „Darstellung“ als sichtbarer Text');
+        const name = await p.evaluate(() => { const a = document.querySelector('.ed-header__search'); return [a.textContent.trim(), a.getAttribute('title'), a.getAttribute('aria-label')]; });
+        ok(name[0] === 'Berufe suchen' && name[1] === 'Berufe durchsuchen' && name[2] === null, w + ' px: Suche mit Namen aus Text + Tooltip ' + JSON.stringify(name));
+        ok(((await p.locator('.ed-header__search-text').boundingBox()).width > 20) === (w >= 1280), w + ' px: Suchtext ' + (w >= 1280 ? 'sichtbar' : 'nur Symbol + Tooltip'));
+        const zeile = await p.evaluate(() => {
+          const kinder = Array.from(document.querySelectorAll('.ed-header__inner > *')).filter((e) => e.getClientRects().length);
+          const tops = kinder.map((e) => Math.round(e.getBoundingClientRect().top));
+          return { eins: Math.max(...tops) - Math.min(...tops) < 20, ov: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        });
+        ok(zeile.eins && zeile.ov <= 0, w + ' px: Kopf einzeilig, kein Overflow ' + JSON.stringify(zeile));
+      }
+      await p.setViewportSize({ width: 390, height: 800 });
+      await p.click('[data-ed-menu]');
+      ok(await p.locator('.ed-theme__label').isVisible(), '390 px: „Darstellung“ im Menü mit Text');
+      ok(s.fehler.length === 0, 'G-010: keine Fehler ' + s.fehler.join(' | '));
       await s.ctx.close();
     }
 

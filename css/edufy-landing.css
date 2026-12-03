@@ -71,9 +71,51 @@
 .lp-feature-link:hover { background: var(--ed-soft); }
 .ed-root .lp-feature-link:hover .ed-feature__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
+/* Schülerblock unter dem Hero (G-010): Kacheln + Hinweis Schülerkonto, Anrede „du“ */
+.lp-start { padding-bottom: var(--ed-space-6); }
+.lp-konto {
+  display: flex; gap: var(--ed-space-2); align-items: flex-start; max-width: 52rem;
+  margin: var(--ed-space-4) auto 0; color: var(--ed-text); text-align: left;
+}
+.lp-konto .ed-icon { flex: none; margin-top: .15em; color: var(--ed-text); --ed-icon-accent: var(--ed-accent); }
+.lp-konto a { font-weight: var(--ed-fw-semibold); white-space: nowrap; }
+@media (min-width: 64rem) { .lp-konto { justify-content: center; } }
+
+/* ================= Einklappbare Abschnitte (G-010) =================
+ * Markup: section[data-lp-fold] > .ed-container > .ed-section__head (h2 + Teaser) + .lp-fold__body#…-mehr
+ * JS (index.html) macht die h2 zum Knopf (h2 > button.lp-fold__btn[aria-expanded][aria-controls]) und klappt zu;
+ * ohne JS bleibt alles offen. Kreis um den Pfeil: Rand --ed-control (Hell 4,71 / 4,31 / 4,04 auf Karte / Seite /
+ * Alt-Fläche, Dunkel ≥ 5,65; auf Navy --ed-dark-control 11,20) – Bedienelement-Rand ≥ 3 : 1. */
+.lp-fold { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.lp-fold .ed-section__head { margin-bottom: 0; }
+.lp-fold__body { margin-top: var(--ed-space-5); }
+.lp-fold__btn {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ed-space-3); width: 100%;
+  min-height: var(--ed-tap); margin: 0; padding: 0; border: 0; background: transparent; color: inherit;
+  font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer;
+}
+.lp-fold__btn:hover > span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.lp-fold__icon {
+  display: grid; place-items: center; flex: none; width: var(--ed-tap); height: var(--ed-tap);
+  border: 2px solid var(--ed-control); border-radius: 50%; background: var(--ed-surface); color: var(--ed-text);
+}
+.lp-dark .lp-fold__icon { background: transparent; }
+.lp-fold__icon .ed-icon { width: 1.25rem; height: 1.25rem; --ed-icon-accent: currentColor; transition: rotate var(--ed-dur) var(--ed-ease); }
+.lp-fold__btn[aria-expanded="true"] .lp-fold__icon .ed-icon { rotate: 180deg; }
+.lp-fold__btn:hover .lp-fold__icon { background: var(--ed-soft); }
+.lp-center .lp-fold__btn { justify-content: center; }
+@media (max-width: 47.99rem) { .lp-fold__btn br { display: none; } }
+/* hidden="until-found": Inhalt bleibt für die Browsersuche auffindbar (Basis setzt [hidden] sonst auf display:none) */
+.ed-root .lp-fold__body[hidden="until-found"] { display: block !important; }
+@media print {
+  .ed-root .lp-fold__body[hidden] { display: block !important; content-visibility: visible; }
+  .lp-fold__icon { display: none; }
+}
+
 /* ================= Überblick (bisheriger Hero-Inhalt: Zahlen mit Fußnoten) ================= */
 .lp-intro { display: grid; gap: var(--ed-space-5); align-items: start; }
-.lp-intro h2 { max-width: 18ch; }
+.lp-intro :is(h2, h3) { max-width: 18ch; }
+.lp-intro .lp-intro__title { font-size: var(--ed-fs-2xl); }
 .lp-intro .ed-row { margin-top: var(--ed-space-5); }
 @media (min-width: 64rem) { .lp-intro { grid-template-columns: 1fr 1.1fr; gap: var(--ed-space-7); } }
 .lp-stats { display: grid; gap: var(--ed-space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
@@ -182,6 +224,7 @@
 .lp-wl { max-width: 50rem; margin-inline: auto; }
 .lp-wl .ed-section__head { justify-items: center; text-align: center; }
 .lp-wl .ed-section__head p { max-width: 36rem; }
+.lp-wl__schueler { margin-bottom: var(--ed-space-4); }
 .lp-wl .ed-tabs { flex-direction: column; flex-wrap: nowrap; }
 .lp-wl .ed-tab { flex: 1 1 auto; }
 @media (min-width: 40rem) { .lp-wl .ed-tabs { flex-direction: row; } }

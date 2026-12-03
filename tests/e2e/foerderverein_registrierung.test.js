@@ -187,7 +187,11 @@ const h1 = page => page.textContent('h1');
       ok(href && decodeURIComponent(href).includes('Goethe-Gymnasium Musterstadt, 50667') && decodeURIComponent(href).includes('thomas@example.org'), 'mailto mit Schule, PLZ, Konto');
       ok(updateBody && updateBody.data && updateBody.data.registrierung === null && updateBody.data.vorname === null && updateBody.data.nachname === null, 'Metadaten gelöscht ' + JSON.stringify(updateBody));
       ok((await page.textContent('#status')).includes('wieder gelöscht'), 'Hinweis auf Löschung');
+      // G-010: mobil steht „Abmelden“ im Menü (mit Text), Desktop rechts im Kopf
+      const menue = page.locator('[data-ed-menu]');
+      if (await menue.isVisible()) await menue.click();
       ok(await page.isVisible('#btn-logout'), 'Abmelden sichtbar');
+      if (await menue.isVisible()) await menue.click();
       await noHScroll(page, width, 'Fehlerseite');
       const st = await smallTargets(page);
       ok(st.length === 0, 'Klickflächen ' + JSON.stringify(st));

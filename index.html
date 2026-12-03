@@ -84,7 +84,7 @@
             <li><a href="berufe.html" data-keep-qs>Berufe<small>Ausbildungsberufe mit Dauer und Vergütung</small></a></li>
             <li><a href="studium.html" data-keep-qs>Studium<small>Studiengänge und Hochschularten</small></a></li>
             <li><a href="foerderungen.html" data-keep-qs>Förderungen<small>BAföG, Stipendien und Zuschüsse</small></a></li>
-            <li><a href="angebote.html">Angebote<small>Praktika und Ausbildungsplätze</small></a></li>
+            <li><a href="angebote.html">Angebote<small>Praktika, Ausbildung, duales Studium</small></a></li>
           </ul>
         </li>
         <li class="ed-nav__item">
@@ -94,17 +94,10 @@
             <li><a href="vergleich.html" data-keep-qs>Vergleichen<small>Berufe und Studiengänge nebeneinander</small></a></li>
           </ul>
         </li>
-        <li class="ed-nav__item">
-          <button class="ed-nav__toggle" type="button" aria-expanded="false" aria-controls="ed-nav-jobs" data-ed-toggle>Jobs &amp; Ausbildung<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-unten"/></svg></button>
-          <ul class="ed-nav__panel" id="ed-nav-jobs" hidden>
-            <li><a href="angebote.html">Angebote für Schüler<small>Praktika, Ausbildung, duales Studium</small></a></li>
-            <li><a href="registrierung-unternehmen.html">Für Unternehmen<small>Pilotphase: Zugang anfragen</small></a></li>
-          </ul>
-        </li>
       </ul>
     </nav>
     <div class="ed-header__tools">
-      <a class="ed-header__icon ed-header__search" href="berufe.html#q" data-ed-search aria-label="Suche: Berufe durchsuchen"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-suche"/></svg></a>
+      <a class="ed-header__icon ed-header__search" href="berufe.html#q" data-ed-search title="Berufe durchsuchen"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-suche"/></svg><span class="ed-header__search-text">Berufe suchen</span></a>
     </div>
     <div class="ed-header__auth" id="ed-auth">
       <div class="ed-nav__item ed-theme">
@@ -148,7 +141,7 @@
     <div>
       <p class="lp-badge">Im Aufbau – Pilotstart in Vorbereitung</p>
       <h1 class="ed-hero__title" id="hero-title">Dein Kompass für <span class="ed-hl">Bildung</span> und <span class="ed-hl">Beruf.</span></h1>
-      <p class="ed-hero__lead">Edufy verbindet Schülerinnen und Schüler, Eltern, Schulen, Fördervereine und Unternehmen. Geplant sind Notenprofil, Berufsorientierung, Überblick über Förderungen und Praktikumsangebote – kostenlos für Schülerinnen und Schüler.</p>
+      <p class="ed-hero__lead">Ausbildungsberufe, Studiengänge, Förderungen und der Bildungsweg-Navigator: Das kannst du schon jetzt nutzen – kostenlos und ohne Anmeldung. Geplant sind zum Beispiel Notenprofil und Interessen-Check.</p>
       <div class="ed-hero__actions">
         <a class="ed-btn ed-btn--accent ed-btn--lg" href="navigator.html" data-keep-qs>Jetzt Orientierung starten<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></a>
         <a class="ed-btn ed-btn--secondary ed-btn--lg" href="#ziele">So funktioniert Edufy</a>
@@ -174,255 +167,258 @@
   </div>
 </section>
 
-<div class="ed-container">
+<div class="ed-container lp-start" id="start">
   <ul class="ed-features lp-features" aria-label="So hilft dir Edufy">
-    <li class="ed-feature"><a class="lp-feature-link" href="berufe.html" data-keep-qs><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-beruf"/></svg></span><span><span class="ed-feature__title">Berufe entdecken</span><span class="ed-feature__text">Vielfalt verstehen</span></span></a></li>
-    <li class="ed-feature"><a class="lp-feature-link" href="navigator.html" data-keep-qs><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-staerken"/></svg></span><span><span class="ed-feature__title">Stärken erkennen</span><span class="ed-feature__text">Talente nutzen</span></span></a></li>
-    <li class="ed-feature"><a class="lp-feature-link" href="vergleich.html" data-keep-qs><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-weg"/></svg></span><span><span class="ed-feature__title">Weg finden</span><span class="ed-feature__text">Passende Bildung &amp; Ausbildung</span></span></a></li>
-    <li class="ed-feature"><a class="lp-feature-link" href="angebote.html"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-durchstarten"/></svg></span><span><span class="ed-feature__title">Durchstarten</span><span class="ed-feature__text">In deinen Beruf</span></span></a></li>
+    <li class="ed-feature"><a class="lp-feature-link" href="berufe.html" data-keep-qs><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-beruf"/></svg></span><span><span class="ed-feature__title">Berufe entdecken</span><span class="ed-feature__text">Ausbildung mit Vergütung</span></span></a></li>
+    <li class="ed-feature"><a class="lp-feature-link" href="navigator.html" data-keep-qs><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-weg"/></svg></span><span><span class="ed-feature__title">Weg finden</span><span class="ed-feature__text">Schule, Klasse, Interesse</span></span></a></li>
+    <li class="ed-feature"><a class="lp-feature-link" href="vergleich.html" data-keep-qs><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-vergleich"/></svg></span><span><span class="ed-feature__title">Vergleichen</span><span class="ed-feature__text">Bis zu drei nebeneinander</span></span></a></li>
+    <li class="ed-feature"><a class="lp-feature-link" href="foerderungen.html" data-keep-qs><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span><span><span class="ed-feature__title">Förderungen</span><span class="ed-feature__text">BAföG, Stipendien &amp; Co.</span></span></a></li>
   </ul>
+  <p class="lp-konto"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-merken"/></svg><span>Merkliste und Plan speichern? Dafür gibt es das kostenlose Schülerkonto – ab 12 Jahren, unter 16 mit Freigabe deiner Eltern per E-Mail. <a href="registrierung-schueler.html">Schülerkonto anlegen</a></span></p>
 </div>
 
-<section class="ed-section" id="ueberblick" aria-labelledby="ueberblick-h">
-  <div class="ed-container">
-    <div class="lp-intro reveal">
-      <div>
-        <h2 id="ueberblick-h">Vom Schulzeugnis zum <span class="ed-hl">Traumberuf.</span> Alles an einem Ort.</h2>
-        <div class="ed-row">
-          <a href="#waitlist" class="ed-btn">Jetzt vorregistrieren<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></a>
-          <a href="#funktionen" class="ed-btn ed-btn--secondary">Mehr erfahren</a>
-        </div>
-      </div>
-      <ul class="lp-stats">
-        <li class="lp-stat"><strong>über 11 Mio.</strong><span>Schülerinnen und Schüler in Deutschland<sup>1</sup></span></li>
-        <li class="lp-stat"><strong>rund 32.800</strong><span>allgemeinbildende Schulen<sup>1</sup></span></li>
-        <li class="lp-stat"><strong>rund 54.400</strong><span>unbesetzte Ausbildungsstellen 2025<sup>2</sup></span></li>
-        <li class="lp-stat"><strong>0 €</strong><span>für Schülerinnen und Schüler</span></li>
-      </ul>
-    </div>
-    <p class="ed-fine lp-src"><sup>1</sup> Statistisches Bundesamt (Destatis), Schuljahr 2024/25 (alle Schularten, vorläufig) bzw. 2025/26 (allgemeinbildende Schulen). <sup>2</sup> BIBB, Ausbildungsmarkt zum 30.09.2025.</p>
-  </div>
-</section>
-
-<section class="ed-section ed-section--alt" id="problem" aria-labelledby="problem-h">
-  <div class="ed-container">
-    <div class="ed-section__head reveal">
-      <span class="ed-eyebrow">Die Ausgangslage</span>
-      <h2 id="problem-h">Fünf Hürden auf dem Weg in den Beruf.</h2>
-      <p>Schülerinnen und Schüler, Eltern, Schulen und Unternehmen stehen vor ähnlichen Fragen – bisher meist getrennt voneinander.</p>
-    </div>
-    <div class="ed-grid ed-grid--3 reveal">
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-bildung"/></svg></span>
-        <h3>Schülerinnen und Schüler – viele Infos, wenig Überblick</h3>
-        <p>53 % der Jugendlichen fühlen sich vom Informationsangebot zur Berufswahl überfordert (Bertelsmann Stiftung, Jugendbefragung 2022).</p>
-      </div>
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile ed-icon-tile--accent"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg></span>
-        <h3>Eltern – die wichtigsten Ratgeber</h3>
-        <p>Für 73 % der Jugendlichen sind die Eltern die wichtigste Unterstützung bei der Berufswahl (Bertelsmann Stiftung, 2022). Viele Eltern kennen vor allem den Weg über das Studium – dabei bieten auch Ausbildung und Aufstiegsfortbildung wie Meister oder Fachwirt sehr gute Perspektiven.</p>
-      </div>
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg></span>
-        <h3>Unternehmen – offene Ausbildungsstellen</h3>
-        <p>Rund 54.400 Ausbildungsstellen blieben 2025 unbesetzt (BIBB, Stand 30.09.2025). Viele Betriebe erreichen Schülerinnen und Schüler erst spät.</p>
-      </div>
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile ed-icon-tile--accent"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-schule"/></svg></span>
-        <h3>Schulen – viel Handarbeit</h3>
-        <p>Schulen organisieren Praktika oft noch mit viel Handarbeit.</p>
-      </div>
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span>
-        <h3>Förderungen sind oft unbekannt</h3>
-        <p>BAföG, BAB, Stipendien, Meisterprämien: Viele Angebote sind kompliziert und wenig bekannt. Edufy will helfen, den Überblick zu behalten.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ed-section lp-dark ed-on-dark" id="ziele" aria-labelledby="ziele-h">
+<section class="ed-section lp-dark ed-on-dark lp-fold" data-lp-fold id="ziele" aria-labelledby="ziele-h">
   <div class="ed-container">
     <div class="ed-section__head reveal">
       <span class="ed-eyebrow">Die Idee</span>
       <h2 id="ziele-h">Eine Plattform. Vier Zielgruppen.</h2>
       <p>Schülerinnen und Schüler entdecken ihren Weg. Unternehmen stellen sich und ihre Angebote vor. Schulen und Fördervereine profitieren mit.</p>
     </div>
-    <div class="ed-grid ed-grid--2 reveal">
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-bildung"/></svg></span>
-        <h3>Schülerinnen, Schüler &amp; Eltern – kostenlos</h3>
-        <ul class="lp-list">
-          <li>Notenprofil mit Gap-Analyse zum Wunschberuf</li>
-          <li>Interessen-Check mit Berufsvorschlägen und Begründung</li>
-          <li>Bildungsweg-Navigator: Wege nach der Schule im Überblick</li>
-          <li>Überblick über Förderungen wie BAföG, Stipendien und Meisterprämien je Bundesland</li>
-          <li>Praktikumssuche und digitales Praktikumstagebuch</li>
-          <li>Passende Nachhilfe finden (geplant)</li>
-        </ul>
-        <p class="lp-links"><a href="berufe.html">Berufe entdecken</a><a href="navigator.html">Bildungsweg-Navigator</a><a href="registrierung-schueler.html">Schülerkonto anlegen</a></p>
+    <div class="lp-fold__body" id="ziele-mehr">
+      <div class="ed-grid ed-grid--2 reveal">
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-bildung"/></svg></span>
+          <h3>Schülerinnen, Schüler &amp; Eltern – kostenlos</h3>
+          <ul class="lp-list">
+            <li>Notenprofil mit Gap-Analyse zum Wunschberuf</li>
+            <li>Interessen-Check mit Berufsvorschlägen und Begründung</li>
+            <li>Bildungsweg-Navigator: Wege nach der Schule im Überblick</li>
+            <li>Überblick über Förderungen wie BAföG, Stipendien und Meisterprämien je Bundesland</li>
+            <li>Praktikumssuche und digitales Praktikumstagebuch</li>
+            <li>Passende Nachhilfe finden (geplant)</li>
+          </ul>
+          <p class="lp-links"><a href="berufe.html">Berufe entdecken</a><a href="navigator.html">Bildungsweg-Navigator</a><a href="registrierung-schueler.html">Schülerkonto anlegen</a></p>
+        </div>
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg></span>
+          <h3>Unternehmen</h3>
+          <ul class="lp-list">
+            <li>Unternehmensprofil (Videos und Azubi-Berichte geplant)</li>
+            <li>Ausbildungs- und Praktikumsangebote veröffentlichen</li>
+            <li>Anonyme Statistik je Partnerschule – zunächst Zahl der aktiven Konten je Klassenstufe (Interessen-Statistik geplant)</li>
+            <li>Kontaktaufnahme durch interessierte Schülerinnen und Schüler (in Vorbereitung)</li>
+            <li>Kontaktdaten nur, wenn Jugendliche selbst Kontakt aufnehmen – unter 16 nur mit Freigabe der Eltern</li>
+          </ul>
+          <p class="lp-links"><a href="registrierung-unternehmen.html">Als Unternehmen registrieren</a><a href="angebote.html">Angebote ansehen</a></p>
+        </div>
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderverein"/></svg></span>
+          <h3>Schulen &amp; Fördervereine</h3>
+          <ul class="lp-list">
+            <li>Der Förderverein wird an den Einnahmen beteiligt, die Edufy mit Unternehmen über die Schule erzielt (nach der für Unternehmen kostenlosen Pilotphase)</li>
+            <li>Praktikumsverwaltung digital (geplant)</li>
+            <li>Fertige Materialien zur Berufsorientierung für Lehrkräfte (geplant)</li>
+            <li>Start nur mit Zustimmung der Schulleitung</li>
+          </ul>
+          <p class="lp-links"><a href="registrierung-foerderverein.html">Förderverein registrieren</a></p>
+        </div>
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-lernen"/></svg></span>
+          <h3>Nachhilfe &amp; Lernplattformen (geplant)</h3>
+          <ul class="lp-list">
+            <li>Nachhilfelehrkräfte mit Profil und Bewertungen</li>
+            <li>Nachhilfeinstitute mit ihren Angeboten</li>
+            <li>Digitale Lernplattformen</li>
+            <li>Passende Angebote direkt aus der Gap-Analyse</li>
+          </ul>
+        </div>
       </div>
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg></span>
-        <h3>Unternehmen</h3>
-        <ul class="lp-list">
-          <li>Unternehmensprofil (Videos und Azubi-Berichte geplant)</li>
-          <li>Ausbildungs- und Praktikumsangebote veröffentlichen</li>
-          <li>Anonyme Statistik je Partnerschule – zunächst Zahl der aktiven Konten je Klassenstufe (Interessen-Statistik geplant)</li>
-          <li>Kontaktaufnahme durch interessierte Schülerinnen und Schüler (in Vorbereitung)</li>
-          <li>Kontaktdaten nur, wenn Jugendliche selbst Kontakt aufnehmen – unter 16 nur mit Freigabe der Eltern</li>
-        </ul>
-        <p class="lp-links"><a href="registrierung-unternehmen.html">Als Unternehmen registrieren</a><a href="angebote.html">Angebote ansehen</a></p>
-      </div>
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderverein"/></svg></span>
-        <h3>Schulen &amp; Fördervereine</h3>
-        <ul class="lp-list">
-          <li>Der Förderverein wird an den Einnahmen beteiligt, die Edufy mit Unternehmen über die Schule erzielt (nach der für Unternehmen kostenlosen Pilotphase)</li>
-          <li>Praktikumsverwaltung digital (geplant)</li>
-          <li>Fertige Materialien zur Berufsorientierung für Lehrkräfte (geplant)</li>
-          <li>Start nur mit Zustimmung der Schulleitung</li>
-        </ul>
-        <p class="lp-links"><a href="registrierung-foerderverein.html">Förderverein registrieren</a></p>
-      </div>
-      <div class="ed-card lp-card">
-        <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-lernen"/></svg></span>
-        <h3>Nachhilfe &amp; Lernplattformen (geplant)</h3>
-        <ul class="lp-list">
-          <li>Nachhilfelehrkräfte mit Profil und Bewertungen</li>
-          <li>Nachhilfeinstitute mit ihren Angeboten</li>
-          <li>Digitale Lernplattformen</li>
-          <li>Passende Angebote direkt aus der Gap-Analyse</li>
-        </ul>
-      </div>
-    </div>
-    <p class="ed-small lp-center lp-note-top reveal">Edufy befindet sich im internen Test, der Pilot ist in Vorbereitung. Die verlinkten Bereiche sind Vorabversionen und können sich noch ändern; weitere Funktionen starten schrittweise ab der Pilotphase.</p>
-  </div>
-</section>
-
-<section class="ed-section" id="funktionen" aria-labelledby="funktionen-h">
-  <div class="ed-container">
-    <div class="ed-section__head reveal">
-      <span class="ed-eyebrow">Funktionen</span>
-      <h2 id="funktionen-h">Was Edufy für Schülerinnen und Schüler plant.</h2>
-      <p>Geplante Funktionen: Noten, Bildungswege, Förderungen und Praktika in einem persönlichen Pfad.</p>
-    </div>
-    <div class="ed-grid lp-feat-grid reveal">
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-perspektive"/></svg></span><h3>Notenprofil &amp; Gap-Analyse</h3><p>Noten eingeben, Zielberuf wählen – Edufy zeigt, in welchen Fächern noch Luft nach oben ist.</p></div>
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-interesse"/></svg></span><h3>Interessen &amp; Persönlichkeit</h3><p>15 spielerische Fragen zu Interessen und Gewohnheiten – daraus entstehen Berufsvorschläge mit Begründung.</p></div>
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-navigator"/></svg></span><h3>Bildungsweg-Navigator</h3><p>Wege von der Hauptschule bis zum Studium – nach Bundesland gefiltert, mit Verdienstbeispielen aus amtlichen Statistiken.</p></div>
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span><h3>Förderungen im Überblick</h3><p>BAföG, BAB, Stipendien, Meisterprämien – als Überblick im Pfad. Unverbindliche Orientierung, keine Antragsprüfung.</p></div>
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-beruf"/></svg></span><h3>Praktikum &amp; Tagebuch</h3><p>Praktikumsplatz finden, bewerben, digitales Tagebuch führen – daraus entsteht ein persönliches Stärkenprofil.</p></div>
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-staerken"/></svg></span><h3>Fortschritt &amp; Motivation</h3><p>Fortschrittsbalken, Abzeichen und Lernpfade – der Weg zum Zielberuf wird sichtbar.</p></div>
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-lernen"/></svg></span><h3>Nachhilfe finden</h3><p>Direkt aus der Gap-Analyse passende Nachhilfeangebote finden (geplant).</p></div>
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg></span><h3>Zugang für Eltern</h3><p>Eltern verknüpfen ihr Konto mit dem ihres Kindes (geplant): gemeinsam Wege erkunden, Verdienste vergleichen, Förderungen finden.</p></div>
-      <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-kalender"/></svg></span><h3>Erinnerungen</h3><p>Hinweise auf neue Praktikumsplätze, Bewerbungsfristen und Stipendien (geplant).</p></div>
+      <p class="ed-small lp-center lp-note-top reveal">Edufy befindet sich im internen Test, der Pilot ist in Vorbereitung. Die verlinkten Bereiche sind Vorabversionen und können sich noch ändern; weitere Funktionen starten schrittweise ab der Pilotphase.</p>
     </div>
   </div>
 </section>
 
-<section class="ed-section ed-section--alt" id="wege" aria-labelledby="wege-h">
+<section class="ed-section ed-section--alt lp-fold" data-lp-fold id="wege" aria-labelledby="wege-h">
   <div class="ed-container">
     <div class="ed-section__head reveal">
       <span class="ed-eyebrow">Bildungsweg-Navigator</span>
       <h2 id="wege-h">Meister, Techniker, Fachwirt:<br>Gute Verdienstchancen auch ohne Studium.</h2>
       <p>Vollzeitbeschäftigte mit Meister-, Techniker- oder Fachschulabschluss verdienten im April 2025 im Schnitt 5.405 € brutto im Monat – etwas mehr als mit Bachelorabschluss (5.289 €). Mit Masterabschluss waren es 7.019 €. (Statistisches Bundesamt, Verdiensterhebung April 2025; Durchschnittswerte ohne Sonderzahlungen – der eigene Verdienst hängt stark von Beruf, Branche und Region ab.)</p>
     </div>
-    <div class="lp-wege reveal">
-      <div class="lp-weg lp-weg--studium">
-        <h3 class="lp-weg__head">Pfad A – Gymnasium</h3>
-        <div class="lp-weg__body">
-          <ol class="lp-weg__steps">
-            <li>Gymnasium Kl. 5–12/13</li>
-            <li>Abitur</li>
-            <li>Studium 3–5 Jahre</li>
-            <li>Bachelor / Master</li>
-          </ol>
-          <p class="lp-weg__sal">Bachelor Ø 5.289 € · Master Ø 7.019 €</p>
+    <div class="lp-fold__body" id="wege-mehr">
+      <div class="lp-wege reveal">
+        <div class="lp-weg lp-weg--studium">
+          <h3 class="lp-weg__head">Pfad A – Gymnasium</h3>
+          <div class="lp-weg__body">
+            <ol class="lp-weg__steps">
+              <li>Gymnasium Kl. 5–12/13</li>
+              <li>Abitur</li>
+              <li>Studium 3–5 Jahre</li>
+              <li>Bachelor / Master</li>
+            </ol>
+            <p class="lp-weg__sal">Bachelor Ø 5.289 € · Master Ø 7.019 €</p>
+          </div>
+        </div>
+        <div class="lp-weg lp-weg--verein">
+          <h3 class="lp-weg__head">Pfad B – IHK-Aufstieg</h3>
+          <div class="lp-weg__body">
+            <ol class="lp-weg__steps">
+              <li>Realschule</li>
+              <li>Ausbildung 2–3 Jahre</li>
+              <li>IHK Fachwirt (DQR-Niveau 6 – wie Bachelor)</li>
+              <li>IHK Betriebswirt (DQR-Niveau 7 – wie Master)</li>
+            </ol>
+            <p class="lp-weg__sal">Ø 5.405 € / Monat*</p>
+          </div>
+        </div>
+        <div class="lp-weg lp-weg--ausbildung">
+          <h3 class="lp-weg__head">Pfad C – Handwerksmeister</h3>
+          <div class="lp-weg__body">
+            <ol class="lp-weg__steps">
+              <li>Haupt- / Realschule</li>
+              <li>Ausbildung im Handwerk</li>
+              <li>Gesellenbrief</li>
+              <li>Meister (DQR-Niveau 6 – wie Bachelor)</li>
+            </ol>
+            <p class="lp-weg__sal">Ø 5.405 € / Monat*</p>
+          </div>
+        </div>
+        <div class="lp-weg lp-weg--foerderung">
+          <h3 class="lp-weg__head">Pfad D – Zweiter Bildungsweg</h3>
+          <div class="lp-weg__body">
+            <ol class="lp-weg__steps">
+              <li>Hauptschule</li>
+              <li>Ausbildung + Berufserfahrung</li>
+              <li>Abendgymnasium / Kolleg</li>
+              <li>Abitur → Studium möglich</li>
+            </ol>
+            <p class="lp-weg__sal">Flexibel – kein Abschluss ist endgültig</p>
+          </div>
         </div>
       </div>
-      <div class="lp-weg lp-weg--verein">
-        <h3 class="lp-weg__head">Pfad B – IHK-Aufstieg</h3>
-        <div class="lp-weg__body">
-          <ol class="lp-weg__steps">
-            <li>Realschule</li>
-            <li>Ausbildung 2–3 Jahre</li>
-            <li>IHK Fachwirt (DQR-Niveau 6 – wie Bachelor)</li>
-            <li>IHK Betriebswirt (DQR-Niveau 7 – wie Master)</li>
-          </ol>
-          <p class="lp-weg__sal">Ø 5.405 € / Monat*</p>
-        </div>
-      </div>
-      <div class="lp-weg lp-weg--ausbildung">
-        <h3 class="lp-weg__head">Pfad C – Handwerksmeister</h3>
-        <div class="lp-weg__body">
-          <ol class="lp-weg__steps">
-            <li>Haupt- / Realschule</li>
-            <li>Ausbildung im Handwerk</li>
-            <li>Gesellenbrief</li>
-            <li>Meister (DQR-Niveau 6 – wie Bachelor)</li>
-          </ol>
-          <p class="lp-weg__sal">Ø 5.405 € / Monat*</p>
-        </div>
-      </div>
-      <div class="lp-weg lp-weg--foerderung">
-        <h3 class="lp-weg__head">Pfad D – Zweiter Bildungsweg</h3>
-        <div class="lp-weg__body">
-          <ol class="lp-weg__steps">
-            <li>Hauptschule</li>
-            <li>Ausbildung + Berufserfahrung</li>
-            <li>Abendgymnasium / Kolleg</li>
-            <li>Abitur → Studium möglich</li>
-          </ol>
-          <p class="lp-weg__sal">Flexibel – kein Abschluss ist endgültig</p>
-        </div>
-      </div>
+      <p class="ed-fine lp-src">* Durchschnittlicher Bruttomonatsverdienst von Vollzeitbeschäftigten mit Meister-, Techniker- oder Fachschulabschluss, April 2025, ohne Sonderzahlungen. Quelle: Statistisches Bundesamt (Destatis), Pressemitteilung vom 25.03.2026. Einzelwerte für Fachwirt, Betriebswirt oder einzelne Handwerke weist diese Statistik nicht aus.</p>
     </div>
-    <p class="ed-fine lp-src">* Durchschnittlicher Bruttomonatsverdienst von Vollzeitbeschäftigten mit Meister-, Techniker- oder Fachschulabschluss, April 2025, ohne Sonderzahlungen. Quelle: Statistisches Bundesamt (Destatis), Pressemitteilung vom 25.03.2026. Einzelwerte für Fachwirt, Betriebswirt oder einzelne Handwerke weist diese Statistik nicht aus.</p>
   </div>
 </section>
 
-<section class="ed-section lp-dark ed-on-dark" id="netzwerk" aria-labelledby="netzwerk-h">
-  <div class="ed-container lp-center">
-    <div class="ed-section__head reveal">
-      <span class="ed-eyebrow">Zusammenspiel</span>
-      <h2 id="netzwerk-h">So wirkt Edufy zusammen.</h2>
-      <p>Fördervereine laden Schülerinnen und Schüler ein – Jugendliche entdecken Angebote – Unternehmen stellen sich vor – der Förderverein der Schule wird beteiligt.</p>
-    </div>
-    <ol class="lp-flow reveal">
-      <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderverein"/></svg></span><p>Fördervereine<br>laden<br>ein</p></li>
-      <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
-      <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg></span><p>Jugendliche &amp;<br>Eltern nutzen<br>Edufy</p></li>
-      <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
-      <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-orientierung"/></svg></span><p>Edufy zeigt<br>passende<br>Angebote</p></li>
-      <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
-      <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg></span><p>Unternehmen<br>stellen sich<br>vor</p></li>
-      <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
-      <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span><p>Förderverein<br>wird<br>beteiligt</p></li>
-      <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
-      <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-durchstarten"/></svg></span><p>Mehr Schulen<br>werden<br>Partner</p></li>
-    </ol>
-    <p class="lp-insight reveal">Mehr Schulen → mehr Orientierung für Jugendliche → mehr Ausbildungsangebote → mehr Unterstützung für Fördervereine</p>
-    <p class="lp-privacy reveal"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-datenschutz"/></svg><span>Wir verkaufen keine Daten. Unternehmen sehen nur anonyme Statistiken. Persönliche Angaben erhalten sie erst, wenn eine Schülerin oder ein Schüler selbst Kontakt aufnimmt.</span></p>
-  </div>
-</section>
-
-<section class="ed-section" id="foerderung" aria-labelledby="foerderung-h">
+<section class="ed-section lp-fold" data-lp-fold id="foerderung" aria-labelledby="foerderung-h">
   <div class="ed-container">
     <div class="ed-section__head reveal">
       <span class="ed-eyebrow">Förderungen</span>
       <h2 id="foerderung-h">Förderungen, die viele nicht kennen.</h2>
       <p>Geplant: Edufy zeigt Schülerinnen und Schülern einen Überblick über Förderungen, die für sie in Frage kommen können – nach Bundesland und Bildungsweg. Ob ein Anspruch besteht, entscheidet immer die zuständige Stelle.</p>
     </div>
-    <div class="ed-grid ed-grid--3 reveal">
-      <div class="ed-card lp-card"><p class="lp-amount">je nach Bedarf</p><h3>BAB – Berufsausbildungsbeihilfe</h3><p>Zuschuss der Agentur für Arbeit für Azubis, die nicht bei den Eltern wohnen (z. B. weil der Ausbildungsbetrieb zu weit entfernt ist). Die Höhe hängt von Ausbildungsvergütung, Miete und Einkommen der Eltern ab.</p><span class="ed-bubble ed-bubble--ausbildung">Während der Ausbildung</span></div>
-      <div class="ed-card lp-card"><p class="lp-amount">bis 9.135 €</p><h3>Weiterbildungsstipendium</h3><p>Für junge Fachkräfte mit sehr gutem Berufsabschluss, in der Regel unter 25 Jahren. Zuschuss zu Weiterbildungskosten über bis zu drei Jahre, 10 % Eigenanteil.</p><span class="ed-bubble ed-bubble--ausbildung">Nach der Ausbildung</span></div>
-      <div class="ed-card lp-card"><p class="lp-amount">bis zu 75 %</p><h3>Aufstiegs-BAföG</h3><p>Für Meister, Fachwirt, Techniker und weitere Fortbildungen: 50 % der Lehrgangs- und Prüfungsgebühren als Zuschuss, beim Bestehen wird die Hälfte des Restdarlehens erlassen.</p><span class="ed-bubble ed-bubble--verein">Für Weiterbildung</span></div>
-      <div class="ed-card lp-card"><p class="lp-amount">je nach Land</p><h3>Meisterprämien der Länder</h3><p>Viele Bundesländer zahlen nach bestandener Meisterprüfung eine Prämie – Höhe und Bedingungen unterscheiden sich je nach Land, einige Länder zahlen keine.</p><span class="ed-bubble ed-bubble--verein">Nach der Prüfung</span></div>
-      <div class="ed-card lp-card"><p class="lp-amount">300 € / Monat</p><h3>Deutschlandstipendium</h3><p>Für leistungsstarke Studierende, vergeben von den Hochschulen. Einkommensunabhängig und nicht auf das BAföG angerechnet. Kein Rechtsanspruch.</p><span class="ed-bubble ed-bubble--studium">Für das Studium</span></div>
-      <div class="ed-card lp-card"><p class="lp-amount">259 € / Monat</p><h3>Kindergeld</h3><p>Erhalten die Eltern auf Antrag – bis 18 Jahre, während Ausbildung oder Studium in der Regel bis 25 Jahre. Betrag seit 1. Januar 2026.</p><span class="ed-bubble ed-bubble--foerderung">Für Familien</span></div>
+    <div class="lp-fold__body" id="foerderung-mehr">
+      <div class="ed-grid ed-grid--3 reveal">
+        <div class="ed-card lp-card"><p class="lp-amount">je nach Bedarf</p><h3>BAB – Berufsausbildungsbeihilfe</h3><p>Zuschuss der Agentur für Arbeit für Azubis, die nicht bei den Eltern wohnen (z. B. weil der Ausbildungsbetrieb zu weit entfernt ist). Die Höhe hängt von Ausbildungsvergütung, Miete und Einkommen der Eltern ab.</p><span class="ed-bubble ed-bubble--ausbildung">Während der Ausbildung</span></div>
+        <div class="ed-card lp-card"><p class="lp-amount">bis 9.135 €</p><h3>Weiterbildungsstipendium</h3><p>Für junge Fachkräfte mit sehr gutem Berufsabschluss, in der Regel unter 25 Jahren. Zuschuss zu Weiterbildungskosten über bis zu drei Jahre, 10 % Eigenanteil.</p><span class="ed-bubble ed-bubble--ausbildung">Nach der Ausbildung</span></div>
+        <div class="ed-card lp-card"><p class="lp-amount">bis zu 75 %</p><h3>Aufstiegs-BAföG</h3><p>Für Meister, Fachwirt, Techniker und weitere Fortbildungen: 50 % der Lehrgangs- und Prüfungsgebühren als Zuschuss, beim Bestehen wird die Hälfte des Restdarlehens erlassen.</p><span class="ed-bubble ed-bubble--verein">Für Weiterbildung</span></div>
+        <div class="ed-card lp-card"><p class="lp-amount">je nach Land</p><h3>Meisterprämien der Länder</h3><p>Viele Bundesländer zahlen nach bestandener Meisterprüfung eine Prämie – Höhe und Bedingungen unterscheiden sich je nach Land, einige Länder zahlen keine.</p><span class="ed-bubble ed-bubble--verein">Nach der Prüfung</span></div>
+        <div class="ed-card lp-card"><p class="lp-amount">300 € / Monat</p><h3>Deutschlandstipendium</h3><p>Für leistungsstarke Studierende, vergeben von den Hochschulen. Einkommensunabhängig und nicht auf das BAföG angerechnet. Kein Rechtsanspruch.</p><span class="ed-bubble ed-bubble--studium">Für das Studium</span></div>
+        <div class="ed-card lp-card"><p class="lp-amount">259 € / Monat</p><h3>Kindergeld</h3><p>Erhalten die Eltern auf Antrag – bis 18 Jahre, während Ausbildung oder Studium in der Regel bis 25 Jahre. Betrag seit 1. Januar 2026.</p><span class="ed-bubble ed-bubble--foerderung">Für Familien</span></div>
+      </div>
+      <p class="ed-fine lp-src">Stand: November 2026. Angaben ohne Gewähr; maßgeblich sind die zuständigen Stellen (Familienkasse, Agentur für Arbeit, Kammern, Hochschulen, Länder).</p>
     </div>
-    <p class="ed-fine lp-src">Stand: November 2026. Angaben ohne Gewähr; maßgeblich sind die zuständigen Stellen (Familienkasse, Agentur für Arbeit, Kammern, Hochschulen, Länder).</p>
+  </div>
+</section>
+
+<section class="ed-section ed-section--alt lp-fold" data-lp-fold id="funktionen" aria-labelledby="funktionen-h">
+  <div class="ed-container">
+    <div class="ed-section__head reveal">
+      <span class="ed-eyebrow">Funktionen</span>
+      <h2 id="funktionen-h">Was Edufy für Schülerinnen und Schüler plant.</h2>
+      <p>Geplante Funktionen: Noten, Bildungswege, Förderungen und Praktika in einem persönlichen Pfad.</p>
+    </div>
+    <div class="lp-fold__body" id="funktionen-mehr">
+      <div class="ed-grid lp-feat-grid reveal">
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-perspektive"/></svg></span><h3>Notenprofil &amp; Gap-Analyse</h3><p>Noten eingeben, Zielberuf wählen – Edufy zeigt, in welchen Fächern noch Luft nach oben ist.</p></div>
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-interesse"/></svg></span><h3>Interessen &amp; Persönlichkeit</h3><p>15 spielerische Fragen zu Interessen und Gewohnheiten – daraus entstehen Berufsvorschläge mit Begründung.</p></div>
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-navigator"/></svg></span><h3>Bildungsweg-Navigator</h3><p>Wege von der Hauptschule bis zum Studium – nach Bundesland gefiltert, mit Verdienstbeispielen aus amtlichen Statistiken.</p></div>
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span><h3>Förderungen im Überblick</h3><p>BAföG, BAB, Stipendien, Meisterprämien – als Überblick im Pfad. Unverbindliche Orientierung, keine Antragsprüfung.</p></div>
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-beruf"/></svg></span><h3>Praktikum &amp; Tagebuch</h3><p>Praktikumsplatz finden, bewerben, digitales Tagebuch führen – daraus entsteht ein persönliches Stärkenprofil.</p></div>
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-staerken"/></svg></span><h3>Fortschritt &amp; Motivation</h3><p>Fortschrittsbalken, Abzeichen und Lernpfade – der Weg zum Zielberuf wird sichtbar.</p></div>
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-lernen"/></svg></span><h3>Nachhilfe finden</h3><p>Direkt aus der Gap-Analyse passende Nachhilfeangebote finden (geplant).</p></div>
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg></span><h3>Zugang für Eltern</h3><p>Eltern verknüpfen ihr Konto mit dem ihres Kindes (geplant): gemeinsam Wege erkunden, Verdienste vergleichen, Förderungen finden.</p></div>
+        <div class="ed-card lp-card"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-kalender"/></svg></span><h3>Erinnerungen</h3><p>Hinweise auf neue Praktikumsplätze, Bewerbungsfristen und Stipendien (geplant).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ed-section lp-dark ed-on-dark lp-fold" data-lp-fold id="netzwerk" aria-labelledby="netzwerk-h">
+  <div class="ed-container lp-center">
+    <div class="ed-section__head reveal">
+      <span class="ed-eyebrow">Zusammenspiel</span>
+      <h2 id="netzwerk-h">So wirkt Edufy zusammen.</h2>
+      <p>Fördervereine laden Schülerinnen und Schüler ein – Jugendliche entdecken Angebote – Unternehmen stellen sich vor – der Förderverein der Schule wird beteiligt.</p>
+    </div>
+    <div class="lp-fold__body" id="netzwerk-mehr">
+      <ol class="lp-flow reveal">
+        <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderverein"/></svg></span><p>Fördervereine<br>laden<br>ein</p></li>
+        <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
+        <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg></span><p>Jugendliche &amp;<br>Eltern nutzen<br>Edufy</p></li>
+        <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
+        <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-orientierung"/></svg></span><p>Edufy zeigt<br>passende<br>Angebote</p></li>
+        <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
+        <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg></span><p>Unternehmen<br>stellen sich<br>vor</p></li>
+        <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
+        <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span><p>Förderverein<br>wird<br>beteiligt</p></li>
+        <li class="lp-flow__arrow" aria-hidden="true"><svg class="ed-icon" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></li>
+        <li class="lp-flow__step"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-durchstarten"/></svg></span><p>Mehr Schulen<br>werden<br>Partner</p></li>
+      </ol>
+      <p class="lp-insight reveal">Mehr Schulen → mehr Orientierung für Jugendliche → mehr Ausbildungsangebote → mehr Unterstützung für Fördervereine</p>
+      <p class="lp-privacy reveal"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-datenschutz"/></svg><span>Wir verkaufen keine Daten. Unternehmen sehen nur anonyme Statistiken. Persönliche Angaben erhalten sie erst, wenn eine Schülerin oder ein Schüler selbst Kontakt aufnimmt.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="ed-section lp-fold" data-lp-fold id="problem" aria-labelledby="problem-h">
+  <div class="ed-container">
+    <div class="ed-section__head reveal">
+      <span class="ed-eyebrow">Die Ausgangslage</span>
+      <h2 id="problem-h">Fünf Hürden auf dem Weg in den Beruf.</h2>
+      <p>Schülerinnen und Schüler, Eltern, Schulen und Unternehmen stehen vor ähnlichen Fragen – bisher meist getrennt voneinander.</p>
+    </div>
+    <div class="lp-fold__body" id="problem-mehr">
+      <div class="lp-intro" id="ueberblick">
+        <h3 class="lp-intro__title">Vom Schulzeugnis zum <span class="ed-hl">Traumberuf.</span> Alles an einem Ort.</h3>
+        <ul class="lp-stats">
+          <li class="lp-stat"><strong>über 11 Mio.</strong><span>Schülerinnen und Schüler in Deutschland<sup>1</sup></span></li>
+          <li class="lp-stat"><strong>rund 32.800</strong><span>allgemeinbildende Schulen<sup>1</sup></span></li>
+          <li class="lp-stat"><strong>rund 54.400</strong><span>unbesetzte Ausbildungsstellen 2025<sup>2</sup></span></li>
+          <li class="lp-stat"><strong>0 €</strong><span>für Schülerinnen und Schüler</span></li>
+        </ul>
+      </div>
+      <p class="ed-fine lp-src"><sup>1</sup> Statistisches Bundesamt (Destatis), Schuljahr 2024/25 (alle Schularten, vorläufig) bzw. 2025/26 (allgemeinbildende Schulen). <sup>2</sup> BIBB, Ausbildungsmarkt zum 30.09.2025.</p>
+
+      <div class="ed-grid ed-grid--3 reveal">
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-bildung"/></svg></span>
+          <h3>Schülerinnen und Schüler – viele Infos, wenig Überblick</h3>
+          <p>53 % der Jugendlichen fühlen sich vom Informationsangebot zur Berufswahl überfordert (Bertelsmann Stiftung, Jugendbefragung 2022).</p>
+        </div>
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile ed-icon-tile--accent"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg></span>
+          <h3>Eltern – die wichtigsten Ratgeber</h3>
+          <p>Für 73 % der Jugendlichen sind die Eltern die wichtigste Unterstützung bei der Berufswahl (Bertelsmann Stiftung, 2022). Viele Eltern kennen vor allem den Weg über das Studium – dabei bieten auch Ausbildung und Aufstiegsfortbildung wie Meister oder Fachwirt sehr gute Perspektiven.</p>
+        </div>
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg></span>
+          <h3>Unternehmen – offene Ausbildungsstellen</h3>
+          <p>Rund 54.400 Ausbildungsstellen blieben 2025 unbesetzt (BIBB, Stand 30.09.2025). Viele Betriebe erreichen Schülerinnen und Schüler erst spät.</p>
+        </div>
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile ed-icon-tile--accent"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-schule"/></svg></span>
+          <h3>Schulen – viel Handarbeit</h3>
+          <p>Schulen organisieren Praktika oft noch mit viel Handarbeit.</p>
+        </div>
+        <div class="ed-card lp-card">
+          <span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span>
+          <h3>Förderungen sind oft unbekannt</h3>
+          <p>BAföG, BAB, Stipendien, Meisterprämien: Viele Angebote sind kompliziert und wenig bekannt. Edufy will helfen, den Überblick zu behalten.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -455,19 +451,19 @@
     </div>
   </div>
 </section>
-
 <section class="ed-section ed-section--alt" id="waitlist" aria-labelledby="waitlist-h">
   <div class="ed-container lp-wl">
     <div class="ed-section__head">
       <span class="ed-bubble ed-bubble--verein">Jetzt für den Pilot vormerken</span>
       <h2 id="waitlist-h">Jetzt vorregistrieren.<br>Kostenlos. Unverbindlich.</h2>
-      <p>Ob Schule, Förderverein, Unternehmen oder Eltern – lassen Sie sich vormerken und gestalten Sie Edufy mit.</p>
+      <p>Ob Schule, Förderverein, Unternehmen, Eltern oder Lehrkraft – lassen Sie sich vormerken und gestalten Sie Edufy mit.</p>
     </div>
+    <p class="ed-note lp-wl__schueler" id="wl-schueler">Schülerinnen und Schüler brauchen keine Warteliste: Berufe, Studium, Förderungen, Navigator und Vergleich sind ohne Anmeldung nutzbar. Für Merkliste und Plan gibt es das kostenlose <a href="registrierung-schueler.html">Schülerkonto</a> – ab 12 Jahren, unter 16 mit Freigabe der Eltern per E-Mail.</p>
     <div class="ed-card ed-card--raised">
     <div class="ed-tabs wl-tabs" role="tablist" aria-label="Ich registriere mich als">
       <button type="button" class="ed-tab wl-tab" role="tab" id="tab-schule" data-tab="schule" aria-controls="panel-schule" aria-selected="true"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-schule"/></svg>Schule / Förderverein</button>
       <button type="button" class="ed-tab wl-tab" role="tab" id="tab-unternehmen" data-tab="unternehmen" aria-controls="panel-unternehmen" aria-selected="false" tabindex="-1"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg>Unternehmen</button>
-      <button type="button" class="ed-tab wl-tab" role="tab" id="tab-eltern" data-tab="eltern" aria-controls="panel-eltern" aria-selected="false" tabindex="-1"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg>Eltern / Schüler</button>
+      <button type="button" class="ed-tab wl-tab" role="tab" id="tab-eltern" data-tab="eltern" aria-controls="panel-eltern" aria-selected="false" tabindex="-1"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg>Eltern / Lehrkräfte</button>
     </div>
     <noscript><p class="ed-note ed-note--warn">Für das Formular wird JavaScript benötigt. Alternativ schreiben Sie uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.</p></noscript>
 
@@ -540,7 +536,7 @@
     </div>
 
     <div role="tabpanel" id="panel-eltern" aria-labelledby="tab-eltern" class="ed-tabpanel wl-panel" hidden>
-      <form class="wl-form" method="post" data-typ="eltern" aria-label="Vorregistrierung Eltern / Schüler">
+      <form class="wl-form" method="post" data-typ="eltern" aria-label="Vorregistrierung Eltern / Lehrkräfte">
         <input type="hidden" name="typ" value="eltern" />
         <div class="ed-field">
           <label class="ed-label" for="e-name">Ihr Name</label>
@@ -552,17 +548,15 @@
         </div>
         <div class="ed-field">
           <label class="ed-label" for="e-rolle">Ich bin …</label>
-          <select class="ed-select" id="e-rolle" name="rolle" required aria-describedby="e-hint">
+          <select class="ed-select" id="e-rolle" name="rolle" required aria-describedby="wl-schueler">
             <option value="">Bitte wählen</option>
             <option value="elternteil">Elternteil</option>
-            <option value="schueler">Schülerin / Schüler (ab 16 Jahren)</option>
             <option value="lehrkraft">Lehrkraft</option>
           </select>
         </div>
-        <p class="ed-note" id="e-hint">Du bist jünger als 16? Dann können sich deine Eltern hier für dich vormerken lassen.</p>
         <label class="ed-check">
-          <input type="checkbox" name="consent_age" value="1" required aria-describedby="e-hint" />
-          <span>Ich bin mindestens 16 Jahre alt oder melde mich als Elternteil bzw. Lehrkraft an.</span>
+          <input type="checkbox" name="consent_age" value="1" required aria-describedby="wl-schueler" />
+          <span>Ich melde mich als Elternteil oder Lehrkraft an, nicht als Schülerin oder Schüler.</span>
         </label>
         <label class="ed-check">
           <input type="checkbox" name="consent_privacy" value="1" required />
@@ -670,6 +664,66 @@
     reveals.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  /* ---------- Einklappbare Abschnitte (G-010: Startseite mobil kürzer, Inhalte bleiben vollständig) ----------
+     Ohne JS ist alles offen. Mit JS wird die h2 zum Knopf (Accordion-Muster: h2 > button[aria-expanded]).
+     hidden="until-found", wo unterstützt: Suche im Browser (Strg+F) findet den Text und klappt den Abschnitt auf. */
+  var FOLD_ICON = 'assets/icons/sprite.svg#ed-i-pfeil-unten';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var untilFound = 'onbeforematch' in document.body;
+  var folds = [];
+  function foldSetzen(f, offen) {
+    f.btn.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    if (offen) { f.body.hidden = false; } else if (untilFound) { f.body.setAttribute('hidden', 'until-found'); } else { f.body.hidden = true; }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lp-fold]'), function (sec) {
+    var h2 = sec.querySelector('.ed-section__head h2');
+    var body = sec.querySelector('.lp-fold__body');
+    if (!h2 || !body) { return; }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lp-fold__btn';
+    btn.setAttribute('aria-controls', body.id);
+    var text = document.createElement('span');
+    while (h2.firstChild) { text.appendChild(h2.firstChild); }
+    btn.appendChild(text);
+    var kreis = document.createElement('span');
+    kreis.className = 'lp-fold__icon';
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'ed-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', FOLD_ICON);
+    svg.appendChild(use);
+    kreis.appendChild(svg);
+    btn.appendChild(kreis);
+    h2.appendChild(btn);
+    var f = { sec: sec, btn: btn, body: body };
+    folds.push(f);
+    foldSetzen(f, false);
+    btn.addEventListener('click', function () { foldSetzen(f, btn.getAttribute('aria-expanded') !== 'true'); });
+    body.addEventListener('beforematch', function () { foldSetzen(f, true); });
+  });
+  // Sprungziel (#anker) ist ein einklappbarer Abschnitt oder liegt darin: aufklappen (beim Laden, bei Klick auf
+  // einen Link innerhalb der Seite und bei Vor/Zurück). Mit Scrollen nur beim Laden – sonst scrollt der Link selbst.
+  function oeffneFuer(id, scrollen) {
+    var ziel = id ? document.getElementById(id) : null;
+    if (!ziel) { return; }
+    folds.forEach(function (f) {
+      if (f.sec === ziel || f.sec.contains(ziel)) {
+        foldSetzen(f, true);
+        if (scrollen) { ziel.scrollIntoView(); }
+      }
+    });
+  }
+  oeffneFuer(window.location.hash.slice(1), true);
+  window.addEventListener('hashchange', function () { oeffneFuer(window.location.hash.slice(1), false); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) { oeffneFuer(a.getAttribute('href').slice(1), false); }
+  });
+  window.addEventListener('beforeprint', function () { folds.forEach(function (f) { foldSetzen(f, true); }); });
+
   /* ---------- Tabs (ARIA-Tabs-Muster) ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.wl-tab[role="tab"]'));
   function selectTab(tab, focus) {
@@ -712,10 +766,10 @@
     var el = form.elements[name];
     return !!(el && el.checked);
   }
-  function showError(form, text, du) {
+  function showError(form, text) {
     var box = form.querySelector('.wl-error');
     box.textContent = '';
-    box.appendChild(document.createTextNode(text + (du ? ' Du kannst uns auch schreiben: ' : ' Alternativ schreiben Sie uns an ')));
+    box.appendChild(document.createTextNode(text + ' Alternativ schreiben Sie uns an '));
     var a = document.createElement('a');
     a.href = 'mailto:' + CONTACT_MAIL;
     a.textContent = CONTACT_MAIL;
@@ -723,31 +777,22 @@
     box.appendChild(document.createTextNode('.'));
     box.hidden = false;
   }
-  // Anrede wie im jeweiligen Tab: „Sie“; „du“ nur für Schülerinnen und Schüler (Tab Eltern/Schüler)
-  function istDu(row) {
-    return row.typ === 'eltern' && row.rolle === 'schueler';
-  }
+  // G-010: Die Warteliste richtet sich an Schulen/Fördervereine, Unternehmen, Eltern und Lehrkräfte – Anrede „Sie“.
+  // Schülerinnen und Schüler nutzen die Inhalte ohne Anmeldung bzw. das Schülerkonto (ab 12, unter 16 mit Eltern-Freigabe).
   var lastForm = null;
   function showSuccess(form, row) {
-    var du = istDu(row);
-    document.getElementById('wl-success-title').textContent = du
-      ? 'Fast geschafft – bitte bestätige die E-Mail'
-      : 'Fast geschafft – bitte bestätigen Sie die E-Mail';
+    document.getElementById('wl-success-title').textContent = 'Fast geschafft – bitte bestätigen Sie die E-Mail';
     var text = document.getElementById('wl-success-text');
     text.textContent = '';
-    text.appendChild(document.createTextNode(du ? 'Wir haben dir eine E-Mail an ' : 'Wir haben Ihnen eine E-Mail an '));
+    text.appendChild(document.createTextNode('Wir haben Ihnen eine E-Mail an '));
     var strong = document.createElement('strong');
     strong.className = 'wl-mail';
     strong.textContent = row.email;
     text.appendChild(strong);
-    text.appendChild(document.createTextNode(du
-      ? ' geschickt. Erst wenn du den Link darin bestätigst, bist du vorgemerkt.'
-      : ' geschickt. Erst wenn Sie den Link darin bestätigen, sind Sie vorgemerkt.'));
+    text.appendChild(document.createTextNode(' geschickt. Erst wenn Sie den Link darin bestätigen, sind Sie vorgemerkt.'));
     var hint = document.getElementById('wl-success-hint');
     hint.textContent = '';
-    hint.appendChild(document.createTextNode(du
-      ? 'Keine E-Mail bekommen? Schau bitte auch im Spam-Ordner nach. Unbestätigte Einträge löschen wir nach 30 Tagen automatisch.'
-      : 'Keine E-Mail erhalten? Schauen Sie bitte auch im Spam-Ordner nach. Unbestätigte Einträge löschen wir nach 30 Tagen automatisch.'));
+    hint.appendChild(document.createTextNode('Keine E-Mail erhalten? Schauen Sie bitte auch im Spam-Ordner nach. Unbestätigte Einträge löschen wir nach 30 Tagen automatisch.'));
     hint.appendChild(document.createElement('br'));
     hint.appendChild(document.createTextNode('Bei Fragen: '));
     var b = document.createElement('strong');
@@ -783,30 +828,20 @@
       return { ok: false, code: 'EDUFY:NICHT_ERREICHBAR' };
     });
   }
-  function fehlerText(code, du) {
+  function fehlerText(code) {
     if (code === 'EDUFY:LIMIT_ERREICHT') {
-      return du
-        ? 'An diese Adresse haben wir in den letzten 24 Stunden schon mehrere E-Mails geschickt. Bitte schau in dein Postfach (auch Spam) oder versuch es morgen noch einmal.'
-        : 'An diese Adresse haben wir in den letzten 24 Stunden schon mehrere E-Mails geschickt. Bitte prüfen Sie Ihr Postfach (auch den Spam-Ordner) oder versuchen Sie es morgen erneut.';
+      return 'An diese Adresse haben wir in den letzten 24 Stunden schon mehrere E-Mails geschickt. Bitte prüfen Sie Ihr Postfach (auch den Spam-Ordner) oder versuchen Sie es morgen erneut.';
     }
-    if (code === 'EDUFY:UNGUELTIGE_ANFRAGE') {
-      return du ? 'Bitte prüf deine Angaben, besonders die E-Mail-Adresse.' : 'Bitte prüfen Sie Ihre Angaben, insbesondere die E-Mail-Adresse.';
-    }
-    if (code === 'EDUFY:EINWILLIGUNG_FEHLT') {
-      return du ? 'Bitte setz die erforderlichen Häkchen.' : 'Bitte bestätigen Sie die erforderlichen Einwilligungen.';
-    }
+    if (code === 'EDUFY:UNGUELTIGE_ANFRAGE') { return 'Bitte prüfen Sie Ihre Angaben, insbesondere die E-Mail-Adresse.'; }
+    if (code === 'EDUFY:EINWILLIGUNG_FEHLT') { return 'Bitte bestätigen Sie die erforderlichen Einwilligungen.'; }
     if (code === 'EDUFY:MAIL_NICHT_KONFIGURIERT') {
-      return 'Die Anmeldung ist gerade technisch noch nicht freigeschaltet. ' + (du ? 'Deine' : 'Ihre') + ' Angaben wurden nicht gespeichert.';
+      return 'Die Anmeldung ist gerade technisch noch nicht freigeschaltet. Ihre Angaben wurden nicht gespeichert.';
     }
     if (code === 'EDUFY:MAIL_VERSAND_FEHLGESCHLAGEN') {
-      return du
-        ? 'Die Bestätigungs-E-Mail konnte nicht verschickt werden. Bitte prüf die Adresse oder versuch es später noch einmal.'
-        : 'Die Bestätigungs-E-Mail konnte nicht verschickt werden. Bitte prüfen Sie die Adresse oder versuchen Sie es später erneut.';
+      return 'Die Bestätigungs-E-Mail konnte nicht verschickt werden. Bitte prüfen Sie die Adresse oder versuchen Sie es später erneut.';
     }
-    if (code === 'EDUFY:NICHT_ERREICHBAR') {
-      return du ? 'Leider konnte keine Verbindung hergestellt werden. Bitte versuch es später noch einmal.' : 'Leider konnte keine Verbindung hergestellt werden. Bitte versuchen Sie es später erneut.';
-    }
-    return du ? 'Leider ist ein Fehler aufgetreten. Bitte versuch es später noch einmal.' : 'Leider ist beim Speichern ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.';
+    if (code === 'EDUFY:NICHT_ERREICHBAR') { return 'Leider konnte keine Verbindung hergestellt werden. Bitte versuchen Sie es später erneut.'; }
+    return 'Leider ist beim Speichern ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.';
   }
   function buildRow(form) {
     var typ = form.elements.typ.value;
@@ -865,7 +900,7 @@
       };
       invokeWarteliste(db, body).then(function (res) {
         if (!res.ok) {
-          showError(form, fehlerText(res.code, istDu(row)), istDu(row));
+          showError(form, fehlerText(res.code));
           return;
         }
         showSuccess(form, row);

@@ -560,17 +560,28 @@ main:has(> .ed-pagehead:first-child) { padding-top: 0; }
 .ed-header__btn .ed-icon, .ed-theme__arrow { width: 1.1em; height: 1.1em; vertical-align: 0; transition: rotate var(--ed-dur) var(--ed-ease); }
 .ed-header__btn[aria-expanded="true"] .ed-icon, .ed-theme__toggle[aria-expanded="true"] .ed-theme__arrow { rotate: 180deg; }
 .ed-header__btn { white-space: nowrap; }
+.ed-header__logout { white-space: nowrap; }
 .ed-header__logout .ed-icon { --ed-icon-accent: currentColor; }
-/* Angemeldet (Seite blendet #btn-logout ein): Login/Registrieren ausblenden */
+/* Angemeldet (Seite blendet #btn-logout ein): Login/Registrieren ausblenden. Abmelden steht im Konto-Bereich
+   (G-010): Desktop rechts mit Symbol + Text, mobil im geöffneten Menü als volle Zeile – nie nur als Symbol. */
 .ed-header:has(#btn-logout:not([hidden])) .ed-header__konto { display: none; }
+
+/* Suche (G-010): ab 80rem mit sichtbarem Text „Berufe suchen“ (Ziel klar), darunter nur Symbol – der Name bleibt
+   als Text im Link (kein aria-label nötig), dazu title als Tooltip. Zwischen 72 und 80rem reicht der Platz sonst
+   nicht für Navigation + „Darstellung“ + Login/Registrieren. */
+.ed-header__search-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 80rem) {
+  .ed-header__search { padding-inline: .6rem; }
+  .ed-header__search-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+}
 
 /* Darstellung: Symbol zeigt den aktiven Modus, Auswahl als eigene Radio-Knöpfe (Rand ≥ 3:1) */
 .ed-theme__i { display: none; }
 :root[data-theme="light"] .ed-theme__i--hell,
 :root[data-theme="dark"] .ed-theme__i--dunkel,
 :root:not([data-theme]) .ed-theme__i--system { display: inline-block; }
-.ed-theme__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.ed-theme__arrow { display: none; }
+/* G-010: „Darstellung“ immer als sichtbarer Text (vorher Desktop nur Halbkreis-Symbol) */
+.ed-theme__toggle { padding-inline: .6rem; white-space: nowrap; }
 html:not(.ed-js) .ed-theme { display: none; }
 .ed-theme__panel { min-width: 13rem; }
 .ed-theme__set { display: grid; gap: 2px; }
@@ -599,24 +610,18 @@ html:not(.ed-js) .ed-theme { display: none; }
   .ed-header[data-menu-open] .ed-header__auth { display: flex; }
   .ed-header[data-menu-open] { max-height: 100vh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
   .ed-nav { padding-bottom: var(--ed-space-2); }
-  .ed-header__auth .ed-header__btn, .ed-theme__toggle { width: 100%; justify-content: space-between; }
+  .ed-header__auth :is(.ed-header__btn, .ed-header__logout), .ed-theme__toggle { width: 100%; justify-content: space-between; }
+  .ed-header__auth .ed-header__logout { justify-content: center; }
   .ed-theme__toggle { padding: .4rem .75rem; justify-content: flex-start; }
-  .ed-theme__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .ed-theme__arrow { display: inline-block; margin-left: auto; }
+  .ed-theme__arrow { margin-left: auto; }
   .ed-header__auth .ed-nav__panel {
     position: static; min-width: 0; margin: var(--ed-space-1) 0 0 .75rem; padding: 0 0 0 var(--ed-space-2);
     box-shadow: none; border: 0; border-left: 3px solid var(--ed-accent); border-radius: 0;
   }
   .ed-header__menu { padding-inline: .8rem; }
 }
-@media (max-width: 29.99rem) {
-  /* sehr schmal: Abmelden nur als Symbol (Name bleibt für Screenreader), Logo etwas kleiner */
-  .ed-header__logout { padding: 0; width: var(--ed-tap); }
-  .ed-header__logout-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
 @media (max-width: 23.99rem) {
   .ed-header .ed-logo svg { height: 2.25rem; }
-  .ed-header:has(#btn-logout:not([hidden])) .ed-header__search { display: none; }
 }
 
 /* ---------- Footer ---------- */

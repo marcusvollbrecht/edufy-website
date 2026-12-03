@@ -79,18 +79,24 @@ for (const w of [390, 1280]) {
   // Korrigieren
   await p.click('#wl-again');
   ok(await p.isVisible('#panel-schule') && (await p.evaluate(() => document.activeElement.id)) === 's-email', w + ' Korrigieren → E-Mail-Feld');
-  // Eltern-Tab Schüler → du
+  // G-010: Tab „Eltern / Lehrkräfte“ – keine Schüler-Rolle mehr (Schüler: ohne Anmeldung bzw. Schülerkonto ab 12)
   await p.click('#tab-eltern');
-  await p.fill('#e-name', 'Jonas'); await p.fill('#e-email', 'jonas@example.de'); await p.selectOption('#e-rolle', 'schueler');
+  ok((await p.textContent('#tab-eltern')).trim() === 'Eltern / Lehrkräfte', w + ' Tab Eltern / Lehrkräfte');
+  const rollen = await p.$$eval('#e-rolle option', (os) => os.map((o) => o.value).join());
+  ok(rollen === ',elternteil,lehrkraft', w + ' Rollen nur Elternteil/Lehrkraft (' + rollen + ')');
+  const hinweis = await p.textContent('#wl-schueler');
+  ok(hinweis.includes('ab 12 Jahren') && hinweis.includes('unter 16 mit Freigabe der Eltern') && !hinweis.includes('ab 16'), w + ' Hinweis Schülerkonto ab 12 / U16 Eltern-Freigabe');
+  ok(!(await p.textContent('#waitlist')).includes('ab 16'), w + ' Warteliste ohne „ab 16“');
+  await p.fill('#e-name', 'Frau E'); await p.fill('#e-email', 'eltern@example.de'); await p.selectOption('#e-rolle', 'elternteil');
   await p.check('#panel-eltern input[name=consent_age]'); await p.check('#panel-eltern input[name=consent_privacy]');
   await p.click('#panel-eltern .btn-submit');
   await p.waitForSelector('#wl-success:not([hidden])');
-  ok((await p.textContent('#wl-success-title')) === 'Fast geschafft – bitte bestätige die E-Mail', w + ' Schüler du');
-  ok(lastBody.rolle === 'schueler' && lastBody.consent_age === true && lastBody.organisation === null, w + ' Eltern-Body');
-  // Elternteil → Sie
-  await p.click('#wl-again'); await p.selectOption('#e-rolle', 'elternteil'); await p.click('#panel-eltern .btn-submit');
-  await p.waitForSelector('#wl-success:not([hidden])');
   ok((await p.textContent('#wl-success-title')).includes('bestätigen Sie'), w + ' Elternteil Sie');
+  ok(lastBody.rolle === 'elternteil' && lastBody.consent_age === true && lastBody.organisation === null, w + ' Eltern-Body');
+  // Lehrkraft → Sie
+  await p.click('#wl-again'); await p.selectOption('#e-rolle', 'lehrkraft'); await p.click('#panel-eltern .btn-submit');
+  await p.waitForSelector('#wl-success:not([hidden])');
+  ok((await p.textContent('#wl-success-title')).includes('bestätigen Sie') && lastBody.rolle === 'lehrkraft', w + ' Lehrkraft Sie');
   // Unternehmen + Limit
   fnMode = 'limit';
   await p.click('#wl-again'); await p.click('#tab-unternehmen');
@@ -203,7 +209,7 @@ async function grundlagen(browser) {
     ok(await page.locator('#wl-success').isHidden(), width + ' leeres Formular → kein Erfolg');
     // Eltern-Tab: ohne Alters-Bestätigung kein Absenden
     await page.click('#tab-eltern');
-    await page.fill('#e-name', 'A'); await page.fill('#e-email', 'a@b.de'); await page.selectOption('#e-rolle', 'schueler');
+    await page.fill('#e-name', 'A'); await page.fill('#e-email', 'a@b.de'); await page.selectOption('#e-rolle', 'lehrkraft');
     await page.check('#panel-eltern input[name="consent_privacy"]');
     await page.locator('#panel-eltern .btn-submit').click();
     await page.waitForTimeout(200);

@@ -9,7 +9,8 @@ statisch in jede Seite im Repo-Root ein – jeweils zwischen die Marker
     <!-- ED-SHELL:FOOTER:START --> … <!-- ED-SHELL:FOOTER:END -->   (Fußzeile)
 
 Seitenspezifische Optionen stehen im START-Marker der Seite (nicht hier):
-    HEADER: abmelden            → Knopf #btn-logout (hidden) im Kopf, die Seite blendet ihn ein
+    HEADER: abmelden            → Knopf #btn-logout (hidden) im Konto-Bereich des Kopfs (Desktop rechts,
+                                  mobil im Menü; immer mit Text), die Seite blendet ihn ein
     FOOTER: datenschutz=#anker  → Datenschutz-Link mit Sprungziel (z. B. #registrierung-unternehmen)
             hinweis=inhalte     → Zeile „Kostenlos für Schülerinnen und Schüler …“ (Inhaltsseiten)
 
