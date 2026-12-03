@@ -168,7 +168,7 @@ async function main() {
         ok(dl.startsWith('data:image/svg+xml'), 'QR-Download als SVG-Data-URL');
         await axe(s.page, 'Dashboard aktiv ' + width);
         await keinUeberlauf(s.page, 'Dashboard aktiv ' + width);
-        await s.page.click('#einladungen-liste .btn-link');
+        await s.page.click('#einladungen-liste button:has-text("Zurückziehen")');
         await s.page.waitForFunction(() => window.__calls.some((x) => x.name === 'fv_einladung_zurueckziehen'));
         ok(true, 'Einladung zurückziehen ruft RPC');
         ok(s.extern.length === 0, 'keine externen Requests');

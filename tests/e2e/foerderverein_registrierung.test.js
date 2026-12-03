@@ -60,7 +60,7 @@ async function noHScroll(page, width, label) {
   ok(sw <= width, label + ': kein horizontales Scrollen (' + sw + ')');
 }
 async function smallTargets(page) {
-  return page.evaluate(() => [...document.querySelectorAll('button, a, input, select')].filter(e => e.offsetParent && !e.classList.contains('skip') && !(e.tagName === 'A' && e.closest('p, .hint, label') && !e.classList.contains('btn') && !e.closest('.login-hint'))).map(e => { const r = e.getBoundingClientRect(); const t = e.closest('label') ? e.closest('label').getBoundingClientRect() : r; return { n: e.id || e.textContent.trim().slice(0, 25), h: Math.round(Math.max(r.height, t.height)) }; }).filter(x => x.h < 44));
+  return page.evaluate(() => [...document.querySelectorAll('button, a, input, select')].filter(e => e.offsetParent && !e.classList.contains('ed-skip') && !(e.tagName === 'A' && e.closest('p, .ed-hint, label') && !e.classList.contains('ed-btn') && !e.closest('.fv-login-hint'))).map(e => { const r = e.getBoundingClientRect(); const t = e.closest('label') ? e.closest('label').getBoundingClientRect() : r; return { n: e.id || e.textContent.trim().slice(0, 25), h: Math.round(Math.max(r.height, t.height)) }; }).filter(x => x.h < 44));
 }
 const h1 = page => page.textContent('h1');
 
@@ -79,7 +79,7 @@ const h1 = page => page.textContent('h1');
       const body = await page.textContent('body');
       ok(!body.includes('kein Vertrag') && !body.includes('unterschreiben nichts') && !body.includes('Vertrag ein'), 'keine „kein Vertrag“-Aussage mehr');
       ok((await page.content()).includes('Die Registrierung ist kostenlos und unverbindlich'), 'neutrale Formulierung vorhanden (Meta-Beschreibung)');
-      ok(await page.isVisible('.login-hint a'), 'Link „Schon registriert? Anmelden“ im Inhalt');
+      ok(await page.isVisible('.fv-login-hint a'), 'Link „Schon registriert? Anmelden“ im Inhalt');
       await fillStep1(page); await page.click('#btn-next');
       ok(await page.isVisible('#h-step2'), 'ohne Supabase: Prüfung übersprungen, Schritt 2');
       await noHScroll(page, width, 'Registrierung');

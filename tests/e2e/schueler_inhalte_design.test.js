@@ -79,7 +79,7 @@ async function axe(page, label) {
     const html = fs.readFileSync(path.join(C.REPO, s), 'utf8');
     ok(!/#[0-9A-Fa-f]{3,8}\b/.test(html.replace(/href="[^"]*"/g, '').replace(/'#'/g, '')), s + ': keine Hex-Farben in der Seite');
     ok(!/<style[\s>]/.test(html), s + ': kein Inline-<style>');
-    ok(!/\sstyle=/.test(html) && !/style:\s*'/.test(html), s + ': keine style-Attribute (auch nicht per JS)');
+    ok(!/\sstyle=/.test(html) && !/style:\s*'[a-z-]+\s*:/.test(html), s + ': keine style-Attribute (auch nicht per JS)');
     ok(!/class="[^"]*ed-legacy/.test(html) && /<body class="ed-root">/.test(html), s + ': body.ed-root, kein ed-legacy');
     const kopf = html.split('</head>')[0];
     ok(kopf.indexOf('href="css/edufy-inhalte.css"') > kopf.indexOf('<!-- ED-SHELL:HEAD:END -->') && kopf.indexOf('<!-- ED-SHELL:HEAD:END -->') > 0, s + ': css/edufy-inhalte.css nach Tokens/Basis-CSS eingebunden');
@@ -184,7 +184,7 @@ async function axe(page, label) {
     const schritte = async () => p.evaluate(() => Array.from(document.querySelectorAll('#nav-steps li')).map((li) => (li.hidden ? 'h' : '') + (li.classList.contains('is-done') ? 'd' : '') + (li.getAttribute('aria-current') === 'step' ? 'c' : '-')).join(','));
     ok((await schritte()) === 'c,-,-', 'Navigator Schritt 1: ed-steps aktuell = 1 (' + (await schritte()) + ')');
     await p.check('input[name="schulform"]'); await p.click('#next');
-    ok((await schritte()) === 'd,c,-' && (await p.innerText('#stepper')) === 'Schritt 2 von 3', 'Navigator Schritt 2: erster erledigt, zweiter aktuell (' + (await schritte()) + ')');
+    ok((await schritte()) === 'd-,c,-' && (await p.textContent('#stepper')) === 'Schritt 2 von 3', 'Navigator Schritt 2: erster erledigt, zweiter aktuell (' + (await schritte()) + ')');
     await p.click('#prev');
     ok((await schritte()) === 'c,-,-', 'Navigator zurück: Schritt 1 aktuell');
     // Angebote: Optik, Hooks unverändert

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="ed-legacy">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,97 +9,49 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
-      --white: #FFFFFF; --off: #F8FAFC;
-      --text: #1E293B; --muted: #475569; --on-dark: #94A3B8;
-      --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
-      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-    }
-    [hidden] { display: none !important; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-    a { color: var(--teal); }
-    a:hover { color: var(--teal-dark); }
-    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
-    .skip:focus { left: 1rem; top: 1rem; }
-    .site-header { background: var(--navy); padding: 0 1rem; }
-    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-    .logo span { color: var(--teall); }
-    .header-link { color: var(--white); display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
-    .header-link:hover { color: var(--teall); }
-    .site-header :focus-visible { outline-color: var(--teall); }
-    .hero { background: var(--navy); color: var(--white); padding: 2.5rem 1rem 3rem; }
-    .hero-inner { max-width: 820px; margin: 0 auto; }
-    .hero h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.12; margin-bottom: .75rem; }
-    .hero p { color: #E2E8F0; font-size: 1.125rem; max-width: 40rem; }
-    .schule { display: inline-block; background: rgba(94, 234, 212, .15); color: var(--teall); border: 1px solid rgba(94, 234, 212, .4); border-radius: 100px; padding: .2rem .8rem; font-size: .9375rem; font-weight: 600; margin-bottom: 1rem; }
-    .btn { font: inherit; font-weight: 700; font-size: 1.0625rem; min-height: 52px; padding: .8rem 1.6rem; border-radius: 10px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
-    .btn-primary { background: var(--teall); color: var(--navy); }
-    .btn-primary:hover { background: #99F6E4; color: var(--navy); }
-    .btn-outline { background: transparent; color: var(--white); border-color: rgba(226, 232, 240, .7); }
-    .btn-outline:hover { border-color: var(--white); color: var(--white); }
-    .hero .btn-row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
-    .hero :focus-visible { outline-color: var(--teall); }
-    .hero .hero-eltern { margin-top: 1rem; font-size: 1rem; }
-    .hero .hero-eltern a { color: #E2E8F0; display: inline-flex; align-items: center; min-height: 44px; }
-    .hero .hero-eltern a:hover { color: var(--white); }
-    main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    h2 { font-size: 1.35rem; color: var(--navy); margin-bottom: .75rem; line-height: 1.3; }
-    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.5rem; border: 1px solid; }
-    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
-    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
-    .notice strong { display: block; margin-bottom: .25rem; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
-    .kachel { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.25rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); display: block; text-decoration: none; color: var(--text); }
-    .kachel:hover { border-color: var(--teal); color: var(--text); }
-    .kachel h3 { color: var(--navy); font-size: 1.125rem; margin-bottom: .25rem; }
-    .kachel .mehr { color: var(--teal); font-weight: 600; display: inline-block; margin-top: .4rem; }
-    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); margin-bottom: 1.5rem; }
-    ul.punkte { margin: .25rem 0 0 1.25rem; }
-    ul.punkte li { margin-bottom: .45rem; }
-    .cta { text-align: center; padding: 1.5rem 1rem 0; }
-    .cta .btn-primary { background: var(--teal); color: var(--white); }
-    .cta .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
-    .klein { font-size: .9375rem; color: var(--muted); margin-top: .75rem; }
-    .code-form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; }
-    .code-form .field { flex: 1 1 14rem; }
-    .code-form label { display: block; font-weight: 600; margin-bottom: .3rem; }
-    .code-form input { width: 100%; min-height: 52px; padding: .6rem .8rem; font: inherit; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text); background: var(--white); border: 2px solid #94A3B8; border-radius: 8px; }
-    .code-form input:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
-    .code-form input[aria-invalid="true"] { border-color: #B91C1C; }
-    .code-form .btn-primary { background: var(--teal); color: var(--white); }
-    .code-form .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
-    .err { display: block; color: #B91C1C; font-size: .9375rem; margin-top: .25rem; font-weight: 600; }
-    .err:empty { display: none; }
-    .eltern { border-left: 4px solid var(--teal); }
-    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
-    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
-    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
-    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-    footer a:hover { color: var(--white); }
-    footer :focus-visible { outline-color: var(--teall); }
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-      .hero .btn-row .btn, .cta .btn { flex: 1 1 100%; width: 100%; }
-      .card { padding: 1.1rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <link rel="stylesheet" href="css/edufy-foerderverein.css">
+  <style>
+    /* Seitenspezifisch (Rest in css/edufy-foerderverein.css) – freundlich für Schülerinnen, Schüler und Eltern */
+    .fv-einladung-hero { padding-block: clamp(2.25rem, 6vw, 4rem); }
+    .fv-einladung-hero .ed-container { max-width: calc(52rem + 2 * var(--ed-gutter)); display: grid; gap: var(--ed-space-6); align-items: center; }
+    .fv-einladung-hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: var(--ed-lh-tight); max-width: 18ch; }
+    .fv-einladung-hero .ed-bubble { margin-bottom: var(--ed-space-4); }
+    .fv-einladung-hero .ed-hero__lead { max-width: 40rem; }
+    .fv-hero-eltern { margin-top: var(--ed-space-4); }
+    .fv-hero-eltern a { display: inline-flex; align-items: center; gap: .4em; min-height: var(--ed-tap); }
+    .fv-hero-art { display: none; }
+    @media (min-width: 52rem) {
+      .fv-einladung-hero .ed-container { grid-template-columns: 1fr auto; }
+      .fv-hero-art { display: grid; place-items: center; width: 13rem; height: 13rem; border-radius: 50%; border: 2px dashed var(--ed-dark-deco); color: var(--ed-dark-text); --ed-icon-accent: var(--ed-dark-accent); }
+      .fv-hero-art .ed-icon { width: 7rem; height: 7rem; }
+    }
+    .fv-kachel { text-decoration: none; }
+    .ed-root .fv-kachel, .ed-root .fv-kachel:hover { color: var(--ed-text); text-decoration: none; }
+    .fv-kachel:hover { border-color: var(--ed-control); box-shadow: var(--ed-shadow); }
+    .fv-kachel h3 { font-size: var(--ed-fs-lg); }
+    .fv-kachel__mehr { display: inline-flex; align-items: center; gap: .3em; margin-top: auto; color: var(--ed-link); font-weight: var(--ed-fw-semibold); text-decoration: underline; text-underline-offset: .2em; }
+    .fv-kachel:hover .fv-kachel__mehr { text-decoration-thickness: 2px; }
+    .fv-kachel__mehr .ed-icon { width: 1.1em; height: 1.1em; --ed-icon-accent: currentColor; }
+    .fv-code-form { display: flex; flex-wrap: wrap; gap: var(--ed-space-3); align-items: flex-end; }
+    .fv-code-form .ed-field { flex: 1 1 14rem; }
+    .fv-code-form .ed-input { font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; }
+    .fv-code-form .ed-btn { min-height: 3rem; }
+    .fv-eltern { border-inline-start: 4px solid var(--ed-accent); }
+    .fv-cta { text-align: center; display: grid; justify-items: center; gap: var(--ed-space-2); padding-top: var(--ed-space-4); }
+    .fv-cta p { max-width: 36rem; }
+    @media (max-width: 39.99rem) {
+      .fv-einladung-hero .ed-hero__actions .ed-btn, .fv-cta .ed-btn { flex: 1 1 100%; width: 100%; }
+    }
+  </style>
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<body class="ed-root fv-seite">
+  <a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
   <!-- ED-SHELL:HEADER:START -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -172,76 +124,79 @@
 </header>
 <!-- ED-SHELL:HEADER:END -->
 
-  <section class="hero" aria-labelledby="title">
-    <div class="hero-inner">
-      <p class="schule" id="schule-badge" hidden></p>
-      <h1 id="title">Finde heraus, was zu dir passt.</h1>
-      <p id="hero-text">Edufy hilft dir kostenlos bei der Berufs- und Studienwahl: Berufe mit Ausbildungsvergütung, Studiengänge, Förderungen und ein Navigator für deinen Bildungsweg.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" id="cta-oben" href="registrierung-schueler.html">Kostenloses Konto anlegen</a>
-        <a class="btn btn-outline" href="berufe.html">Erst mal stöbern</a>
+  <section class="ed-hero fv-einladung-hero" aria-labelledby="title">
+    <div class="ed-container">
+      <div>
+        <p class="ed-bubble ed-bubble--verein" id="schule-badge" hidden></p>
+        <h1 id="title">Finde heraus, was zu dir passt.</h1>
+        <p class="ed-hero__lead" id="hero-text">Edufy hilft dir kostenlos bei der Berufs- und Studienwahl: Berufe mit Ausbildungsvergütung, Studiengänge, Förderungen und ein Navigator für deinen Bildungsweg.</p>
+        <div class="ed-hero__actions">
+          <a class="ed-btn ed-btn--accent ed-btn--lg" id="cta-oben" href="registrierung-schueler.html">Kostenloses Konto anlegen</a>
+          <a class="ed-btn ed-btn--secondary ed-btn--lg" href="berufe.html">Erst mal stöbern</a>
+        </div>
+        <p class="fv-hero-eltern"><a href="#eltern"><svg class="ed-icon ed-icon--plain" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg>Sie sind Mutter oder Vater? Informationen für Eltern</a></p>
       </div>
-      <p class="hero-eltern"><a href="#eltern">Sie sind Mutter oder Vater? Informationen für Eltern</a></p>
+      <div class="fv-hero-art" aria-hidden="true"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-orientierung"/></svg></div>
     </div>
   </section>
 
-  <main id="inhalt">
-    <div id="status" class="notice notice-info" role="status" aria-live="polite" hidden></div>
+  <main id="inhalt" class="fv-main fv-main--breit">
+    <div id="status" class="ed-note fv-note" role="status" aria-live="polite" hidden></div>
 
     <!-- F-014: Code vom Aushang/Handzettel abtippen (8 Zeichen) -->
-    <section class="card" id="code-karte" aria-labelledby="h-code" hidden>
-      <h2 id="h-code">Du hast einen Einladungscode?</h2>
+    <section class="ed-card" id="code-karte" aria-labelledby="h-code" hidden>
+      <h2 id="h-code" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-qr"/></svg>Du hast einen Einladungscode?</h2>
       <p>Den Code findest du auf dem Aushang oder Handzettel deines Fördervereins, zum Beispiel <span style="white-space:nowrap">ACDE-FHJK</span>.</p>
-      <form class="code-form" id="code-form" novalidate>
-        <div class="field">
-          <label for="code-eingabe">Einladungscode</label>
-          <input type="text" id="code-eingabe" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-describedby="code-eingabe-err" />
-          <span class="err" id="code-eingabe-err"></span>
+      <form class="fv-code-form" id="code-form" novalidate>
+        <div class="ed-field">
+          <label class="ed-label" for="code-eingabe">Einladungscode</label>
+          <input class="ed-input" type="text" id="code-eingabe" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-describedby="code-eingabe-err" />
+          <span class="ed-error" id="code-eingabe-err"></span>
         </div>
-        <button type="submit" class="btn btn-primary">Code prüfen</button>
+        <button type="submit" class="ed-btn">Code prüfen</button>
       </form>
     </section>
 
     <h2>Das kannst du bei Edufy machen</h2>
-    <div class="grid">
-      <a class="kachel" href="berufe.html"><h3>Berufe entdecken</h3><span>Ausbildungsberufe mit Vergütung, Dauer und Voraussetzungen.</span><span class="mehr">Zu den Berufen</span></a>
-      <a class="kachel" href="studium.html"><h3>Studiengänge vergleichen</h3><span>Was du wo studieren kannst – auch duale Studiengänge.</span><span class="mehr">Zum Studium</span></a>
-      <a class="kachel" href="navigator.html"><h3>Deinen Weg planen</h3><span>Der Bildungsweg-Navigator zeigt dir, wie es nach der Schule weitergehen kann.</span><span class="mehr">Zum Navigator</span></a>
-      <a class="kachel" href="foerderungen.html"><h3>Förderungen finden</h3><span>BAföG, Berufsausbildungsbeihilfe und mehr – mit kurzem Selbstcheck.</span><span class="mehr">Zu den Förderungen</span></a>
+    <div class="ed-grid ed-grid--2">
+      <a class="ed-card ed-card--link fv-kachel" href="berufe.html"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-beruf"/></svg></span><h3>Berufe entdecken</h3><span>Ausbildungsberufe mit Vergütung, Dauer und Voraussetzungen.</span><span class="fv-kachel__mehr">Zu den Berufen<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></span></a>
+      <a class="ed-card ed-card--link fv-kachel" href="studium.html"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-studium"/></svg></span><h3>Studiengänge vergleichen</h3><span>Was du wo studieren kannst – auch duale Studiengänge.</span><span class="fv-kachel__mehr">Zum Studium<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></span></a>
+      <a class="ed-card ed-card--link fv-kachel" href="navigator.html"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-navigator"/></svg></span><h3>Deinen Weg planen</h3><span>Der Bildungsweg-Navigator zeigt dir, wie es nach der Schule weitergehen kann.</span><span class="fv-kachel__mehr">Zum Navigator<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></span></a>
+      <a class="ed-card ed-card--link fv-kachel" href="foerderungen.html"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span><h3>Förderungen finden</h3><span>BAföG, Berufsausbildungsbeihilfe und mehr – mit kurzem Selbstcheck.</span><span class="fv-kachel__mehr">Zu den Förderungen<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></span></a>
     </div>
 
-    <section class="card" aria-labelledby="h-konto">
-      <h2 id="h-konto">Warum ein Konto?</h2>
+    <section class="ed-card" aria-labelledby="h-konto">
+      <h2 id="h-konto" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-merken"/></svg>Warum ein Konto?</h2>
       <p>Alle Inhalte kannst du ohne Konto ansehen. Mit einem kostenlosen Konto kannst du dir Berufe und Studiengänge merken, sie vergleichen und deinen eigenen Plan speichern.</p>
     </section>
 
-    <section class="card" aria-labelledby="h-daten">
-      <h2 id="h-daten">Deine Daten bei Edufy</h2>
-      <ul class="punkte">
+    <section class="ed-card" aria-labelledby="h-daten">
+      <h2 id="h-daten" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-datenschutz"/></svg>Deine Daten bei Edufy</h2>
+      <ul class="fv-liste">
         <li>Edufy ist für dich kostenlos. Ein Konto kannst du ab 12 Jahren anlegen.</li>
         <li>Wir fragen nur wenig ab: deinen Vornamen, Geburtsmonat und -jahr, Klasse, Schulform und deine E-Mail-Adresse. Deinen Nachnamen oder deine Adresse brauchen wir nicht.</li>
         <li>Bist du jünger als 16, muss ein Elternteil dein Konto per E-Mail freigeben.</li>
         <li>Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben von dir erhalten sie nur, wenn du selbst Kontakt zu einem Unternehmen aufnimmst – wenn du jünger als 16 bist, nur mit Freigabe deiner Eltern.</li>
         <li>Der Förderverein deiner Schule sieht nicht, wer sich anmeldet.</li>
       </ul>
-      <p class="klein">Mehr dazu in unserer <a href="datenschutz.html#kurz-fuer-schueler">Kurzinfo zum Datenschutz für Schülerinnen und Schüler</a>.</p>
+      <p class="ed-small ed-muted">Mehr dazu in unserer <a href="datenschutz.html#kurz-fuer-schueler">Kurzinfo zum Datenschutz für Schülerinnen und Schüler</a>.</p>
     </section>
 
-    <section class="card eltern" id="eltern" aria-labelledby="h-eltern">
-      <h2 id="h-eltern">Für Eltern</h2>
+    <section class="ed-card fv-eltern" id="eltern" aria-labelledby="h-eltern">
+      <h2 id="h-eltern" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg>Für Eltern</h2>
       <p>Der Förderverein der Schule Ihres Kindes empfiehlt Edufy. Das Wichtigste in Kürze:</p>
-      <ul class="punkte">
+      <ul class="fv-liste">
         <li><strong>Was ist Edufy?</strong> Eine Online-Plattform zur Berufs- und Studienorientierung: Berufe mit Ausbildungsvergütungen, Studiengänge, Förderungen und ein Bildungsweg-Navigator.</li>
         <li><strong>Was kostet es?</strong> Für Schülerinnen und Schüler ist Edufy kostenlos. Alle Inhalte lassen sich auch ohne Konto ansehen.</li>
         <li><strong>Unter 16 Jahren:</strong> Ein Konto wird erst nutzbar, wenn ein Elternteil es per E-Mail freigibt. Ihr Kind gibt dafür Ihre E-Mail-Adresse an; Sie bekommen einen Link zum Freigeben oder Ablehnen und können die Freigabe jederzeit widerrufen.</li>
         <li><strong>Daten Ihres Kindes:</strong> Wir fragen nur wenig ab (Vorname, Geburtsmonat und -jahr, Klasse, Schulform, E-Mail-Adresse). Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben einzelner Schülerinnen und Schüler erhalten sie nur, wenn diese selbst Kontakt zu einem Unternehmen aufnehmen – bei unter 16-Jährigen nur mit Freigabe der Eltern. Der Förderverein sieht nicht, wer sich anmeldet.</li>
       </ul>
-      <p class="klein">Mehr dazu: <a href="datenschutz.html#eltern-freigabe">Datenschutz bei der Eltern-Freigabe</a> · <a href="datenschutz.html#kurz-fuer-schueler">Kurzinfo zum Datenschutz</a> · Fragen? <a href="mailto:hallo@edufy.world">hallo@edufy.world</a></p>
+      <p class="ed-small ed-muted">Mehr dazu: <a href="datenschutz.html#eltern-freigabe">Datenschutz bei der Eltern-Freigabe</a> · <a href="datenschutz.html#kurz-fuer-schueler">Kurzinfo zum Datenschutz</a> · Fragen? <a href="mailto:hallo@edufy.world">hallo@edufy.world</a></p>
     </section>
 
-    <div class="cta">
-      <a class="btn btn-primary" id="cta-unten" href="registrierung-schueler.html">Kostenloses Konto anlegen</a>
-      <p class="klein" id="cta-hinweis">Dauert etwa 3 Minuten.</p>
+    <div class="fv-cta">
+      <a class="ed-btn ed-btn--accent ed-btn--lg" id="cta-unten" href="registrierung-schueler.html">Kostenloses Konto anlegen</a>
+      <p class="ed-small ed-muted" id="cta-hinweis">Dauert etwa 3 Minuten.</p>
     </div>
   </main>
 
@@ -337,7 +292,7 @@
     }
     function zeigeHinweis(text) {
       var s = $('status');
-      s.className = 'notice notice-warn';
+      s.className = 'ed-note ed-note--warn fv-note';
       s.textContent = '';
       var st = document.createElement('strong');
       st.textContent = 'Dieser Einladungslink oder Code ist nicht (mehr) gültig.';
