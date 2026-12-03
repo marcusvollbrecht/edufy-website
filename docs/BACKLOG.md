@@ -62,6 +62,7 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 ## Sprint 5 (2026-12-03) — Ziel: gemeinsame Navigation + Design „Edufy 2.0“ auf allen Seiten
 1. G-001 gemeinsamer Header/Footer (Rollen-Login, Navigation Entdecken/Orientieren/Jobs & Ausbildung, Theme) → edufy-design, berührt alle Seiten (allein)
 2. D-002 Rollout parallel je Bereich: Landing + Rechtsseiten (edufy-dev-landing), Schüler-Inhaltsseiten (edufy-dev-schueler „Seiten“), Schüler-Konto (edufy-dev-schueler „Konto“), Förderverein (edufy-dev-foerderverein), Unternehmen (edufy-dev-unternehmen)
+2b. Sammelliste Wünsche an edufy-design (D-004): ed-note ohne Icon (Block), neutrale ed-pill, ed-steps `done`/`is-done` dokumentieren, Hex-Prüfmuster in README 8.2 schlägt bei `#ed-i-…` an; shell.test.js-Prüfung „alte Seite bleibt light“ nach Rollout entfernen
 3. Design-Review edufy-design, Regression tests/run-all.sh, Testrunden
 
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
@@ -156,6 +157,8 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [x] G-009 | G | P1 | Datenschutz-Sammelnachtrag: Schulzuordnung (S-016), Aufrufzähler + externer Bewerbungslink + Vergütungsfeld (U-006), Bestätigungsmail an Schulleitung + neue Status (F-014) — Owner: edufy-dev-landing, nach Abschluss F-014
 
 - [x] Q-001 | G | P1 | Testskripte aus dem Scratchpad ins Repo (`tests/`): SQL-Tests mit Supabase-Stub, Deno-Tests, Playwright-Tests mit Stubs, ein Runner `tests/run-all.sh`, Doku in tests/README.md — Scratchpad ist flüchtig — Owner: general (QA)
+
+- [ ] U-007 | U | P3 | Status „zurückgezogen“ für Angebote unterscheidbar machen (Datenfeld, SQL) — Quelle: Bericht D-002 Unternehmen
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)

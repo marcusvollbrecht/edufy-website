@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="ed-legacy">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,155 +9,16 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="description" content="Registrieren Sie Ihr Unternehmen für die Pilotphase von Edufy: 6 Monate kostenlos, keine automatische Verlängerung. Stellen Sie Praktika und Ausbildungsplätze vor." />
   <meta name="robots" content="noindex" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
-      --white: #FFFFFF; --off: #F8FAFC;
-      --text: #1E293B; --muted: #475569; --on-dark: #CBD5E1; --border: #CBD5E1;
-      --error: #B91C1C; --error-bg: #FEF2F2; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
-      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-    }
-    [hidden] { display: none !important; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-    a { color: var(--teal); }
-    a:hover { color: var(--teal-dark); }
-    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
-    .skip:focus { left: 1rem; top: 1rem; }
-    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-    .site-header { background: var(--navy); padding: 0 1rem; }
-    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-    .logo span { color: var(--teall); }
-    .site-header a.header-link { color: var(--on-dark); text-decoration: none; font-size: .9375rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
-    .site-header a.header-link:hover { color: var(--white); text-decoration: underline; }
-    .site-header :focus-visible { outline-color: var(--teall); }
-
-    main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 5vw, 2.4rem); line-height: 1.15; color: var(--navy); margin-bottom: .75rem; }
-    .lead { color: var(--muted); margin-bottom: 1.25rem; }
-    .trust { list-style: none; display: grid; gap: .5rem; margin-bottom: 1.5rem; }
-    .trust li { display: flex; gap: .6rem; align-items: flex-start; }
-    .trust li::before { content: '✓'; color: var(--teal); font-weight: 700; flex: 0 0 auto; }
-    .trust li.not::before { content: '✕'; color: var(--error); }
-    .kurz { display: none; margin-bottom: .75rem; }
-    .jump { display: none; margin-bottom: 1rem; }
-    details.mehr { margin-bottom: 1.5rem; }
-    details.mehr > summary, details.pilot-kurz > summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px; display: flex; align-items: center; }
-    details.mehr[open] > summary { margin-bottom: .5rem; }
-    details.mehr > summary::before, details.pilot-kurz > summary::before { content: '▸'; display: inline-block; width: 1.1rem; flex: 0 0 auto; }
-    details.mehr[open] > summary::before, details.pilot-kurz[open] > summary::before { content: '▾'; }
-    .pilot-info { background: var(--white); border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem 1.1rem; margin-top: 1rem; }
-    .pilot-info h2 { font-size: 1.125rem; color: var(--navy); margin-bottom: .25rem; }
-    .pilot-info ul { margin: .5rem 0 0 1.2rem; }
-    .pilot-info li { margin-bottom: .35rem; }
-    .entwurf { display: inline-block; font-size: .8125rem; font-weight: 700; background: #FEF3C7; color: #78350F; border-radius: 6px; padding: 0 .4rem; margin-left: .35rem; }
-    .small-muted { font-size: .9375rem; color: var(--muted); }
-    details.pilot-kurz { border: 1px solid #E2E8F0; border-radius: 10px; padding: 0 1.1rem; margin-bottom: 1rem; }
-    details.pilot-kurz[open] { padding-bottom: 1rem; }
-    a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
-    .login-hint { margin: -.75rem 0 1.5rem; }
-    .login-hint a { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
-
-    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
-    .notice p { margin-top: .5rem; }
-    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
-    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
-    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
-    .notice strong { display: block; margin-bottom: .25rem; }
-    .notice ul { margin: .4rem 0 0 1.2rem; }
-    .notice a { color: inherit; font-weight: 600; }
-
-    .progress { margin-bottom: 1.25rem; }
-    .progress-label { font-weight: 600; color: var(--navy); margin-bottom: .5rem; }
-    .progress ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
-    .progress li { font-size: .875rem; color: var(--muted); border-top: 5px solid var(--border); padding-top: .4rem; }
-    .progress li.done { border-top-color: var(--teal); color: var(--text); }
-    .progress li[aria-current="step"] { border-top-color: var(--navy); color: var(--navy); font-weight: 700; }
-    .progress .num { display: block; font-size: .8125rem; }
-
-    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); }
-    .step h2 { font-size: 1.375rem; color: var(--navy); margin-bottom: .35rem; line-height: 1.3; }
-    .step h2:focus { outline: none; }
-    .step h2:focus-visible { outline: 3px solid var(--teal); }
-    .step-intro { color: var(--muted); margin-bottom: 1.25rem; }
-    .field { margin-bottom: 1.1rem; }
-    .field label, .field legend { display: block; font-weight: 600; margin-bottom: .3rem; color: var(--text); }
-    .opt { font-weight: 400; color: var(--muted); }
-    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
-    input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="url"], select, textarea {
-      width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text);
-      background: var(--white); border: 2px solid #64748B; border-radius: 8px;
-    }
-    textarea { min-height: 7rem; resize: vertical; }
-    select { appearance: auto; }
-    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
-    input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); }
-    .row { display: grid; grid-template-columns: 1fr 2fr; gap: 0 1rem; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
-    fieldset { border: 0; }
-    .choice { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .5rem 0; cursor: pointer; font-weight: 400; }
-    .choice input { width: 24px; height: 24px; margin-top: .15rem; flex: 0 0 auto; accent-color: var(--teal); cursor: pointer; }
-    .counter { display: block; font-size: .875rem; color: var(--muted); text-align: right; margin-top: .2rem; }
-    .err { display: block; color: var(--error); font-weight: 600; font-size: .9375rem; margin-top: .3rem; }
-    .err:empty { display: none; }
-    .err::before { content: '⚠ '; }
-    .err:empty::before { content: ''; }
-
-    .actions { display: flex; gap: .75rem; justify-content: space-between; flex-wrap: wrap; margin-top: 1.5rem; }
-    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.5rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-    .btn-primary { background: var(--teal); color: var(--white); }
-    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
-    .btn-primary[disabled] { background: #64748B; cursor: wait; }
-    .btn-secondary { background: var(--white); color: var(--navy); border-color: #64748B; }
-    .btn-secondary:hover { border-color: var(--navy); }
-    .btn-link { background: none; border: 0; color: var(--teal); text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 .25rem; }
-    .actions .spacer { flex: 1; }
-
-    .summary-block { border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
-    .summary-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
-    .summary-head h3 { font-size: 1.0625rem; color: var(--navy); }
-    dl.summary { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: .35rem 1rem; }
-    dl.summary dt { color: var(--muted); }
-    dl.summary dd { overflow-wrap: anywhere; }
-    .next-steps { margin: .5rem 0 0 1.3rem; }
-    .next-steps li { margin-bottom: .35rem; }
-
-    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
-    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
-    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
-    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-    footer a:hover { color: var(--white); }
-    footer :focus-visible { outline-color: var(--teall); }
-
-    @media (max-width: 560px) {
-      main { padding-top: 1.25rem; }
-      .card { padding: 1.1rem; }
-      .row, .row-2 { grid-template-columns: 1fr; }
-      .progress li { font-size: 0; }
-      .progress .num { font-size: .8125rem; }
-      dl.summary { grid-template-columns: 1fr; gap: 0; }
-      dl.summary dd { margin-bottom: .5rem; }
-      .actions .btn { flex: 1 1 100%; }
-      .actions .spacer { display: none; }
-      .kurz, .jump { display: block; }
-      .jump .btn { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <link rel="stylesheet" href="css/edufy-unternehmen.css">
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<body class="ed-root">
+  <a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
   <!-- ED-SHELL:HEADER:START -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -230,25 +91,27 @@
 </header>
 <!-- ED-SHELL:HEADER:END -->
 
-  <main id="inhalt">
-    <h1>Als Unternehmen registrieren</h1>
-    <p class="lead">Stellen Sie Ihr Unternehmen und Ihre Praktikums- und Ausbildungsangebote Schülerinnen und Schülern vor. Die Registrierung dauert etwa 5 Minuten.</p>
-    <p class="kurz"><strong>Kurz gesagt:</strong> 6 Monate kostenlos, keine automatische Verlängerung, anonyme Schulstatistiken – keine Schülerdaten.</p>
-    <p class="jump"><a class="btn btn-primary" href="#wizard">Jetzt registrieren (ca. 5 Min.)</a></p>
-    <details class="mehr" id="mehr-infos" open>
+  <main id="inhalt" class="eu-main">
+    <h1 class="eu-title"><span class="ed-icon-tile" aria-hidden="true"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-unternehmen"/></svg></span>Als Unternehmen registrieren</h1>
+    <p class="ed-lead">Stellen Sie Ihr Unternehmen und Ihre Praktikums- und Ausbildungsangebote Schülerinnen und Schülern vor. Die Registrierung dauert etwa 5 Minuten.</p>
+    <p class="eu-kurz"><strong>Kurz gesagt:</strong> 6 Monate kostenlos, keine automatische Verlängerung, anonyme Schulstatistiken – keine Schülerdaten.</p>
+    <p class="eu-jump"><a class="ed-btn ed-btn--accent" href="#wizard">Jetzt registrieren (ca. 5 Min.)</a></p>
+    <details class="ed-details eu-mehr" id="mehr-infos" open>
       <summary>Was genau bekomme ich – und was gilt im Pilot?</summary>
-      <ul class="trust" aria-label="Das Wichtigste zur Pilotphase">
-        <li><span><strong>Pilotphase:</strong> 6 Monate kostenlos, für bis zu 20 Pilotunternehmen. Keine automatische Verlängerung – danach entscheiden Sie selbst, ob Sie weitermachen.</span></li>
-        <li><span><strong>Aufnahme nach Prüfung:</strong> Nach der Registrierung prüft Edufy Ihre Angaben und meldet sich bei Ihnen. Die Pilotbedingungen erhalten Sie vorher (Kurzfassung des Entwurfs unten). Erst mit der Aufnahme in den Pilot können Sie Angebote veröffentlichen.</span></li>
-        <li><span><strong>Was Sie sehen:</strong> anonyme Statistiken je Partnerschule, zum Beispiel wie viele Schülerinnen und Schüler welcher Klassenstufe Edufy nutzen (Werte unter 10 Personen zeigen wir nicht), und wie oft Ihre Angebote aufgerufen wurden – anonym gezählt.</span></li>
-        <li class="not"><span><strong>Was Sie nicht sehen:</strong> keine Namen, keine Kontaktdaten, keine Profile einzelner Schülerinnen und Schüler. Persönliche Angaben erhalten Sie erst, wenn jemand von sich aus Kontakt zu Ihnen aufnimmt – bei unter 16-Jährigen nur mit Freigabe der Eltern.</span></li>
-        <li><span><strong>Kontakt zu Ihnen:</strong> Kontaktanfragen über Edufy sind geplant und kommen frühestens im Laufe des Pilots; einen festen Termin gibt es noch nicht. Bis dahin können Sie bei jedem Angebot angeben, wie man sich direkt bei Ihnen bewirbt (z. B. Ihre Karriereseite).</span></li>
-        <li><span><strong>Ihre Angebote:</strong> Praktikum, Ausbildung, duales Studium oder Schnuppertag. Sie erscheinen nur auf der Plattform – nicht in Schulen.</span></li>
+      <ul class="eu-trust" aria-label="Das Wichtigste zur Pilotphase">
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Pilotphase:</strong> 6 Monate kostenlos, für bis zu 20 Pilotunternehmen. Keine automatische Verlängerung – danach entscheiden Sie selbst, ob Sie weitermachen.</span></li>
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Aufnahme nach Prüfung:</strong> Nach der Registrierung prüft Edufy Ihre Angaben und meldet sich bei Ihnen. Die Pilotbedingungen erhalten Sie vorher (Kurzfassung des Entwurfs unten). Erst mit der Aufnahme in den Pilot können Sie Angebote veröffentlichen.</span></li>
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Was Sie sehen:</strong> anonyme Statistiken je Partnerschule, zum Beispiel wie viele Schülerinnen und Schüler welcher Klassenstufe Edufy nutzen (Werte unter 10 Personen zeigen wir nicht), und wie oft Ihre Angebote aufgerufen wurden – anonym gezählt.</span></li>
+        <li class="not"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-schliessen"/></svg><span><strong>Was Sie nicht sehen:</strong> keine Namen, keine Kontaktdaten, keine Profile einzelner Schülerinnen und Schüler. Persönliche Angaben erhalten Sie erst, wenn jemand von sich aus Kontakt zu Ihnen aufnimmt – bei unter 16-Jährigen nur mit Freigabe der Eltern.</span></li>
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Kontakt zu Ihnen:</strong> Kontaktanfragen über Edufy sind geplant und kommen frühestens im Laufe des Pilots; einen festen Termin gibt es noch nicht. Bis dahin können Sie bei jedem Angebot angeben, wie man sich direkt bei Ihnen bewirbt (z. B. Ihre Karriereseite).</span></li>
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Ihre Angebote:</strong> Praktikum, Ausbildung, duales Studium oder Schnuppertag. Sie erscheinen nur auf der Plattform – nicht in Schulen.</span></li>
       </ul>
-      <section class="pilot-info" id="pilot-info" aria-labelledby="h-pilot-info">
-        <h2 id="h-pilot-info">Das gilt im Pilot <span class="entwurf">[ENTWURF]</span></h2>
+      <section class="ed-note eu-note--icon" id="pilot-info" aria-labelledby="h-pilot-info">
+        <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-info"/></svg>
+        <div>
+        <h2 id="h-pilot-info" class="ed-h4">Das gilt im Pilot <span class="eu-entwurf">[ENTWURF]</span></h2>
         <div id="pilot-info-inhalt">
-          <p class="small-muted">Kurzfassung des Entwurfs unserer Pilotbedingungen. Verbindlich ist nur die endgültige Fassung, die Sie vor dem Pilotstart in Textform erhalten.</p>
+          <p class="ed-small ed-muted">Kurzfassung des Entwurfs unserer Pilotbedingungen. Verbindlich ist nur die endgültige Fassung, die Sie vor dem Pilotstart in Textform erhalten.</p>
           <ul>
             <li><strong>Dauer:</strong> 6 Monate ab Freischaltung, kostenlos – auch nachträglich entstehen keine Kosten.</li>
             <li><strong>Keine automatische Verlängerung:</strong> Der Pilot endet von selbst, ohne Kündigung. Aufhören können Sie jederzeit ohne Frist.</li>
@@ -258,42 +121,44 @@
             <li><strong>Ihre Pflichten:</strong> wahre Angaben (z. B. zu Ort, Dauer, Vergütung), Angebote für alle Geschlechter, Jugendarbeitsschutz beachten, keine Kontaktaufnahme zu Schülerinnen und Schülern außerhalb der Plattform.</li>
           </ul>
         </div>
+        </div>
       </section>
     </details>
-    <p class="login-hint">Schon registriert? <a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Anmelden</a></p>
+    <p class="eu-login-hint">Schon registriert? <a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Anmelden</a></p>
 
-    <div id="config-warning" class="notice notice-warn" role="status" hidden>
-      <strong>Hinweis: Die Online-Registrierung ist gerade noch nicht freigeschaltet.</strong>
-      Sie können das Formular schon ansehen und ausfüllen, das Absenden funktioniert aber noch nicht. Schreiben Sie uns gerne: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.
+    <div id="config-warning" class="ed-note ed-note--warn eu-note--icon" role="status" hidden>
+      <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg>
+      <div><strong class="ed-note__title">Hinweis: Die Online-Registrierung ist gerade noch nicht freigeschaltet.</strong>
+      Sie können das Formular schon ansehen und ausfüllen, das Absenden funktioniert aber noch nicht. Schreiben Sie uns gerne: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.</div>
     </div>
 
-    <nav class="progress" aria-label="Fortschritt der Registrierung">
-      <p class="progress-label" id="progress-label" aria-live="polite">Schritt 1 von 4: Unternehmen</p>
-      <ol>
-        <li data-step="1" aria-current="step"><span class="num">1</span>Unternehmen</li>
-        <li data-step="2"><span class="num">2</span>Ansprechperson</li>
-        <li data-step="3"><span class="num">3</span>Zugang</li>
-        <li data-step="4"><span class="num">4</span>Prüfen &amp; absenden</li>
+    <nav class="eu-progress" aria-label="Fortschritt der Registrierung">
+      <p class="eu-progress-label" id="progress-label" aria-live="polite">Schritt 1 von 4: Unternehmen</p>
+      <ol class="ed-steps">
+        <li data-step="1" aria-current="step"><span class="ed-steps__label">Unternehmen</span></li>
+        <li data-step="2"><span class="ed-steps__label">Ansprechperson</span></li>
+        <li data-step="3"><span class="ed-steps__label">Zugang</span></li>
+        <li data-step="4"><span class="ed-steps__label">Prüfen &amp; absenden</span></li>
       </ol>
     </nav>
 
-    <form id="wizard" class="card" novalidate>
-      <div id="error-summary" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+    <form id="wizard" class="ed-card ed-card--raised eu-form" novalidate>
+      <div id="error-summary" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
 
       <!-- Schritt 1: Unternehmen -->
       <section class="step" data-step="1" aria-labelledby="h-step1">
         <h2 id="h-step1" tabindex="-1">Ihr Unternehmen</h2>
-        <p class="step-intro">Diese Angaben (ohne Straße) erscheinen später öffentlich bei Ihren Angeboten.</p>
-        <div class="field">
-          <label for="name">Name des Unternehmens</label>
-          <span class="hint" id="name-hint">So wie er im Handelsregister oder auf Ihrem Briefkopf steht, z. B. „Elektro Yilmaz“</span>
-          <input type="text" id="name" name="name" autocomplete="organization" maxlength="200" required aria-describedby="name-hint name-err" />
-          <span class="err" id="name-err"></span>
+        <p class="eu-step-intro">Diese Angaben (ohne Straße) erscheinen später öffentlich bei Ihren Angeboten.</p>
+        <div class="ed-field">
+          <label class="ed-label" for="name">Name des Unternehmens</label>
+          <span class="ed-hint" id="name-hint">So wie er im Handelsregister oder auf Ihrem Briefkopf steht, z. B. „Elektro Yilmaz“</span>
+          <input class="ed-input" type="text" id="name" name="name" autocomplete="organization" maxlength="200" required aria-describedby="name-hint name-err" />
+          <span class="ed-error eu-err" id="name-err"></span>
         </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="rechtsform">Rechtsform</label>
-            <select id="rechtsform" name="rechtsform" required aria-describedby="rechtsform-err">
+        <div class="eu-row-2">
+          <div class="ed-field">
+            <label class="ed-label" for="rechtsform">Rechtsform</label>
+            <select class="ed-select" id="rechtsform" name="rechtsform" required aria-describedby="rechtsform-err">
               <option value="">Bitte auswählen</option>
               <option value="einzelunternehmen">Einzelunternehmen / e. K.</option>
               <option value="gbr">GbR</option>
@@ -308,23 +173,23 @@
               <option value="oeffentlich">Öffentlicher Arbeitgeber</option>
               <option value="sonstige">Andere Rechtsform</option>
             </select>
-            <span class="err" id="rechtsform-err"></span>
+            <span class="ed-error eu-err" id="rechtsform-err"></span>
           </div>
-          <div class="field">
-            <label for="groesse">Anzahl Beschäftigte</label>
-            <select id="groesse" name="groesse" required aria-describedby="groesse-err">
+          <div class="ed-field">
+            <label class="ed-label" for="groesse">Anzahl Beschäftigte</label>
+            <select class="ed-select" id="groesse" name="groesse" required aria-describedby="groesse-err">
               <option value="">Bitte auswählen</option>
               <option value="1-9">1 bis 9</option>
               <option value="10-49">10 bis 49</option>
               <option value="50-249">50 bis 249</option>
               <option value="250+">250 und mehr</option>
             </select>
-            <span class="err" id="groesse-err"></span>
+            <span class="ed-error eu-err" id="groesse-err"></span>
           </div>
         </div>
-        <div class="field">
-          <label for="branche">Branche</label>
-          <select id="branche" name="branche" required aria-describedby="branche-err">
+        <div class="ed-field">
+          <label class="ed-label" for="branche">Branche</label>
+          <select class="ed-select" id="branche" name="branche" required aria-describedby="branche-err">
             <option value="">Bitte auswählen</option>
             <option value="handwerk">Handwerk</option>
             <option value="industrie">Industrie / Technik</option>
@@ -342,59 +207,59 @@
             <option value="dienstleistung">Dienstleistung</option>
             <option value="sonstige">Andere Branche</option>
           </select>
-          <span class="err" id="branche-err"></span>
+          <span class="ed-error eu-err" id="branche-err"></span>
         </div>
-        <div class="field">
-          <label for="strasse">Straße und Hausnummer</label>
-          <span class="hint" id="strasse-hint">Wird nicht veröffentlicht.</span>
-          <input type="text" id="strasse" name="strasse" autocomplete="address-line1" maxlength="200" required aria-describedby="strasse-hint strasse-err" />
-          <span class="err" id="strasse-err"></span>
+        <div class="ed-field">
+          <label class="ed-label" for="strasse">Straße und Hausnummer</label>
+          <span class="ed-hint" id="strasse-hint">Wird nicht veröffentlicht.</span>
+          <input class="ed-input" type="text" id="strasse" name="strasse" autocomplete="address-line1" maxlength="200" required aria-describedby="strasse-hint strasse-err" />
+          <span class="ed-error eu-err" id="strasse-err"></span>
         </div>
-        <div class="row">
-          <div class="field">
-            <label for="plz">Postleitzahl</label>
-            <input type="text" id="plz" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="plz-err" />
-            <span class="err" id="plz-err"></span>
+        <div class="eu-row">
+          <div class="ed-field">
+            <label class="ed-label" for="plz">Postleitzahl</label>
+            <input class="ed-input" type="text" id="plz" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="plz-err" />
+            <span class="ed-error eu-err" id="plz-err"></span>
           </div>
-          <div class="field">
-            <label for="ort">Ort</label>
-            <input type="text" id="ort" name="ort" autocomplete="address-level2" maxlength="100" required aria-describedby="ort-err" />
-            <span class="err" id="ort-err"></span>
+          <div class="ed-field">
+            <label class="ed-label" for="ort">Ort</label>
+            <input class="ed-input" type="text" id="ort" name="ort" autocomplete="address-level2" maxlength="100" required aria-describedby="ort-err" />
+            <span class="ed-error eu-err" id="ort-err"></span>
           </div>
         </div>
-        <div class="field">
-          <label for="website">Website <span class="opt">(freiwillig)</span></label>
-          <span class="hint" id="website-hint">z. B. www.ihre-firma.de</span>
-          <input type="url" id="website" name="website" inputmode="url" autocomplete="url" maxlength="200" aria-describedby="website-hint website-err" />
-          <span class="err" id="website-err"></span>
+        <div class="ed-field">
+          <label class="ed-label" for="website">Website <span class="ed-opt">(freiwillig)</span></label>
+          <span class="ed-hint" id="website-hint">z. B. www.ihre-firma.de</span>
+          <input class="ed-input" type="url" id="website" name="website" inputmode="url" autocomplete="url" maxlength="200" aria-describedby="website-hint website-err" />
+          <span class="ed-error eu-err" id="website-err"></span>
         </div>
-        <div class="field">
-          <label for="kurzbeschreibung">Kurzbeschreibung <span class="opt">(freiwillig)</span></label>
-          <span class="hint" id="kurz-hint">Was macht Ihr Unternehmen? Zwei, drei Sätze für Jugendliche. Können Sie auch später schreiben.</span>
-          <textarea id="kurzbeschreibung" name="kurzbeschreibung" maxlength="1000" rows="4" autocomplete="off" aria-describedby="kurz-hint kurz-count"></textarea>
-          <span class="counter" id="kurz-count" aria-live="polite">0 von 1000 Zeichen</span>
+        <div class="ed-field">
+          <label class="ed-label" for="kurzbeschreibung">Kurzbeschreibung <span class="ed-opt">(freiwillig)</span></label>
+          <span class="ed-hint" id="kurz-hint">Was macht Ihr Unternehmen? Zwei, drei Sätze für Jugendliche. Können Sie auch später schreiben.</span>
+          <textarea class="ed-textarea" id="kurzbeschreibung" name="kurzbeschreibung" maxlength="1000" rows="4" autocomplete="off" aria-describedby="kurz-hint kurz-count"></textarea>
+          <span class="eu-counter" id="kurz-count" aria-live="polite">0 von 1000 Zeichen</span>
         </div>
       </section>
 
       <!-- Schritt 2: Ansprechperson -->
       <section class="step" data-step="2" aria-labelledby="h-step2" hidden>
         <h2 id="h-step2" tabindex="-1">Ihre Kontaktdaten</h2>
-        <p class="step-intro">Sie sind unsere Ansprechperson für das Unternehmen. Ihr Name und Ihre Telefonnummer werden nicht veröffentlicht.</p>
-        <div class="row-2">
-          <div class="field">
-            <label for="vorname">Vorname</label>
-            <input type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="100" required aria-describedby="vorname-err" />
-            <span class="err" id="vorname-err"></span>
+        <p class="eu-step-intro">Sie sind unsere Ansprechperson für das Unternehmen. Ihr Name und Ihre Telefonnummer werden nicht veröffentlicht.</p>
+        <div class="eu-row-2">
+          <div class="ed-field">
+            <label class="ed-label" for="vorname">Vorname</label>
+            <input class="ed-input" type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="100" required aria-describedby="vorname-err" />
+            <span class="ed-error eu-err" id="vorname-err"></span>
           </div>
-          <div class="field">
-            <label for="nachname">Nachname</label>
-            <input type="text" id="nachname" name="nachname" autocomplete="family-name" maxlength="100" required aria-describedby="nachname-err" />
-            <span class="err" id="nachname-err"></span>
+          <div class="ed-field">
+            <label class="ed-label" for="nachname">Nachname</label>
+            <input class="ed-input" type="text" id="nachname" name="nachname" autocomplete="family-name" maxlength="100" required aria-describedby="nachname-err" />
+            <span class="ed-error eu-err" id="nachname-err"></span>
           </div>
         </div>
-        <div class="field">
-          <label for="funktion">Ihre Funktion</label>
-          <select id="funktion" name="funktion" autocomplete="organization-title" required aria-describedby="funktion-err">
+        <div class="ed-field">
+          <label class="ed-label" for="funktion">Ihre Funktion</label>
+          <select class="ed-select" id="funktion" name="funktion" autocomplete="organization-title" required aria-describedby="funktion-err">
             <option value="">Bitte auswählen</option>
             <option value="inhaber">Inhaber/-in (auch Meister/-in im eigenen Betrieb)</option>
             <option value="geschaeftsfuehrung">Geschäftsführung</option>
@@ -402,80 +267,83 @@
             <option value="personal">Personalabteilung</option>
             <option value="sonstiges">Andere Funktion</option>
           </select>
-          <span class="err" id="funktion-err"></span>
+          <span class="ed-error eu-err" id="funktion-err"></span>
         </div>
-        <div class="field">
-          <label for="telefon">Telefonnummer <span class="opt">(freiwillig)</span></label>
-          <span class="hint" id="telefon-hint">Für Rückfragen zur Aufnahme in den Pilot – wenn Ihnen ein Anruf lieber ist als eine E-Mail.</span>
-          <input type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="40" aria-describedby="telefon-hint telefon-err" />
-          <span class="err" id="telefon-err"></span>
+        <div class="ed-field">
+          <label class="ed-label" for="telefon">Telefonnummer <span class="ed-opt">(freiwillig)</span></label>
+          <span class="ed-hint" id="telefon-hint">Für Rückfragen zur Aufnahme in den Pilot – wenn Ihnen ein Anruf lieber ist als eine E-Mail.</span>
+          <input class="ed-input" type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="40" aria-describedby="telefon-hint telefon-err" />
+          <span class="ed-error eu-err" id="telefon-err"></span>
         </div>
       </section>
 
       <!-- Schritt 3: Zugang -->
       <section class="step" data-step="3" aria-labelledby="h-step3" hidden>
         <h2 id="h-step3" tabindex="-1">Ihr Zugang</h2>
-        <p class="step-intro">Mit E-Mail-Adresse und Passwort melden Sie sich später im Unternehmensbereich an.</p>
-        <div class="field">
-          <label for="email">E-Mail-Adresse</label>
-          <span class="hint" id="email-hint">Am besten Ihre geschäftliche Adresse. Hierhin schicken wir einen Bestätigungslink.</span>
-          <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint email-err" />
-          <span class="err" id="email-err"></span>
+        <p class="eu-step-intro">Mit E-Mail-Adresse und Passwort melden Sie sich später im Unternehmensbereich an.</p>
+        <div class="ed-field">
+          <label class="ed-label" for="email">E-Mail-Adresse</label>
+          <span class="ed-hint" id="email-hint">Am besten Ihre geschäftliche Adresse. Hierhin schicken wir einen Bestätigungslink.</span>
+          <input class="ed-input" type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint email-err" />
+          <span class="ed-error eu-err" id="email-err"></span>
         </div>
-        <div class="field">
-          <label for="passwort">Passwort wählen</label>
-          <span class="hint" id="passwort-hint">Mindestens 8 Zeichen. Tipp: ein kurzer Satz lässt sich gut merken.</span>
-          <input type="password" id="passwort" name="passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="passwort-hint passwort-err" />
-          <label class="choice"><input type="checkbox" id="passwort-zeigen" /> Passwort anzeigen</label>
-          <span class="err" id="passwort-err"></span>
+        <div class="ed-field">
+          <label class="ed-label" for="passwort">Passwort wählen</label>
+          <span class="ed-hint" id="passwort-hint">Mindestens 8 Zeichen. Tipp: ein kurzer Satz lässt sich gut merken.</span>
+          <input class="ed-input" type="password" id="passwort" name="passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="passwort-hint passwort-err" />
+          <label class="eu-check"><input type="checkbox" id="passwort-zeigen" /> Passwort anzeigen</label>
+          <span class="ed-error eu-err" id="passwort-err"></span>
         </div>
-        <fieldset class="field">
+        <fieldset class="ed-field">
           <legend>Bestätigung</legend>
-          <label class="choice"><input type="checkbox" id="vertretung" name="vertretung" required aria-describedby="vertretung-hint vertretung-err" /> <span>Ich handle für das genannte Unternehmen und darf es bei Edufy registrieren.</span></label>
-          <span class="hint" id="vertretung-hint">Edufy richtet sich nur an Unternehmen, nicht an Privatpersonen. Die Pilotbedingungen schließen wir später mit einer vertretungsberechtigten Person.</span>
-          <span class="err" id="vertretung-err"></span>
+          <label class="eu-check"><input type="checkbox" id="vertretung" name="vertretung" required aria-describedby="vertretung-hint vertretung-err" /> <span>Ich handle für das genannte Unternehmen und darf es bei Edufy registrieren.</span></label>
+          <span class="ed-hint" id="vertretung-hint">Edufy richtet sich nur an Unternehmen, nicht an Privatpersonen. Die Pilotbedingungen schließen wir später mit einer vertretungsberechtigten Person.</span>
+          <span class="ed-error eu-err" id="vertretung-err"></span>
         </fieldset>
-        <p class="hint" id="datenschutz-hinweis">Wir verarbeiten Ihre Angaben, um Ihr Konto anzulegen, Ihre Aufnahme in den Pilot zu prüfen und Sie dazu zu kontaktieren. Website, Kurzbeschreibung und Telefonnummer sind freiwillig. Name, Ort, Branche, Größe, Website und Kurzbeschreibung des Unternehmens erscheinen öffentlich bei Ihren Angeboten, sobald Sie welche veröffentlichen – Ihr Name, Ihre E-Mail-Adresse und Ihre Telefonnummer nicht. Details in der <a href="datenschutz.html#registrierung-unternehmen" target="_blank" rel="noopener">Datenschutzerklärung (öffnet in neuem Tab)</a>.</p>
+        <p class="ed-hint" id="datenschutz-hinweis">Wir verarbeiten Ihre Angaben, um Ihr Konto anzulegen, Ihre Aufnahme in den Pilot zu prüfen und Sie dazu zu kontaktieren. Website, Kurzbeschreibung und Telefonnummer sind freiwillig. Name, Ort, Branche, Größe, Website und Kurzbeschreibung des Unternehmens erscheinen öffentlich bei Ihren Angeboten, sobald Sie welche veröffentlichen – Ihr Name, Ihre E-Mail-Adresse und Ihre Telefonnummer nicht. Details in der <a href="datenschutz.html#registrierung-unternehmen" target="_blank" rel="noopener">Datenschutzerklärung (öffnet in neuem Tab)</a>.</p>
       </section>
 
       <!-- Schritt 4: Zusammenfassung -->
       <section class="step" data-step="4" aria-labelledby="h-step4" hidden>
         <h2 id="h-step4" tabindex="-1">Bitte prüfen Sie Ihre Angaben</h2>
-        <p class="step-intro">Stimmt alles? Mit „Ändern“ kommen Sie zurück zum jeweiligen Schritt.</p>
-        <div class="summary-block">
-          <div class="summary-head"><h3>Unternehmen</h3><button type="button" class="btn-link" data-goto="1">Ändern<span class="visually-hidden"> (Unternehmen)</span></button></div>
-          <dl class="summary" id="sum-1"></dl>
+        <p class="eu-step-intro">Stimmt alles? Mit „Ändern“ kommen Sie zurück zum jeweiligen Schritt.</p>
+        <div class="eu-summary-block">
+          <div class="eu-summary-head"><h3>Unternehmen</h3><button type="button" class="ed-btn ed-btn--ghost eu-btn--link" data-goto="1">Ändern<span class="ed-visually-hidden"> (Unternehmen)</span></button></div>
+          <dl class="eu-kv" id="sum-1"></dl>
         </div>
-        <div class="summary-block">
-          <div class="summary-head"><h3>Ansprechperson</h3><button type="button" class="btn-link" data-goto="2">Ändern<span class="visually-hidden"> (Ansprechperson)</span></button></div>
-          <dl class="summary" id="sum-2"></dl>
+        <div class="eu-summary-block">
+          <div class="eu-summary-head"><h3>Ansprechperson</h3><button type="button" class="ed-btn ed-btn--ghost eu-btn--link" data-goto="2">Ändern<span class="ed-visually-hidden"> (Ansprechperson)</span></button></div>
+          <dl class="eu-kv" id="sum-2"></dl>
         </div>
-        <div class="summary-block">
-          <div class="summary-head"><h3>Zugang</h3><button type="button" class="btn-link" data-goto="3">Ändern<span class="visually-hidden"> (Zugang)</span></button></div>
-          <dl class="summary" id="sum-3"></dl>
+        <div class="eu-summary-block">
+          <div class="eu-summary-head"><h3>Zugang</h3><button type="button" class="ed-btn ed-btn--ghost eu-btn--link" data-goto="3">Ändern<span class="ed-visually-hidden"> (Zugang)</span></button></div>
+          <dl class="eu-kv" id="sum-3"></dl>
         </div>
-        <div class="notice notice-info">
-          <strong>So geht es nach dem Absenden weiter</strong>
-          <ol class="next-steps">
+        <div class="ed-note eu-note--icon">
+          <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-kalender"/></svg>
+          <div>
+          <strong class="ed-note__title">So geht es nach dem Absenden weiter</strong>
+          <ol>
             <li>Sie bekommen eine E-Mail mit einem Bestätigungslink. Bitte klicken Sie darauf.</li>
             <li>Edufy prüft Ihre Angaben und meldet sich bei Ihnen. Sie erhalten die endgültigen Pilotbedingungen.</li>
             <li>Nach der Aufnahme in den Pilot läuft Ihre Pilotphase 6 Monate – kostenlos und ohne automatische Verlängerung.</li>
             <li>Im Unternehmensbereich legen Sie Angebote an, veröffentlichen sie und sehen anonyme Statistiken Ihrer Partnerschulen.</li>
           </ol>
           <p>Die Registrierung ist kostenlos und verpflichtet Sie zu nichts. Eine E-Mail an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a> genügt, und wir löschen Ihre Registrierung.</p>
+          </div>
         </div>
-        <details class="pilot-kurz" id="pilot-kurz">
-          <summary>Das gilt im Pilot – Kurzfassung <span class="entwurf">[ENTWURF]</span></summary>
+        <details class="ed-note eu-note eu-details" id="pilot-kurz">
+          <summary>Das gilt im Pilot – Kurzfassung <span class="eu-entwurf">[ENTWURF]</span></summary>
           <div id="pilot-kurz-inhalt"></div>
         </details>
-        <div id="submit-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+        <div id="submit-error" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
       </section>
 
-      <div class="actions">
-        <button type="button" class="btn btn-secondary" id="btn-back" hidden>Zurück</button>
-        <span class="spacer"></span>
-        <button type="button" class="btn btn-primary" id="btn-next">Weiter</button>
-        <button type="submit" class="btn btn-primary" id="btn-submit" hidden>Kostenlos registrieren</button>
+      <div class="eu-actions">
+        <button type="button" class="ed-btn ed-btn--secondary" id="btn-back" hidden>Zurück</button>
+        <span class="eu-spacer"></span>
+        <button type="button" class="ed-btn" id="btn-next">Weiter</button>
+        <button type="submit" class="ed-btn ed-btn--accent" id="btn-submit" hidden>Kostenlos registrieren</button>
       </div>
     </form>
   </main>
@@ -676,10 +544,10 @@
       current = step;
       var steps = form.querySelectorAll('.step');
       for (var i = 0; i < steps.length; i++) steps[i].hidden = Number(steps[i].getAttribute('data-step')) !== step;
-      var items = document.querySelectorAll('.progress li');
+      var items = document.querySelectorAll('.eu-progress .ed-steps li');
       for (var j = 0; j < items.length; j++) {
         var n = Number(items[j].getAttribute('data-step'));
-        items[j].classList.toggle('done', n < step);
+        items[j].classList.toggle('is-done', n < step);
         if (n === step) items[j].setAttribute('aria-current', 'step'); else items[j].removeAttribute('aria-current');
       }
       $('progress-label').textContent = 'Schritt ' + step + ' von ' + TOTAL + ': ' + STEP_TITLES[step];

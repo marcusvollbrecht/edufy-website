@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="ed-legacy">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,102 +8,16 @@
   <title>Stand Ihrer Registrierung – Unternehmen – Edufy</title>
   <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="robots" content="noindex" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
-      --white: #FFFFFF; --off: #F8FAFC;
-      --text: #1E293B; --muted: #475569; --on-dark: #CBD5E1;
-      --error: #B91C1C; --error-bg: #FEF2F2; --ok-bg: #ECFDF5; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
-      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-    }
-    [hidden] { display: none !important; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-    a { color: var(--teal); }
-    a:hover { color: var(--teal-dark); }
-    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
-    .skip:focus { left: 1rem; top: 1rem; }
-
-    .site-header { background: var(--navy); padding: 0 1rem; }
-    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-    .logo span { color: var(--teall); }
-    .header-btn { background: transparent; color: var(--on-dark); border: 1px solid rgba(255,255,255,.4); border-radius: 8px; font: inherit; font-size: .9375rem; min-height: 44px; padding: 0 1rem; cursor: pointer; }
-    .header-btn:hover { color: var(--white); border-color: var(--white); }
-    .site-header :focus-visible { outline-color: var(--teall); }
-
-    main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 5vw, 2.3rem); line-height: 1.15; color: var(--navy); margin-bottom: .75rem; }
-    h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: .6rem; line-height: 1.3; }
-    h3 { font-size: 1.0625rem; color: var(--navy); line-height: 1.35; }
-    .lead { color: var(--muted); margin-bottom: 1.25rem; }
-
-    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
-    .notice:focus { outline: 3px solid var(--teal); outline-offset: 2px; }
-    .notice-ok { background: var(--ok-bg); border-color: #6EE7B7; color: #064E3B; }
-    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
-    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
-    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
-    .notice strong { display: block; margin-bottom: .25rem; }
-    .notice a:not(.btn) { color: inherit; font-weight: 600; }
-    .entwurf { display: inline-block; font-size: .8125rem; font-weight: 700; background: #FEF3C7; color: #78350F; border-radius: 6px; padding: 0 .4rem; }
-    a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
-
-    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); }
-    .subbox { border-top: 1px solid #E2E8F0; margin-top: 1rem; padding-top: 1rem; }
-    .subbox h3 { margin-bottom: .35rem; }
-    ol.steps { list-style: none; counter-reset: s; }
-    ol.steps > li { counter-increment: s; position: relative; padding: 0 0 1.1rem 2.9rem; }
-    ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: #E2E8F0; color: var(--navy); font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    ol.steps > li.done::before { content: '✓'; background: var(--teal); color: var(--white); }
-    ol.steps > li.current::before { background: var(--navy); color: var(--white); }
-    ol.steps p { color: var(--muted); margin-top: .2rem; }
-    .badge { display: inline-block; font-size: .8125rem; font-weight: 700; border-radius: 100px; padding: .1rem .6rem; margin-left: .35rem; vertical-align: middle; background: #E2E8F0; color: #334155; }
-    .badge-ok { background: #D1FAE5; color: #065F46; }
-    .badge-wait { background: #FEF3C7; color: #78350F; }
-
-    .field { margin-bottom: 1rem; }
-    .field label { display: block; font-weight: 600; margin-bottom: .3rem; }
-    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
-    input[type="email"], input[type="password"], input[type="text"] { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #64748B; border-radius: 8px; }
-    input:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
-    input[aria-invalid="true"] { border-color: var(--error); }
-    .choice { display: flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; font-weight: 400 !important; }
-    .choice input { width: 22px; height: 22px; accent-color: var(--teal); }
-    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.4rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-    .btn-primary { background: var(--teal); color: var(--white); }
-    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
-    .btn-secondary { background: var(--white); color: var(--navy); border-color: #64748B; }
-    .btn-secondary:hover { border-color: var(--navy); }
-    .btn[disabled] { opacity: .75; cursor: wait; }
-    .btn-link { background: none; border: 0; color: var(--teal); text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 .25rem; }
-    .status-actions { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
-
-    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
-    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
-    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
-    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-    footer a:hover { color: var(--white); }
-    footer :focus-visible { outline-color: var(--teall); }
-    @media (max-width: 560px) {
-      main { padding-top: 1.25rem; }
-      .card { padding: 1.1rem; }
-      .status-actions .btn, form .btn { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <link rel="stylesheet" href="css/edufy-unternehmen.css">
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<body class="ed-root">
+  <a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
   <!-- ED-SHELL:HEADER:START abmelden -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -177,103 +91,103 @@
 </header>
 <!-- ED-SHELL:HEADER:END -->
 
-  <main id="inhalt">
-    <h1 id="title">Stand Ihrer Registrierung</h1>
-    <p class="lead" id="lead">Einen Moment bitte – wir prüfen den Stand Ihrer Registrierung.</p>
+  <main id="inhalt" class="eu-main">
+    <h1 id="title" class="eu-title">Stand Ihrer Registrierung</h1>
+    <p class="ed-lead" id="lead">Einen Moment bitte – wir prüfen den Stand Ihrer Registrierung.</p>
 
-    <div id="status" class="notice notice-info" role="status" aria-live="polite" tabindex="-1">
+    <div id="status" class="ed-note eu-note" role="status" aria-live="polite" tabindex="-1">
       <strong>Einen Moment bitte …</strong>
       Wir prüfen den Stand Ihrer Registrierung.
     </div>
 
     <!-- Neues Passwort festlegen (Link aus „Passwort vergessen?“) -->
-    <section class="card" id="neues-passwort" aria-labelledby="h-neues-passwort" hidden>
-      <h2 id="h-neues-passwort">Neues Passwort festlegen</h2>
-      <form id="recovery-form" novalidate>
-        <div id="recovery-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
-        <div class="field">
-          <label for="neues-passwort-feld">Neues Passwort</label>
-          <span class="hint" id="neues-passwort-hint">Mindestens 8 Zeichen.</span>
-          <input type="password" id="neues-passwort-feld" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="neues-passwort-hint" />
-          <label class="choice"><input type="checkbox" id="neues-passwort-zeigen" /> Passwort anzeigen</label>
+    <section class="ed-card eu-card" id="neues-passwort" aria-labelledby="h-neues-passwort" hidden>
+      <h2 id="h-neues-passwort" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-datenschutz"/></svg>Neues Passwort festlegen</h2>
+      <form id="recovery-form" class="eu-form" novalidate>
+        <div id="recovery-error" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+        <div class="ed-field">
+          <label class="ed-label" for="neues-passwort-feld">Neues Passwort</label>
+          <span class="ed-hint" id="neues-passwort-hint">Mindestens 8 Zeichen.</span>
+          <input class="ed-input" type="password" id="neues-passwort-feld" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="neues-passwort-hint" />
+          <label class="eu-check"><input type="checkbox" id="neues-passwort-zeigen" /> Passwort anzeigen</label>
         </div>
-        <button type="submit" class="btn btn-primary" id="btn-recovery">Passwort speichern</button>
+        <button type="submit" class="ed-btn" id="btn-recovery">Passwort speichern</button>
       </form>
     </section>
 
     <!-- Nächste Schritte -->
-    <section class="card" id="schritte" aria-labelledby="h-next" hidden>
-      <h2 id="h-next">So geht es weiter</h2>
-      <ol class="steps">
+    <section class="ed-card eu-card" id="schritte" aria-labelledby="h-next" hidden>
+      <h2 id="h-next" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-kalender"/></svg>So geht es weiter</h2>
+      <ol class="eu-timeline">
         <li id="step-email">
-          <h3>E-Mail-Adresse bestätigen <span class="badge" id="badge-email">offen</span></h3>
+          <h3>E-Mail-Adresse bestätigen <span class="ed-pill eu-pill--neutral" id="badge-email">offen</span></h3>
           <p id="step-email-text">Wir haben Ihnen eine E-Mail mit einem Bestätigungslink geschickt<span id="email-target"></span>. Bitte klicken Sie auf den Link. Keine E-Mail bekommen? Schauen Sie bitte auch im Spam-Ordner nach oder <a href="#erneut-senden">lassen Sie sich die E-Mail erneut schicken</a>.</p>
         </li>
         <li id="step-pruefung">
-          <h3>Prüfung durch Edufy <span class="badge" id="badge-pruefung">offen</span></h3>
+          <h3>Prüfung durch Edufy <span class="ed-pill eu-pill--neutral" id="badge-pruefung">offen</span></h3>
           <p id="step-pruefung-text">Wir prüfen Ihre Angaben und melden uns per E-Mail oder Telefon. Die Pilotphase ist auf 20 Unternehmen begrenzt – die Aufnahme ist deshalb nicht garantiert.</p>
         </li>
         <li id="step-bedingungen">
           <h3>Pilotbedingungen</h3>
           <p>Vor dem Start erhalten Sie die Pilotbedingungen. Darin steht alles Wichtige: 6 Monate kostenlos, keine automatische Verlängerung, keine Zusage zu Bewerberzahlen, Ihre Pflichten beim Jugend- und Datenschutz.</p>
-          <p>Laut Entwurf <span class="entwurf">[ENTWURF]</span>: Preise und Bedingungen für die Zeit danach erfahren Sie spätestens 4 Wochen vor dem Ende; ein Folgevertrag entsteht nur, wenn Sie ihn ausdrücklich abschließen. Ohne Folgevertrag nehmen wir Profil und Angebote innerhalb von 7 Tagen offline und löschen Ihre Kontodaten innerhalb von 30 Tagen.</p>
+          <p>Laut Entwurf <span class="eu-entwurf">[ENTWURF]</span>: Preise und Bedingungen für die Zeit danach erfahren Sie spätestens 4 Wochen vor dem Ende; ein Folgevertrag entsteht nur, wenn Sie ihn ausdrücklich abschließen. Ohne Folgevertrag nehmen wir Profil und Angebote innerhalb von 7 Tagen offline und löschen Ihre Kontodaten innerhalb von 30 Tagen.</p>
         </li>
         <li id="step-pilot">
-          <h3>Pilotphase: Angebote veröffentlichen <span class="badge" id="badge-pilot">noch nicht</span></h3>
+          <h3>Pilotphase: Angebote veröffentlichen <span class="ed-pill eu-pill--neutral" id="badge-pilot">noch nicht</span></h3>
           <p id="step-pilot-text">Im Unternehmensbereich legen Sie Praktika, Ausbildungsplätze, duale Studiengänge und Schnuppertage an. Entwürfe können Sie schon jetzt vorbereiten. Veröffentlichen und anonyme Schulstatistiken gibt es ab der Aufnahme in den Pilot.</p>
         </li>
       </ol>
-      <p class="status-actions" id="dashboard-link-wrap" hidden><a class="btn btn-primary" href="dashboard-unternehmen.html">Zum Unternehmensbereich</a></p>
+      <p class="eu-actions" id="dashboard-link-wrap" hidden><a class="ed-btn ed-btn--accent" href="dashboard-unternehmen.html">Zum Unternehmensbereich</a></p>
     </section>
 
     <!-- Anmeldung -->
-    <section class="card" id="anmelden" aria-labelledby="h-login" hidden>
-      <h2 id="h-login">Anmelden</h2>
-      <p style="margin-bottom:1rem">Sie haben Ihre E-Mail-Adresse bestätigt? Dann melden Sie sich hier an – auch von einem anderen Gerät aus. Eine noch offene Registrierung schließen wir dabei automatisch ab.</p>
-      <form id="login-form" novalidate>
-        <div id="login-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
-        <div class="field">
-          <label for="login-email">E-Mail-Adresse</label>
-          <input type="email" id="login-email" autocomplete="email" required />
+    <section class="ed-card eu-card" id="anmelden" aria-labelledby="h-login" hidden>
+      <h2 id="h-login" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-nutzer"/></svg>Anmelden</h2>
+      <p>Sie haben Ihre E-Mail-Adresse bestätigt? Dann melden Sie sich hier an – auch von einem anderen Gerät aus. Eine noch offene Registrierung schließen wir dabei automatisch ab.</p>
+      <form id="login-form" class="eu-form" novalidate>
+        <div id="login-error" class="ed-note ed-note--bad eu-note" role="alert" tabindex="-1" hidden></div>
+        <div class="ed-field">
+          <label class="ed-label" for="login-email">E-Mail-Adresse</label>
+          <input class="ed-input" type="email" id="login-email" autocomplete="email" required />
         </div>
-        <div class="field">
-          <label for="login-passwort">Passwort</label>
-          <input type="password" id="login-passwort" autocomplete="current-password" required />
+        <div class="ed-field">
+          <label class="ed-label" for="login-passwort">Passwort</label>
+          <input class="ed-input" type="password" id="login-passwort" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn btn-primary" id="btn-login">Anmelden</button>
+        <button type="submit" class="ed-btn" id="btn-login">Anmelden</button>
       </form>
-      <p style="margin-top:.75rem"><button type="button" class="btn-link" id="btn-forgot-toggle" aria-expanded="false" aria-controls="passwort-vergessen">Passwort vergessen?</button></p>
-      <div id="passwort-vergessen" class="subbox" hidden>
+      <p><button type="button" class="ed-btn ed-btn--ghost eu-btn--link" id="btn-forgot-toggle" aria-expanded="false" aria-controls="passwort-vergessen">Passwort vergessen?</button></p>
+      <div id="passwort-vergessen" class="eu-subbox" hidden>
         <h3>Passwort zurücksetzen</h3>
-        <p style="margin-bottom:.75rem">Geben Sie Ihre E-Mail-Adresse ein. Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.</p>
-        <form id="reset-form" novalidate>
-          <div class="field">
-            <label for="reset-email">E-Mail-Adresse</label>
-            <input type="email" id="reset-email" autocomplete="email" required />
+        <p>Geben Sie Ihre E-Mail-Adresse ein. Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.</p>
+        <form id="reset-form" class="eu-form" novalidate>
+          <div class="ed-field">
+            <label class="ed-label" for="reset-email">E-Mail-Adresse</label>
+            <input class="ed-input" type="email" id="reset-email" autocomplete="email" required />
           </div>
-          <button type="submit" class="btn btn-secondary" id="btn-reset">Link zum Zurücksetzen senden</button>
-          <div id="reset-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
+          <button type="submit" class="ed-btn ed-btn--secondary" id="btn-reset">Link zum Zurücksetzen senden</button>
+          <div id="reset-status" class="ed-note eu-note eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
       </div>
-      <p style="margin-top:.75rem">Noch nicht registriert? <a href="registrierung-unternehmen.html">Unternehmen registrieren</a></p>
+      <p>Noch nicht registriert? <a href="registrierung-unternehmen.html">Unternehmen registrieren</a></p>
     </section>
 
     <!-- Bestätigungs-E-Mail erneut senden (ohne Anmeldung) -->
-    <section class="card" id="erneut-senden" aria-labelledby="h-resend" hidden>
-      <h2 id="h-resend">Keine Bestätigungs-E-Mail bekommen?</h2>
-      <p style="margin-bottom:1rem">Geben Sie die E-Mail-Adresse ein, mit der Sie sich registriert haben. Wir schicken Ihnen den Bestätigungslink noch einmal. Bitte schauen Sie auch im Spam-Ordner nach.</p>
-      <form id="resend-form" novalidate>
-        <div class="field">
-          <label for="resend-email">E-Mail-Adresse</label>
-          <input type="email" id="resend-email" autocomplete="email" required />
+    <section class="ed-card eu-card" id="erneut-senden" aria-labelledby="h-resend" hidden>
+      <h2 id="h-resend" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-mail"/></svg>Keine Bestätigungs-E-Mail bekommen?</h2>
+      <p>Geben Sie die E-Mail-Adresse ein, mit der Sie sich registriert haben. Wir schicken Ihnen den Bestätigungslink noch einmal. Bitte schauen Sie auch im Spam-Ordner nach.</p>
+      <form id="resend-form" class="eu-form" novalidate>
+        <div class="ed-field">
+          <label class="ed-label" for="resend-email">E-Mail-Adresse</label>
+          <input class="ed-input" type="email" id="resend-email" autocomplete="email" required />
         </div>
-        <button type="submit" class="btn btn-secondary" id="btn-resend">Bestätigungs-E-Mail erneut senden</button>
-        <div id="resend-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
+        <button type="submit" class="ed-btn ed-btn--secondary" id="btn-resend">Bestätigungs-E-Mail erneut senden</button>
+        <div id="resend-status" class="ed-note eu-note eu-mt" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </form>
     </section>
 
-    <section class="card" aria-labelledby="h-kontakt">
-      <h2 id="h-kontakt">Fragen? Wir helfen gerne.</h2>
+    <section class="ed-card eu-card" aria-labelledby="h-kontakt">
+      <h2 id="h-kontakt" class="eu-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-info"/></svg>Fragen? Wir helfen gerne.</h2>
       <p>Schreiben Sie uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. Wir antworten persönlich. Eine E-Mail genügt auch, wenn wir Ihre Registrierung löschen sollen.</p>
     </section>
   </main>
@@ -374,7 +288,7 @@
 
     function setStatus(type, title, text, focus) {
       statusEl.hidden = false;
-      statusEl.className = 'notice notice-' + type;
+      statusEl.className = 'ed-note eu-note ed-note--' + (type === 'error' ? 'bad' : type);
       statusEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
       statusEl.textContent = '';
       var strong = document.createElement('strong');
@@ -386,10 +300,10 @@
     function hideStatus() { statusEl.hidden = true; }
     function addStatusLink(href, label, asButton) {
       var p = document.createElement('p');
-      p.className = 'status-actions';
+      p.className = 'eu-actions-inline eu-mt-sm';
       var a = document.createElement('a');
       a.href = href; a.textContent = label;
-      if (asButton) a.className = 'btn btn-primary';
+      if (asButton) a.className = 'ed-btn';
       p.appendChild(a);
       statusEl.appendChild(p);
     }
@@ -404,7 +318,7 @@
     }
     function setBox(id, type, text) {
       var box = $(id);
-      box.className = 'notice notice-' + type;
+      box.className = 'ed-note eu-note eu-mt ed-note--' + (type === 'error' ? 'bad' : type);
       box.setAttribute('role', type === 'error' ? 'alert' : 'status');
       box.textContent = text;
       box.hidden = false;
@@ -416,7 +330,7 @@
       if (!email) return;
       ['login-email', 'resend-email', 'reset-email'].forEach(function (id) { if (!$(id).value) $(id).value = email; });
     }
-    function setBadge(id, text, cls) { var b = $(id); b.textContent = text; b.className = 'badge' + (cls ? ' ' + cls : ''); }
+    function setBadge(id, text, cls) { var b = $(id); b.textContent = text; b.className = 'ed-pill ' + (cls || 'eu-pill--neutral'); }
     function markStep(id, state) {
       var li = $(id);
       li.classList.toggle('done', state === 'done');
@@ -485,35 +399,35 @@
     function showDone(info) {
       var c = (info && info.company) || {};
       markStep('step-email', 'done');
-      setBadge('badge-email', 'erledigt', 'badge-ok');
+      setBadge('badge-email', 'erledigt', 'ed-pill--ok');
       $('step-email-text').textContent = 'Ihre E-Mail-Adresse ist bestätigt.';
       $('dashboard-link-wrap').hidden = false;
       showCards(['schritte']);
       var name = c.name ? '„' + c.name + '“' : 'Ihr Unternehmen';
       if (c.status === 'pilot_aktiv' && info.pilot_laeuft) {
         markStep('step-pruefung', 'done'); markStep('step-bedingungen', 'done'); markStep('step-pilot', 'current');
-        setBadge('badge-pruefung', 'aufgenommen', 'badge-ok');
-        setBadge('badge-pilot', 'läuft bis ' + formatDate(c.pilot_ende), 'badge-ok');
+        setBadge('badge-pruefung', 'aufgenommen', 'ed-pill--ok');
+        setBadge('badge-pilot', 'läuft bis ' + formatDate(c.pilot_ende), 'ed-pill--ok');
         setHeading('Sie sind im Pilot!', name + ' ist in die kostenlose Pilotphase aufgenommen.');
         setStatus('ok', 'Pilotphase läuft bis ' + formatDate(c.pilot_ende) + '.',
           'Im Unternehmensbereich können Sie jetzt Angebote veröffentlichen und anonyme Statistiken Ihrer Partnerschulen ansehen. Die Pilotphase endet automatisch – sie verlängert sich nicht.', true);
       } else if (c.status === 'abgelehnt') {
         markStep('step-pruefung', 'current');
-        setBadge('badge-pruefung', 'nicht aufgenommen', 'badge-wait');
+        setBadge('badge-pruefung', 'nicht aufgenommen', 'ed-pill--warn');
         setHeading('Leider kein Pilotplatz', name + ' wurde nicht in die Pilotphase aufgenommen.');
         setStatus('warn', 'Ihr Unternehmen wurde nicht in den Pilot aufgenommen.',
           'Die Plätze sind begrenzt. Fragen dazu beantworten wir gerne per E-Mail. Wenn Sie möchten, löschen wir Ihre Registrierung.', true);
         addStatusLink(mailtoHref('Frage zur Pilotphase: ' + (c.name || ''), 'Guten Tag,\n\nich habe eine Frage zur Pilotphase.\n\nViele Grüße'), 'E-Mail an ' + KONTAKT + ' schreiben', false);
       } else if (c.status === 'beendet' || (c.status === 'pilot_aktiv' && !info.pilot_laeuft)) {
         markStep('step-pruefung', 'done'); markStep('step-bedingungen', 'done'); markStep('step-pilot', 'done');
-        setBadge('badge-pruefung', 'aufgenommen', 'badge-ok');
+        setBadge('badge-pruefung', 'aufgenommen', 'ed-pill--ok');
         setBadge('badge-pilot', 'beendet', '');
         setHeading('Ihre Pilotphase ist beendet', 'Vielen Dank, dass Sie Edufy getestet haben.');
         setStatus('info', 'Die Pilotphase ist beendet.',
           'Ihre Angebote sind nicht mehr öffentlich sichtbar. Es entstehen keine Kosten – es gibt keine automatische Verlängerung. Wie es weitergeht, besprechen wir gerne mit Ihnen.', true);
       } else {
         markStep('step-pruefung', 'current');
-        setBadge('badge-pruefung', 'wartet auf Freigabe durch Edufy', 'badge-wait');
+        setBadge('badge-pruefung', 'wartet auf Freigabe durch Edufy', 'ed-pill--warn');
         setHeading('Ihr Unternehmen ist registriert!', 'Vielen Dank. Die Registrierung ist kostenlos und verpflichtet Sie zu nichts.');
         setStatus('ok', 'Registrierung abgeschlossen – wartet auf Freigabe durch Edufy.',
           name + ' ist bei Edufy registriert. Wir prüfen Ihre Angaben und melden uns in Kürze. Entwürfe für Ihre Angebote können Sie schon jetzt im Unternehmensbereich vorbereiten.', true);
@@ -745,7 +659,7 @@
         errBox.textContent = translateError(e);
         if (errText(e).indexOf('email not confirmed') !== -1) {
           var b = document.createElement('button');
-          b.type = 'button'; b.className = 'btn btn-secondary';
+          b.type = 'button'; b.className = 'ed-btn ed-btn--secondary';
           b.textContent = 'Bestätigungs-E-Mail erneut senden';
           b.addEventListener('click', function () {
             show('erneut-senden', true);
@@ -755,7 +669,7 @@
           var p = document.createElement('p'); p.style.marginTop = '.5rem'; p.appendChild(b); errBox.appendChild(p);
         } else if (errText(e).indexOf('invalid login credentials') !== -1) {
           var a = document.createElement('button');
-          a.type = 'button'; a.className = 'btn-link';
+          a.type = 'button'; a.className = 'ed-btn ed-btn--ghost eu-btn--link';
           a.textContent = 'Passwort vergessen?';
           a.addEventListener('click', function () { openForgot(true); });
           var p2 = document.createElement('p'); p2.appendChild(a); errBox.appendChild(p2);

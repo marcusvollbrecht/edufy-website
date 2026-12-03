@@ -81,18 +81,18 @@ async function run(width) {
   await page.goto(BASE + 'registrierung-unternehmen.html');
   await page.waitForLoadState('networkidle');
   check('Reg: Konfig-Warnung aus (Stub konfiguriert) ' + W, await page.locator('#config-warning').isHidden());
-  check('Reg: Pilot-Text 6 Monate/20/keine Verlängerung ' + W, (await page.locator('.trust').textContent()).includes('6 Monate kostenlos, für bis zu 20 Pilotunternehmen. Keine automatische Verlängerung'));
+  check('Reg: Pilot-Text 6 Monate/20/keine Verlängerung ' + W, (await page.locator('.eu-trust').textContent()).includes('6 Monate kostenlos, für bis zu 20 Pilotunternehmen. Keine automatische Verlängerung'));
   const pi = await page.locator('#pilot-info').textContent();
   check('Reg: „Das gilt im Pilot“ [ENTWURF] mit 4 Wochen, 7/30 Tagen, keine Verlängerung ' + W, pi.includes('[ENTWURF]') && pi.includes('4 Wochen vor dem Ende') && pi.includes('30 Tagen') && pi.includes('7 Tagen') && pi.includes('Keine automatische Verlängerung'), pi);
   check('Reg: Anmelde-Links mit weiter=dashboard ' + W, (await page.locator('a[href*="#anmelden"]').evaluateAll((as) => as.every((a) => a.getAttribute('href') === 'unternehmen-bestaetigung.html?weiter=dashboard#anmelden'))) && (await page.locator('main a[href*="#anmelden"]').count()) === 1 && (await page.locator('.ed-shell a[href*="#anmelden"]').count()) === 2); // Inhalt + Header-Login + Footer (G-001)
   const formTop = await page.evaluate(() => Math.round(document.getElementById('wizard').getBoundingClientRect().top + window.scrollY));
   if (width === 390) {
     check('Reg 390: Erklärungen eingeklappt ' + W, !(await page.locator('#mehr-infos').evaluate((d) => d.open)));
-    check('Reg 390: Sprunglink „Jetzt registrieren“ sichtbar ' + W, await page.locator('.jump a').isVisible());
+    check('Reg 390: Sprunglink „Jetzt registrieren“ sichtbar ' + W, await page.locator('.eu-jump a').isVisible());
     check('Reg 390: Formular beginnt früher (< 900 px) ' + W, formTop < 900, String(formTop));
   } else {
     check('Reg 1280: Erklärungen offen ' + W, await page.locator('#mehr-infos').evaluate((d) => d.open));
-    check('Reg 1280: Sprunglink verborgen ' + W, await page.locator('.jump').isHidden());
+    check('Reg 1280: Sprunglink verborgen ' + W, await page.locator('.eu-jump').isHidden());
   }
   results.push({ name: 'Info: Formularanfang y=' + formTop + ' ' + W, ok: true, info: '' });
   await axe(page, 'Registrierung Schritt 1 ' + W);
