@@ -50,13 +50,19 @@ Status: abgeschlossen 2026-11-25. Website-Texte rechtlich vorgeprüft und umgese
 - Logo: Kompass, links dunkelblau mit Dokument + Mauszeiger (White-Collar), rechts orange mit Schraubenschlüssel + Zahnrad (Blue-Collar), Wortmarke „Edufy.“ mit orangem Punkt, Claim „BILDUNG · BERUF · PERSPEKTIVE“. App-Icon und Logo hell/dunkel.
 - Icons: Linien-Icons in Dunkelblau mit orangen Akzenten (Orientierung, Bildung, Beruf, White-Collar, Blue-Collar, Praxis, Unternehmen, Perspektive …).
 - Website: Navigation Entdecken / Orientieren / Lernen / Jobs & Ausbildung, Suche, „Login“ (Rahmen) + „Registrieren“ (orange); Hero dunkelblau „Dein Kompass für Bildung und Beruf.“ mit orangen Schlüsselwörtern, orange Primär-CTA; Leiste „Berufe entdecken · Stärken erkennen · Weg finden · Durchstarten“.
+- **Freigabe Marcus 2026-12-03:** Designsystem „Edufy 2.0“ (docs/design/vorschau.html) freigegeben. „Lernen“ ausblenden bis Inhalte existieren; Dark Mode Standard „wie System“; SVG-Illustration bis Fotos mit Bildrechten vorliegen; Logo vor Start markenrechtlich prüfen (mit Markenrecherche „Edufy“).
 - Vorschlag A (Grau/Gelb/Pink) ist verworfen; css/edufy-*.css und assets/icons/ werden auf B umgebaut.
 
 ## Design-Wunsch Marcus (2026-12-02, verworfen)
 - Neues Farbschema: **helle Grautöne, Gelbtöne, Pink/Lila-Akzente**. **Eigene Icons im neuen CI** statt Standard-Icons/Emojis.
-- [ ] D-001 | G | P1 | Designsystem: css/edufy-tokens.css, css/edufy-base.css, assets/icons/*.svg, docs/design/README.md, Vorschau docs/design/vorschau.html — Owner: edufy-design
+- [x] D-001 | G | P1 | Designsystem: css/edufy-tokens.css, css/edufy-base.css, assets/icons/*.svg, docs/design/README.md, Vorschau docs/design/vorschau.html — Owner: edufy-design
 - [x] D-003 | G | P1 | ENTSCHIEDEN 2026-12-02: **Vorschlag B „Edufy 2.0“** (Moodboard von Marcus). Vorher offen: Vorschlag A (D-001: warme Grautöne, Gelb, Pink/Lila, eigene Icons – docs/design/vorschau.html) vs. Vorschlag B „Edufy 2.0“ von Marcus (Navy/Orange/Blau, Montserrat/Inter, Kompass-Logo, Dark Mode – docs/design/vorschlag-b-edufy-2.html). Bei B: Schriften lokal ausliefern (kein Google-Request), Icons im B-Stil neu zeichnen — Entscheidung Marcus
 - [ ] D-002 | G | P1 | Rollout des Designsystems auf alle Seiten (nach Freigabe D-001 durch Marcus und nach Abschluss Sprint 4) — Owner: edufy-design + Bereichsentwickler
+
+## Sprint 5 (2026-12-03) — Ziel: gemeinsame Navigation + Design „Edufy 2.0“ auf allen Seiten
+1. G-001 gemeinsamer Header/Footer (Rollen-Login, Navigation Entdecken/Orientieren/Jobs & Ausbildung, Theme) → edufy-design, berührt alle Seiten (allein)
+2. D-002 Rollout parallel je Bereich: Landing + Rechtsseiten (edufy-dev-landing), Schüler-Inhaltsseiten (edufy-dev-schueler „Seiten“), Schüler-Konto (edufy-dev-schueler „Konto“), Förderverein (edufy-dev-foerderverein), Unternehmen (edufy-dev-unternehmen)
+3. Design-Review edufy-design, Regression tests/run-all.sh, Testrunden
 
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
 Status: abgeschlossen 2026-12-02. Tests: `tests/run-all.sh` (1.064 SQL-Prüfungen, Deno, ~1.530 Playwright-Prüfungen) grün. Offen: G-001 + D-002 nach Design-Freigabe.
