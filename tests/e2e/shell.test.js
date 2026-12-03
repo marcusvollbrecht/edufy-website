@@ -281,7 +281,8 @@ async function axe(page, label) {
       const sys = await bg();
       ok(sys === (schema === 'dark' ? 'rgb(16, 36, 61)' : 'rgb(255, 255, 255)'), schema + ': Standard „wie System“ (' + sys + ')');
       ok(await p.evaluate(() => !document.documentElement.hasAttribute('data-theme') && document.querySelector('input[name="ed-theme"][value="system"]').checked), schema + ': „Wie System“ ausgewählt');
-      ok(await p.evaluate(() => getComputedStyle(document.documentElement).colorScheme === 'light'), schema + ': alte Seite bleibt color-scheme light (Formularfelder)');
+      // berufe.html ist seit D-002 umgestellt (body.ed-root, kein ed-legacy) → color-scheme folgt dem System
+      ok(await p.evaluate((sc) => getComputedStyle(document.documentElement).colorScheme === sc, schema), schema + ': umgestellte Seite (berufe.html) folgt color-scheme ' + schema);
       await p.click('.ed-theme__toggle');
       await p.click('label:has(input[value="dark"])');
       ok(await p.evaluate(() => document.documentElement.getAttribute('data-theme') === 'dark' && localStorage.getItem('edufy-theme') === 'dark'), schema + ': „Dunkel“ setzt data-theme + localStorage');
