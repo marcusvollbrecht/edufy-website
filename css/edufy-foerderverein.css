@@ -1,0 +1,220 @@
+/*
+ * Edufy 2.0 – Bereich Förderverein (D-002, Stand 2026-12-03)
+ * Gemeinsam genutzt von: registrierung-foerderverein.html, foerderverein-bestaetigung.html,
+ * dashboard-foerderverein.html, schulleitung-zustimmung.html, einladung.html.
+ * Voraussetzung: css/edufy-tokens.css + css/edufy-base.css, <body class="ed-root fv-seite">.
+ * Komponenten kommen aus edufy-base.css (ed-*); hier nur, was die Förderverein-Seiten zusätzlich brauchen (Präfix fv-).
+ * Nur Tokens, keine Hex-Werte. Paletten-Tokens (--ed-navy, --ed-white …) nur dort, wo eine Fläche in jedem Modus
+ * gleich bleiben muss: QR-Code (immer schwarz auf weiß) und Druck (Papier ist hell).
+ */
+
+/* Icons für Hinweise/Fehler als Maske – dieselben Formen wie im Sprite (ed-i-info, ed-i-haken, ed-i-warnung),
+   nur Linien (ohne Akzentfläche), Farbe kommt aus currentColor bzw. --_fg. */
+:root {
+  --fv-i-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.5'/%3E%3Ccircle cx='12' cy='7.6' r='.5'/%3E%3C/svg%3E");
+  --fv-i-haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M7.8 12.3 10.8 15.2 16.3 9.3'/%3E%3C/svg%3E");
+  --fv-i-warnung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2a2 2 0 0 1 3.4 0l7.6 13.3a2 2 0 0 1-1.7 3H4.4a2 2 0 0 1-1.7-3Z'/%3E%3Cpath d='M12 9.5v4.5'/%3E%3Ccircle cx='12' cy='17' r='.5'/%3E%3C/svg%3E");
+}
+
+/* ================= Seite ================= */
+body.fv-seite { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.fv-main {
+  flex: 1 0 auto; width: 100%; max-width: calc(46rem + 2 * var(--ed-gutter)); margin-inline: auto;
+  padding: var(--ed-space-6) var(--ed-gutter) var(--ed-space-8);
+}
+.fv-main--breit { max-width: calc(52rem + 2 * var(--ed-gutter)); }
+.fv-main > * + * { margin-top: var(--ed-space-5); }
+.fv-main > h1 + * { margin-top: var(--ed-space-3); }
+.fv-seite main h1 { font-size: clamp(1.875rem, 1.35rem + 2.2vw, 2.75rem); }
+.fv-seite main h2 { font-size: clamp(1.25rem, 1.1rem + .7vw, 1.5rem); }
+.fv-seite main h3 { font-size: var(--ed-fs-lg); font-weight: var(--ed-fw-bold); letter-spacing: -0.01em; }
+.fv-seite main :where(h1, h2, h3)[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+.fv-seite main :where(dl, dd) { margin: 0; }
+
+/* Abstände: Karten (ed-card) haben gap; Formulare und Schritte stapeln mit .fv-stack */
+.fv-seite .ed-card { gap: var(--ed-space-4); }
+.fv-seite .ed-card > :is(h2, h3):not(:first-child) { margin-top: var(--ed-space-3); }
+.fv-stack > * + * { margin-top: var(--ed-space-4); }
+.fv-stack > :is(.ed-check, .ed-error, .ed-hint) + :is(.ed-check, .ed-error),
+.fv-stack > .ed-check + .ed-hint { margin-top: 0; }
+.fv-stack > .ed-error:empty + * { margin-top: var(--ed-space-4); }
+.fv-row { display: grid; gap: var(--ed-space-4); grid-template-columns: 1fr; }
+.ed-root .fv-row > .ed-field { margin-top: 0; }
+@media (min-width: 36rem) {
+  .fv-row { grid-template-columns: 1fr 1fr; }
+  .fv-row--plz { grid-template-columns: minmax(8rem, 1fr) 2fr; }
+}
+
+/* Buttons: Reihe, mobil volle Breite; Gefahr (Löschen, Kündigen, Widerruf) */
+.fv-knoepfe { display: flex; flex-wrap: wrap; gap: var(--ed-space-3); align-items: center; }
+.fv-knoepfe--weit { justify-content: space-between; }
+@media (max-width: 39.99rem) { .fv-knoepfe > .ed-btn { flex: 1 1 100%; } }
+.ed-btn.fv-btn--gefahr { --_bg: var(--ed-surface); --_fg: var(--ed-bad); --_bd: var(--ed-bad); }
+.ed-btn.fv-btn--gefahr:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-bad-bg); --_bd: var(--ed-bad); }
+.ed-btn.fv-btn--gefahr:disabled { --_bg: var(--ed-soft); --_fg: var(--ed-text-muted); --_bd: var(--ed-line); }
+.ed-btn--ghost.fv-btn--text { padding-inline: .35rem; vertical-align: middle; }
+.ed-btn[aria-busy="true"] { cursor: progress; }
+
+/* ================= Formular-Ergänzungen ================= */
+.ed-error:empty { display: none; }
+.fv-seite .ed-error:not(:empty)::before {
+  content: ""; flex: none; width: 1.15em; height: 1.15em; margin-top: .12em; background: currentColor;
+  -webkit-mask: var(--fv-i-warnung) center / contain no-repeat; mask: var(--fv-i-warnung) center / contain no-repeat;
+}
+.fv-seite .ed-input[readonly] { background: var(--ed-surface-alt); }
+.fv-seite :is(input[type="checkbox"], input[type="radio"])[aria-invalid="true"] { border: 0; background: none; outline: 2px solid var(--ed-bad); outline-offset: 2px; }
+.fv-seite fieldset[aria-invalid="true"] { padding: var(--ed-space-3); border-radius: var(--ed-radius-sm); }
+.fv-seite .ed-check { font-weight: var(--ed-fw-regular); cursor: pointer; }
+.fv-seite .ed-check input { cursor: pointer; }
+.fv-seite .ed-fieldset > legend { font-weight: var(--ed-fw-semibold); }
+.fv-choices-reihe { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.fv-choices-reihe .ed-choice { align-items: center; }
+.fv-choices-reihe .ed-choice input { margin-top: 0; }
+/* Umrandete Gruppe (z. B. „Nur wenn Sie zustimmen“) */
+.fv-rahmen { border: 2px solid var(--ed-line); border-radius: var(--ed-radius); padding: var(--ed-space-2) var(--ed-space-4) var(--ed-space-4); }
+.fv-rahmen > legend { padding: 0 var(--ed-space-2); font-family: var(--ed-font-head); font-size: var(--ed-fs-lg); font-weight: var(--ed-fw-bold); color: var(--ed-heading); }
+.fv-trenner { border-top: 1px solid var(--ed-line); padding-top: var(--ed-space-3); }
+
+/* ================= Hinweise =================
+ * .ed-note.fv-note: Hinweis mit fettem Titel (<strong>) und Fließtext, Icon per Maske (Typ über ed-note--ok/--warn/--bad).
+ * Inhalte setzt JavaScript per textContent – deshalb Icon als Pseudo-Element statt <svg>. */
+.ed-note.fv-note { display: block; position: relative; max-width: none; padding: var(--ed-space-3) var(--ed-space-4) var(--ed-space-3) 3rem; }
+.fv-note::before {
+  content: ""; position: absolute; left: .95rem; top: calc(var(--ed-space-3) + .15rem); width: 1.3rem; height: 1.3rem; background: var(--_fg);
+  -webkit-mask: var(--fv-i-info) center / contain no-repeat; mask: var(--fv-i-info) center / contain no-repeat;
+}
+.fv-note.ed-note--ok::before { -webkit-mask-image: var(--fv-i-haken); mask-image: var(--fv-i-haken); }
+.fv-note:is(.ed-note--warn, .ed-note--bad)::before { -webkit-mask-image: var(--fv-i-warnung); mask-image: var(--fv-i-warnung); }
+.fv-note > strong:first-child { display: block; margin-bottom: var(--ed-space-1); color: var(--_fg); font-weight: var(--ed-fw-bold); }
+.fv-note :is(p, ul, ol) { margin-top: var(--ed-space-2); max-width: none; }
+.fv-note :is(ul, ol) { padding-left: 1.25rem; }
+.fv-note li + li { margin-top: var(--ed-space-1); }
+.fv-note a { font-weight: var(--ed-fw-semibold); }
+.fv-note:focus:not(:focus-visible) { outline: none; }
+.fv-note--kurz { font-size: var(--ed-fs-sm); }
+.fv-note--kurz::before { top: calc(var(--ed-space-3) + .05rem); }
+
+/* ================= Listen, Daten, Kästen ================= */
+.fv-liste { padding-left: 1.25rem; display: grid; gap: var(--ed-space-2); }
+.fv-liste li::marker { color: var(--ed-accent-text); font-weight: var(--ed-fw-bold); }
+.fv-vorteile { list-style: none; padding: 0; display: grid; gap: var(--ed-space-3); }
+.fv-vorteile li { display: flex; gap: var(--ed-space-3); align-items: flex-start; max-width: none; }
+.fv-vorteile .ed-icon { color: var(--ed-ok); --ed-icon-accent: transparent; margin-top: .05em; }
+.fv-daten { display: grid; grid-template-columns: 1fr; gap: 0 var(--ed-space-4); }
+.fv-daten dt { font-weight: var(--ed-fw-semibold); color: var(--ed-heading); }
+.fv-daten dd { overflow-wrap: anywhere; margin-bottom: var(--ed-space-2); }
+@media (min-width: 36rem) {
+  .fv-daten { grid-template-columns: minmax(8rem, 32%) 1fr; row-gap: var(--ed-space-2); }
+  .fv-daten dd { margin-bottom: 0; }
+  .fv-daten dt { color: var(--ed-text-muted); font-weight: var(--ed-fw-medium); }
+}
+.fv-vorlage {
+  padding: var(--ed-space-3) var(--ed-space-4); border: 1px dashed var(--ed-control); border-radius: var(--ed-radius-sm);
+  background: var(--ed-surface-alt); white-space: pre-line; font-size: var(--ed-fs-sm); overflow-wrap: anywhere; max-width: none;
+}
+.fv-platzhalter { padding: var(--ed-space-3) var(--ed-space-4); border: 1px dashed var(--ed-control); border-radius: var(--ed-radius-sm); background: var(--ed-surface-alt); }
+.fv-platzhalter > * + * { margin-top: var(--ed-space-2); }
+.fv-unterbox { border-top: 1px solid var(--ed-line); padding-top: var(--ed-space-4); }
+.fv-unterbox > * + * { margin-top: var(--ed-space-3); }
+.fv-kurzcode { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 1.375rem; font-weight: var(--ed-fw-bold); letter-spacing: .12em; color: var(--ed-heading); white-space: nowrap; }
+.fv-titel-pill { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ed-space-2) var(--ed-space-3); }
+.fv-titel-pill .ed-pill { font-family: var(--ed-font); letter-spacing: 0; }
+.fv-titel-pill .ed-pill:empty { display: none; }
+.fv-h-icon { display: flex; align-items: center; gap: var(--ed-space-3); }
+.fv-h-icon > .ed-icon { width: 1.5rem; height: 1.5rem; flex: none; }
+
+/* ================= Akkordeon in Karten ================= */
+.fv-seite .ed-details.fv-details > :not(summary) { padding-bottom: 0; }
+.fv-details[open] { padding-bottom: var(--ed-space-4); }
+.fv-details > :not(summary) + :not(summary) { margin-top: var(--ed-space-4); }
+.fv-details > summary { color: var(--ed-heading); }
+.fv-details > summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.ed-card > .fv-details:last-child { margin-bottom: calc(-1 * var(--ed-space-2)); }
+
+/* ================= Schrittliste (senkrecht) =================
+ * Wie .ed-steps (Nummer im Kreis, erledigt = Haken auf Grün, aktuell = Orange), aber untereinander mit Text. */
+.fv-steps { list-style: none; margin: 0; padding: 0; counter-reset: fv-step; }
+.fv-steps > li {
+  position: relative; counter-increment: fv-step; max-width: none; min-height: 2.25rem;
+  padding: .2rem 0 var(--ed-space-5) 3.1rem;
+  background: linear-gradient(var(--ed-line), var(--ed-line)) no-repeat calc(1.125rem - 1px) 2.6rem / 2px calc(100% - 2.9rem);
+}
+.fv-steps > li:last-child { padding-bottom: 0; background: none; }
+.fv-steps > li::before {
+  content: counter(fv-step); position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--ed-control);
+  background: var(--ed-surface); color: var(--ed-text); font-weight: var(--ed-fw-bold);
+}
+.fv-steps > li.is-done::before { content: ""; background: var(--ed-ok); border-color: var(--ed-ok); }
+.fv-steps > li.is-done::after {
+  content: ""; position: absolute; left: 1.125rem; top: .5rem; width: .45rem; height: .85rem;
+  border: solid var(--ed-ok-bg); border-width: 0 2.5px 2.5px 0; translate: -50% 0; rotate: 45deg;
+}
+.fv-steps > li[aria-current="step"]::before { background: var(--ed-accent); border-color: var(--ed-accent); color: var(--ed-on-accent); }
+.fv-steps h3, .fv-steps .fv-steps__titel { display: block; font-family: var(--ed-font-head); font-size: var(--ed-fs-base); font-weight: var(--ed-fw-bold); color: var(--ed-heading); line-height: 1.4; }
+.fv-steps .fv-steps__text { display: block; color: var(--ed-text-muted); font-size: var(--ed-fs-sm); }
+.fv-steps > li > * + * { margin-top: var(--ed-space-2); }
+.fv-steps .ed-pill { vertical-align: middle; margin-left: var(--ed-space-1); font-family: var(--ed-font); letter-spacing: 0; }
+
+/* ================= Zusammenfassung (Wizard Schritt 4) ================= */
+.fv-pruefen { border: 1px solid var(--ed-line); border-radius: var(--ed-radius-sm); padding: var(--ed-space-3) var(--ed-space-4); background: var(--ed-surface); }
+.fv-pruefen__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--ed-space-3); margin-bottom: var(--ed-space-2); }
+.fv-pruefen__kopf h3 { font-size: var(--ed-fs-base); }
+
+/* ================= Personenliste ================= */
+.fv-personen { list-style: none; padding: 0; }
+.fv-personen li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ed-space-1) var(--ed-space-4); padding: var(--ed-space-3) 0; border-bottom: 1px solid var(--ed-line); max-width: none; }
+.fv-personen li:last-child { border-bottom: 0; }
+.fv-person-name { font-weight: var(--ed-fw-semibold); }
+.fv-person-meta { color: var(--ed-text-muted); font-size: var(--ed-fs-sm); overflow-wrap: anywhere; }
+
+/* ================= QR-Code (immer schwarz auf weiß, auch im Dunkelmodus) ================= */
+.fv-qr { display: flex; flex-wrap: wrap; gap: var(--ed-space-5); align-items: flex-start; }
+.fv-qr > :last-child { flex: 1 1 16rem; min-width: 0; }
+.fv-qr__bild { flex: none; padding: var(--ed-space-2); line-height: 0; background: var(--ed-white); color: var(--ed-ink); border: 1px solid var(--ed-control); border-radius: var(--ed-radius-sm); }
+.fv-qr__bild svg { width: 200px; height: 200px; }
+
+/* ================= Vorschau „So sieht die Schulleitung die Anfrage“ ================= */
+.fv-vorschau { border: 1px solid var(--ed-line); border-left: 4px solid var(--ed-accent); border-radius: var(--ed-radius-sm); padding: var(--ed-space-4); background: var(--ed-surface-alt); }
+.fv-vorschau > * + * { margin-top: var(--ed-space-2); }
+.fv-vorschau > h3 { margin-top: var(--ed-space-5); }
+.fv-vorschau > h3:first-child { margin-top: 0; }
+.fv-vorschau ul { padding-left: 1.25rem; display: grid; gap: var(--ed-space-2); }
+
+/* ================= Druck (Papier ist hell: helle Tokens, Text fast schwarz, Orange nur als Akzentlinie) ================= */
+.fv-druck-kopf { display: none; }
+@media print {
+  html:root:is([data-theme], :not([data-theme])) {
+    --ed-bg: var(--ed-white); --ed-surface: var(--ed-white); --ed-surface-alt: var(--ed-mist); --ed-soft: var(--ed-blue-100);
+    --ed-text: var(--ed-ink); --ed-heading: var(--ed-navy); --ed-text-muted: var(--ed-slate);
+    --ed-line: var(--ed-line-light); --ed-control: var(--ed-control-light);
+    --ed-action: var(--ed-blue); --ed-action-hover: var(--ed-blue-hover); --ed-on-action: var(--ed-white);
+    --ed-link: var(--ed-ink); --ed-link-hover: var(--ed-ink);
+    --ed-accent-text: var(--ed-orange-text); --ed-accent-soft: var(--ed-orange-100); --ed-focus: var(--ed-blue-focus);
+    --ed-logo-ink: var(--ed-navy); --ed-logo-word: var(--ed-navy);
+    --ed-ok: var(--ed-green-700); --ed-ok-bg: var(--ed-green-100); --ed-warn: var(--ed-amber-700); --ed-warn-bg: var(--ed-amber-100);
+    --ed-bad: var(--ed-red-700); --ed-bad-bg: var(--ed-red-100); --ed-info: var(--ed-blue-hover); --ed-info-bg: var(--ed-blue-100);
+    --ed-shadow-sm: none; --ed-shadow: none; --ed-shadow-lg: none;
+    color-scheme: light;
+  }
+  body.fv-seite { display: block; min-height: 0; background: var(--ed-white); color: var(--ed-ink); }
+  .fv-seite .fv-main { max-width: none; padding: 0; }
+  .fv-seite a { color: var(--ed-ink); }
+  /* Briefkopf: Logo mit Claim, darunter orange Akzentlinie */
+  .fv-druck-kopf { display: block; padding-bottom: 4mm; margin-bottom: 6mm; border-bottom: 1.5pt solid var(--ed-orange); }
+  .fv-druck-kopf img { width: 52mm; height: auto; }
+  /* Dokument (Schulleitungs-Erklärung, Vorschau): seriös, gut lesbar */
+  .fv-druck { color: var(--ed-ink); font-size: 11pt; line-height: 1.45; }
+  .fv-druck h1 { font-family: var(--ed-font-head); font-size: 18pt; line-height: 1.2; color: var(--ed-navy); margin: 0 0 2mm; letter-spacing: -0.01em; }
+  .fv-druck h2 { font-family: var(--ed-font-head); font-size: 12.5pt; color: var(--ed-navy); margin: 5mm 0 1.5mm; break-after: avoid; letter-spacing: 0; }
+  .fv-druck p, .fv-druck li { max-width: none; }
+  .fv-druck p + p { margin-top: 1.5mm; }
+  .fv-druck ul { padding-left: 5mm; margin: 1mm 0 0; }
+  .fv-druck li { margin-bottom: 1mm; }
+  .fv-druck .druck-meta { font-size: 9pt; color: var(--ed-slate); margin-bottom: 4mm; }
+  .fv-druck .fv-daten { grid-template-columns: 44mm 1fr; row-gap: 1mm; padding: 3mm 4mm; border: .75pt solid var(--ed-line-light); border-left: 2pt solid var(--ed-navy); border-radius: 0; break-inside: avoid; }
+  .fv-druck .fv-daten dt { color: var(--ed-slate); font-weight: var(--ed-fw-semibold); }
+  .fv-druck .fv-daten dd { margin: 0; }
+  .ed-details > summary::after { display: none; }
+  @page { size: A4; margin: 15mm; }
+}

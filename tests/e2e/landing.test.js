@@ -119,14 +119,14 @@ for (const w of [390, 1280]) {
       ok(rpcCalls.length === 1 && rpcCalls[0].fn === 'warteliste_status' && rpcCalls[0].body.p_token === TOKEN, w + ' nur Status beim Laden (kein Auto-Bestätigen)');
       if (w === 390) await q.screenshot({ path: SHOT + '/bst-offen-390.png', fullPage: true });
       await q.click('#btn-bestaetigen');
-      await q.waitForSelector('#status.notice-ok');
+      await q.waitForSelector('#status.ed-note--ok');
       ok((await q.textContent('h1')) === 'Sie sind vorgemerkt', w + ' bestätigt');
       ok(await q.isVisible('#card-abmelden') && !(await q.isVisible('#card-bestaetigen')), w + ' danach nur Abmelden');
       if (w === 1280) await q.screenshot({ path: SHOT + '/bst-ok-1280.png', fullPage: true });
     }
     if (sc === 'abmelden') {
       ok(await q.evaluate(() => document.activeElement.id) === 'h-abmelden', w + ' Fokus Abmelden');
-      await q.click('#btn-abmelden'); await q.waitForSelector('#status.notice-ok');
+      await q.click('#btn-abmelden'); await q.waitForSelector('#status.ed-note--ok');
       ok((await q.textContent('h1')) === 'Sie sind abgemeldet' && rpcCalls.some(r => r.fn === 'warteliste_abmelden'), w + ' abgemeldet');
       ok(await q.evaluate(() => sessionStorage.getItem('edufy_warteliste_token')) === null, w + ' Token vergessen');
       if (w === 390) await q.screenshot({ path: SHOT + '/bst-ab-390.png', fullPage: true });
@@ -164,8 +164,8 @@ async function grundlagen(browser) {
     await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
     ok(errors.length === 0, width + ' Grundlagen: keine JS-Fehler ohne Supabase-Konfiguration ' + JSON.stringify(errors));
     ok(extern.length === 0, width + ' Grundlagen: keine externen Requests (keine Google Fonts/CDN) ' + JSON.stringify(extern));
-    const fontsOk = await page.evaluate(async () => { await document.fonts.ready; return [document.fonts.check('16px "DM Sans"'), document.fonts.check('16px "DM Serif Display"')]; });
-    ok(fontsOk.every(Boolean), width + ' lokale Schriften geladen ' + JSON.stringify(fontsOk));
+    const fontsOk = await page.evaluate(async () => { await document.fonts.ready; return [document.fonts.check('16px Inter'), document.fonts.check('700 16px Montserrat'), getComputedStyle(document.body).fontFamily.includes('Inter')]; });
+    ok(fontsOk.every(Boolean), width + ' lokale Schriften Inter/Montserrat geladen (D-002) ' + JSON.stringify(fontsOk));
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     ok(ov <= 0, width + ' kein horizontaler Overflow (' + ov + ')');
     ok((await page.locator('a[href="#"]').count()) === 0, width + ' keine leeren href="#"');

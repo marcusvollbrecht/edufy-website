@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="ed-legacy">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,178 +9,52 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
-      --white: #FFFFFF; --off: #F8FAFC;
-      --text: #1E293B; --muted: #475569; --on-dark: #94A3B8; --border: #CBD5E1;
-      --error: #B91C1C; --error-bg: #FEF2F2; --ok-bg: #ECFDF5; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
-      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-    }
-    [hidden] { display: none !important; }
-    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
-    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-    a { color: var(--teal); }
-    a:hover { color: var(--teal-dark); }
-    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
-    .skip:focus { left: 1rem; top: 1rem; }
-    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-    .site-header { background: var(--navy); padding: 0 1rem; }
-    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-    .logo span { color: var(--teall); }
-    .site-header :focus-visible { outline-color: var(--teall); }
-    .header-btn { background: none; border: 1px solid rgba(148, 163, 184, .6); color: var(--white); font: inherit; font-size: .9375rem; min-height: 44px; padding: 0 1rem; border-radius: 8px; cursor: pointer; }
-    .header-btn:hover { border-color: var(--white); }
-
-    main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 5vw, 2.4rem); line-height: 1.15; color: var(--navy); margin-bottom: .5rem; }
-    h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: .75rem; line-height: 1.3; }
-    h3 { font-size: 1.0625rem; color: var(--navy); margin-bottom: .3rem; line-height: 1.4; }
-    .lead { color: var(--muted); margin-bottom: 1.5rem; }
-    p + p { margin-top: .6rem; }
-
-    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
-    .notice:focus { outline: none; }
-    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
-    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
-    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
-    .notice-ok { background: var(--ok-bg); border-color: #6EE7B7; color: #064E3B; }
-    .notice strong { display: block; margin-bottom: .25rem; }
-    .notice a { color: inherit; font-weight: 600; }
-    .notice p { margin-top: .5rem; }
-
-    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); margin-bottom: 1.5rem; }
-    .card > p { margin-bottom: .75rem; }
-    .badge { display: inline-block; font-size: .8125rem; font-weight: 700; background: #E2E8F0; color: var(--navy); border-radius: 100px; padding: .05rem .6rem; vertical-align: middle; }
-    .badge-ok { background: #D1FAE5; color: #064E3B; }
-    .badge-warn { background: #FEF3C7; color: #713F12; }
-    .badge-error { background: #FEE2E2; color: #7F1D1D; }
-
-    /* Fortschritt */
-    ol.fortschritt { list-style: none; margin: 1rem 0 0; }
-    ol.fortschritt li { position: relative; padding: 0 0 1rem 3rem; min-height: 2.5rem; }
-    ol.fortschritt li:last-child { padding-bottom: 0; }
-    ol.fortschritt li::before { content: attr(data-nr); position: absolute; left: 0; top: 0; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #E2E8F0; color: var(--navy); font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #94A3B8; }
-    ol.fortschritt li.erledigt::before { content: '✓'; background: var(--teal); color: var(--white); border-color: var(--teal); }
-    ol.fortschritt li.aktuell::before { background: var(--navy); color: var(--white); border-color: var(--navy); }
-    ol.fortschritt .schritt-titel { font-weight: 700; color: var(--navy); display: block; }
-    ol.fortschritt .schritt-text { color: var(--muted); font-size: .9375rem; display: block; }
-    ul.naechste { margin: .25rem 0 0 1.25rem; }
-    ul.naechste li { margin-bottom: .4rem; }
-
-    /* Formulare */
-    .field { margin-bottom: 1rem; }
-    .field label, .field .label { display: block; font-weight: 600; margin-bottom: .3rem; }
-    input[type="email"], input[type="password"], input[type="text"], input[type="tel"], input[type="url"], select { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #94A3B8; border-radius: 8px; }
-    input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
-    input[aria-invalid="true"] { border-color: var(--error); }
-    input[readonly] { background: var(--off); }
-    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
-    .err { display: block; color: var(--error); font-size: .9375rem; margin-top: .25rem; font-weight: 600; }
-    .err:empty { display: none; }
-    label.choice { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .5rem 0; cursor: pointer; font-weight: 400; }
-    .choice input { width: 24px; height: 24px; margin-top: .15rem; flex: 0 0 auto; accent-color: var(--teal); cursor: pointer; }
-    fieldset { border: 0; margin-bottom: 1rem; }
-    legend { font-weight: 600; margin-bottom: .3rem; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
-    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.5rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
-    .btn-primary { background: var(--teal); color: var(--white); }
-    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
-    .btn[disabled] { background: #64748B; color: var(--white); border-color: #64748B; cursor: not-allowed; }
-    .btn-secondary { background: var(--white); color: var(--navy); border-color: #94A3B8; }
-    .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
-    .btn-danger { background: var(--white); color: var(--error); border-color: var(--error); }
-    .btn-danger:hover { background: var(--error-bg); }
-    .btn-row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
-    .btn-link { background: none; border: 0; color: var(--teal); text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 .25rem; }
-    .btn-link:hover { color: var(--teal-dark); }
-    .box { border-radius: 8px; padding: .75rem .9rem; margin-top: .75rem; border: 1px solid; }
-    .box:focus { outline: none; }
-
-    dl.daten { display: grid; grid-template-columns: minmax(8rem, 30%) 1fr; gap: .35rem 1rem; margin-bottom: 1rem; }
-    dl.daten dt { font-weight: 600; color: var(--navy); }
-    dl.daten dd { overflow-wrap: anywhere; }
-
-    ul.personen { list-style: none; margin-bottom: 1rem; }
-    ul.personen li { border-bottom: 1px solid #E2E8F0; padding: .6rem 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: center; }
-    ul.personen li:last-child { border-bottom: 0; }
-    .person-name { font-weight: 600; }
-    .person-meta { color: var(--muted); font-size: .9375rem; overflow-wrap: anywhere; }
-
-    .platzhalter { background: var(--off); border: 1px dashed var(--border); border-radius: 8px; padding: .75rem .9rem; margin: .5rem 0 1rem; }
-    .vorlage { background: var(--off); border: 1px dashed var(--border); border-radius: 8px; padding: .75rem .9rem; margin: .5rem 0; white-space: pre-line; font-size: .9375rem; overflow-wrap: anywhere; }
-    .qr-wrap { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; margin: 1rem 0; }
-    .qr-bild { background: var(--white); border: 1px solid #E2E8F0; border-radius: 8px; padding: .5rem; line-height: 0; }
-    .qr-bild svg { width: 200px; height: 200px; }
-    details { margin-top: 1rem; }
-    summary { cursor: pointer; font-weight: 600; color: var(--navy); min-height: 44px; display: flex; align-items: center; }
-    details.abschnitt { margin-top: .5rem; }
-    details.abschnitt > summary { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
-    details.abschnitt[open] > summary { margin-bottom: .5rem; }
-    .card > h2:last-child, .card > details:last-child { margin-bottom: 0; }
-    .vorschau { border: 1px solid #CBD5E1; border-radius: 10px; padding: 1rem; background: var(--off); margin-top: .5rem; }
-    .vorschau h3 { margin-top: 1rem; }
-    .vorschau h3:first-child { margin-top: 0; }
-    .vorschau ul { margin: .25rem 0 .5rem 1.25rem; }
-    .vorschau li { margin-bottom: .35rem; }
-    .vorschau p { margin-bottom: .5rem; }
-    .kurzcode { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 1.375rem; font-weight: 700; letter-spacing: .12em; color: var(--navy); }
-    #druckvorlage { display: none; }
-    #einladen-aktiv > p { margin-bottom: .75rem; }
-    .gesperrt { color: var(--muted); }
-    .klein { font-size: .9375rem; color: var(--muted); }
-
-    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
-    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
-    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
-    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-    footer a:hover { color: var(--white); }
-    footer :focus-visible { outline-color: var(--teall); }
-
-    @media (max-width: 560px) {
-      main { padding-top: 1.25rem; }
-      .card { padding: 1.1rem; }
-      .btn-row .btn { flex: 1 1 100%; }
-      .row { grid-template-columns: 1fr; }
-      dl.daten { grid-template-columns: 1fr; gap: 0; }
-      dl.daten dd { margin-bottom: .5rem; }
-    }
-    @media print {
-      .site-header, footer, .card:not(#einladen), #status, .no-print, .skip { display: none !important; }
-      body { background: #FFFFFF; }
-      .card { box-shadow: none; border: 0; }
-      /* Druckmodus (Knöpfe „Vorlage drucken“, „Vorschau drucken“): nur das Ziel */
-      body.druckmodus main > *, body.druckmodus #dashboard > * { display: none !important; }
-      body.druckmodus #dashboard, body.druckmodus #druckvorlage.druck-ziel, body.druckmodus #schulleitung.druck-ziel { display: block !important; }
-      body.druckmodus #schulleitung.druck-ziel > *:not(#sl-vorschau), body.druckmodus #sl-vorschau > *:not(.vorschau) { display: none !important; }
-      body.druckmodus #sl-vorschau .vorschau { border: 0; background: #FFFFFF; padding: 0; }
-      body.druckmodus, body.druckmodus main { min-height: 0; padding: 0; }
-      #druckvorlage.druck-ziel { color: #000000; text-align: center; font-size: 13pt; line-height: 1.4; page-break-inside: avoid; }
-      #druckvorlage .dv-verein { font-size: 12pt; font-weight: 700; margin-bottom: 6mm; }
-      #druckvorlage h1 { font-size: 26pt; margin-bottom: 5mm; color: #000000; }
-      #druckvorlage p { max-width: 160mm; margin: 0 auto 3mm; }
-      #druckvorlage .dv-qr svg { width: 85mm; height: 85mm; }
-      #druckvorlage .dv-qr { margin: 5mm auto; line-height: 0; }
-      #druckvorlage .dv-code { font-family: ui-monospace, Consolas, monospace; font-size: 26pt; font-weight: 700; letter-spacing: .15em; margin: 2mm auto 6mm; }
-      #druckvorlage .dv-klein { font-size: 10pt; }
-      @page { size: A4; margin: 15mm; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <link rel="stylesheet" href="css/edufy-foerderverein.css">
+  <style>
+    /* Seitenspezifisch (Rest in css/edufy-foerderverein.css) */
+    .fv-stand-fortschritt { padding: var(--ed-space-3) var(--ed-space-4); border-radius: var(--ed-radius-sm); background: var(--ed-surface-alt); }
+    .fv-stand-fortschritt .ed-progress__bar > span { transition: width var(--ed-dur) var(--ed-ease); }
+    #dashboard > * + * { margin-top: var(--ed-space-5); }
+    #fortschritt { margin-top: var(--ed-space-2); }
+    #einladen-aktiv > * + * { margin-top: var(--ed-space-4); }
+    #einladen-aktiv .fv-qr p { margin-bottom: var(--ed-space-3); }
+    #druckvorlage, #sl-vorschau > .fv-druck-kopf { display: none; }
+
+    /* Druck: ohne Druckmodus nur der Einladungsbereich; Druckmodus (Knöpfe „Vorlage drucken“, „Vorschau drucken“) nur das Ziel */
+    @media print {
+      .ed-card:not(#einladen), #status, .fv-kein-druck { display: none !important; }
+      .ed-card { box-shadow: none; border: 0; padding: 0; }
+      body.druckmodus main > *, body.druckmodus #dashboard > * { display: none !important; }
+      body.druckmodus #dashboard, body.druckmodus #druckvorlage.druck-ziel, body.druckmodus #schulleitung.druck-ziel { display: block !important; }
+      body.druckmodus #schulleitung.druck-ziel > *:not(#sl-vorschau),
+      body.druckmodus #sl-vorschau > *:not(.fv-vorschau):not(.fv-druck-kopf) { display: none !important; }
+      body.druckmodus #sl-vorschau > .fv-druck-kopf { display: block !important; }
+      body.druckmodus #sl-vorschau .fv-vorschau { border: 0; background: none; padding: 0; }
+      body.druckmodus, body.druckmodus main { min-height: 0; padding: 0; }
+      /* A4-Aushang / Elternbrief: hell, Navy für Überschrift, Orange nur als Linie */
+      #druckvorlage.druck-ziel { color: var(--ed-ink); text-align: center; font-size: 13pt; line-height: 1.4; break-inside: avoid; }
+      #druckvorlage .fv-druck-kopf { display: block; border: 0; padding: 0; margin: 0 auto 4mm; }
+      #druckvorlage .fv-druck-kopf img { width: 62mm; margin-inline: auto; }
+      #druckvorlage .dv-linie { width: 40mm; height: 0; margin: 0 auto 6mm; border-top: 2.5pt solid var(--ed-orange); }
+      #druckvorlage .dv-verein { font-size: 12pt; font-weight: var(--ed-fw-bold); color: var(--ed-navy); margin-bottom: 5mm; }
+      #druckvorlage h1 { font-family: var(--ed-font-head); font-size: 25pt; line-height: 1.15; color: var(--ed-navy); margin: 0 auto 5mm; max-width: 165mm; }
+      #druckvorlage p { max-width: 160mm; margin: 0 auto 3mm; }
+      #druckvorlage .dv-qr svg { width: 85mm; height: 85mm; }
+      #druckvorlage .dv-qr { margin: 5mm auto; line-height: 0; display: flex; justify-content: center; }
+      #druckvorlage .dv-code { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 26pt; font-weight: 700; letter-spacing: .15em; color: var(--ed-navy);
+        margin: 2mm auto 6mm; padding: 2mm 6mm; border: 1.5pt solid var(--ed-navy); border-radius: 3mm; }
+      #druckvorlage .dv-klein { font-size: 10pt; color: var(--ed-slate); }
+    }
+  </style>
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<body class="ed-root fv-seite">
+  <a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
   <!-- ED-SHELL:HEADER:START abmelden -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -254,96 +128,101 @@
 </header>
 <!-- ED-SHELL:HEADER:END -->
 
-  <main id="inhalt">
+  <main id="inhalt" class="fv-main fv-main--breit">
     <h1 id="title" tabindex="-1">Förderverein-Dashboard</h1>
-    <p class="lead" id="lead">Einen Moment bitte – wir laden die Daten Ihres Vereins.</p>
+    <p class="ed-lead" id="lead">Einen Moment bitte – wir laden die Daten Ihres Vereins.</p>
 
-    <div id="status" class="notice notice-info" role="status" aria-live="polite" tabindex="-1">
+    <div id="status" class="ed-note fv-note" role="status" aria-live="polite" tabindex="-1">
       <strong>Einen Moment bitte …</strong>
     </div>
 
     <!-- Anmeldung -->
-    <section class="card" id="anmelden" aria-labelledby="h-login" hidden>
+    <section class="ed-card" id="anmelden" aria-labelledby="h-login" hidden>
       <h2 id="h-login">Anmelden</h2>
       <p>Melden Sie sich mit der E-Mail-Adresse und dem Passwort an, die Sie bei der Registrierung Ihres Fördervereins gewählt haben.</p>
-      <form id="login-form" novalidate>
-        <div id="login-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
-        <div class="field">
-          <label for="login-email">E-Mail-Adresse</label>
-          <input type="email" id="login-email" autocomplete="email" required />
+      <form id="login-form" class="fv-stack" novalidate>
+        <div id="login-error" class="ed-note ed-note--bad fv-note" role="alert" tabindex="-1" hidden></div>
+        <div class="ed-field">
+          <label class="ed-label" for="login-email">E-Mail-Adresse</label>
+          <input class="ed-input" type="email" id="login-email" autocomplete="email" required />
         </div>
-        <div class="field">
-          <label for="login-passwort">Passwort</label>
-          <input type="password" id="login-passwort" autocomplete="current-password" required />
+        <div class="ed-field">
+          <label class="ed-label" for="login-passwort">Passwort</label>
+          <input class="ed-input" type="password" id="login-passwort" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn btn-primary" id="btn-login">Anmelden</button>
+        <button type="submit" class="ed-btn" id="btn-login">Anmelden</button>
       </form>
-      <p style="margin-top:1rem"><a href="foerderverein-bestaetigung.html#passwort-vergessen">Passwort vergessen?</a> · <a href="foerderverein-bestaetigung.html#erneut-senden">Bestätigungs-E-Mail nicht bekommen?</a> · <a href="registrierung-foerderverein.html">Förderverein registrieren</a></p>
+      <p><a href="foerderverein-bestaetigung.html#passwort-vergessen">Passwort vergessen?</a> · <a href="foerderverein-bestaetigung.html#erneut-senden">Bestätigungs-E-Mail nicht bekommen?</a> · <a href="registrierung-foerderverein.html">Förderverein registrieren</a></p>
     </section>
 
     <div id="dashboard" hidden>
       <!-- 1. Stand -->
-      <section class="card" id="stand" aria-labelledby="h-stand">
-        <h2 id="h-stand">Stand Ihres Vereins <span class="badge" id="status-badge"></span></h2>
+      <section class="ed-card" id="stand" aria-labelledby="h-stand">
+        <h2 id="h-stand" class="fv-titel-pill">Stand Ihres Vereins <span class="ed-pill" id="status-badge"></span></h2>
         <p id="stand-verein"></p>
-        <div id="stand-hinweis" class="notice" hidden></div>
-        <details class="abschnitt" id="fs-details" open>
+        <div id="stand-hinweis" class="ed-note fv-note" hidden></div>
+        <div class="ed-progress fv-stand-fortschritt">
+          <span class="ed-small" id="fs-zaehler">0 von 4 Schritten bis zur Aktivierung erledigt</span>
+          <div class="ed-progress__bar" role="progressbar" aria-labelledby="fs-zaehler" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="fs-balken" style="width: 0%"></span></div>
+        </div>
+        <details class="abschnitt ed-details fv-details" id="fs-details" open>
         <summary id="fs-summary">Fortschritt bis zur Aktivierung</summary>
-        <ol class="fortschritt" id="fortschritt" aria-label="Fortschritt bis zur Aktivierung">
-          <li data-nr="1" id="fs-registriert"><span class="schritt-titel">Registriert</span><span class="schritt-text" id="fs-registriert-text"></span></li>
-          <li data-nr="2" id="fs-schulleitung"><span class="schritt-titel">Zustimmung der Schulleitung</span><span class="schritt-text" id="fs-schulleitung-text"></span></li>
-          <li data-nr="3" id="fs-pilot"><span class="schritt-titel">Pilotvereinbarung</span><span class="schritt-text" id="fs-pilot-text"></span></li>
-          <li data-nr="4" id="fs-aktiv"><span class="schritt-titel">Aktiv: Schülerinnen und Schüler einladen</span><span class="schritt-text" id="fs-aktiv-text"></span></li>
-          <li data-nr="5" id="fs-jahr"><span class="schritt-titel">Jahresvereinbarung nach der Pilotphase</span><span class="schritt-text">Erst wenn die Pilotphase endet und das erste Unternehmen zahlt. Erst ab dann wird Ihr Verein an den Einnahmen beteiligt.</span></li>
+        <ol class="fv-steps" id="fortschritt" aria-label="Fortschritt bis zur Aktivierung">
+          <li data-nr="1" id="fs-registriert"><span class="fv-steps__titel">Registriert</span><span class="fv-steps__text" id="fs-registriert-text"></span></li>
+          <li data-nr="2" id="fs-schulleitung"><span class="fv-steps__titel">Zustimmung der Schulleitung</span><span class="fv-steps__text" id="fs-schulleitung-text"></span></li>
+          <li data-nr="3" id="fs-pilot"><span class="fv-steps__titel">Pilotvereinbarung</span><span class="fv-steps__text" id="fs-pilot-text"></span></li>
+          <li data-nr="4" id="fs-aktiv"><span class="fv-steps__titel">Aktiv: Schülerinnen und Schüler einladen</span><span class="fv-steps__text" id="fs-aktiv-text"></span></li>
+          <li data-nr="5" id="fs-jahr"><span class="fv-steps__titel">Jahresvereinbarung nach der Pilotphase</span><span class="fv-steps__text">Erst wenn die Pilotphase endet und das erste Unternehmen zahlt. Erst ab dann wird Ihr Verein an den Einnahmen beteiligt.</span></li>
         </ol>
         </details>
       </section>
 
       <!-- 2. Nächste Schritte -->
-      <section class="card" id="naechste" aria-labelledby="h-naechste">
-        <h2 id="h-naechste">Ihre nächsten Schritte</h2>
-        <ul class="naechste" id="naechste-liste"></ul>
+      <section class="ed-card" id="naechste" aria-labelledby="h-naechste">
+        <h2 id="h-naechste" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-weg"/></svg>Ihre nächsten Schritte</h2>
+        <ul class="fv-liste" id="naechste-liste"></ul>
       </section>
 
       <!-- 3. Schulleitung -->
-      <section class="card" id="schulleitung" aria-labelledby="h-schulleitung">
-        <h2 id="h-schulleitung">Zustimmung der Schulleitung</h2>
-        <div id="sl-stand" class="notice notice-info" role="status" aria-live="polite" tabindex="-1" hidden></div>
-        <details class="abschnitt" id="sl-details" open>
+      <section class="ed-card" id="schulleitung" aria-labelledby="h-schulleitung">
+        <h2 id="h-schulleitung" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-schule"/></svg>Zustimmung der Schulleitung</h2>
+        <div id="sl-stand" class="ed-note fv-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <details class="abschnitt ed-details fv-details" id="sl-details" open>
         <summary id="sl-summary">Was die Schulleitung bestätigt und wie Sie anfragen</summary>
         <!-- ANWALT: Frage 1 (§ 331 StGB – Inhalt der Zustimmung), Frage 2 (Gremien je Bundesland) -->
         <p>Bevor Ihr Verein aktiv wird, muss Ihre Schulleitung formal zustimmen. Sie bestätigt damit, dass sie Edufy kennt, dass sie weiß, dass Ihr Verein an den Einnahmen von Edufy beteiligt wird, und dass sie einverstanden ist, dass Ihr Verein Edufy bekannt macht. Vertragliche Pflichten gegenüber Edufy übernimmt die Schule dadurch nicht. Je nach Bundesland müssen außerdem weitere Gremien zustimmen, zum Beispiel die Schulkonferenz oder der Schulträger. Wir fragen Ihre Schulleitung danach; Edufy klärt das dann mit ihr, und Ihr Verein wird erst aktiv, wenn Edufy das bestätigt hat.</p>
         <p>Am besten sprechen Sie zuerst persönlich mit Ihrer Schulleitung. Was sie bekommt, sehen Sie unten unter „So sieht die Schulleitung die Anfrage“ – das können Sie auch ausdrucken und zum Gespräch mitnehmen. Danach schicken wir ihr von hier aus eine E-Mail mit einem Link. Auf der Seite hinter dem Link kann sie zustimmen, ablehnen oder uns zuerst Fragen stellen. Ein ausführliches Infoschreiben folgt.</p>
-        <form id="sl-form" novalidate>
-          <div class="field">
-            <label for="sl-email">E-Mail-Adresse der Schulleitung</label>
-            <span class="hint" id="sl-email-hint">Am besten die dienstliche Adresse der Schule. Nicht Ihre eigene Adresse – die Schulleitung muss selbst entscheiden.</span>
-            <input type="email" id="sl-email" autocomplete="off" maxlength="254" required aria-describedby="sl-email-hint sl-email-err" />
-            <span class="err" id="sl-email-err"></span>
+        <form id="sl-form" class="fv-stack" novalidate>
+          <div class="ed-field">
+            <label class="ed-label" for="sl-email">E-Mail-Adresse der Schulleitung</label>
+            <span class="ed-hint" id="sl-email-hint">Am besten die dienstliche Adresse der Schule. Nicht Ihre eigene Adresse – die Schulleitung muss selbst entscheiden.</span>
+            <input class="ed-input" type="email" id="sl-email" autocomplete="off" maxlength="254" required aria-describedby="sl-email-hint sl-email-err" />
+            <span class="ed-error" id="sl-email-err"></span>
           </div>
-          <label class="choice"><input type="checkbox" id="sl-gesprochen" aria-describedby="sl-gesprochen-err" /> <span>Ich habe mit der Schulleitung über Edufy gesprochen, und sie erwartet unsere Anfrage.</span></label>
-          <span class="err" id="sl-gesprochen-err"></span>
-          <div class="btn-row" style="margin-top:.75rem"><button type="submit" class="btn btn-primary" id="btn-sl">Anfrage an die Schulleitung senden</button></div>
-          <div id="sl-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <label class="ed-check"><input type="checkbox" id="sl-gesprochen" aria-describedby="sl-gesprochen-err" /> <span>Ich habe mit der Schulleitung über Edufy gesprochen, und sie erwartet unsere Anfrage.</span></label>
+          <span class="ed-error" id="sl-gesprochen-err"></span>
+          <div class="fv-knoepfe"><button type="submit" class="ed-btn" id="btn-sl">Anfrage an die Schulleitung senden</button></div>
+          <div id="sl-box" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
         </details>
-        <details class="abschnitt" id="sl-vorschau">
+        <details class="abschnitt ed-details fv-details" id="sl-vorschau">
           <summary>So sieht die Schulleitung die Anfrage</summary>
-          <p class="klein">Vorschau mit den Daten Ihres Vereins – dieselben Texte wie auf der Seite für Ihre Schulleitung, ohne Formular.</p>
-          <div class="vorschau" id="vorschau-inhalt"></div>
-          <div class="btn-row no-print" style="margin-top:.75rem"><button type="button" class="btn btn-secondary" id="btn-vorschau-drucken">Vorschau drucken</button></div>
+          <p class="ed-small ed-muted">Vorschau mit den Daten Ihres Vereins – dieselben Texte wie auf der Seite für Ihre Schulleitung, ohne Formular.</p>
+          <div class="fv-druck-kopf" aria-hidden="true"><img src="assets/logo/edufy-logo.svg" alt="" width="206" height="64"></div>
+          <div class="fv-vorschau" id="vorschau-inhalt"></div>
+          <div class="fv-knoepfe fv-kein-druck"><button type="button" class="ed-btn ed-btn--secondary" id="btn-vorschau-drucken">Vorschau drucken</button></div>
         </details>
       </section>
 
       <!-- 4. Pilotvereinbarung -->
-      <section class="card" id="pilot" aria-labelledby="h-pilot">
-        <h2 id="h-pilot">Pilotvereinbarung</h2>
-        <div id="pilot-stand" class="notice notice-ok" role="status" tabindex="-1" hidden></div>
-        <details class="abschnitt" id="pilot-details" open>
+      <section class="ed-card" id="pilot" aria-labelledby="h-pilot">
+        <h2 id="h-pilot" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-plan"/></svg>Pilotvereinbarung</h2>
+        <div id="pilot-stand" class="ed-note ed-note--ok fv-note" role="status" tabindex="-1" hidden></div>
+        <details class="abschnitt ed-details fv-details" id="pilot-details" open>
         <summary id="pilot-summary">Das Wichtigste und Annahme</summary>
         <p>In der Pilotphase schließt Ihr Vorstand eine kurze Pilotvereinbarung mit Edufy. Das Wichtigste:</p>
         <!-- ANWALT: Frage 6 (Vertragsarchitektur Pilot/Jahresvereinbarung, Informationen vor Abschluss nach § 5a UWG) -->
-        <ul class="naechste" style="margin-bottom:1rem">
+        <ul class="fv-liste">
           <li>Die Pilotvereinbarung ist kostenlos und jederzeit kündbar.</li>
           <li>Unternehmen testen Edufy zunächst kostenlos. In dieser Zeit gibt es noch keine Einnahmen und deshalb auch noch keine Auszahlung an Ihren Verein.</li>
           <li>Ihr Verein muss kein eigenes Geld für Edufy ausgeben. Material stellen wir.</li>
@@ -351,78 +230,80 @@
           <li>Die Jahresvereinbarung folgt erst nach der Pilotphase und nur, wenn Ihr Vorstand sie ausdrücklich abschließt. Die Beteiligung ist keine Spende, sondern eine Vergütung und kann für Ihren Verein steuerliche Folgen haben. Bitte stimmen Sie das vor der Jahresvereinbarung mit Ihrer Steuerberatung oder Ihrem Finanzamt ab.</li>
         </ul>
         <!-- ANWALT: Frage 6 und 8 – Vertragstext der Pilotvereinbarung (Entwurf edufy-legal, L-004) einsetzen, Version in edufy_fv_textversion('pilot') und PILOT_VERSION hochzählen -->
-        <div class="platzhalter">
+        <div class="fv-platzhalter">
           <h3>Vertragstext der Pilotvereinbarung</h3>
           <p>Entwurf folgt. Der vollständige Text wird hier vor der Annahme angezeigt.</p>
-          <p class="klein">Version: <span id="pilot-version"></span></p>
+          <p class="ed-small ed-muted">Version: <span id="pilot-version"></span></p>
         </div>
-        <div class="notice notice-warn" id="pilot-test-hinweis">
+        <div class="ed-note ed-note--warn fv-note" id="pilot-test-hinweis">
           <strong>Interner Test</strong>
           Edufy wird derzeit intern getestet. Solange der Vertragstext fehlt, hat eine Annahme hier keine rechtliche Wirkung – sie dient nur dem Test des Ablaufs.
         </div>
-        <form id="pilot-form" novalidate>
-          <label class="choice"><input type="checkbox" id="pilot-gelesen" aria-describedby="pilot-err" /> <span>Ich habe die Pilotvereinbarung gelesen und nehme sie für unseren Förderverein an.</span></label>
-          <label class="choice"><input type="checkbox" id="pilot-vertretung" aria-describedby="pilot-err" /> <span>Ich bin berechtigt, unseren Verein dabei zu vertreten (Vorstand nach § 26 BGB oder vom Vorstand dazu beauftragt).</span></label>
-          <span class="err" id="pilot-err"></span>
-          <div class="btn-row" style="margin-top:.75rem"><button type="submit" class="btn btn-primary" id="btn-pilot">Pilotvereinbarung annehmen</button></div>
-          <div id="pilot-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <form id="pilot-form" class="fv-stack" novalidate>
+          <label class="ed-check"><input type="checkbox" id="pilot-gelesen" aria-describedby="pilot-err" /> <span>Ich habe die Pilotvereinbarung gelesen und nehme sie für unseren Förderverein an.</span></label>
+          <label class="ed-check"><input type="checkbox" id="pilot-vertretung" aria-describedby="pilot-err" /> <span>Ich bin berechtigt, unseren Verein dabei zu vertreten (Vorstand nach § 26 BGB oder vom Vorstand dazu beauftragt).</span></label>
+          <span class="ed-error" id="pilot-err"></span>
+          <div class="fv-knoepfe"><button type="submit" class="ed-btn ed-btn--accent" id="btn-pilot">Pilotvereinbarung annehmen</button></div>
+          <div id="pilot-box" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
         </details>
-        <details id="pilot-kuendigen" hidden>
+        <details class="ed-details fv-details" id="pilot-kuendigen" hidden>
           <summary>Pilotvereinbarung kündigen</summary>
-          <p style="margin:.5rem 0">Sie können die Pilotvereinbarung jederzeit ohne Frist kündigen. Ist Ihr Verein aktiv, endet damit die Zusammenarbeit: Der Einladungslink für Schülerinnen und Schüler funktioniert dann nicht mehr. Ein Neustart ist nur über uns möglich (<a href="mailto:hallo@edufy.world">hallo@edufy.world</a>).</p>
-          <label class="choice"><input type="checkbox" id="kuendigen-bestaetigt" /> <span>Ja, ich möchte die Pilotvereinbarung für unseren Verein kündigen.</span></label>
-          <button type="button" class="btn btn-danger" id="btn-kuendigen">Pilotvereinbarung kündigen</button>
-          <div id="kuendigen-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <p>Sie können die Pilotvereinbarung jederzeit ohne Frist kündigen. Ist Ihr Verein aktiv, endet damit die Zusammenarbeit: Der Einladungslink für Schülerinnen und Schüler funktioniert dann nicht mehr. Ein Neustart ist nur über uns möglich (<a href="mailto:hallo@edufy.world">hallo@edufy.world</a>).</p>
+          <label class="ed-check"><input type="checkbox" id="kuendigen-bestaetigt" /> <span>Ja, ich möchte die Pilotvereinbarung für unseren Verein kündigen.</span></label>
+          <button type="button" class="ed-btn fv-btn--gefahr" id="btn-kuendigen">Pilotvereinbarung kündigen</button>
+          <div id="kuendigen-box" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </details>
       </section>
 
       <!-- 5. Einladungslink / QR-Code (bei „aktiv“ rückt der Abschnitt nach oben) -->
-      <section class="card" id="einladen" aria-labelledby="h-einladen">
-        <h2 id="h-einladen">Schülerinnen und Schüler einladen</h2>
-        <p id="einladen-gesperrt" class="gesperrt">Sobald Ihr Verein aktiv ist, finden Sie hier einen Einladungslink, einen QR-Code und eine Druckvorlage. Die können Sie an Schülerinnen, Schüler und Eltern weitergeben.</p>
+      <section class="ed-card" id="einladen" aria-labelledby="h-einladen">
+        <h2 id="h-einladen" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-qr"/></svg>Schülerinnen und Schüler einladen</h2>
+        <p id="einladen-gesperrt" class="ed-muted">Sobald Ihr Verein aktiv ist, finden Sie hier einen Einladungslink, einen QR-Code und eine Druckvorlage. Die können Sie an Schülerinnen, Schüler und Eltern weitergeben.</p>
         <div id="einladen-aktiv" hidden>
           <p>Über diesen Link kommen Schülerinnen, Schüler und Eltern zu einer Seite, die Edufy erklärt. Dort können sich Schülerinnen und Schüler kostenlos registrieren – die Schule ist dann schon vorausgewählt. Sie selbst sehen keine Daten der Schülerinnen und Schüler.</p>
-          <div class="field">
-            <label for="einladungslink">Ihr Einladungslink</label>
-            <input type="url" id="einladungslink" readonly />
+          <div class="ed-field">
+            <label class="ed-label" for="einladungslink">Ihr Einladungslink</label>
+            <input class="ed-input" type="url" id="einladungslink" readonly />
           </div>
-          <p>Code zum Abtippen: <span class="kurzcode" id="kurzcode"></span><br /><span class="klein" id="kurzcode-hinweis"></span></p>
-          <div class="btn-row no-print" style="margin-top:.75rem">
-            <button type="button" class="btn btn-primary" id="btn-link-kopieren">Link kopieren</button>
-            <a class="btn btn-secondary" id="link-oeffnen" href="#" target="_blank" rel="noopener">Seite ansehen</a>
+          <p>Code zum Abtippen: <span class="fv-kurzcode" id="kurzcode"></span><br /><span class="ed-small ed-muted" id="kurzcode-hinweis"></span></p>
+          <div class="fv-knoepfe fv-kein-druck">
+            <button type="button" class="ed-btn" id="btn-link-kopieren">Link kopieren</button>
+            <a class="ed-btn ed-btn--secondary" id="link-oeffnen" href="#" target="_blank" rel="noopener">Seite ansehen<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-extern"/></svg></a>
           </div>
-          <p id="link-status" role="status" aria-live="polite" class="klein" style="margin-top:.5rem"></p>
-          <div class="qr-wrap">
-            <div class="qr-bild" id="qr-bild" role="img" aria-label="QR-Code mit Ihrem Einladungslink"></div>
-            <div class="no-print">
+          <p id="link-status" role="status" aria-live="polite" class="ed-small ed-muted"></p>
+          <div class="fv-qr">
+            <div class="fv-qr__bild" id="qr-bild" role="img" aria-label="QR-Code mit Ihrem Einladungslink"></div>
+            <div class="fv-kein-druck">
               <!-- ANWALT: Frage 2 c (Elternabend der Schule = Kanal der Schule; Veranstaltung des Vereins = Vereinskanal) -->
-              <p style="margin-bottom:.75rem" id="qr-text"></p>
-              <div class="btn-row">
-                <button type="button" class="btn btn-secondary" id="btn-vorlage">Druckvorlage (A4)</button>
-                <a class="btn btn-secondary" id="qr-download" href="#" download="edufy-einladung-qr.svg">QR-Code als SVG</a>
-                <a class="btn btn-secondary" id="qr-png" href="#" download="edufy-einladung-qr.png">QR-Code als PNG</a>
+              <p id="qr-text"></p>
+              <div class="fv-knoepfe">
+                <button type="button" class="ed-btn ed-btn--secondary" id="btn-vorlage">Druckvorlage (A4)</button>
+                <a class="ed-btn ed-btn--secondary" id="qr-download" href="#" download="edufy-einladung-qr.svg">QR-Code als SVG</a>
+                <a class="ed-btn ed-btn--secondary" id="qr-png" href="#" download="edufy-einladung-qr.png">QR-Code als PNG</a>
               </div>
             </div>
           </div>
           <!-- ANWALT: Frage 2 c (zulässige Verteilwege: Elternbrief über die Schule, Aushang, Schul-Messenger, Elternabend der Schule, Unterricht, Vereins-Newsletter) -->
-          <div class="notice notice-info no-print" id="kanaele-hinweis"></div>
-          <details class="abschnitt no-print" id="text-details">
+          <div class="ed-note fv-note fv-kein-druck" id="kanaele-hinweis"></div>
+          <details class="abschnitt ed-details fv-details fv-kein-druck" id="text-details">
             <summary>Text zum Weitergeben (z. B. für E-Mail oder Newsletter)</summary>
-            <p class="vorlage" id="einladung-text"></p>
-            <div class="btn-row"><button type="button" class="btn btn-secondary" id="btn-text-kopieren">Text kopieren</button></div>
+            <p class="fv-vorlage" id="einladung-text"></p>
+            <div class="fv-knoepfe"><button type="button" class="ed-btn ed-btn--secondary" id="btn-text-kopieren">Text kopieren</button></div>
           </details>
-          <details class="no-print">
+          <details class="ed-details fv-details fv-kein-druck">
             <summary>Link erneuern</summary>
-            <p style="margin:.5rem 0">Wenn der Link an falscher Stelle gelandet ist, können Sie einen neuen erzeugen. Der bisherige Link, der Code und der bisherige QR-Code funktionieren dann nicht mehr.</p>
-            <button type="button" class="btn btn-secondary" id="btn-code-erneuern">Neuen Link erzeugen</button>
-            <div id="code-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            <p>Wenn der Link an falscher Stelle gelandet ist, können Sie einen neuen erzeugen. Der bisherige Link, der Code und der bisherige QR-Code funktionieren dann nicht mehr.</p>
+            <button type="button" class="ed-btn ed-btn--secondary" id="btn-code-erneuern">Neuen Link erzeugen</button>
+            <div id="code-box" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
           </details>
         </div>
       </section>
 
       <!-- Druckvorlage A4 (Aushang/Elternbrief bzw. Handzettel), nur im Druck sichtbar -->
       <section id="druckvorlage" aria-hidden="true">
+        <div class="fv-druck-kopf"><img src="assets/logo/edufy-logo.svg" alt="" width="206" height="64"></div>
+        <div class="dv-linie"></div>
         <p class="dv-verein" id="dv-verein"></p>
         <h1>Berufe und Studium entdecken – kostenlos mit Edufy</h1>
         <p>Edufy hilft Schülerinnen und Schülern kostenlos bei der Berufs- und Studienorientierung: Berufe mit Ausbildungsvergütungen, Studiengänge, Förderungen und ein Bildungsweg-Navigator.</p>
@@ -435,79 +316,81 @@
       </section>
 
       <!-- 6. Ansprechpersonen -->
-      <section class="card" id="ansprechpersonen" aria-labelledby="h-personen">
-        <h2 id="h-personen">Ansprechpersonen</h2>
+      <section class="ed-card" id="ansprechpersonen" aria-labelledby="h-personen">
+        <h2 id="h-personen" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-nutzer"/></svg>Ansprechpersonen</h2>
         <p>Diese Personen aus Ihrem Vorstand haben Zugang zu diesem Dashboard. Laden Sie weitere Vorstandsmitglieder ein, damit Edufy für Ihren Verein nicht an einer Person hängt.</p>
-        <ul class="personen" id="personen-liste"></ul>
+        <ul class="fv-personen" id="personen-liste"></ul>
         <h3 id="h-offen" hidden>Offene Einladungen</h3>
-        <ul class="personen" id="einladungen-liste" aria-labelledby="h-offen" hidden></ul>
-        <details class="abschnitt" id="einladen-details">
+        <ul class="fv-personen" id="einladungen-liste" aria-labelledby="h-offen" hidden></ul>
+        <details class="abschnitt ed-details fv-details" id="einladen-details">
         <summary id="einladen-summary">Weiteres Vorstandsmitglied einladen</summary>
-        <form id="einladen-form" novalidate>
-          <div class="field">
-            <label for="einladen-email">E-Mail-Adresse eines Vorstandsmitglieds</label>
-            <span class="hint" id="einladen-email-hint">Wir schicken einen Link, der 14 Tage gültig ist. Die Person legt damit selbst ein Konto an.</span>
-            <input type="email" id="einladen-email" autocomplete="off" maxlength="254" required aria-describedby="einladen-email-hint einladen-email-err" />
-            <span class="err" id="einladen-email-err"></span>
+        <form id="einladen-form" class="fv-stack" novalidate>
+          <div class="ed-field">
+            <label class="ed-label" for="einladen-email">E-Mail-Adresse eines Vorstandsmitglieds</label>
+            <span class="ed-hint" id="einladen-email-hint">Wir schicken einen Link, der 14 Tage gültig ist. Die Person legt damit selbst ein Konto an.</span>
+            <input class="ed-input" type="email" id="einladen-email" autocomplete="off" maxlength="254" required aria-describedby="einladen-email-hint einladen-email-err" />
+            <span class="ed-error" id="einladen-email-err"></span>
           </div>
-          <button type="submit" class="btn btn-secondary" id="btn-einladen">Einladung senden</button>
+          <button type="submit" class="ed-btn ed-btn--secondary" id="btn-einladen">Einladung senden</button>
         </form>
         </details>
-        <div id="einladen-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <div id="einladen-box" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </section>
 
       <!-- 7. Daten -->
-      <section class="card" id="daten" aria-labelledby="h-daten">
-        <h2 id="h-daten">Vereins- und Schuldaten</h2>
-        <details class="abschnitt" id="daten-details">
+      <section class="ed-card" id="daten" aria-labelledby="h-daten">
+        <h2 id="h-daten" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderverein"/></svg>Vereins- und Schuldaten</h2>
+        <details class="abschnitt ed-details fv-details" id="daten-details">
         <summary>Anzeigen und ändern</summary>
         <h3>Schule</h3>
-        <dl class="daten" id="schule-daten"></dl>
-        <p class="klein" style="margin-bottom:1.25rem">Angaben zur Schule ändern wir für Sie: <a id="schule-aendern" href="mailto:hallo@edufy.world">E-Mail an hallo@edufy.world</a>.</p>
+        <dl class="fv-daten" id="schule-daten"></dl>
+        <p class="ed-small ed-muted">Angaben zur Schule ändern wir für Sie: <a id="schule-aendern" href="mailto:hallo@edufy.world">E-Mail an hallo@edufy.world</a>.</p>
 
-        <form id="verein-form" novalidate>
+        <form id="verein-form" class="fv-stack" novalidate>
           <h3>Förderverein</h3>
-          <div class="field">
-            <label for="v-name">Name des Vereins</label>
-            <input type="text" id="v-name" autocomplete="organization" maxlength="200" required aria-describedby="v-name-err" />
-            <span class="err" id="v-name-err"></span>
+          <div class="ed-field">
+            <label class="ed-label" for="v-name">Name des Vereins</label>
+            <input class="ed-input" type="text" id="v-name" autocomplete="organization" maxlength="200" required aria-describedby="v-name-err" />
+            <span class="ed-error" id="v-name-err"></span>
           </div>
-          <div class="row">
-            <div class="field">
-              <label for="v-nr">Vereinsregister-Nummer <span class="klein">(freiwillig)</span></label>
-              <input type="text" id="v-nr" autocomplete="off" maxlength="50" />
+          <div class="fv-row">
+            <div class="ed-field">
+              <label class="ed-label" for="v-nr">Vereinsregister-Nummer <span class="ed-opt">(freiwillig)</span></label>
+              <input class="ed-input" type="text" id="v-nr" autocomplete="off" maxlength="50" />
             </div>
-            <div class="field">
-              <label for="v-gericht">Registergericht <span class="klein">(freiwillig)</span></label>
-              <input type="text" id="v-gericht" autocomplete="off" maxlength="100" />
+            <div class="ed-field">
+              <label class="ed-label" for="v-gericht">Registergericht <span class="ed-opt">(freiwillig)</span></label>
+              <input class="ed-input" type="text" id="v-gericht" autocomplete="off" maxlength="100" />
             </div>
           </div>
-          <fieldset>
+          <fieldset class="ed-fieldset">
             <legend>Ist der Verein als gemeinnützig anerkannt?</legend>
-            <label class="choice"><input type="radio" name="v-gemein" id="v-gemein-ja" value="ja" /> <span>Ja</span></label>
-            <label class="choice"><input type="radio" name="v-gemein" id="v-gemein-nein" value="nein" /> <span>Nein oder weiß nicht</span></label>
+            <div class="ed-choices fv-choices-reihe">
+              <label class="ed-choice"><input type="radio" name="v-gemein" id="v-gemein-ja" value="ja" /> <span>Ja</span></label>
+              <label class="ed-choice"><input type="radio" name="v-gemein" id="v-gemein-nein" value="nein" /> <span>Nein oder weiß nicht</span></label>
+            </div>
           </fieldset>
-          <button type="submit" class="btn btn-secondary" id="btn-verein">Vereinsdaten speichern</button>
-          <div id="verein-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <button type="submit" class="ed-btn ed-btn--secondary" id="btn-verein">Vereinsdaten speichern</button>
+          <div id="verein-box" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
 
-        <form id="ich-form" novalidate style="margin-top:1.75rem">
+        <form id="ich-form" class="fv-stack fv-trenner" novalidate>
           <h3>Meine Angaben</h3>
-          <div class="row">
-            <div class="field">
-              <label for="ich-vorname">Vorname</label>
-              <input type="text" id="ich-vorname" autocomplete="given-name" maxlength="100" required aria-describedby="ich-vorname-err" />
-              <span class="err" id="ich-vorname-err"></span>
+          <div class="fv-row">
+            <div class="ed-field">
+              <label class="ed-label" for="ich-vorname">Vorname</label>
+              <input class="ed-input" type="text" id="ich-vorname" autocomplete="given-name" maxlength="100" required aria-describedby="ich-vorname-err" />
+              <span class="ed-error" id="ich-vorname-err"></span>
             </div>
-            <div class="field">
-              <label for="ich-nachname">Nachname</label>
-              <input type="text" id="ich-nachname" autocomplete="family-name" maxlength="100" required aria-describedby="ich-nachname-err" />
-              <span class="err" id="ich-nachname-err"></span>
+            <div class="ed-field">
+              <label class="ed-label" for="ich-nachname">Nachname</label>
+              <input class="ed-input" type="text" id="ich-nachname" autocomplete="family-name" maxlength="100" required aria-describedby="ich-nachname-err" />
+              <span class="ed-error" id="ich-nachname-err"></span>
             </div>
           </div>
-          <div class="field">
-            <label for="ich-funktion">Funktion im Verein</label>
-            <select id="ich-funktion" required>
+          <div class="ed-field">
+            <label class="ed-label" for="ich-funktion">Funktion im Verein</label>
+            <select class="ed-select" id="ich-funktion" required>
               <option value="vorsitz">Vorsitz</option>
               <option value="stellv_vorsitz">Stellvertretender Vorsitz</option>
               <option value="kassenwart">Kassenwart / Kassenwartin</option>
@@ -516,36 +399,36 @@
               <option value="sonstiges">Andere Funktion</option>
             </select>
           </div>
-          <div class="field">
-            <label for="ich-telefon">Telefonnummer <span class="klein">(freiwillig, nur für Rückfragen von Edufy)</span></label>
-            <input type="tel" id="ich-telefon" autocomplete="tel" maxlength="40" />
+          <div class="ed-field">
+            <label class="ed-label" for="ich-telefon">Telefonnummer <span class="ed-opt">(freiwillig, nur für Rückfragen von Edufy)</span></label>
+            <input class="ed-input" type="tel" id="ich-telefon" autocomplete="tel" maxlength="40" />
           </div>
-          <div class="field">
-            <label for="ich-email">E-Mail-Adresse</label>
-            <span class="hint" id="ich-email-hint">Änderungen der Anmeldeadresse bitte per E-Mail an hallo@edufy.world.</span>
-            <input type="email" id="ich-email" readonly aria-describedby="ich-email-hint" autocomplete="email" />
+          <div class="ed-field">
+            <label class="ed-label" for="ich-email">E-Mail-Adresse</label>
+            <span class="ed-hint" id="ich-email-hint">Änderungen der Anmeldeadresse bitte per E-Mail an hallo@edufy.world.</span>
+            <input class="ed-input" type="email" id="ich-email" readonly aria-describedby="ich-email-hint" autocomplete="email" />
           </div>
-          <button type="submit" class="btn btn-secondary" id="btn-ich">Meine Angaben speichern</button>
-          <div id="ich-box" class="box" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <button type="submit" class="ed-btn ed-btn--secondary" id="btn-ich">Meine Angaben speichern</button>
+          <div id="ich-box" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
         </details>
       </section>
 
       <!-- 8. Konto löschen -->
-      <section class="card" id="konto" aria-labelledby="h-konto">
-        <h2 id="h-konto">Konto oder Verein löschen</h2>
-        <details class="abschnitt">
+      <section class="ed-card" id="konto" aria-labelledby="h-konto">
+        <h2 id="h-konto" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-datenschutz"/></svg>Konto oder Verein löschen</h2>
+        <details class="abschnitt ed-details fv-details">
           <summary>Löschen</summary>
           <p id="konto-text"></p>
-          <label class="choice"><input type="checkbox" id="loeschen-bestaetigt" /> <span id="loeschen-label">Ja, ich möchte mein Konto endgültig löschen.</span></label>
-          <button type="button" class="btn btn-danger" id="btn-loeschen">Endgültig löschen</button>
-          <div id="loeschen-box" class="box" role="alert" tabindex="-1" hidden></div>
+          <label class="ed-check"><input type="checkbox" id="loeschen-bestaetigt" /> <span id="loeschen-label">Ja, ich möchte mein Konto endgültig löschen.</span></label>
+          <button type="button" class="ed-btn fv-btn--gefahr" id="btn-loeschen">Endgültig löschen</button>
+          <div id="loeschen-box" class="ed-note fv-note fv-note--kurz" role="alert" tabindex="-1" hidden></div>
         </details>
       </section>
     </div>
 
-    <section class="card" aria-labelledby="h-kontakt">
-      <h2 id="h-kontakt">Fragen? Wir helfen gerne.</h2>
+    <section class="ed-card" aria-labelledby="h-kontakt">
+      <h2 id="h-kontakt" class="fv-h-icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-mail"/></svg>Fragen? Wir helfen gerne.</h2>
       <p>Schreiben Sie uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. Wir antworten persönlich.</p>
     </section>
   </main>
@@ -858,7 +741,7 @@
         }
       }
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" width="' + px + '" height="' + px +
-        '" shape-rendering="crispEdges"><rect width="' + n + '" height="' + n + '" fill="#FFFFFF"/><path fill="#000000" d="' + d + '"/></svg>';
+        '" shape-rendering="crispEdges"><rect width="' + n + '" height="' + n + '" fill="white"/><path fill="black" d="' + d + '"/></svg>';
     }
 
     window.edufyQr = { encode: encode, toSvg: toSvg };
@@ -964,9 +847,13 @@
       if (text !== undefined && text !== null) e.textContent = text;
       return e;
     }
+    // Hinweis-Klassen (Designsystem): info | ok | warn | error
+    function noteKlasse(type) {
+      return 'ed-note fv-note' + (type === 'error' ? ' ed-note--bad' : (type === 'ok' || type === 'warn') ? ' ed-note--' + type : '');
+    }
     function setStatus(type, title, text, focus) {
       statusEl.hidden = false;
-      statusEl.className = 'notice notice-' + type;
+      statusEl.className = noteKlasse(type);
       statusEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
       statusEl.textContent = '';
       statusEl.appendChild(el('strong', '', title));
@@ -976,7 +863,7 @@
     function hideStatus() { statusEl.hidden = true; }
     function setBox(id, type, text, focus) {
       var b = $(id);
-      b.className = 'box notice-' + type;
+      b.className = noteKlasse(type) + ' fv-note--kurz';
       b.setAttribute('role', type === 'error' ? 'alert' : 'status');
       b.textContent = text;
       b.hidden = false;
@@ -1070,7 +957,8 @@
       var v = data.verein, s = data.schule;
       var badge = $('status-badge');
       badge.textContent = STATUS_LABEL[v.status] || v.status;
-      badge.className = 'badge ' + (v.status === 'aktiv' ? 'badge-ok' : (v.status === 'pausiert' || v.status === 'beendet') ? 'badge-error' : 'badge-warn');
+      // Pill: aktiv = ok, Zustimmung liegt vor / Gremien in Klärung = Info (auf gutem Weg), pausiert/beendet = Fehler, sonst offen
+      badge.className = 'ed-pill' + (v.status === 'aktiv' ? ' ed-pill--ok' : (v.status === 'pausiert' || v.status === 'beendet') ? ' ed-pill--bad' : (v.status === 'zustimmung_liegt_vor' || v.status === 'gremien_in_klaerung') ? '' : ' ed-pill--warn');
       $('stand-verein').textContent = '„' + v.vereinsname + '“ – ' + s.name + ', ' + s.plz + ' ' + s.ort;
       $('title').textContent = v.vereinsname;
       $('lead').textContent = 'Ihr Förderverein-Dashboard bei Edufy. Hier sehen Sie, wo Ihr Verein steht und was als Nächstes zu tun ist.';
@@ -1078,19 +966,19 @@
       var hinweis = $('stand-hinweis');
       hinweis.hidden = true;
       if (v.status === 'zustimmung_liegt_vor') {
-        hinweis.className = 'notice notice-info';
+        hinweis.className = noteKlasse('info');
         hinweis.textContent = '';
         hinweis.appendChild(el('strong', '', 'Ihre Schulleitung hat zugestimmt.'));
         hinweis.appendChild(document.createTextNode('Jetzt fehlt nur noch die Pilotvereinbarung. Danach ist Ihr Verein aktiv.'));
         hinweis.hidden = false;
       } else if (v.status === 'gremien_in_klaerung') {
-        hinweis.className = 'notice notice-info';
+        hinweis.className = noteKlasse('info');
         hinweis.textContent = '';
         hinweis.appendChild(el('strong', '', 'Ihre Schulleitung hat zugestimmt – weitere Gremien werden geklärt.'));
         hinweis.appendChild(document.createTextNode('Ihre Schulleitung hat angegeben, dass weitere Gremien oder Stellen zustimmen müssen bzw. dass sie das nicht weiß. Edufy klärt das mit ihr. Ihr Verein wird aktiv, sobald Edufy das bestätigt hat' + (pilotLaeuft() ? '.' : ' und die Pilotvereinbarung vorliegt.') + ' Sie müssen dafür nichts tun.'));
         hinweis.hidden = false;
       } else if (v.status === 'pausiert') {
-        hinweis.className = 'notice notice-error';
+        hinweis.className = noteKlasse('error');
         hinweis.textContent = '';
         hinweis.appendChild(el('strong', '', 'Ihr Verein ist pausiert.'));
         hinweis.appendChild(document.createTextNode(v.status_grund === 'schulleitung_widerruf'
@@ -1098,7 +986,7 @@
           : 'Bitte schreiben Sie uns an ' + KONTAKT + ', wir klären das gemeinsam.'));
         hinweis.hidden = false;
       } else if (v.status === 'beendet') {
-        hinweis.className = 'notice notice-error';
+        hinweis.className = noteKlasse('error');
         hinweis.textContent = '';
         hinweis.appendChild(el('strong', '', 'Die Zusammenarbeit ist beendet.'));
         hinweis.appendChild(document.createTextNode('Die Pilotvereinbarung wurde gekündigt. Möchten Sie wieder mitmachen? Schreiben Sie uns an ' + KONTAKT + '.'));
@@ -1113,15 +1001,19 @@
         aktiv: { done: v.status === 'aktiv', text: v.status === 'aktiv' ? 'Ihr Einladungslink ist freigeschaltet.' : 'Sobald die Zustimmung der Schulleitung und die Pilotvereinbarung vorliegen.' }
       };
       einklappen('fs-details', v.status === 'aktiv', 'fs-summary', 'Fortschritt bis zur Aktivierung', 'Fortschritt anzeigen (alle Schritte bis zur Aktivierung erledigt)');
-      var aktuellGesetzt = false;
+      var aktuellGesetzt = false, erledigt = 0;
       ['registriert', 'schulleitung', 'pilot', 'aktiv'].forEach(function (k) {
         var li = $('fs-' + k);
-        li.classList.remove('erledigt', 'aktuell');
+        li.classList.remove('erledigt', 'aktuell', 'is-done');
         li.removeAttribute('aria-current');
         $('fs-' + k + '-text').textContent = (schritte[k].done ? 'Erledigt. ' : 'Offen. ') + schritte[k].text;
-        if (schritte[k].done) li.classList.add('erledigt');
+        if (schritte[k].done) { li.classList.add('erledigt', 'is-done'); erledigt++; }
         else if (!aktuellGesetzt) { li.classList.add('aktuell'); li.setAttribute('aria-current', 'step'); aktuellGesetzt = true; }
       });
+      // Fortschrittsbalken (Anzeige): erledigte der vier Schritte bis zur Aktivierung
+      $('fs-zaehler').textContent = erledigt + ' von 4 Schritten bis zur Aktivierung erledigt';
+      $('fs-balken').style.width = (erledigt * 25) + '%';
+      $('fs-balken').parentNode.setAttribute('aria-valuenow', String(erledigt));
     }
 
     function slKurztext() {
@@ -1180,7 +1072,7 @@
       var formNoetig = z !== 'zugestimmt' && v.status !== 'beendet' && !(v.status === 'pausiert' && v.status_grund !== 'schulleitung_widerruf');
       box.hidden = z === 'keine';
       if (!box.hidden) {
-        box.className = 'notice ' + (z === 'zugestimmt' ? 'notice-ok' : (z === 'offen' ? 'notice-info' : 'notice-warn'));
+        box.className = noteKlasse(z === 'zugestimmt' ? 'ok' : (z === 'offen' ? 'info' : 'warn'));
         box.textContent = '';
         var titel = { zugestimmt: gremienOffen() ? 'Ihre Schulleitung hat zugestimmt – weitere Gremien werden durch Edufy geklärt.' : 'Ihre Schulleitung hat zugestimmt.', offen: 'Die Anfrage ist unterwegs.', abgelehnt: 'Ihre Schulleitung hat abgelehnt.', widerrufen: 'Ihre Schulleitung hat ihre Zustimmung widerrufen.', abgelaufen: 'Der Link ist abgelaufen.', versand_fehlgeschlagen: 'Die E-Mail konnte nicht verschickt werden.' }[z] || '';
         box.appendChild(el('strong', '', titel));
@@ -1206,7 +1098,7 @@
       var st = $('pilot-stand');
       st.hidden = !data.pilot;
       if (data.pilot) {
-        st.className = 'notice ' + (laeuft ? 'notice-ok' : 'notice-warn');
+        st.className = noteKlasse(laeuft ? 'ok' : 'warn');
         st.textContent = '';
         st.appendChild(el('strong', '', laeuft ? 'Pilotvereinbarung angenommen.' : 'Pilotvereinbarung gekündigt.'));
         st.appendChild(document.createTextNode(laeuft
@@ -1240,8 +1132,8 @@
       c.width = c.height = n * scale;
       var ctx = c.getContext('2d');
       if (!ctx) return '';
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = '#000000';
+      ctx.fillStyle = 'white'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = 'black';
       for (var y = 0; y < qr.size; y++) {
         for (var x = 0; x < qr.size; x++) {
           if (qr.modules[y][x]) ctx.fillRect((x + q) * scale, (y + q) * scale, scale, scale);
@@ -1321,7 +1213,7 @@
       function ul(items) { var u = el('ul'); items.forEach(function (t) { u.appendChild(el('li', '', t)); }); c.appendChild(u); }
       h('Zustimmung der Schulleitung');
       p('Der Förderverein Ihrer Schule möchte bei Edufy mitmachen und bittet Sie um Ihre Zustimmung.');
-      var dl = el('dl', 'daten');
+      var dl = el('dl', 'fv-daten');
       [['Schule', s.name + ', ' + s.ort + ' (' + (LAND[s.bundesland] || s.bundesland) + ')'], ['Förderverein', v.vereinsname],
        ['Angefragt von', ich.vorname + ' ' + ich.nachname + ' (' + (FUNKTION[ich.funktion] || ich.funktion) + ')'], ['Link gültig bis', '30 Tage nach dem Versand']].forEach(function (r) {
         dl.appendChild(el('dt', '', r[0])); dl.appendChild(el('dd', '', r[1]));
@@ -1344,7 +1236,7 @@
           SL_TEXTE.gremienFrage + ' (' + [SL_TEXTE.gremienOptionen.nein, SL_TEXTE.gremienOptionen.ja, SL_TEXTE.gremienOptionen.weiss_nicht].join(' / ') + ') – ' + SL_TEXTE.gremienHinweis,
           SL_TEXTE.kanaele]);
       p(slText(SL_TEXTE.nichtSofort, w) + ' Dann wählt sie „Zustimmen“, „Ablehnen“ oder „Ich habe eine Frage“ (E-Mail an uns, die Anfrage bleibt offen). Nach der Entscheidung bekommt sie eine Bestätigung per E-Mail und kann ihre Erklärung drucken.');
-      p('Textversion ' + (data.schulleitung_version_aktuell || SL_TEXTE.version) + (data.schulleitung_version_aktuell && data.schulleitung_version_aktuell !== SL_TEXTE.version ? ' – bitte laden Sie die Seite neu, die Vorschau ist veraltet.' : ''), 'klein');
+      p('Textversion ' + (data.schulleitung_version_aktuell || SL_TEXTE.version) + (data.schulleitung_version_aktuell && data.schulleitung_version_aktuell !== SL_TEXTE.version ? ' – bitte laden Sie die Seite neu, die Vorschau ist veraltet.' : ''), 'ed-small ed-muted');
     }
 
     function renderPersonen() {
@@ -1353,10 +1245,10 @@
       data.ansprechpersonen.forEach(function (p) {
         var li = el('li');
         var d = el('div');
-        d.appendChild(el('span', 'person-name', p.vorname + ' ' + p.nachname + (p.ich ? ' (Sie)' : '')));
-        d.appendChild(el('span', 'person-meta', ' · ' + (FUNKTION[p.funktion] || p.funktion)));
+        d.appendChild(el('span', 'fv-person-name', p.vorname + ' ' + p.nachname + (p.ich ? ' (Sie)' : '')));
+        d.appendChild(el('span', 'fv-person-meta', ' · ' + (FUNKTION[p.funktion] || p.funktion)));
         li.appendChild(d);
-        li.appendChild(el('span', 'person-meta', p.email));
+        li.appendChild(el('span', 'fv-person-meta', p.email));
         ul.appendChild(li);
       });
       var eu = $('einladungen-liste');
@@ -1366,21 +1258,21 @@
       offene.forEach(function (e) {
         var li = el('li');
         var d = el('div');
-        d.appendChild(el('span', 'person-name', e.email));
+        d.appendChild(el('span', 'fv-person-name', e.email));
         var info = e.zustand === 'abgelaufen' ? 'abgelaufen am ' + datum(e.ablauf_am)
           : e.zustand === 'versand_fehlgeschlagen' ? 'E-Mail konnte nicht verschickt werden'
           : 'gültig bis ' + datum(e.ablauf_am);
-        d.appendChild(el('span', 'person-meta', ' · ' + info));
+        d.appendChild(el('span', 'fv-person-meta', ' · ' + info));
         li.appendChild(d);
         var aktionen = el('div');
         if (e.zustand === 'abgelaufen' || e.zustand === 'versand_fehlgeschlagen') {
-          var n = el('button', 'btn-link', 'Erneut einladen');
+          var n = el('button', 'ed-btn ed-btn--ghost fv-btn--text', 'Erneut einladen');
           n.type = 'button';
           n.setAttribute('aria-label', 'Erneut einladen: ' + e.email);
           n.addEventListener('click', function () { einladungSenden(e.email, n); });
           aktionen.appendChild(n);
         }
-        var b = el('button', 'btn-link', 'Zurückziehen');
+        var b = el('button', 'ed-btn ed-btn--ghost fv-btn--text', 'Zurückziehen');
         b.type = 'button';
         b.setAttribute('aria-label', 'Zurückziehen: Einladung an ' + e.email);
         b.addEventListener('click', function () { einladungZurueckziehen(e.id, e.email); });
@@ -1740,7 +1632,7 @@
       await laden(focus);
       // Sprungmarke aus E-Mails (#ansprechpersonen, #schulleitung …)
       var h = window.location.hash ? window.location.hash.substring(1) : '';
-      if (h && data && $(h) && $(h).classList.contains('card')) {
+      if (h && data && $(h) && $(h).classList.contains('ed-card')) {
         var d = $(h).querySelector('details.abschnitt');
         if (d && h !== 'konto') d.open = true;
         $(h).scrollIntoView();

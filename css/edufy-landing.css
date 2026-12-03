@@ -1,0 +1,278 @@
+/*
+ * Edufy 2.0 – Bereich „Landing & Recht“ (D-002)
+ * Seiten: index.html, warteliste-bestaetigt.html, impressum.html, datenschutz.html
+ * Voraussetzung: fonts/fonts.css, css/edufy-tokens.css, css/edufy-base.css (über ED-SHELL:HEAD).
+ * Präfix „lp-“ für Bereichsklassen. Farben ausschließlich über Tokens – keine Hex-Werte.
+ */
+
+/* ================= Allgemein ================= */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.lp-sup, .ed-root sup { font-size: .7em; line-height: 0; }
+
+/* Einblenden beim Scrollen: nur mit JS, ohne Bewegung bei reduced motion (siehe base) */
+.js .reveal { opacity: 0; translate: 0 1.25rem; transition: opacity .6s var(--ed-ease), translate .6s var(--ed-ease); }
+.js .reveal.visible { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; translate: none; } }
+
+/* Dunkle Sektion (Navy in beiden Modi, wie Hero/Footer) */
+.lp-dark { background: var(--ed-dark-bg); }
+.lp-dark .ed-section__head p { color: var(--ed-text-muted); }
+.lp-center { text-align: center; }
+.lp-center .ed-section__head, .lp-center .ed-section__head p { justify-items: center; margin-inline: auto; }
+
+/* Karten innerhalb der Landing */
+.lp-card h3 { font-size: var(--ed-fs-lg); }
+.lp-card p, .lp-card li { color: var(--ed-text-muted); }
+.lp-dark .ed-card { background: transparent; border-color: var(--ed-dark-deco); }
+.lp-note-top { margin: var(--ed-space-5) auto 0; }
+
+/* Liste mit gezeichnetem Pfeil-Marker (statt Unicode) */
+.lp-list { display: grid; gap: var(--ed-space-2); margin: 0; padding: 0; list-style: none; }
+.lp-list li { position: relative; padding-left: 1.25rem; max-width: none; }
+.lp-list li::before {
+  content: ""; position: absolute; left: .1rem; top: .55em; width: .45rem; height: .45rem;
+  border: solid var(--ed-accent-text); border-width: 2px 2px 0 0; rotate: 45deg;
+}
+.lp-links { display: flex; flex-wrap: wrap; gap: 0 var(--ed-space-4); margin-top: var(--ed-space-1); }
+.lp-links a { display: inline-flex; align-items: center; min-height: var(--ed-tap); font-weight: var(--ed-fw-semibold); }
+
+/* ================= Hero ================= */
+.lp-hero .ed-hero__title { max-width: 16ch; }
+.lp-hero .ed-hero__lead { max-width: 44ch; }
+.lp-badge {
+  display: inline-flex; align-items: center; gap: .55rem; margin-bottom: var(--ed-space-4);
+  padding: .3rem .85rem; border: 1px solid var(--ed-dark-deco); border-radius: var(--ed-radius-pill);
+  background: var(--ed-soft); color: var(--ed-text); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-semibold);
+}
+.lp-badge::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ed-dark-accent); flex: none; }
+
+/* Illustration Kompass + Weggabelung (aus docs/design/vorschau.html) */
+.lp-art .art-ring { fill: none; stroke: var(--ed-dark-deco); }
+.lp-art .art-ring--dash { stroke-dasharray: 2 8; }
+.lp-art .art-ring--soft { stroke-opacity: .45; }
+.lp-art .art-road { fill: none; stroke: var(--ed-dark-deco); stroke-opacity: .32; stroke-linecap: round; }
+.lp-art .art-lane { fill: none; stroke: var(--ed-dark-text); stroke-opacity: .7; stroke-width: 3; stroke-dasharray: 9 11; stroke-linecap: round; }
+.lp-art .art-lane--accent { stroke: var(--ed-orange); stroke-opacity: 1; }
+.lp-art .art-spot { fill: var(--ed-white); }
+.lp-art .art-spot--accent { fill: var(--ed-orange); }
+.lp-art .art-glyph { color: var(--ed-navy); --ed-icon-accent: var(--ed-orange); }
+.lp-art .art-glyph--on-accent { --ed-icon-accent: var(--ed-white); }
+.lp-art .art-label rect { fill: var(--ed-white); fill-opacity: .12; stroke: var(--ed-dark-deco); }
+.lp-art .art-label text { fill: var(--ed-dark-text); font: 600 19px var(--ed-font); letter-spacing: .02em; }
+.lp-art .art-dot { fill: var(--ed-orange); }
+
+/* Feature-Leiste: ganze Kachel ist ein Link */
+.lp-features .ed-feature { padding: 0; }
+.lp-feature-link {
+  display: flex; gap: var(--ed-space-3); align-items: center; width: 100%; min-height: var(--ed-tap);
+  padding: var(--ed-space-1); border-radius: var(--ed-radius-sm);
+}
+.ed-root .lp-feature-link { color: inherit; text-decoration: none; }
+.lp-feature-link:hover { background: var(--ed-soft); }
+.ed-root .lp-feature-link:hover .ed-feature__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+/* ================= Überblick (bisheriger Hero-Inhalt: Zahlen mit Fußnoten) ================= */
+.lp-intro { display: grid; gap: var(--ed-space-5); align-items: start; }
+.lp-intro h2 { max-width: 18ch; }
+.lp-intro .ed-row { margin-top: var(--ed-space-5); }
+@media (min-width: 64rem) { .lp-intro { grid-template-columns: 1fr 1.1fr; gap: var(--ed-space-7); } }
+.lp-stats { display: grid; gap: var(--ed-space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.lp-stat {
+  display: grid; gap: var(--ed-space-1); align-content: start; max-width: none;
+  padding: var(--ed-space-4); background: var(--ed-surface); border: 1px solid var(--ed-line); border-radius: var(--ed-radius);
+}
+.lp-stat strong {
+  font-family: var(--ed-font-head); font-size: clamp(1.375rem, 1rem + 1.6vw, 1.875rem); font-weight: var(--ed-fw-extrabold);
+  line-height: 1.1; color: var(--ed-accent-text); font-variant-numeric: tabular-nums;
+}
+.lp-stat span { font-size: var(--ed-fs-sm); color: var(--ed-text-muted); }
+.lp-src { margin-top: var(--ed-space-5); max-width: 60rem; }
+
+/* ================= Ausgangslage / Funktionen ================= */
+.lp-card .ed-icon-tile { margin-bottom: var(--ed-space-1); }
+.lp-feat-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+
+/* ================= Bildungswege ================= */
+.lp-wege { display: grid; gap: var(--ed-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.lp-weg {
+  --_bg: var(--ed-soft); --_fg: var(--ed-text);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--ed-surface); border: 1px solid var(--ed-line); border-radius: var(--ed-radius);
+}
+.lp-weg--studium     { --_bg: var(--ed-cat-studium-bg);     --_fg: var(--ed-cat-studium-text); }
+.lp-weg--verein      { --_bg: var(--ed-cat-verein-bg);      --_fg: var(--ed-cat-verein-text); }
+.lp-weg--ausbildung  { --_bg: var(--ed-cat-ausbildung-bg);  --_fg: var(--ed-cat-ausbildung-text); }
+.lp-weg--foerderung  { --_bg: var(--ed-cat-foerderung-bg);  --_fg: var(--ed-cat-foerderung-text); }
+.lp-weg__head {
+  margin: 0; padding: var(--ed-space-3) var(--ed-space-4); background: var(--_bg); color: var(--_fg);
+  font-family: var(--ed-font); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-bold); letter-spacing: 0; text-align: center;
+  border-bottom: 3px solid var(--_fg);
+}
+.lp-weg__body { display: flex; flex-direction: column; gap: var(--ed-space-2); flex: 1; padding: var(--ed-space-4); }
+.lp-weg__steps { display: grid; gap: var(--ed-space-2); margin: 0; padding: 0; list-style: none; counter-reset: lp-step; }
+.lp-weg__steps li { display: flex; gap: var(--ed-space-2); align-items: flex-start; font-size: var(--ed-fs-sm); counter-increment: lp-step; max-width: none; }
+.lp-weg__steps li::before {
+  content: counter(lp-step); display: grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem;
+  border: 2px solid var(--_fg); border-radius: 50%; background: var(--ed-surface); color: var(--_fg);
+  font-size: var(--ed-fs-xs); font-weight: var(--ed-fw-bold); line-height: 1;
+}
+.lp-weg__sal {
+  margin-top: auto; padding: var(--ed-space-2) var(--ed-space-3); border-radius: var(--ed-radius-sm);
+  background: var(--_bg); color: var(--_fg); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-bold); text-align: center;
+}
+.lp-weg__steps + .lp-weg__sal { margin-top: auto; }
+.lp-weg__body > .lp-weg__sal { margin-top: auto; }
+
+/* ================= Zusammenspiel (Navy) ================= */
+.lp-flow {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--ed-space-4) 0;
+  margin: var(--ed-space-6) 0 0; padding: 0; list-style: none;
+}
+.lp-flow__step { display: grid; justify-items: center; gap: var(--ed-space-2); width: 9.5rem; text-align: center; max-width: none; }
+.lp-flow__step .ed-icon-tile { width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 2px solid var(--ed-dark-deco); }
+.lp-flow__step p { font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-medium); color: var(--ed-text-muted); }
+.lp-flow__arrow { display: grid; place-items: center; height: 4.5rem; color: var(--ed-dark-deco); }
+@media (max-width: 47.99rem) {
+  .lp-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ed-space-5) var(--ed-space-3); }
+  .lp-flow__step { width: auto; }
+  .lp-flow__arrow { display: none; }
+}
+.lp-insight {
+  margin: var(--ed-space-6) auto 0; max-width: 52rem; padding: var(--ed-space-4) var(--ed-space-5);
+  border: 1px solid var(--ed-dark-deco); border-radius: var(--ed-radius-sm); background: var(--ed-soft);
+  text-align: center; font-weight: var(--ed-fw-medium);
+}
+.lp-privacy { display: flex; gap: var(--ed-space-2); align-items: flex-start; justify-content: center; margin: var(--ed-space-4) auto 0; max-width: 46rem; }
+.lp-privacy .ed-icon { color: var(--ed-text); }
+
+/* ================= Förderungen ================= */
+.lp-card .lp-amount { font-family: var(--ed-font-head); font-size: var(--ed-fs-xl); font-weight: var(--ed-fw-extrabold); color: var(--ed-accent-text); line-height: 1.2; }
+.lp-card .ed-bubble { margin-top: auto; }
+.lp-src-note { margin-top: var(--ed-space-5); }
+
+/* ================= Unternehmen (Navy) ================= */
+.lp-price { position: relative; max-width: 36rem; margin: var(--ed-space-6) auto 0; padding-top: var(--ed-space-6); border: 2px solid var(--ed-dark-accent); }
+.lp-price__badge {
+  position: absolute; top: 0; left: 50%; translate: -50% -50%; white-space: nowrap;
+  padding: .2rem .9rem; border-radius: var(--ed-radius-pill); background: var(--ed-accent); color: var(--ed-on-accent);
+  font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-bold);
+}
+.lp-price__tier { font-family: var(--ed-font); font-size: var(--ed-fs-sm); font-weight: var(--ed-fw-bold); letter-spacing: .1em; text-transform: uppercase; color: var(--ed-dark-accent); }
+.lp-card .lp-price__val { font-family: var(--ed-font-head); font-size: var(--ed-fs-2xl); font-weight: var(--ed-fw-extrabold); color: var(--ed-heading); line-height: 1.1; }
+.lp-dark .lp-card .lp-price__period, .lp-price__period { color: var(--ed-text-muted); }
+.lp-checks { display: grid; gap: var(--ed-space-2); margin: 0; padding: 0; list-style: none; }
+.lp-checks li { position: relative; padding-left: 1.6rem; max-width: none; }
+.lp-checks li::before { /* gezeichneter Haken */
+  content: ""; position: absolute; left: .3rem; top: .25em; width: .4rem; height: .8rem;
+  border: solid var(--ed-ok); border-width: 0 2.5px 2.5px 0; rotate: 45deg;
+}
+.lp-dark .lp-checks li::before { border-color: var(--ed-dark-accent); }
+.lp-checks li.soon::before { /* offener Kreis = in Vorbereitung */
+  top: .35em; left: .15rem; width: .8rem; height: .8rem; border: 2px solid currentColor; border-radius: 50%; rotate: none;
+}
+.lp-price .ed-btn { align-self: flex-start; }
+.lp-school {
+  max-width: 52rem; margin: var(--ed-space-6) auto 0; padding: var(--ed-space-4) var(--ed-space-5);
+  border-inline-start: 4px solid var(--ed-dark-accent); border-radius: var(--ed-radius-sm); background: var(--ed-soft);
+}
+.lp-school > strong { display: flex; gap: var(--ed-space-2); align-items: center; margin-bottom: var(--ed-space-2); font-size: var(--ed-fs-lg); color: var(--ed-heading); }
+.lp-school a { display: inline-flex; align-items: center; gap: .3em; min-height: var(--ed-tap); font-weight: var(--ed-fw-semibold); }
+
+/* ================= Warteliste ================= */
+.lp-wl { max-width: 50rem; margin-inline: auto; }
+.lp-wl .ed-section__head { justify-items: center; text-align: center; }
+.lp-wl .ed-section__head p { max-width: 36rem; }
+.lp-wl .ed-tabs { flex-direction: column; flex-wrap: nowrap; }
+.lp-wl .ed-tab { flex: 1 1 auto; }
+@media (min-width: 40rem) { .lp-wl .ed-tabs { flex-direction: row; } }
+.lp-wl .ed-tab { display: inline-flex; align-items: center; justify-content: center; gap: .45em; text-align: center; }
+.lp-wl .ed-tab .ed-icon { width: 1.25em; height: 1.25em; vertical-align: 0; --ed-icon-accent: currentColor; }
+.lp-wl .ed-tabpanel { padding-top: var(--ed-space-4); }
+.wl-form { display: grid; gap: var(--ed-space-4); }
+.wl-form .ed-field + .ed-field { margin-top: 0; }
+.wl-form .ed-check { padding-block: .25rem; }
+.wl-form .ed-check a { overflow-wrap: anywhere; }
+.wl-form .ed-note, .lp-wl noscript .ed-note { display: block; }
+.wl-success { display: grid; justify-items: center; gap: var(--ed-space-3); text-align: center; }
+.wl-success p { max-width: 34rem; }
+.wl-success p + p { margin-top: 0; }
+.wl-mail { overflow-wrap: anywhere; }
+.lp-wl__note { margin-top: var(--ed-space-4); text-align: center; }
+.lp-wl__note, .lp-wl .ed-section__head p { margin-inline: auto; }
+
+/* ================= Bestätigungsseite Warteliste ================= */
+.lp-confirm { flex: 1; width: 100%; max-width: 44rem; margin-inline: auto; padding: var(--ed-space-6) var(--ed-gutter) var(--ed-space-7); }
+.lp-confirm h1 { font-size: var(--ed-fs-2xl); margin-bottom: var(--ed-space-3); }
+.lp-confirm h1:focus, .lp-confirm h2:focus, .lp-confirm .ed-error:focus { outline: none; }
+.lp-confirm .ed-lead { margin-bottom: var(--ed-space-5); }
+.lp-confirm #status, .lp-confirm noscript .ed-note { display: block; margin-bottom: var(--ed-space-5); }
+.lp-confirm #status:focus { outline: none; }
+.lp-confirm #status:focus-visible { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 2px; }
+.lp-confirm #status strong { display: block; color: var(--_fg); }
+.lp-confirm #status p { margin-top: var(--ed-space-2); }
+.lp-confirm .ed-card { margin-bottom: var(--ed-space-5); }
+.lp-confirm .ed-card h2 { font-size: var(--ed-fs-xl); }
+.lp-confirm .ed-error { margin-top: var(--ed-space-1); }
+body.ed-root:has(.lp-confirm) { min-height: 100vh; display: flex; flex-direction: column; }
+@media (max-width: 34.99rem) { .lp-confirm .ed-row .ed-btn { flex: 1 1 100%; } }
+/* Gefährliche Aktion (Eintrag löschen) – Wunsch an edufy-design: .ed-btn--danger in die Basis */
+.lp-btn-danger { --_bg: var(--ed-bad); --_fg: var(--ed-bad-bg); --_bd: var(--ed-bad); }
+.lp-btn-danger:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-bad-bg); --_fg: var(--ed-bad); --_bd: var(--ed-bad); }
+.ed-root .lp-btn-danger:hover { color: var(--_fg); }
+
+/* ================= Rechtsseiten (Impressum, Datenschutz) =================
+ * Lesetypografie: Zeilenlänge ca. 70 Zeichen, ruhige Überschriftenhierarchie.
+ * Wunsch an edufy-design: .ph, Entwurfsbanner und Lesetypografie in edufy-base.css übernehmen. */
+.lp-legal { --lp-measure: 36rem; padding-block: var(--ed-space-6) var(--ed-space-8); }
+.lp-legal__wrap { max-width: calc(var(--lp-measure) + 2 * var(--ed-gutter) + 6rem); }
+.lp-legal :where(p, li, address, h1, h2, h3, h4, .ed-lead) { max-width: var(--lp-measure); }
+.lp-legal :where(p, li, address) { line-height: 1.7; }
+.lp-legal :where(p, ul, ol, address) { margin-bottom: var(--ed-space-3); }
+.lp-legal :where(p + p) { margin-top: 0; }
+.lp-legal address { font-style: normal; }
+.lp-legal :where(ul:not([class]), ol:not([class])) { padding-left: 1.25rem; }
+.lp-legal :where(li) + li { margin-top: var(--ed-space-1); }
+.lp-legal h1 { font-size: var(--ed-fs-2xl); margin-bottom: var(--ed-space-2); }
+.lp-legal .ed-lead { margin-bottom: var(--ed-space-5); }
+.lp-legal h2 {
+  font-size: var(--ed-fs-xl); margin: var(--ed-space-6) 0 var(--ed-space-3); padding-top: var(--ed-space-4);
+  border-top: 1px solid var(--ed-line);
+}
+.lp-legal h3 { font-size: var(--ed-fs-lg); margin: var(--ed-space-5) 0 var(--ed-space-2); }
+.lp-legal h4 {
+  font-size: var(--ed-fs-base); font-weight: var(--ed-fw-bold); margin: var(--ed-space-5) 0 var(--ed-space-2);
+  padding-left: var(--ed-space-3); border-left: 3px solid var(--ed-accent);
+}
+.lp-legal a { overflow-wrap: anywhere; }
+
+/* Entwurfsbanner */
+.lp-draft { margin-bottom: var(--ed-space-6); max-width: calc(var(--lp-measure) + 4rem); border: 2px solid var(--ed-warn); border-inline-start-width: 6px; }
+.lp-draft p { max-width: none; margin: 0; }
+
+/* Platzhalter: deutlich markiert (Fläche + gestrichelter Rahmen + fett, nicht nur Farbe) */
+.ph {
+  padding: 0 .3em; border-radius: 3px; background: var(--ed-warn-bg); color: var(--ed-warn);
+  font-weight: var(--ed-fw-bold); box-shadow: 0 0 0 1px var(--ed-warn); text-decoration: underline dashed var(--ed-warn) 1px;
+  text-underline-offset: .25em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Inhaltsverzeichnis */
+.lp-toc {
+  max-width: calc(var(--lp-measure) + 4rem); margin-bottom: var(--ed-space-5); padding: var(--ed-space-4) var(--ed-space-5);
+  background: var(--ed-surface); border: 1px solid var(--ed-line); border-radius: var(--ed-radius);
+}
+.lp-toc__title { margin: 0 0 var(--ed-space-2); font-family: var(--ed-font); font-size: var(--ed-fs-xs); font-weight: var(--ed-fw-bold); letter-spacing: .1em; text-transform: uppercase; color: var(--ed-text-muted); }
+.lp-legal .lp-toc :where(ol, ul) { margin: 0; padding-left: 1.4rem; }
+.lp-legal .lp-toc ul { margin-top: var(--ed-space-1); }
+.lp-legal .lp-toc li + li { margin-top: 0; }
+.lp-toc a { display: inline-block; padding-block: .3rem; line-height: 1.45; }
+
+/* Kurzinfo für Schülerinnen und Schüler (Datenschutz) */
+.lp-kurz { max-width: calc(var(--lp-measure) + 4rem); margin-bottom: var(--ed-space-5); border-inline-start: 4px solid var(--ed-accent); }
+.lp-legal .lp-kurz h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.lp-kurz p:last-child { margin-bottom: 0; }
+
+@media print {
+  .lp-legal { padding: 0; }
+  .ph { box-shadow: none; }
+}

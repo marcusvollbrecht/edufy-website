@@ -128,7 +128,7 @@ with sync_playwright() as p:
         page.wait_for_selector('#einladung-hinweis:not([hidden])', timeout=5000)
         h = page.inner_text('#einladung-hinweis')
         pruef(t + 'ungültig: freundlicher Hinweis', 'nicht (mehr) gültig' in h and 'trotzdem ganz normal registrieren' in h, h)
-        pruef(t + 'ungültig: Hinweis kein Fehlerstil', 'notice-info' in page.get_attribute('#einladung-hinweis', 'class'))
+        pruef(t + 'ungültig: Hinweis kein Fehlerstil', 'ed-note--info' in page.get_attribute('#einladung-hinweis', 'class'))
         reg_bis_schule(page)
         pruef(t + 'ungültig: keine Frage, Freitext da', page.is_hidden('#einladung-feld') and page.is_visible('#schule_name'))
         page.screenshot(path=os.path.join(SHOTS, 'reg-ungueltig-%d.png' % W), full_page=True)
@@ -222,7 +222,7 @@ with sync_playwright() as p:
         # ---------- S-014: adresse_geloescht ----------
         ctx, page = neue_seite(browser, W, stub={'session': SESSION, 'rpc': {'get_my_student_account': {'data': KONTO_GELOESCHT}}})
         page.goto(BASE + 'dashboard-schueler.html')
-        page.wait_for_selector('#freigabe-box .notice', timeout=5000)
+        page.wait_for_selector('#freigabe-box .ed-note', timeout=5000)
         fb = page.inner_text('#freigabe-box')
         pruef(t + 'geloescht: Text', 'noch einmal an' in fb and 'gelöscht' in fb and 'noch nicht verschickt' not in fb, fb)
         btns = page.eval_on_selector_all('#freigabe-box button', 'bs => bs.map(b => b.textContent)')

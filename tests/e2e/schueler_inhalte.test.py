@@ -99,7 +99,7 @@ with sync_playwright() as pw:
             if konto == 'an':
                 for q, exp in SUCHE.items():
                     p.fill('#q', q)
-                    got = names(p, '#list .card h2')
+                    got = names(p, '#list .ed-card h2')
                     ok = all(e in got for e in exp) and not any(n in got for n in NICHT.get(q, []))
                     extra = names(p, '#cross a') + ([p.inner_text('#missing')[:30]] if p.is_visible('#missing') else [])
                     check(ok and (got or extra), f'{L} Suche „{q}“ → {got[:4]} | {extra[:3]}')
@@ -107,7 +107,7 @@ with sync_playwright() as pw:
             # Vergleich-Checkboxen
             p.locator('#list .cmp input').nth(0).check()
             p.locator('#list .cmp input').nth(1).check()
-            href = p.get_attribute('.compare-bar a.btn-primary', 'href')
+            href = p.get_attribute('.compare-bar a.ed-btn--accent', 'href')
             check(p.is_visible('.compare-bar') and href.startswith('vergleich.html#beruf='), L + ' Vergleichsleiste ' + href)
             p.locator('#list .cmp input').nth(2).check()
             check(p.locator('#list .cmp input:disabled').count() == N_BERUFE - 3, L + ' max. 3 auswählbar')
@@ -139,15 +139,15 @@ with sync_playwright() as pw:
                 check(p.evaluate('window.__konto.calls')[-1] == ['merken', 'studium', 'dual-informatik'], L + ' Merken Studium')
             p.goto(BASE + 'studium.html'); p.wait_for_timeout(200)
             p.fill('#q', 'Kinder')
-            check('Soziale Arbeit' in names(p, '#list .card h2'), L + ' Studium-Suche Kinder')
+            check('Soziale Arbeit' in names(p, '#list .ed-card h2'), L + ' Studium-Suche Kinder')
             common(c, L + ' studium')
             # ---------------- Förderungen
             c.goto('foerderungen.html')
             check('Unverbindliche Orientierung – kein Bescheid, keine Beratung' in p.inner_text('#selbstcheck'), L + ' E-SC-6 Hinweis')
             wohn = p.inner_text('#f-wohngeld')
             check('nur als Darlehen' in wohn and 'Zur offiziellen Stelle' in wohn, L + ' E-SC-7 Wohngeld + Link')
-            check(p.get_attribute('#f-wohngeld a.btn-primary', 'href').startswith('https://www.bmwsb.bund.de'), L + ' Wohngeld-Link BMWSB')
-            check(p.locator('#f-meisterpraemie a.btn-primary').count() == 0, L + ' Meisterprämie ohne „offizielle Stelle“')
+            check(p.get_attribute('#f-wohngeld a.ed-btn:not(.ed-btn--secondary)', 'href').startswith('https://www.bmwsb.bund.de'), L + ' Wohngeld-Link BMWSB')
+            check(p.locator('#f-meisterpraemie a.ed-btn:not(.ed-btn--secondary)').count() == 0, L + ' Meisterprämie ohne „offizielle Stelle“')
             check('vorläufig' in p.inner_text('#f-bafoeg-studium'), L + ' Förderbetrag vorläufig gekennzeichnet')
             p.click('#check-start')
             p.check('input[name="vorhaben"][value="studium"]')

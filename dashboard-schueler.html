@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="ed-legacy">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,143 +7,16 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="description" content="Dein Edufy-Konto: Merkliste, Vergleich, persönliche Pläne, Freigabe durch deine Eltern und Kontoeinstellungen." />
   <meta name="robots" content="noindex" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
-      --white: #FFFFFF; --off: #F8FAFC;
-      --text: #1E293B; --muted: #475569; --on-dark: #94A3B8; --border: #CBD5E1;
-      --error: #B91C1C; --error-bg: #FEF2F2; --ok-bg: #ECFDF5; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
-      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-    }
-    [hidden] { display: none !important; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-    a { color: var(--teal); }
-    a:hover { color: var(--teal-dark); }
-    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
-    .skip:focus { left: 1rem; top: 1rem; }
-    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-    .site-header { background: var(--navy); padding: 0 1rem; }
-    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
-    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-    .logo span { color: var(--teall); }
-    .site-header :focus-visible { outline-color: var(--teall); }
-    .header-btn { background: none; border: 1px solid rgba(148, 163, 184, .6); color: var(--white); font: inherit; font-size: .9375rem; min-height: 44px; padding: 0 1rem; border-radius: 8px; cursor: pointer; }
-    .header-btn:hover { border-color: var(--white); }
-
-    main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 6vw, 2.4rem); line-height: 1.15; color: var(--navy); margin-bottom: .75rem; }
-    h1:focus { outline: none; }
-    h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: .75rem; line-height: 1.3; }
-    h3 { font-size: 1.0625rem; color: var(--navy); margin-bottom: .3rem; }
-    .lead { color: var(--muted); margin-bottom: 1.5rem; }
-
-    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
-    .notice:focus { outline: none; }
-    .notice:focus-visible { outline: 3px solid var(--teal); }
-    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
-    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
-    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
-    .notice-ok { background: var(--ok-bg); border-color: #6EE7B7; color: #064E3B; }
-    .notice strong { display: block; margin-bottom: .25rem; }
-    .notice p { margin-top: .5rem; }
-    .notice a { color: inherit; font-weight: 600; }
-    .notice .btn-row { margin-top: .75rem; }
-
-    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); margin-bottom: 1.5rem; }
-    .card > p { margin-bottom: 1rem; }
-    .field { margin-bottom: 1rem; }
-    .field > label { display: block; font-weight: 600; margin-bottom: .3rem; }
-    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
-    input[type="email"], input[type="password"], input[type="text"] { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #64748B; border-radius: 8px; }
-    input:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
-    input[aria-invalid="true"] { border-color: var(--error); }
-    .choice { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .5rem 0; cursor: pointer; font-weight: 400; }
-    .choice input { width: 24px; height: 24px; margin-top: .15rem; flex: 0 0 auto; accent-color: var(--teal); cursor: pointer; }
-
-    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.4rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-    .btn-primary { background: var(--teal); color: var(--white); }
-    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
-    .btn[disabled] { background: #64748B; color: var(--white); border-color: #64748B; cursor: wait; }
-    .btn-secondary { background: var(--white); color: var(--navy); border-color: #64748B; }
-    .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
-    .btn-danger { background: var(--error); color: var(--white); }
-    .btn-danger:hover { background: #991B1B; color: var(--white); }
-    .btn-row { display: flex; gap: .75rem; flex-wrap: wrap; }
-    .btn-link { background: none; border: 0; color: var(--teal); text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 .25rem; }
-    .btn-link:hover { color: var(--teal-dark); }
-    .notice .btn-link { color: inherit; padding: 0; }
-    .subbox { border-top: 1px solid #E2E8F0; margin-top: 1rem; padding-top: 1rem; }
-    .subbox p { margin-bottom: .75rem; }
-    form .notice { margin: 1rem 0 0; }
-
-    .entdecken { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
-    .entdecken a { display: flex; align-items: center; min-height: 56px; padding: .75rem 1rem; border: 2px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: var(--navy); font-weight: 600; background: var(--off); }
-    .entdecken a:hover { border-color: var(--teal); }
-
-    .merkliste { list-style: none; }
-    .merkliste li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid #E2E8F0; flex-wrap: wrap; }
-    .merkliste li:last-child { border-bottom: 0; }
-    .merkliste a { font-weight: 600; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
-    .badge { display: inline-block; font-size: .8125rem; font-weight: 700; background: #E2E8F0; color: var(--navy); border-radius: 100px; padding: .05rem .6rem; margin-right: .5rem; }
-    .merk-main { display: flex; align-items: center; flex-wrap: wrap; flex: 1 1 200px; }
-
-    .merk-vergleich { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .9375rem; cursor: pointer; }
-    .merk-vergleich input { width: 22px; height: 22px; accent-color: var(--teal); cursor: pointer; }
-    .vergleich-leiste { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #E2E8F0; }
-    .vergleich-leiste p { margin-bottom: .5rem; }
-
-    .plan { border: 2px solid #E2E8F0; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
-    .plan:last-child { margin-bottom: 0; }
-    .plan h3 { font-size: 1.125rem; }
-    .plan-meta { color: var(--muted); font-size: .9375rem; margin-bottom: .5rem; }
-    .plan-fortschritt { font-weight: 600; margin-bottom: .5rem; }
-    .schritt { border: 0; border-top: 1px solid #E2E8F0; padding: .75rem 0 .25rem; min-width: 0; }
-    .schritt legend { font-weight: 700; color: var(--navy); padding: 0; overflow-wrap: anywhere; }
-    .schritt-felder { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; align-items: start; }
-    .schritt-felder .field { margin-bottom: .5rem; }
-    .schritt-notiz { grid-column: 1 / -1; }
-    input[type="date"], textarea { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #64748B; border-radius: 8px; }
-    textarea { min-height: 72px; resize: vertical; }
-    textarea:focus-visible, input[type="date"]:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
-    .zaehler { font-size: .875rem; color: var(--muted); }
-    .plan-aktionen { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .75rem; align-items: center; }
-    .plan-bestaetigen { margin-top: .75rem; }
-
-    dl.daten { display: grid; grid-template-columns: minmax(140px, 38%) 1fr; gap: .35rem 1rem; }
-    dl.daten dt { color: var(--muted); }
-    dl.daten dd { overflow-wrap: anywhere; }
-
-    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
-    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
-    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
-    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-    footer a:hover { color: var(--white); }
-    footer :focus-visible { outline-color: var(--teall); }
-
-    @media (max-width: 560px) {
-      main { padding-top: 1.25rem; }
-      .card { padding: 1.1rem; }
-      .btn-row .btn { flex: 1 1 100%; }
-      dl.daten { grid-template-columns: 1fr; gap: 0; }
-      dl.daten dd { margin-bottom: .5rem; }
-      .schritt-felder { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <link rel="stylesheet" href="css/edufy-konto.css">
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<body class="ed-root">
+  <a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
   <!-- ED-SHELL:HEADER:START abmelden -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -217,151 +90,153 @@
 </header>
 <!-- ED-SHELL:HEADER:END -->
 
-  <main id="inhalt">
-    <h1 id="title" tabindex="-1">Mein Edufy</h1>
-    <p class="lead" id="lead">Einen Moment bitte …</p>
+  <main id="inhalt" class="konto konto--breit">
+    <div class="konto-kopf">
+      <h1 id="title" tabindex="-1">Mein Edufy</h1>
+      <p class="ed-lead" id="lead">Einen Moment bitte …</p>
+    </div>
 
-    <div id="status" class="notice notice-info" role="status" aria-live="polite" tabindex="-1">
+    <div id="status" class="ed-note ed-note--info" role="status" aria-live="polite" tabindex="-1">
       <strong>Einen Moment bitte …</strong>
       Wir laden dein Konto.
     </div>
 
     <!-- ===== Angemeldet: Konto ===== -->
-    <div id="konto" hidden>
-      <section class="card" id="freigabe" aria-labelledby="h-freigabe">
-        <h2 id="h-freigabe">Dein Konto</h2>
-        <div id="freigabe-box"></div>
-        <div id="freigabe-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
-        <div id="eltern-aendern" class="subbox" hidden>
-          <form id="eltern-form" novalidate>
-            <div class="field">
-              <label for="neue-eltern-email">Andere E-Mail-Adresse deiner Eltern</label>
-              <span class="hint" id="neue-eltern-hint">Zum Beispiel, wenn du dich vertippt hast. Wir schicken die E-Mail dann an diese Adresse.</span>
-              <input type="email" id="neue-eltern-email" autocomplete="off" maxlength="254" aria-describedby="neue-eltern-hint" />
+    <div id="konto" class="konto-stapel" hidden>
+      <section class="ed-card ed-card--raised" id="freigabe" aria-labelledby="h-freigabe">
+        <div class="ed-card__head"><h2 id="h-freigabe" class="ed-card__title">Dein Konto</h2><svg class="ed-icon ed-icon--lg" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-nutzer"/></svg></div>
+        <div id="freigabe-box" class="konto-stapel"></div>
+        <div id="freigabe-feedback" class="ed-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <div id="eltern-aendern" class="konto-unterbox" hidden>
+          <form id="eltern-form" class="konto-formular" novalidate>
+            <div class="ed-field">
+              <label class="ed-label" for="neue-eltern-email">Andere E-Mail-Adresse deiner Eltern</label>
+              <span class="ed-hint" id="neue-eltern-hint">Zum Beispiel, wenn du dich vertippt hast. Wir schicken die E-Mail dann an diese Adresse.</span>
+              <input class="ed-input" type="email" id="neue-eltern-email" autocomplete="off" maxlength="254" aria-describedby="neue-eltern-hint" />
             </div>
-            <button type="submit" class="btn btn-secondary" id="btn-eltern-neu">An diese Adresse senden</button>
+            <button type="submit" class="ed-btn ed-btn--secondary" id="btn-eltern-neu"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-mail"/></svg>An diese Adresse senden</button>
           </form>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="h-entdecken">
-        <h2 id="h-entdecken">Entdecken</h2>
-        <ul class="entdecken">
-          <li><a href="berufe.html">Berufe</a></li>
-          <li><a href="studium.html">Studium</a></li>
-          <li><a href="foerderungen.html">Förderungen</a></li>
-          <li><a href="navigator.html">Bildungswege</a></li>
+      <section class="ed-card" aria-labelledby="h-entdecken">
+        <h2 id="h-entdecken" class="ed-card__title">Entdecken</h2>
+        <ul class="konto-entdecken">
+          <li><a href="berufe.html"><span class="ed-icon-tile ed-icon-tile--accent"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-beruf"/></svg></span>Berufe</a></li>
+          <li><a href="studium.html"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-studium"/></svg></span>Studium</a></li>
+          <li><a href="foerderungen.html"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-foerderung"/></svg></span>Förderungen</a></li>
+          <li><a href="navigator.html"><span class="ed-icon-tile"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-navigator"/></svg></span>Bildungswege</a></li>
         </ul>
       </section>
 
-      <section class="card" aria-labelledby="h-merkliste">
-        <h2 id="h-merkliste" tabindex="-1">Deine Merkliste</h2>
+      <section class="ed-card" aria-labelledby="h-merkliste">
+        <div class="ed-card__head"><h2 id="h-merkliste" class="ed-card__title" tabindex="-1">Deine Merkliste</h2><svg class="ed-icon ed-icon--lg" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-merken"/></svg></div>
         <p id="merkliste-leer" hidden>Du hast dir noch nichts gemerkt. Auf den Seiten zu <a href="berufe.html">Berufen</a>, <a href="studium.html">Studium</a> und <a href="foerderungen.html">Förderungen</a> kannst du Einträge mit „Merken“ auf deine Merkliste setzen.</p>
-        <ul class="merkliste" id="merkliste"></ul>
-        <div class="vergleich-leiste" id="vergleich-leiste" hidden>
+        <ul class="konto-merkliste" id="merkliste"></ul>
+        <div class="konto-vergleich" id="vergleich-leiste" hidden>
           <p id="vergleich-hinweis">Wähle 2 bis 4 Berufe oder Studiengänge aus und vergleiche sie nebeneinander.</p>
-          <a class="btn btn-secondary" id="vergleich-link" href="vergleich.html" hidden>Ausgewählte vergleichen</a>
+          <a class="ed-btn ed-btn--secondary" id="vergleich-link" href="vergleich.html" hidden><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-vergleich"/></svg>Ausgewählte vergleichen</a>
         </div>
-        <p id="merkliste-status" role="status" aria-live="polite"></p>
+        <p id="merkliste-status" class="konto-status-zeile" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card" aria-labelledby="h-plaene">
-        <h2 id="h-plaene" tabindex="-1">Deine Pläne</h2>
+      <section class="ed-card" aria-labelledby="h-plaene">
+        <div class="ed-card__head"><h2 id="h-plaene" class="ed-card__title" tabindex="-1">Deine Pläne</h2><svg class="ed-icon ed-icon--lg" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-plan"/></svg></div>
         <p id="plaene-leer" hidden>Du hast noch keinen Plan. Im <a href="navigator.html">Bildungsweg-Navigator</a> kannst du einen Weg als Plan speichern – bis zu 3 Pläne. Hier hakst du dann Schritte ab, trägst Termine ein und schreibst dir Notizen.</p>
-        <p id="plaene-hinweis" class="hint" hidden>Notizen sind nur für dich. Schreib bitte keine Gesundheitsdaten oder Angaben über andere Personen hinein.</p>
+        <p id="plaene-hinweis" class="ed-hint" hidden>Notizen sind nur für dich. Schreib bitte keine Gesundheitsdaten oder Angaben über andere Personen hinein.</p>
         <div id="plaene"></div>
-        <p id="plaene-status" role="status" aria-live="polite"></p>
+        <p id="plaene-status" class="konto-status-zeile" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card" aria-labelledby="h-daten">
-        <h2 id="h-daten">Deine Daten bei Edufy</h2>
+      <section class="ed-card" aria-labelledby="h-daten">
+        <div class="ed-card__head"><h2 id="h-daten" class="ed-card__title">Deine Daten bei Edufy</h2><svg class="ed-icon ed-icon--lg" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-datenschutz"/></svg></div>
         <p>Das haben wir über dich gespeichert:</p>
-        <dl class="daten" id="daten"></dl>
-        <div id="schulzuordnung" class="subbox" hidden>
-          <h3 id="h-schulzuordnung">Deine Schule bei Edufy</h3>
+        <dl class="konto-daten" id="daten"></dl>
+        <div id="schulzuordnung" class="konto-unterbox" hidden>
+          <h3 id="h-schulzuordnung" class="ed-h4"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-schule"/></svg> Deine Schule bei Edufy</h3>
           <p id="schulzuordnung-text"></p>
           <p>Die Schule und ihr Förderverein bekommen von uns weder deinen Namen noch andere Daten von dir. Unternehmen sehen über eine Schule höchstens zusammengefasste Zahlen – und erst ab 10 Personen. Wenn du die Zuordnung entfernst, zählst du dort nicht mehr mit. Rückgängig machen kannst du das im Moment nicht selbst.</p>
-          <div class="btn-row"><button type="button" class="btn btn-secondary" id="btn-schule-entfernen" aria-expanded="false" aria-controls="schule-entfernen-confirm">Schule nicht mehr zuordnen</button></div>
-          <div id="schule-entfernen-confirm" hidden>
-            <p style="margin-top:.75rem"><strong>Zuordnung wirklich entfernen?</strong></p>
-            <div class="btn-row">
-              <button type="button" class="btn btn-primary" id="btn-schule-entfernen-ja">Ja, entfernen</button>
-              <button type="button" class="btn btn-secondary" id="btn-schule-entfernen-nein">Abbrechen</button>
+          <div class="ed-row"><button type="button" class="ed-btn ed-btn--secondary" id="btn-schule-entfernen" aria-expanded="false" aria-controls="schule-entfernen-confirm">Schule nicht mehr zuordnen</button></div>
+          <div id="schule-entfernen-confirm" class="konto-unterbox" hidden>
+            <p><strong>Zuordnung wirklich entfernen?</strong></p>
+            <div class="ed-row">
+              <button type="button" class="ed-btn" id="btn-schule-entfernen-ja">Ja, entfernen</button>
+              <button type="button" class="ed-btn ed-btn--secondary" id="btn-schule-entfernen-nein">Abbrechen</button>
             </div>
           </div>
         </div>
-        <div id="schulzuordnung-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:1rem"></div>
-        <p style="margin-top:1rem">Dazu kommen deine Merkliste und deine Pläne. Außerdem deine E-Mail-Adresse, dein Passwort (nicht lesbar gespeichert) und technische Anmeldedaten, zum Beispiel wann du dich zuletzt angemeldet hast. Etwas stimmt nicht? Schreib uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. <a href="datenschutz.html#kurz-fuer-schueler">Datenschutz kurz erklärt</a> · Mehr dazu in der <a href="datenschutz.html#registrierung-schueler">Datenschutzerklärung</a>.</p>
+        <div id="schulzuordnung-feedback" class="ed-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <p>Dazu kommen deine Merkliste und deine Pläne. Außerdem deine E-Mail-Adresse, dein Passwort (nicht lesbar gespeichert) und technische Anmeldedaten, zum Beispiel wann du dich zuletzt angemeldet hast. Etwas stimmt nicht? Schreib uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. <a href="datenschutz.html#kurz-fuer-schueler">Datenschutz kurz erklärt</a> · Mehr dazu in der <a href="datenschutz.html#registrierung-schueler">Datenschutzerklärung</a>.</p>
       </section>
 
-      <section class="card" aria-labelledby="h-loeschen">
-        <h2 id="h-loeschen">Konto löschen</h2>
+      <section class="ed-card" aria-labelledby="h-loeschen">
+        <h2 id="h-loeschen" class="ed-card__title">Konto löschen</h2>
         <p>Wenn du dein Konto löschst, löschen wir sofort dein Profil, deine Merkliste, deine Pläne und deinen Zugang. Haben deine Eltern dein Konto freigegeben, heben wir nur den Nachweis über ihre Entscheidung noch eine Zeit lang auf, weil wir das gesetzlich nachweisen können müssen (siehe <a href="datenschutz.html#eltern-freigabe">Datenschutzerklärung</a>). Das Löschen lässt sich nicht rückgängig machen.</p>
-        <form id="loeschen-form" novalidate>
-          <label class="choice"><input type="checkbox" id="loeschen-ok" /> <span>Ja, ich möchte mein Edufy-Konto mit allen Daten löschen.</span></label>
-          <div class="btn-row" style="margin-top:.5rem"><button type="submit" class="btn btn-danger" id="btn-loeschen">Konto endgültig löschen</button></div>
-          <div id="loeschen-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+        <form id="loeschen-form" class="konto-formular" novalidate>
+          <label class="ed-check"><input type="checkbox" id="loeschen-ok" /> <span>Ja, ich möchte mein Edufy-Konto mit allen Daten löschen.</span></label>
+          <div class="ed-row"><button type="submit" class="ed-btn konto-btn--gefahr" id="btn-loeschen">Konto endgültig löschen</button></div>
+          <div id="loeschen-error" class="ed-note ed-note--bad" role="alert" tabindex="-1" hidden></div>
         </form>
       </section>
     </div>
 
     <!-- ===== Neues Passwort festlegen ===== -->
-    <section class="card" id="neues-passwort" aria-labelledby="h-neues-passwort" hidden>
-      <h2 id="h-neues-passwort">Neues Passwort festlegen</h2>
-      <form id="recovery-form" novalidate>
-        <div class="field">
-          <label for="neues-passwort-feld">Neues Passwort</label>
-          <span class="hint" id="neues-passwort-hint">Mindestens 8 Zeichen.</span>
-          <input type="password" id="neues-passwort-feld" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="neues-passwort-hint" />
-          <label class="choice"><input type="checkbox" id="neues-passwort-zeigen" /> Passwort anzeigen</label>
+    <section class="ed-card ed-card--raised" id="neues-passwort" aria-labelledby="h-neues-passwort" hidden>
+      <h2 id="h-neues-passwort" class="ed-card__title">Neues Passwort festlegen</h2>
+      <form id="recovery-form" class="konto-formular" novalidate>
+        <div class="ed-field">
+          <label class="ed-label" for="neues-passwort-feld">Neues Passwort</label>
+          <span class="ed-hint" id="neues-passwort-hint">Mindestens 8 Zeichen.</span>
+          <input class="ed-input" type="password" id="neues-passwort-feld" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="neues-passwort-hint" />
+          <label class="ed-check"><input type="checkbox" id="neues-passwort-zeigen" /> Passwort anzeigen</label>
         </div>
-        <button type="submit" class="btn btn-primary" id="btn-recovery">Passwort speichern</button>
-        <div id="recovery-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+        <button type="submit" class="ed-btn" id="btn-recovery">Passwort speichern</button>
+        <div id="recovery-error" class="ed-note ed-note--bad" role="alert" tabindex="-1" hidden></div>
       </form>
     </section>
 
     <!-- ===== Anmelden ===== -->
-    <section class="card" id="anmelden" aria-labelledby="h-login" hidden>
-      <h2 id="h-login">Anmelden</h2>
-      <form id="login-form" novalidate>
-        <div class="field">
-          <label for="login-email">E-Mail-Adresse</label>
-          <input type="email" id="login-email" autocomplete="email" required />
+    <section class="ed-card ed-card--raised" id="anmelden" aria-labelledby="h-login" hidden>
+      <h2 id="h-login" class="ed-card__title">Anmelden</h2>
+      <form id="login-form" class="konto-formular" novalidate>
+        <div class="ed-field">
+          <label class="ed-label" for="login-email">E-Mail-Adresse</label>
+          <input class="ed-input" type="email" id="login-email" autocomplete="email" required />
         </div>
-        <div class="field">
-          <label for="login-passwort">Passwort</label>
-          <input type="password" id="login-passwort" autocomplete="current-password" required />
+        <div class="ed-field">
+          <label class="ed-label" for="login-passwort">Passwort</label>
+          <input class="ed-input" type="password" id="login-passwort" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn btn-primary" id="btn-login">Anmelden</button>
-        <div id="login-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+        <button type="submit" class="ed-btn" id="btn-login">Anmelden</button>
+        <div id="login-error" class="ed-note ed-note--bad" role="alert" tabindex="-1" hidden></div>
       </form>
-      <p style="margin-top:.75rem"><button type="button" class="btn-link" id="btn-forgot-toggle" aria-expanded="false" aria-controls="passwort-vergessen">Passwort vergessen?</button></p>
-      <div id="passwort-vergessen" class="subbox" hidden>
-        <h3>Passwort zurücksetzen</h3>
+      <p><button type="button" class="ed-btn ed-btn--ghost konto-btn--klein" id="btn-forgot-toggle" aria-expanded="false" aria-controls="passwort-vergessen">Passwort vergessen?</button></p>
+      <div id="passwort-vergessen" class="konto-unterbox" hidden>
+        <h3 class="ed-h4">Passwort zurücksetzen</h3>
         <p>Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link für ein neues Passwort.</p>
-        <form id="reset-form" novalidate>
-          <div class="field">
-            <label for="reset-email">E-Mail-Adresse</label>
-            <input type="email" id="reset-email" autocomplete="email" required />
+        <form id="reset-form" class="konto-formular" novalidate>
+          <div class="ed-field">
+            <label class="ed-label" for="reset-email">E-Mail-Adresse</label>
+            <input class="ed-input" type="email" id="reset-email" autocomplete="email" required />
           </div>
-          <button type="submit" class="btn btn-secondary" id="btn-reset">Link schicken</button>
-          <div id="reset-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <button type="submit" class="ed-btn ed-btn--secondary" id="btn-reset">Link schicken</button>
+          <div id="reset-status" class="ed-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
       </div>
-      <p style="margin-top:.75rem">Noch kein Konto? <a href="registrierung-schueler.html">Kostenlos anlegen</a></p>
+      <p>Noch kein Konto? <a href="registrierung-schueler.html">Kostenlos anlegen</a></p>
     </section>
 
     <!-- ===== Bestätigungs-Mail erneut senden ===== -->
-    <section class="card" id="erneut-senden" aria-labelledby="h-resend" hidden>
-      <h2 id="h-resend">Keine Bestätigungs-E-Mail bekommen?</h2>
+    <section class="ed-card" id="erneut-senden" aria-labelledby="h-resend" hidden>
+      <h2 id="h-resend" class="ed-card__title">Keine Bestätigungs-E-Mail bekommen?</h2>
       <p>Schau auch im Spam-Ordner nach. Oder gib deine E-Mail-Adresse ein, dann schicken wir den Link noch einmal.</p>
-      <form id="resend-form" novalidate>
-        <div class="field">
-          <label for="resend-email">E-Mail-Adresse</label>
-          <input type="email" id="resend-email" autocomplete="email" required />
+      <form id="resend-form" class="konto-formular" novalidate>
+        <div class="ed-field">
+          <label class="ed-label" for="resend-email">E-Mail-Adresse</label>
+          <input class="ed-input" type="email" id="resend-email" autocomplete="email" required />
         </div>
-        <button type="submit" class="btn btn-secondary" id="btn-resend">Bestätigungs-E-Mail erneut senden</button>
-        <div id="resend-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <button type="submit" class="ed-btn ed-btn--secondary" id="btn-resend">Bestätigungs-E-Mail erneut senden</button>
+        <div id="resend-status" class="ed-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </form>
     </section>
   </main>
@@ -471,6 +346,19 @@
       if (cls) e.className = cls;
       return e;
     }
+    // Symbol aus dem Sprite (dekorativ)
+    function icon(name) {
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'ed-icon');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', 'assets/icons/sprite.svg#ed-i-' + name);
+      svg.appendChild(use);
+      return svg;
+    }
+    // Hinweis-Klassen der Basis: info | ok | warn | bad (Skript-Typ „error“ = bad)
+    function noteKlasse(type) { return 'ed-note ed-note--' + (type === 'error' ? 'bad' : type); }
     function mailtoHref(subject, body) {
       return 'mailto:' + KONTAKT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
@@ -478,7 +366,7 @@
     function setHeading(title, lead) { $('title').textContent = title; $('lead').textContent = lead || ''; $('lead').hidden = !lead; }
     function setStatus(type, title, text, focus) {
       statusEl.hidden = false;
-      statusEl.className = 'notice notice-' + type;
+      statusEl.className = noteKlasse(type);
       statusEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
       statusEl.textContent = '';
       statusEl.appendChild(el('strong', title));
@@ -488,15 +376,14 @@
     function hideStatus() { statusEl.hidden = true; }
     function addStatusLink(href, label, primary) {
       var p = el('p');
-      var a = el('a', label, primary ? 'btn btn-primary' : '');
-      if (primary) a.style.color = 'var(--white)';
+      var a = el('a', label, primary ? 'ed-btn' : '');
       a.href = href;
       p.appendChild(a);
       statusEl.appendChild(p);
     }
     function setBox(id, type, text) {
       var box = $(id);
-      box.className = 'notice notice-' + type;
+      box.className = noteKlasse(type);
       box.setAttribute('role', type === 'error' ? 'alert' : 'status');
       box.textContent = text;
       box.hidden = false;
@@ -690,7 +577,7 @@
 
     function addP(box, text) { var p = el('p', text); box.appendChild(p); return p; }
     function addBtn(row, label, cls, onClick) {
-      var b = el('button', label, 'btn ' + cls);
+      var b = el('button', label, 'ed-btn' + (cls ? ' ' + cls : ''));
       b.type = 'button';
       b.addEventListener('click', onClick);
       row.appendChild(b);
@@ -702,10 +589,17 @@
       var box = $('freigabe-box');
       box.textContent = '';
       show('eltern-aendern', false);
-      var n = el('div', '', 'notice');
-      box.appendChild(n);
+      // Status-Banner: Symbol + Text (Zustand steht immer auch im Titel, nicht nur in der Farbe)
+      var banner = el('div', '', 'ed-note konto-banner');
+      var n = el('div');
+      box.appendChild(banner);
+      function art(typ, symbol) {
+        banner.className = noteKlasse(typ) + ' konto-banner';
+        banner.appendChild(icon(symbol));
+        banner.appendChild(n);
+      }
       if (a.status === 'aktiv') {
-        n.className = 'notice notice-ok';
+        art('ok', 'haken');
         if (a.freigabe_art === 'selbst_ab_16' && a.ab_16) {
           // E-SK-4 (ab 16)
           n.appendChild(el('strong', 'Du bist jetzt 16 – ab jetzt entscheidest du selbst.'));
@@ -719,7 +613,7 @@
         return;
       }
       if (a.status === 'gesperrt') {
-        n.className = 'notice notice-error';
+        art('error', 'warnung');
         n.appendChild(el('strong', 'Dein Konto ist gesperrt.'));
         n.appendChild(document.createTextNode('Bitte schreib uns an ' + KONTAKT + ', dann klären wir das.'));
         return;
@@ -727,11 +621,11 @@
       // wartet_auf_eltern
       var e = a.eltern || {};
       var z = e.zustand || 'nicht_gesendet';
-      var row = el('div', '', 'btn-row');
+      var row = el('div', '', 'ed-row');
       var nurAndereAdresse = false;
       var andereAdresseLabel = '';
       var keineNeueAdresse = false;
-      n.className = 'notice notice-warn';
+      art('warn', (z === 'adresse_geloescht' || z === 'unbekannt') ? 'mail' : 'eltern');
       if (z === 'gesendet' || z === 'wird_gesendet') {
         n.appendChild(el('strong', 'Warte auf die Freigabe deiner Eltern.'));
         n.appendChild(document.createTextNode('Wir haben ' + (e.mail_gesendet_am ? 'am ' + datum(e.mail_gesendet_am) + ' ' : '') + 'eine E-Mail an ' + e.eltern_email + ' geschickt' + (e.ablauf_am ? ' (der Link gilt bis ' + datum(e.ablauf_am) + ')' : '') + '. Sag deinen Eltern Bescheid – vielleicht ist die E-Mail im Spam-Ordner gelandet.'));
@@ -766,12 +660,12 @@
       var sendBtn = null;
       if (!nurAndereAdresse) {
         var label = (z === 'nicht_gesendet') ? 'E-Mail an meine Eltern senden' : 'E-Mail erneut senden';
-        sendBtn = addBtn(row, label, 'btn-primary', function () { sendElternMail(''); });
+        sendBtn = addBtn(row, label, '', function () { sendElternMail(''); });
         sendBtn.id = 'btn-eltern-senden';
       }
       var changeBtn = null;
       if (!keineNeueAdresse) {
-        changeBtn = addBtn(row, andereAdresseLabel || (nurAndereAdresse ? 'Richtige Adresse angeben' : 'Andere Adresse angeben'), nurAndereAdresse ? 'btn-primary' : 'btn-secondary', function () {
+        changeBtn = addBtn(row, andereAdresseLabel || (nurAndereAdresse ? 'Richtige Adresse angeben' : 'Andere Adresse angeben'), nurAndereAdresse ? '' : 'ed-btn--secondary', function () {
           show('eltern-aendern', true);
           $('neue-eltern-email').focus();
         });
@@ -786,11 +680,11 @@
       n.appendChild(row);
 
       if (a.kann_selbst_freigeben) {
-        var n2 = el('div', '', 'notice notice-info');
+        var n2 = el('div', '', noteKlasse('info'));
         n2.appendChild(el('strong', 'Du bist jetzt 16 – ab jetzt entscheidest du selbst.'));
         n2.appendChild(document.createTextNode('Ab 16 brauchst du nach dem Datenschutzrecht keine Zustimmung deiner Eltern mehr, um Edufy zu nutzen. Du kannst dein Konto jetzt selbst freischalten. Sprich trotzdem gern mit deinen Eltern darüber.'));
-        var row2 = el('div', '', 'btn-row');
-        addBtn(row2, 'Konto selbst freischalten', 'btn-primary', selbstFreischalten);
+        var row2 = el('div', '', 'ed-row');
+        addBtn(row2, 'Konto selbst freischalten', '', selbstFreischalten);
         n2.appendChild(row2);
         box.appendChild(n2);
       }
@@ -941,14 +835,14 @@
         if (!info) return;
         var name = (maps[f.typ] && maps[f.typ][f.ref_id]) || lesbar(f.ref_id);
         var li = el('li');
-        var main = el('span', '', 'merk-main');
-        main.appendChild(el('span', info.label, 'badge'));
+        var main = el('span', '', 'konto-merk__haupt');
+        main.appendChild(el('span', info.label, 'ed-bubble ed-bubble--' + (f.typ === 'beruf' ? 'ausbildung' : f.typ)));
         var a = el('a', name);
         a.href = info.seite + '#' + info.anker + encodeURIComponent(f.ref_id);
         main.appendChild(a);
         li.appendChild(main);
         if (info.vergleich) {
-          var lab = el('label', '', 'merk-vergleich');
+          var lab = el('label', '', 'konto-merk__vergleich');
           var cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.className = 'js-vergleich';
@@ -959,12 +853,12 @@
           vergleichbar++;
           lab.appendChild(cb);
           lab.appendChild(document.createTextNode('Vergleichen'));
-          lab.appendChild(el('span', ' (' + name + ')', 'visually-hidden'));
+          lab.appendChild(el('span', ' (' + name + ')', 'ed-visually-hidden'));
           li.appendChild(lab);
         }
-        var b = el('button', 'Entfernen', 'btn-link');
+        var b = el('button', 'Entfernen', 'ed-btn ed-btn--ghost konto-btn--klein');
         b.type = 'button';
-        b.appendChild(el('span', ' (' + name + ')', 'visually-hidden'));
+        b.appendChild(el('span', ' (' + name + ')', 'ed-visually-hidden'));
         b.addEventListener('click', function () { removeFavorite(f.id, name, b); });
         li.appendChild(b);
         ul.appendChild(li);
@@ -1041,10 +935,16 @@
       return n === 0 ? 'Noch keine Schritte.' : d + ' von ' + n + (n === 1 ? ' Schritt' : ' Schritten') + ' erledigt';
     }
 
+    function fortschrittProzent(schritte) {
+      var n = schritte.length, d = 0;
+      schritte.forEach(function (s) { if (s && s.erledigt === true) d++; });
+      return n === 0 ? 0 : Math.round((d / n) * 100);
+    }
+
     function renderPlan(p, i, wi) {
       var schritte = Array.isArray(p.schritte) ? p.schritte : [];
       var aus = (p.auswahl && typeof p.auswahl === 'object') ? p.auswahl : {};
-      var art = el('article', '', 'plan');
+      var art = el('article', '', 'ed-card konto-plan');
       var hid = 'plan-h-' + i;
       art.setAttribute('aria-labelledby', hid);
       var h = el('h3', p.titel);
@@ -1056,46 +956,66 @@
       if (aus.schulform) meta.push('Schulform: ' + (wi.schulformen[aus.schulform] || aus.schulform));
       if (aus.klasse) meta.push(aus.klasse === 'fertig' ? 'Schule abgeschlossen' : 'Klasse ' + aus.klasse);
       if (aus.bereich) meta.push('Interesse: ' + aus.bereich);
-      if (meta.length) art.appendChild(el('p', meta.join(' · '), 'plan-meta'));
-      var fort = el('p', fortschrittText(schritte), 'plan-fortschritt');
+      if (meta.length) art.appendChild(el('p', meta.join(' · '), 'konto-plan__meta'));
+      var fort = el('p', fortschrittText(schritte), 'konto-plan__fortschritt');
       fort.id = 'plan-fort-' + i;
-      art.appendChild(fort);
+      // Fortschrittsbalken (ed-progress), Text oben bleibt die Hauptinformation
+      var prog = el('div', '', 'ed-progress');
+      var balken = el('div', '', 'ed-progress__bar');
+      var fuell = el('span');
+      balken.setAttribute('role', 'progressbar');
+      balken.setAttribute('aria-valuemin', '0');
+      balken.setAttribute('aria-valuemax', '100');
+      balken.setAttribute('aria-labelledby', fort.id);
+      balken.appendChild(fuell);
+      prog.appendChild(fort);
+      prog.appendChild(balken);
+      art.appendChild(prog);
+      function zeigeFortschritt(liste) {
+        var q = fortschrittProzent(liste);
+        fort.textContent = fortschrittText(liste);
+        fuell.style.width = q + '%';
+        balken.setAttribute('aria-valuenow', String(q));
+        balken.hidden = liste.length === 0;
+      }
+      zeigeFortschritt(schritte);
 
       var form = document.createElement('form');
       form.noValidate = true;
       schritte.forEach(function (s, k) {
-        var fs = el('fieldset', '', 'schritt');
+        var fs = el('fieldset', '', 'konto-schritt-fs');
         fs.appendChild(el('legend', (k + 1) + '. ' + (s.titel || 'Schritt')));
-        var grid = el('div', '', 'schritt-felder');
+        var grid = el('div', '', 'konto-schritt__felder');
         var idp = 'p' + i + 's' + k;
 
-        var c = el('label', '', 'choice');
+        var c = el('label', '', 'ed-check');
         var cb = document.createElement('input');
         cb.type = 'checkbox'; cb.id = idp + '-erledigt'; cb.checked = s.erledigt === true;
         cb.setAttribute('data-feld', 'erledigt'); cb.setAttribute('data-k', String(k));
         cb.addEventListener('change', function () {
-          var tmp = sammleSchritte(form, schritte);
-          fort.textContent = fortschrittText(tmp);
+          zeigeFortschritt(sammleSchritte(form, schritte));
         });
         c.appendChild(cb); c.appendChild(document.createTextNode('Erledigt'));
         grid.appendChild(c);
 
-        var f1 = el('div', '', 'field');
-        var l1 = el('label', 'Erledigen bis'); l1.setAttribute('for', idp + '-datum');
+        var f1 = el('div', '', 'ed-field');
+        var l1 = el('label', 'Erledigen bis', 'ed-label'); l1.setAttribute('for', idp + '-datum');
         var d = document.createElement('input');
+        d.className = 'ed-input';
         d.type = 'date'; d.id = idp + '-datum'; d.autocomplete = 'off'; d.min = '2000-01-01'; d.max = '2100-12-31';
         d.value = s.faellig_am || '';
         d.setAttribute('data-feld', 'faellig_am'); d.setAttribute('data-k', String(k));
         f1.appendChild(l1); f1.appendChild(d);
         grid.appendChild(f1);
 
-        var f2 = el('div', '', 'field schritt-notiz');
-        var l2 = el('label', 'Notiz'); l2.setAttribute('for', idp + '-notiz');
+        var f2 = el('div', '', 'ed-field konto-schritt__notiz');
+        var l2 = el('label', 'Notiz', 'ed-label'); l2.setAttribute('for', idp + '-notiz');
         var ta = document.createElement('textarea');
+        ta.className = 'ed-textarea';
         ta.id = idp + '-notiz'; ta.maxLength = 280; ta.rows = 2; ta.autocomplete = 'off';
         ta.value = s.notiz || '';
         ta.setAttribute('data-feld', 'notiz'); ta.setAttribute('data-k', String(k));
-        var z = el('span', '', 'zaehler'); z.id = idp + '-zaehler';
+        var z = el('span', '', 'ed-hint'); z.id = idp + '-zaehler';
         ta.setAttribute('aria-describedby', z.id);
         function zaehle() { z.textContent = ta.value.length + ' von 280 Zeichen'; }
         ta.addEventListener('input', zaehle); zaehle();
@@ -1106,41 +1026,41 @@
         form.appendChild(fs);
       });
 
-      var akt = el('div', '', 'plan-aktionen');
+      var akt = el('div', '', 'konto-plan__aktionen');
       if (schritte.length) {
-        var save = el('button', 'Änderungen speichern', 'btn btn-primary');
+        var save = el('button', 'Änderungen speichern', 'ed-btn');
         save.type = 'submit';
-        save.appendChild(el('span', ' (' + p.titel + ')', 'visually-hidden'));
+        save.appendChild(el('span', ' (' + p.titel + ')', 'ed-visually-hidden'));
         akt.appendChild(save);
       }
-      var nav = el('a', 'Im Navigator ansehen', 'btn-link');
+      var nav = el('a', 'Im Navigator ansehen', 'ed-btn ed-btn--ghost konto-btn--klein');
       var q = new URLSearchParams();
       if (aus.schulform) q.set('schulform', aus.schulform);
       if (aus.klasse) q.set('klasse', aus.klasse);
       if (aus.bereich) q.set('bereich', aus.bereich);
       nav.href = 'navigator.html' + (q.toString() ? '#' + q.toString() : '');
       akt.appendChild(nav);
-      var del = el('button', 'Plan löschen', 'btn btn-secondary');
+      var del = el('button', 'Plan löschen', 'ed-btn ed-btn--secondary');
       del.type = 'button';
-      del.appendChild(el('span', ' (' + p.titel + ')', 'visually-hidden'));
+      del.appendChild(el('span', ' (' + p.titel + ')', 'ed-visually-hidden'));
       del.setAttribute('aria-expanded', 'false');
       akt.appendChild(del);
       form.appendChild(akt);
 
-      var conf = el('div', '', 'notice notice-warn plan-bestaetigen');
+      var conf = el('div', '', noteKlasse('warn'));
       conf.hidden = true;
       conf.id = 'plan-loeschen-' + i;
       del.setAttribute('aria-controls', conf.id);
       conf.appendChild(el('strong', 'Plan „' + p.titel + '“ wirklich löschen?'));
       conf.appendChild(document.createTextNode('Das lässt sich nicht rückgängig machen.'));
-      var crow = el('div', '', 'btn-row');
-      var ja = el('button', 'Ja, Plan löschen', 'btn btn-danger'); ja.type = 'button';
-      var nein = el('button', 'Abbrechen', 'btn btn-secondary'); nein.type = 'button';
+      var crow = el('div', '', 'ed-row');
+      var ja = el('button', 'Ja, Plan löschen', 'ed-btn konto-btn--gefahr'); ja.type = 'button';
+      var nein = el('button', 'Abbrechen', 'ed-btn ed-btn--secondary'); nein.type = 'button';
       crow.appendChild(ja); crow.appendChild(nein);
       conf.appendChild(crow);
       form.appendChild(conf);
 
-      var fb = el('div', '', 'notice');
+      var fb = el('div', '', 'ed-note');
       fb.hidden = true; fb.tabIndex = -1;
       form.appendChild(fb);
 
@@ -1179,12 +1099,12 @@
       btn.disabled = false;
       fb.hidden = false;
       if (r.error || !r.data || !r.data.length) {
-        fb.className = 'notice notice-error';
+        fb.className = noteKlasse('error');
         fb.setAttribute('role', 'alert');
         fb.textContent = 'Das Speichern hat nicht geklappt. ' + (r.error ? translateError(r.error) : 'Bitte lade die Seite neu.');
       } else {
         for (var i = 0; i < neu.length; i++) schritte[i] = neu[i];
-        fb.className = 'notice notice-ok';
+        fb.className = noteKlasse('ok');
         fb.setAttribute('role', 'status');
         fb.textContent = 'Gespeichert.';
       }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="ed-legacy">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,63 +8,19 @@
   <!-- Entwurf: erst nach rechtlicher Prüfung indexieren lassen -->
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://edufy.world/datenschutz.html" />
-  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="rgb(255 255 255)" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="rgb(16 36 61)" />
   <link rel="stylesheet" href="fonts/fonts.css" />
-  <style>
-    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    :root {
-      --navy:#0B1F3A; --teall:#5EEAD4; --teal-dark:#0B7A70; --teal-text:#0F766E;
-      --white:#FFFFFF; --off:#F8FAFC; --slate:#64748B; --slate-light:#94A3B8;
-      --dark:#1E293B; --border:#E2E8F0; --focus:#0B1F3A;
-    }
-    body { font-family:'DM Sans',sans-serif; background:var(--off); color:var(--dark); line-height:1.7; }
-    :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
-    header, footer, .skip-link { --focus:#FDE68A; }
-    .skip-link { position:absolute; left:1rem; top:-100px; z-index:1000; background:var(--navy); color:var(--white); padding:.75rem 1rem; border-radius:6px; font-weight:600; text-decoration:none; }
-    .skip-link:focus { top:.5rem; }
-    header { background:var(--navy); border-bottom:1px solid rgba(255,255,255,.07); }
-    .bar { max-width:860px; margin:0 auto; padding:0 1rem; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-    .logo { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--white); text-decoration:none; }
-    .logo span { color:var(--teall); }
-    .back { color:var(--slate-light); text-decoration:none; font-size:.875rem; font-weight:500; display:inline-flex; align-items:center; min-height:44px; }
-    .back:hover { color:var(--white); }
-    main { max-width:860px; margin:0 auto; padding:2.5rem 1rem 4rem; }
-    .draft { background:#FEF3C7; border:2px solid #B45309; color:#78350F; border-radius:10px; padding:1rem 1.25rem; margin-bottom:2rem; font-size:.9375rem; }
-    .draft strong { display:block; font-size:1rem; margin-bottom:.25rem; }
-    h1 { font-family:'DM Serif Display',serif; font-weight:400; font-size:clamp(2rem,5vw,2.75rem); line-height:1.15; letter-spacing:-.02em; color:var(--navy); margin-bottom:.5rem; }
-    .lead { color:var(--slate); margin-bottom:2rem; }
-    h2 { font-size:1.25rem; font-weight:700; color:var(--navy); margin:2.25rem 0 .75rem; padding-top:.5rem; border-top:1px solid var(--border); scroll-margin-top:1rem; }
-    h3 { font-size:1rem; font-weight:700; color:var(--dark); margin:1.25rem 0 .5rem; }
-    h4 { font-size:1rem; font-weight:700; color:var(--navy); margin:1.5rem 0 .5rem; padding-left:.625rem; border-left:3px solid var(--teal-dark); }
-    h3[id], h4[id] { scroll-margin-top:1rem; }
-    p, ul, address { margin-bottom:.875rem; }
-    address { font-style:normal; }
-    ul { padding-left:1.25rem; }
-    li { margin-bottom:.375rem; }
-    a { color:var(--teal-text); }
-    .ph { background:#FEF3C7; color:#78350F; padding:0 .25rem; border-radius:3px; font-weight:600; }
-    .toc { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1rem; }
-    .toc ol { padding-left:1.25rem; }
-    .toc a { display:inline-block; padding:.25rem 0; }
-    footer { background:var(--navy); color:var(--slate-light); font-size:.8125rem; }
-    .foot { max-width:860px; margin:0 auto; padding:1.5rem 1rem; display:flex; gap:1.5rem; flex-wrap:wrap; align-items:center; justify-content:space-between; }
-    .foot nav { display:flex; gap:1.5rem; flex-wrap:wrap; }
-    .foot a { color:var(--slate-light); text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
-    .foot a:hover, .foot a[aria-current="page"] { color:var(--white); }
-    .kurz { background:var(--white); border:2px solid var(--teal-text); border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
-    .kurz h2 { margin-top:0; padding-top:0; border-top:0; }
-    .kurz p:last-child { margin-bottom:0; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <link rel="stylesheet" href="css/edufy-landing.css" />
 </head>
-<body>
-<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<body class="ed-root">
+<a class="ed-skip" href="#main">Zum Inhalt springen</a>
 <!-- ED-SHELL:HEADER:START -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -137,16 +93,18 @@
 </header>
 <!-- ED-SHELL:HEADER:END -->
 
-<main id="main">
-  <div class="draft" role="note">
-    <strong>Entwurf – vor Veröffentlichung rechtlich prüfen</strong>
-    Diese Seite ist ein Gerüst. Alle gelb markierten Stellen <span class="ph">[BITTE AUSFÜLLEN: …]</span> müssen ergänzt und der Text anschließend rechtlich geprüft werden (z.&nbsp;B. durch eine Anwältin/einen Anwalt oder einen seriösen Generator).
+<main id="main" class="lp-legal">
+<div class="ed-container lp-legal__wrap">
+  <div class="ed-note ed-note--warn lp-draft" role="note">
+    <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg>
+    <p><strong class="ed-note__title">Entwurf – vor Veröffentlichung rechtlich prüfen</strong>
+    Diese Seite ist ein Gerüst. Alle gelb markierten Stellen <span class="ph">[BITTE AUSFÜLLEN: …]</span> müssen ergänzt und der Text anschließend rechtlich geprüft werden (z.&nbsp;B. durch eine Anwältin/einen Anwalt oder einen seriösen Generator).</p>
   </div>
 
   <h1>Datenschutzerklärung</h1>
-  <p class="lead">Informationen nach Art. 13 und 14 Datenschutz-Grundverordnung (DSGVO) · Stand: <span class="ph">[BITTE AUSFÜLLEN: Datum]</span></p>
+  <p class="ed-lead">Informationen nach Art. 13 und 14 Datenschutz-Grundverordnung (DSGVO) · Stand: <span class="ph">[BITTE AUSFÜLLEN: Datum]</span></p>
 
-  <section class="kurz" id="kurz-fuer-schueler" aria-labelledby="h-kurz">
+  <section class="ed-card lp-kurz" id="kurz-fuer-schueler" aria-labelledby="h-kurz">
     <h2 id="h-kurz">Datenschutz bei Edufy – kurz erklärt (für Schülerinnen und Schüler)</h2>
     <p>Edufy ist kostenlos. Für dein Konto speichern wir deinen Vornamen, Monat und Jahr deiner Geburt, deine Klasse, deine Schulform, deine E-Mail-Adresse, deine Merkliste und deinen persönlichen Plan. Name und PLZ deiner Schule nur, wenn du sie angibst.</p>
     <p>Hast du dich über die Einladung deiner Schule angemeldet? Dann ordnen wir dein Konto dieser Schule zu – aber nur, wenn du das bestätigst. Die Schule und ihr Förderverein bekommen dabei keine Daten von dir. Du kannst die Zuordnung jederzeit in deinem Konto entfernen.</p>
@@ -160,7 +118,8 @@
     <p>Verantwortlich: <span class="ph">[BITTE AUSFÜLLEN: Firma, Ort]</span>. Alles genau: in der <a href="#verantwortlicher">Datenschutzerklärung</a> weiter unten.</p>
   </section>
 
-  <nav class="toc" aria-label="Inhalt dieser Seite">
+  <nav class="lp-toc" aria-labelledby="toc-h">
+    <p class="lp-toc__title" id="toc-h">Inhalt dieser Seite</p>
     <ol>
       <li><a href="#verantwortlicher">Verantwortlicher</a></li>
       <li><a href="#dsb">Datenschutzbeauftragte/r</a></li>
@@ -471,6 +430,8 @@
 
   <h2 id="cookies">17. Cookies und lokaler Speicher</h2>
   <p>Wir setzen keine Cookies und nutzen keine Analyse- oder Werbedienste. Wenn Sie sich anmelden (als Förderverein, als Unternehmen oder mit einem Schülerkonto), speichert Ihr Browser ein Anmelde-Token von Supabase im lokalen Speicher („localStorage“), damit Sie angemeldet bleiben; es wird beim Abmelden gelöscht. Auch die Seiten Berufe, Studium, Förderungen, Vergleich und Bildungsweg-Navigator lesen dieses Token, damit Sie dort Einträge merken und Pläne speichern können; ist es abgelaufen, wird es erneuert und im lokalen Speicher ersetzt. Ohne Anmeldung legen diese Seiten nichts im Speicher Ihres Browsers ab (siehe <a href="#inhaltsseiten">„Berufe, Studium, Förderungen, Vergleich und Bildungsweg-Navigator“</a>). Während der Registrierung merkt sich Ihr Browser Ihre E-Mail-Adresse im Sitzungsspeicher („sessionStorage“), damit Sie die Bestätigungs-E-Mail erneut anfordern können. Öffnen Sie eine Einladung als weitere Ansprechperson eines Fördervereins, hält Ihr Browser den Einladungslink bis zur Annahme im Sitzungsspeicher. Auf der Seite für die Eltern-Freigabe und auf der Seite für die Zustimmung der Schulleitung (Eintrag „edufy_sl_token“) hält Ihr Browser den persönlichen Link im Sitzungsspeicher, damit Sie die Seite neu laden können; wir entfernen ihn zugleich aus der Adresszeile. Einträge im Sitzungsspeicher werden beim Schließen des Browser-Tabs automatisch gelöscht und nicht an uns übertragen. Im Bildungsweg-Navigator und auf der Vergleichsseite steht Ihre Auswahl nur in der Adresszeile, nicht im Speicher des Browsers. Die Angebotsseite und die Einladungsseite für Schülerinnen und Schüler legen nichts im Speicher Ihres Browsers ab; welche Angebote für den anonymen Aufrufzähler schon gezählt wurden, merkt sich die Angebotsseite nur im Arbeitsspeicher der geöffneten Seite. QR-Code und Druckvorlage im Förderverein-Dashboard erzeugt Ihr Browser selbst; heruntergeladene Dateien speichert er wie jeden Download, übertragen wird dabei nichts. All das ist für die von Ihnen gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig. <span class="ph">[BITTE PRÜFEN: Gültigkeitsdauer des Tokens laut Supabase-Einstellungen]</span></p>
+  <p id="darstellung"><strong>Darstellung (Hell/Dunkel):</strong> Wählen Sie im Seitenkopf unter „Darstellung“ die Einstellung „Hell“ oder „Dunkel“, speichert Ihr Browser diese Wahl im lokalen Speicher („localStorage“) unter dem Eintrag „edufy-theme“ (Wert „light“ oder „dark“), damit alle Seiten von Edufy in der gewählten Darstellung erscheinen. Das gilt auf allen Seiten, auch ohne Anmeldung. Der Eintrag bleibt nur in Ihrem Browser und wird nicht an uns übertragen. Wählen Sie „Wie System“ (Voreinstellung), wird der Eintrag gelöscht und die Seiten folgen der Einstellung Ihres Geräts; ohne eigene Wahl legen wir dafür nichts im Speicher Ihres Browsers ab. Sie können den Eintrag auch jederzeit über die Einstellungen Ihres Browsers löschen. Soweit es in dieser Erklärung heißt, eine Seite lege nichts im Speicher Ihres Browsers ab, gilt das mit Ausnahme dieses Eintrags. Der Eintrag ist für die von Ihnen gewünschte Darstellung unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig.</p>
+</div>
 </main>
 
 <!-- ED-SHELL:FOOTER:START -->

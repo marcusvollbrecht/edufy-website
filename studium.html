@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="no-js ed-legacy">
+<html lang="de" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,227 +10,21 @@
   <meta name="description" content="Studiengänge und duale Studiengänge vergleichen: Dauer, Zugang, Perspektiven. Kostenlos und ohne Anmeldung." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://edufy.world/studium.html" />
-  <meta name="theme-color" content="#0B1F3A" />
-  <link rel="preload" href="fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="rgb(255 255 255)" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="rgb(16 36 61)" media="(prefers-color-scheme: dark)" />
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css" />
-  <!-- Gemeinsame Content-Optik (identisch in berufe/studium/foerderungen/navigator/vergleich.html; Farben aus index.html) -->
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy:#0B1F3A; --teal:#0D9488; --teall:#5EEAD4;
-      --white:#FFFFFF; --off:#F8FAFC; --slate:#64748B; --dark:#1E293B; --border:#E2E8F0;
-      --teal-dark:#0B7A70; --teal-darker:#095E57; --teal-text:#0F766E;
-      --gold-text:#B45309; --green-text:#047857; --coral-dark:#BE123C;
-      --slate-text:#475569; /* Grauer Text auf hellem Grund (7:1) */
-      --slate-light:#94A3B8; --focus:#0B1F3A;
-    }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust:100%; }
-    body { font-family:'DM Sans', sans-serif; background:var(--off); color:var(--dark); line-height:1.55; overflow-x:hidden; min-height:100vh; display:flex; flex-direction:column; }
-    main { flex:1; width:100%; }
-    [hidden] { display:none !important; }
-    h1, h2, h3, p, li, td, th, a, label, legend, span { overflow-wrap:break-word; hyphens:auto; }
-    :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
-    .site-header, .site-footer, .skip-link { --focus:#FDE68A; }
-    .skip-link { position:absolute; left:1rem; top:-100px; z-index:1000; background:var(--navy); color:var(--white); padding:.75rem 1rem; border-radius:6px; font-weight:600; text-decoration:none; }
-    .skip-link:focus { top:.5rem; }
-    .visually-hidden { position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-
-    /* Header */
-    .site-header { background:var(--navy); position:sticky; top:0; z-index:50; border-bottom:1px solid rgba(255,255,255,.07); }
-    .site-nav { max-width:1100px; margin:0 auto; min-height:64px; padding:0 1rem; display:flex; align-items:center; gap:1rem; }
-    .nav-logo { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--white); text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
-    .nav-logo span { color:var(--teall); }
-    .nav-links { display:flex; gap:.25rem; margin-left:auto; list-style:none; flex-wrap:wrap; }
-    .nav-links a { color:#CBD5E1; text-decoration:none; font-size:.9375rem; font-weight:500; display:inline-flex; align-items:center; min-height:44px; padding:0 .75rem; border-radius:6px; }
-    .nav-links a:hover { color:var(--white); background:rgba(255,255,255,.06); }
-    .nav-links a[aria-current="page"] { color:var(--white); box-shadow:inset 0 -3px 0 var(--teall); }
-    .nav-toggle { display:none; margin-left:auto; width:44px; height:44px; border-radius:8px; cursor:pointer; background:transparent; border:1px solid rgba(255,255,255,.3); color:var(--white); align-items:center; justify-content:center; }
-    .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after { display:block; width:20px; height:2px; background:currentColor; border-radius:1px; position:relative; transition:transform .2s; }
-    .nav-toggle-bars::before, .nav-toggle-bars::after { content:''; position:absolute; left:0; }
-    .nav-toggle-bars::before { top:-6px; } .nav-toggle-bars::after { top:6px; }
-    .nav-toggle[aria-expanded="true"] .nav-toggle-bars { background:transparent; }
-    .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform:translateY(6px) rotate(45deg); }
-    .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform:translateY(-6px) rotate(-45deg); }
-    @media (max-width:820px) {
-      .js .nav-toggle { display:inline-flex; }
-      .js .nav-links { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; gap:0; background:var(--navy); padding:.25rem 1rem 1rem; box-shadow:0 16px 32px rgba(0,0,0,.35); border-bottom:1px solid rgba(255,255,255,.12); }
-      .js .nav-links.open { display:flex; }
-      .js .nav-links a { display:flex; min-height:48px; font-size:1rem; border-bottom:1px solid rgba(255,255,255,.08); border-radius:0; }
-      .js .nav-links a[aria-current="page"] { box-shadow:inset 4px 0 0 var(--teall); }
-    }
-
-    /* Seitenkopf */
-    .page-hero { background:var(--navy); color:var(--white); padding:2rem 1rem 2.25rem; }
-    .page-hero-inner { max-width:1100px; margin:0 auto; }
-    .page-hero h1 { font-family:'DM Serif Display',serif; font-weight:400; font-size:clamp(1.9rem,6vw,2.75rem); line-height:1.12; letter-spacing:-.02em; margin-bottom:.5rem; }
-    .page-hero p { color:#CBD5E1; font-size:1.0625rem; max-width:620px; }
-    .wrap { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 3rem; }
-
-    /* Hinweise */
-    .notice { border-radius:10px; padding:1rem 1.125rem; margin:0 0 1.25rem; border:1px solid var(--border); background:var(--white); font-size:.9375rem; }
-    .notice strong { display:block; margin-bottom:.15rem; }
-    .notice-info { background:#EFF6FF; border-color:#BFDBFE; color:#1E3A8A; }
-    .notice-warn { background:#FFFBEB; border-color:#FCD34D; color:#78350F; }
-    .notice-demo { background:#FEF3C7; border:2px dashed #B45309; color:#78350F; }
-    .notice a { color:inherit; }
-
-    /* Formularelemente */
-    .filters { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:1rem; display:grid; gap:.875rem; grid-template-columns:1fr; margin-bottom:1rem; }
-    @media (min-width:760px) { .filters { grid-template-columns:2fr 1fr 1fr 1fr; align-items:end; } .filters.f3 { grid-template-columns:2fr 1fr 1fr; } }
-    .field label, .field-label { display:block; font-weight:600; font-size:.875rem; margin-bottom:.3rem; color:var(--dark); }
-    input[type="search"], select { width:100%; min-height:48px; font:inherit; font-size:1rem; color:var(--dark); background:var(--white); border:1.5px solid #64748B; border-radius:8px; padding:.5rem .75rem; }
-    select { appearance:auto; }
-    input[type="search"]:focus-visible, select:focus-visible { outline:3px solid var(--focus); outline-offset:1px; border-color:var(--navy); }
-    .filter-bar { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin:0 0 1rem; }
-    .result-count { font-weight:600; color:var(--slate-text); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:44px; padding:.5rem 1.125rem; border-radius:8px; font:inherit; font-weight:600; font-size:.9375rem; cursor:pointer; text-decoration:none; border:1.5px solid transparent; transition:background .2s; }
-    .btn-primary { background:var(--teal-dark); color:var(--white); }
-    .btn-primary:hover { background:var(--teal-darker); }
-    .btn-secondary { background:var(--white); color:var(--teal-text); border-color:var(--teal-text); }
-    .btn-secondary:hover { background:#F0FDFA; }
-    .btn-link { background:transparent; color:var(--teal-text); padding-left:0; padding-right:0; text-decoration:underline; text-underline-offset:3px; border:0; }
-
-    /* Karten */
-    .grid { display:grid; gap:1rem; grid-template-columns:1fr; list-style:none; }
-    @media (min-width:640px) { .grid { grid-template-columns:repeat(2,1fr); } }
-    @media (min-width:1000px) { .grid { grid-template-columns:repeat(3,1fr); } }
-    .card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:1.125rem; display:flex; flex-direction:column; gap:.5rem; min-width:0; position:relative; }
-    .card:hover { border-color:#99F6E4; box-shadow:0 6px 20px rgba(11,31,58,.07); }
-    .card h2, .card h3 { font-size:1.125rem; line-height:1.3; color:var(--navy); }
-    .card h2 a, .card h3 a { color:inherit; text-decoration:none; }
-    .card h2 a::after, .card h3 a::after { content:''; position:absolute; inset:0; border-radius:12px; }
-    .card h2 a:focus-visible, .card h3 a:focus-visible { outline:none; }
-    .card:focus-within { outline:3px solid var(--focus); outline-offset:2px; }
-    .card p { color:var(--slate-text); font-size:.9375rem; }
-    .card-meta { display:flex; flex-wrap:wrap; gap:.375rem; }
-    .card-facts { display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.875rem; color:var(--dark); margin-top:auto; padding-top:.25rem; }
-    .card-facts span { white-space:nowrap; }
-    .card-more { color:var(--teal-text); font-weight:600; font-size:.9375rem; }
-    .chip { display:inline-block; font-size:.78rem; font-weight:600; padding:.2rem .6rem; border-radius:100px; background:#E6F4F1; color:#0B5F58; }
-    .chip-alt { background:#EEF2FF; color:#3730A3; }
-    .chip-warn { background:#FEF3C7; color:#78350F; }
-    .empty { background:var(--white); border:1px dashed #94A3B8; border-radius:12px; padding:1.5rem; text-align:center; color:var(--slate-text); }
-
-    /* Detail */
-    .back { margin-bottom:1rem; }
-    .detail { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1.25rem; }
-    @media (min-width:760px) { .detail { padding:2rem; } }
-    .detail h1 { font-family:'DM Serif Display',serif; font-weight:400; font-size:clamp(1.6rem,5.5vw,2.25rem); line-height:1.15; color:var(--navy); margin:.5rem 0; }
-    .detail h1:focus { outline:none; }
-    .detail h1:focus-visible { outline:3px solid var(--focus); }
-    .detail h2 { font-size:1.125rem; color:var(--navy); margin:1.5rem 0 .5rem; }
-    .detail p, .detail li { font-size:1rem; }
-    .detail ul { padding-left:1.25rem; }
-    .detail li { margin:.2rem 0; }
-    .lead { font-size:1.0625rem !important; color:var(--dark); }
-    .facts { display:grid; grid-template-columns:1fr; gap:.5rem; margin:1rem 0; }
-    @media (min-width:640px) { .facts { grid-template-columns:repeat(3,1fr); } }
-    .fact { background:var(--off); border-radius:10px; padding:.75rem .875rem; }
-    .fact-k { display:block; font-size:.8125rem; color:var(--slate-text); font-weight:600; }
-    .fact-v { display:block; font-weight:700; color:var(--navy); }
-    .table-wrap { overflow-x:auto; }
-    table { border-collapse:collapse; width:100%; max-width:460px; font-size:.9375rem; }
-    caption { text-align:left; font-weight:600; padding-bottom:.4rem; color:var(--dark); }
-    th, td { text-align:left; padding:.55rem .75rem; border-bottom:1px solid var(--border); }
-    th { background:var(--off); font-weight:600; }
-    td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .pending { color:var(--gold-text); font-weight:600; }
-    .small { font-size:.875rem !important; color:var(--slate-text); }
-    .source { font-size:.875rem; color:var(--slate-text); margin-top:.5rem; }
-    .source a, .detail a, .wrap a:not(.btn):not(.card-link) { color:var(--teal-text); text-underline-offset:3px; }
-    .dqr { display:inline-block; min-width:3.5rem; text-align:center; font-size:.78rem; font-weight:700; background:var(--navy); color:var(--white); border-radius:6px; padding:.1rem .4rem; margin-right:.4rem; }
-    .link-list { list-style:none; padding:0 !important; display:flex; flex-wrap:wrap; gap:.5rem; }
-    .link-list a { display:inline-flex; align-items:center; min-height:44px; padding:.25rem .875rem; border:1.5px solid var(--teal-text); border-radius:100px; text-decoration:none; font-weight:600; font-size:.9375rem; }
-    .link-list a:hover { background:#F0FDFA; }
-    .sources-box { margin-top:2rem; font-size:.875rem; color:var(--slate-text); }
-    .sources-box h2 { font-size:1rem; color:var(--dark); margin-bottom:.25rem; }
-    .sources-box ul { padding-left:1.25rem; }
-
-    /* Footer */
-    .site-footer { background:var(--navy); color:#CBD5E1; padding:2rem 1rem; margin-top:auto; }
-    .footer-inner { max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; }
-    .footer-inner p { font-size:.875rem; }
-    .footer-links { display:flex; flex-wrap:wrap; gap:0 1.25rem; list-style:none; }
-    .footer-links a { color:#E2E8F0; display:inline-flex; align-items:center; min-height:44px; font-size:.9375rem; text-underline-offset:3px; }
-    .footer-links a:hover { color:var(--white); }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior:auto; }
-      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
-    }
-    input::placeholder { color:#64748B; opacity:1; }
-    .grid > .empty { grid-column:1 / -1; }
-    .page-hero[hidden] { display:none !important; }
-    .share { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border); }
-    .detail ul.plain { list-style:none; padding-left:0; }
-    .detail ul.plain li { margin:.4rem 0; }
-    .grid > li > .card { height:100%; }
-    .source a, .sources-box a, .small a, .empty a { display:inline-flex; align-items:center; min-height:44px; }
-    .hint { margin:-.25rem 0 .75rem; }
-    /* S-006: Konto-Links, Hinweise, Merken, Vergleich, Begriffe */
-    .nav-links a.nav-cta { border:1.5px solid var(--teall); color:var(--white); margin-left:.25rem; }
-    .nav-links a.nav-cta:hover { background:rgba(94,234,212,.12); }
-    @media (max-width:820px) { .js .nav-links a.nav-cta { margin:.5rem 0 0; border-radius:8px; justify-content:center; } }
-    .notice p + p { margin-top:.4rem; }
-    .notice-alert { background:#FFF7ED; border:1px solid #FDBA74; border-left:5px solid #B45309; color:#7C2D12; }
-    .notice-alert strong { display:inline; }
-    .hinweis-box strong { display:inline; }
-    .info-foot { margin-top:2rem; }
-    .info-foot .sources-box { margin-top:1rem; }
-    .fn { font-size:.875rem; color:var(--slate-text); margin-top:.35rem; }
-    .vorl { color:var(--gold-text); font-weight:600; }
-    .merken { display:flex; flex-direction:column; align-items:flex-start; gap:.4rem; }
-    .merken-status { font-size:.875rem; color:var(--dark); }
-    .merken-status:empty { display:none; }
-    .btn-merken.is-gemerkt { background:#E6F4F1; }
-    .merk-icon { font-size:1.1em; line-height:1; }
-    .konto-hint { background:#F0FDFA; border:1px solid #99F6E4; border-radius:10px; padding:.625rem .875rem; color:var(--dark); font-size:.9375rem; }
-    .konto-hint a { color:var(--teal-text); font-weight:600; display:inline-flex; align-items:center; min-height:44px; }
-    .detail-actions { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-start; margin:1rem 0 .25rem; }
-    .card-actions { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:.25rem 1rem; align-items:center; margin-top:.25rem; }
-    .cmp { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; font-weight:600; font-size:.9375rem; color:var(--dark); cursor:pointer; }
-    .cmp input { width:20px; height:20px; accent-color:var(--teal-dark); margin:0; flex:none; }
-    .cmp:has(input:disabled) { color:var(--slate-text); cursor:not-allowed; }
-    .compare-bar { --focus:#FDE68A; position:sticky; bottom:0; z-index:20; margin-top:1rem; background:var(--navy); color:var(--white); border-radius:12px; padding:.625rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.25rem 1rem; box-shadow:0 -6px 24px rgba(11,31,58,.25); }
-    .compare-info { font-weight:600; font-size:.9375rem; }
-    .compare-actions { display:flex; flex-wrap:wrap; gap:.25rem .75rem; align-items:center; }
-    .compare-bar .btn-primary { background:var(--teall); color:var(--navy); }
-    .compare-bar .btn-primary:hover { background:#99F6E4; }
-    .compare-bar .btn-link { color:#FDE68A; }
-    .begriffe { margin:1rem 0 0; background:var(--off); border-radius:10px; padding:.25rem .875rem; font-size:.9375rem; }
-    .begriffe summary { cursor:pointer; font-weight:600; color:var(--teal-text); min-height:44px; display:flex; align-items:center; }
-    .begriffe dl { padding:.25rem 0 .75rem; }
-    .begriffe dt { font-weight:700; color:var(--navy); margin-top:.4rem; }
-    .begriffe dd { margin:0; color:var(--dark); }
-    .cross { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:1rem; margin:1rem 0 0; }
-    .cross h2 { font-size:1rem; color:var(--navy); margin-bottom:.5rem; }
-    .card-facts span.vorl, .card-facts span.wrap { white-space:normal; }
-    #compare-slot { display:contents; }
-    /* == Ende gemeinsame Optik == */
-    /* S-011: Filter auf dem Handy einklappbar (Suche bleibt sichtbar) */
-    .filter-toggle { display:none; }
-    .filter-more .hint { grid-column:1 / -1; margin:0; }
-    @media (min-width:760px) { .filter-more { display:contents; } }
-    @media (max-width:759px) {
-      .filter-more { display:grid; gap:.875rem; }
-      .js .filter-toggle { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:100%; min-height:48px; padding:.5rem .875rem; background:var(--off); border:1.5px solid #64748B; border-radius:10px; font:inherit; font-weight:600; color:var(--dark); cursor:pointer; text-align:left; }
-      .js .filter-toggle::after { content:'▾'; font-size:1.1em; }
-      .js .filter-toggle[aria-expanded="true"]::after { content:'▴'; }
-      .js .filter-more:not(.open) { display:none; }
-      .page-hero { padding:1.25rem 1rem 1.375rem; }
-      .page-hero p { font-size:1rem; }
-      .filters { padding:.75rem; gap:.625rem; margin-bottom:.5rem; }
-    }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <!-- Gemeinsame Optik der Inhaltsseiten (nach Tokens/Basis-CSS, D-002) -->
+  <link rel="stylesheet" href="css/edufy-inhalte.css" />
 </head>
-<body>
-<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<body class="ed-root">
+<a class="ed-skip" href="#main">Zum Inhalt springen</a>
 <!-- ED-SHELL:HEADER:START -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -304,38 +98,41 @@
 <!-- ED-SHELL:HEADER:END -->
 
 <main id="main" tabindex="-1">
-<div class="page-hero" id="hero">
-  <div class="page-hero-inner">
-    <h1>Studium entdecken</h1>
-    <p>Klassisch an der Hochschule oder dual mit Betrieb? Vergleiche Studiengänge nach Dauer, Zugang und Perspektiven – auch mit Ausbildungen. Ohne Anmeldung.</p>
+<div class="page-hero ed-hero" id="hero">
+  <div class="ed-container page-hero__inner">
+    <span class="ed-icon-tile page-hero__icon"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-studium"/></svg></span>
+    <div>
+      <h1>Studium entdecken</h1>
+      <p>Klassisch an der Hochschule oder dual mit Betrieb? Vergleiche Studiengänge nach Dauer, Zugang und Perspektiven – auch mit Ausbildungen. Ohne Anmeldung.</p>
+    </div>
   </div>
 </div>
-<div class="wrap">
+<div class="ed-container wrap">
   <div id="list-view">
     <form class="filters f3" id="filters" role="search" aria-label="Studiengänge durchsuchen und filtern">
       <div class="field">
-        <label for="q">Suche nach Studiengang, Thema oder Interesse</label>
-        <input type="search" id="q" name="q" placeholder="z. B. Informatik, Kinder, Menschen helfen" autocomplete="off" enterkeyhint="search" />
+        <label class="ed-label" for="q">Suche nach Studiengang, Thema oder Interesse</label>
+        <input class="ed-input" type="search" id="q" name="q" placeholder="z. B. Informatik, Kinder, Menschen helfen" autocomplete="off" enterkeyhint="search" />
       </div>
-      <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-more">Filter: Art, Bereich</button>
+      <button type="button" class="ed-btn ed-btn--secondary filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-more"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-filter"/></svg><span id="filter-toggle-label">Filter: Art, Bereich</span></button>
       <div class="filter-more" id="filter-more">
         <div class="field">
-          <label for="f-art">Art</label>
-          <select id="f-art" name="art" autocomplete="off"><option value="">Studium und duales Studium</option></select>
+          <label class="ed-label" for="f-art">Art</label>
+          <select class="ed-select" id="f-art" name="art" autocomplete="off"><option value="">Studium und duales Studium</option></select>
         </div>
         <div class="field">
-          <label for="f-bereich">Bereich</label>
-          <select id="f-bereich" name="bereich" autocomplete="off"><option value="">Alle Bereiche</option></select>
+          <label class="ed-label" for="f-bereich">Bereich</label>
+          <select class="ed-select" id="f-bereich" name="bereich" autocomplete="off"><option value="">Alle Bereiche</option></select>
         </div>
       </div>
     </form>
     <div class="filter-bar">
       <p class="result-count" id="count" aria-live="polite"></p>
-      <button type="button" class="btn btn-link" id="reset" hidden>Filter zurücksetzen</button>
+      <button type="button" class="ed-btn ed-btn--ghost" id="reset" hidden>Filter zurücksetzen</button>
     </div>
-    <div id="notfound" class="notice notice-warn" role="status" hidden></div>
+    <div id="notfound" class="ed-note ed-note--warn" role="status" hidden></div>
     <div id="status-box" hidden></div>
-    <ul class="grid" id="list"></ul>
+    <ul class="grid ed-grid ed-grid--3" id="list"></ul>
     <div id="cross" hidden></div>
     <div id="compare-slot"></div>
     <div id="sources"></div>
@@ -409,6 +206,7 @@
 <script src="js/schueler-konto.js"></script>
 <script>
 /* Gemeinsame Hilfsfunktionen der Content-Seiten (identisch in berufe/studium/foerderungen/navigator/vergleich.html).
+   Optik: Klassen aus css/edufy-base.css (ed-…) und css/edufy-inhalte.css, Icons aus assets/icons/sprite.svg.
    Regeln: keine Template-Literals mit Regex (CLAUDE.md Regel 3), Daten nur per textContent ins DOM.
    Ohne Anmeldung wird nichts gespeichert oder gesendet (kein Cookie, kein Storage, kein Tracking).
    Nur wer angemeldet ist und „Merken“ bzw. „Plan speichern“ nutzt, spricht über window.edufyKonto
@@ -453,6 +251,24 @@ var Edufy = (function () {
     return node;
   }
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+  /* Icon aus dem Sprite (dekorativ, aria-hidden) – SVG braucht createElementNS */
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function icon(name, cls) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'ed-icon' + (cls ? ' ' + cls : ''));
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', 'assets/icons/sprite.svg#ed-i-' + name);
+    svg.appendChild(use);
+    return svg;
+  }
+  /* Hinweisbox im Stil ed-note: Icon + Inhalt (variante: '', 'ok', 'warn', 'bad') */
+  function note(variante, iconName, children, attrs) {
+    var o = attrs || {};
+    o['class'] = 'ed-note' + (variante ? ' ed-note--' + variante : '') + (o['class'] ? ' ' + o['class'] : '');
+    return el(o.tag || 'div', Object.keys(o).reduce(function (a, k) { if (k !== 'tag') { a[k] = o[k]; } return a; }, {}), [icon(iconName), el('div', null, children)]);
+  }
 
   /* Nur https-Links aus den Daten zulassen */
   function safeUrl(u) {
@@ -466,7 +282,7 @@ var Edufy = (function () {
     var href = safeUrl(url);
     if (!href) { return null; }
     return el('a', { href: href, target: '_blank', rel: 'noopener noreferrer', class: cls || null }, [
-      text, el('span', { class: 'visually-hidden', text: ' (öffnet eine neue Seite)' })
+      text, el('span', { class: 'ed-visually-hidden', text: ' (öffnet eine neue Seite)' }), icon('extern', 'ed-icon--sm')
     ]);
   }
 
@@ -521,10 +337,10 @@ var Edufy = (function () {
     return ['jahr1', 'jahr2', 'jahr3', 'jahr4'].some(function (k, i) { return isNum(v[k]) && v[k] < t[i]; });
   }
   function mindestBox() {
-    return el('div', { class: 'notice notice-alert', role: 'note' }, [
+    return note('warn', 'warnung', [
       el('p', null, [el('strong', { text: 'Achtung:' }), ' ' + MINDEST_TEXT.slice('Achtung: '.length)]),
       el('p', { class: 'small', text: MINDEST_QUELLE })
-    ]);
+    ], { role: 'note', 'class': 'mindest-box' });
   }
 
   /* ---------- S-013: Art der Ausbildung und gesetzliches Minimum ohne Tarifwert ---------- */
@@ -555,13 +371,13 @@ var Edufy = (function () {
     var rows = [];
     for (var i = 0; i < n; i++) {
       rows.push(el('tr', null, [el('th', { scope: 'row', text: (i + 1) + '. Lehrjahr' })].concat(jahre.map(function (j) {
-        return el('td', { class: 'num', text: euro.format(MINDESTVERGUETUNG[j][i]) });
+        return el('td', { class: 'ed-num', text: euro.format(MINDESTVERGUETUNG[j][i]) });
       }))));
     }
     return [
-      el('div', { class: 'table-wrap' }, [el('table', null, [
-        el('caption', null, ['Gesetzliches Minimum pro Monat (brutto) ', el('span', { class: 'chip chip-warn', text: 'gesetzliches Minimum' })]),
-        el('thead', null, [el('tr', null, [el('th', { scope: 'col', text: 'Lehrjahr' })].concat(jahre.map(function (j) { return el('th', { scope: 'col', text: 'Beginn ' + j }); })))]),
+      el('div', { class: 'ed-table-wrap' }, [el('table', { class: 'ed-table' }, [
+        el('caption', null, ['Gesetzliches Minimum pro Monat (brutto) ', el('span', { class: 'ed-pill ed-pill--warn', text: 'gesetzliches Minimum' })]),
+        el('thead', null, [el('tr', null, [el('th', { scope: 'col', text: 'Lehrjahr' })].concat(jahre.map(function (j) { return el('th', { scope: 'col', class: 'ed-num', text: 'Beginn ' + j }); })))]),
         el('tbody', null, rows)
       ])]),
       el('p', { class: 'small', text: MINDEST_UNTERGRENZE }),
@@ -574,7 +390,7 @@ var Edufy = (function () {
     if (geprueft === true) { return 'geprueft'; }
     return zeigen ? 'vorlaeufig' : 'verborgen';
   }
-  function badgeVorlaeufig(text) { return el('span', { class: 'chip chip-warn', text: text || 'vorläufig' }); }
+  function badgeVorlaeufig(text) { return el('span', { class: 'ed-pill ed-pill--warn', text: text || 'vorläufig' }); }
 
   function findeGeprueft(o, acc) {
     if (Array.isArray(o)) { o.forEach(function (x) { findeGeprueft(x, acc); }); return acc; }
@@ -595,10 +411,10 @@ var Edufy = (function () {
 
   /* E-SC-1: Hinweisbox oberhalb der Quellenbox + Kopffeld hinweis_oeffentlich */
   function hinweisBox(data) {
-    return el('aside', { class: 'notice notice-info hinweis-box', 'aria-label': 'Gut zu wissen' }, [
-      el('p', null, [el('strong', { text: 'Gut zu wissen:' }), ' ' + HINWEIS_ALLGEMEIN]),
+    return note('', 'info', [
+      el('p', null, [el('strong', { class: 'ed-note__title', text: 'Gut zu wissen:' }), ' ' + HINWEIS_ALLGEMEIN]),
       data && data.hinweis_oeffentlich ? el('p', { text: str(data.hinweis_oeffentlich) }) : null
-    ]);
+    ], { tag: 'aside', 'class': 'hinweis-box', 'aria-label': 'Gut zu wissen' });
   }
 
   /* Quellenzeile: „Quelle: BIBB – Titel, Stand 10/2025“ + Link */
@@ -617,7 +433,7 @@ var Edufy = (function () {
     var hid = 'quellen-h' + (idSuffix ? '-' + idSuffix : '');
     var qs = arr(data && data.quellen);
     var box = el('section', { class: 'sources-box', 'aria-labelledby': hid }, [
-      el('h2', { id: hid, text: 'Quellen und Stand' }),
+      el('h2', { id: hid }, [icon('abschluss'), 'Quellen und Stand']),
       inhaltGeprueft(data)
         ? (data.stand ? el('p', { text: 'Stand der Inhalte: ' + standText(data.stand) }) : null)
         : el('p', { text: STAND_UNGEPRUEFT })
@@ -665,7 +481,7 @@ var Edufy = (function () {
     if (!found.length) { return null; }
     var dl = el('dl');
     found.forEach(function (b) { dl.appendChild(el('dt', { text: b.name })); dl.appendChild(el('dd', { text: b.text })); });
-    return el('details', { class: 'begriffe' }, [el('summary', { text: 'Begriffe kurz erklärt (' + found.map(function (b) { return b.name.split(' (')[0]; }).join(', ') + ')' }), dl]);
+    return el('details', { class: 'ed-details begriffe' }, [el('summary', { text: 'Begriffe kurz erklärt (' + found.map(function (b) { return b.name.split(' (')[0]; }).join(', ') + ')' }), dl]);
   }
 
   /* ---------- Suche: ganze Wortanfänge statt Teilstrings ---------- */
@@ -730,9 +546,9 @@ var Edufy = (function () {
   /* Vergleichsleiste für Listen (Checkbox je Karte + Leiste mit Link) */
   function vergleichsLeiste(typ, sel, onChange) {
     var info = el('p', { class: 'compare-info', 'aria-live': 'polite' });
-    var link = el('a', { class: 'btn btn-primary', href: '#', text: 'Vergleichen' });
-    var leeren = el('button', { type: 'button', class: 'btn btn-link', text: 'Auswahl leeren' });
-    var bar = el('div', { class: 'compare-bar', role: 'region', 'aria-label': 'Auswahl zum Vergleichen', hidden: true }, [info, el('div', { class: 'compare-actions' }, [link, leeren])]);
+    var link = el('a', { class: 'ed-btn ed-btn--accent', href: '#' }, [icon('vergleich'), 'Vergleichen']);
+    var leeren = el('button', { type: 'button', class: 'ed-btn ed-btn--ghost', text: 'Auswahl leeren' });
+    var bar = el('div', { class: 'compare-bar ed-on-dark', role: 'region', 'aria-label': 'Auswahl zum Vergleichen', hidden: true }, [info, el('div', { class: 'compare-actions' }, [link, leeren])]);
     function update() {
       var n = auswahlAnzahl(sel);
       bar.hidden = n === 0;
@@ -752,7 +568,7 @@ var Edufy = (function () {
         } else if (!cb.checked && i !== -1) { sel[typ].splice(i, 1); }
         update(); onChange(id);
       });
-      return el('label', { class: 'cmp' }, [cb, 'Vergleichen', el('span', { class: 'visually-hidden', text: ': ' + name })]);
+      return el('label', { class: 'cmp' }, [cb, 'Vergleichen', el('span', { class: 'ed-visually-hidden', text: ': ' + name })]);
     }
     /* Checkboxen aktualisieren, ohne die Liste neu zu zeichnen (Fokus bleibt erhalten) */
     function sync(root) {
@@ -803,13 +619,13 @@ var Edufy = (function () {
     } catch (e) { return Promise.reject(e); }
   }
   function anmeldeHinweis(text) {
-    return el('div', { class: 'konto-hint' }, [
+    return note('', 'nutzer', [
       el('p', null, [el('strong', { text: text })]),
       el('p', null, [
         el('a', { href: LINK_LOGIN, text: 'Anmelden' }), ' oder ',
         el('a', { href: LINK_REGISTER, text: 'kostenloses Konto anlegen' })
       ])
-    ]);
+    ], { 'class': 'konto-hint' });
   }
   var FEHLER_TEXT = 'Das hat leider nicht geklappt. Versuch es später noch einmal.';
   var FEHLER_CODES = {
@@ -837,15 +653,13 @@ var Edufy = (function () {
   /* Merken-Button: typ 'beruf' | 'studium' | 'foerderung' */
   function merkButton(typ, refId, name) {
     var label = el('span', { text: 'Merken' });
-    var icon = el('span', { 'aria-hidden': 'true', class: 'merk-icon', text: '☆' });
-    var btn = el('button', { type: 'button', class: 'btn btn-secondary btn-merken' }, [icon, label]);
+    var btn = el('button', { type: 'button', class: 'ed-btn ed-btn--secondary btn-merken' }, [icon('merken'), label]);
     var status = el('div', { class: 'merken-status', role: 'status' });
     var gemerkt = false, busy = false;
-    btn.appendChild(el('span', { class: 'visually-hidden', text: ': ' + name }));
+    btn.appendChild(el('span', { class: 'ed-visually-hidden', text: ': ' + name }));
     function zeigen(v) {
       gemerkt = !!v;
       label.textContent = gemerkt ? 'Von der Merkliste entfernen' : 'Merken';
-      icon.textContent = gemerkt ? '★' : '☆';
       btn.classList.toggle('is-gemerkt', gemerkt);
     }
     konto().then(function (k) {
@@ -872,7 +686,7 @@ var Edufy = (function () {
 
   /* Plan speichern (Navigator): getPlan() → { titel, weg_id, auswahl, schritte } */
   function planButton(getPlan, name) {
-    var btn = el('button', { type: 'button', class: 'btn btn-secondary' }, ['Als meinen Plan speichern', el('span', { class: 'visually-hidden', text: ': ' + name })]);
+    var btn = el('button', { type: 'button', class: 'ed-btn ed-btn--secondary' }, [icon('plan'), 'Als meinen Plan speichern', el('span', { class: 'ed-visually-hidden', text: ': ' + name })]);
     var status = el('div', { class: 'merken-status', role: 'status' });
     var busy = false;
     btn.addEventListener('click', function () {
@@ -926,11 +740,11 @@ var Edufy = (function () {
       var keep = document.querySelectorAll('a[data-keep-qs]');
       for (var k = 0; k < keep.length; k++) { keep[k].setAttribute('href', keep[k].getAttribute('href') + QS); }
       var main = document.getElementById('main');
-      main.insertBefore(el('div', { class: 'wrap', style: 'padding-bottom:0' }, [
-        el('div', { class: 'notice notice-demo', role: 'note' }, [
-          el('strong', { text: 'Beispieldaten – nur für die Entwicklung' }),
+      main.insertBefore(el('div', { class: 'ed-container wrap demo-wrap' }, [
+        note('warn', 'warnung', [
+          el('strong', { class: 'ed-note__title', text: 'Beispieldaten – nur für die Entwicklung' }),
           'Du siehst Testdaten aus data/_beispiel/. Die Angaben sind nicht echt und nicht geprüft.'
-        ])
+        ], { role: 'note', 'class': 'notice-demo' })
       ]), main.firstChild);
     }
     var toggle = document.querySelector('.nav-toggle');
@@ -951,7 +765,7 @@ var Edufy = (function () {
 
   return {
     BEISPIEL: BEISPIEL, QS: QS, BEREICHE: BEREICHE, MAX_VERGLEICH: MAX_VERGLEICH, VORLAEUFIG_TEXT: VORLAEUFIG_TEXT,
-    str: str, arr: arr, isNum: isNum, isId: isId, norm: norm, el: el, clear: clear,
+    str: str, arr: arr, isNum: isNum, isId: isId, norm: norm, el: el, clear: clear, icon: icon, note: note,
     safeUrl: safeUrl, externalLink: externalLink, formatEuro: formatEuro, yearsText: yearsText,
     durationText: durationText, semText: semText, standText: standText, sourceNode: sourceNode, sourcesBox: sourcesBox,
     studiumGeld: studiumGeld, hinweisBox: hinweisBox, inhaltGeprueft: inhaltGeprueft, tarifText: tarifText, unterMindest: unterMindest,
@@ -1054,7 +868,7 @@ var Edufy = (function () {
     count.textContent = res.length === 1 ? '1 Studiengang gefunden' : res.length + ' Studiengänge gefunden';
     resetBtn.hidden = !(hasQ || fArt.value || fBereich.value);
     var aktiv = [fArt, fBereich].filter(function (s) { return !!s.value; }).length;
-    filterToggle.textContent = 'Filter: Art, Bereich' + (aktiv ? ' (' + aktiv + ' aktiv)' : '');
+    $('filter-toggle-label').textContent = 'Filter: Art, Bereich' + (aktiv ? ' (' + aktiv + ' aktiv)' : '');
     renderCross(q);
   }
 
@@ -1077,21 +891,21 @@ var Edufy = (function () {
 
   function chips(s) {
     var c = [];
-    if (s.art) { c.push(el('span', { class: s.art === 'Duales Studium' ? 'chip chip-alt' : 'chip', text: s.art })); }
-    if (s.bereich) { c.push(el('span', { class: 'chip', text: s.bereich })); }
-    return c.length ? el('div', { class: 'card-meta' }, c) : null;
+    if (s.art) { c.push(el('span', { class: 'ed-bubble ed-bubble--studium' }, [E.icon(s.art === 'Duales Studium' ? 'praxis' : 'studium'), s.art])); }
+    if (s.bereich) { c.push(el('span', { class: 'ed-bubble', text: s.bereich })); }
+    return c.length ? el('div', { class: 'bubbles' }, c) : null;
   }
 
   function card(s) {
-    return el('li', { class: 'card' }, [
+    return el('li', { class: 'ed-card ed-card--link' }, [
       chips(s),
-      el('h2', null, [el('a', { href: '#' + s.id, id: 'card-' + s.id, text: s.name })]),
-      s.kurz ? el('p', { text: s.kurz }) : null,
-      el('div', { class: 'card-facts' }, [
-        E.isNum(s.dauer_semester) ? el('span', { text: 'Dauer: ' + s.dauer_semester + ' Semester' }) : null
+      el('h2', { class: 'ed-card__title' }, [el('a', { class: 'ed-card__stretch', href: '#' + s.id, id: 'card-' + s.id, text: s.name })]),
+      s.kurz ? el('p', { class: 'ed-card__text', text: s.kurz }) : null,
+      el('ul', { class: 'ed-card__meta' }, [
+        E.isNum(s.dauer_semester) ? el('li', null, [E.icon('dauer', 'ed-icon--sm'), el('span', { text: 'Dauer: ' + s.dauer_semester + ' Semester' })]) : null
       ]),
-      el('span', { class: 'card-more', 'aria-hidden': 'true', text: 'Mehr erfahren →' }),
-      el('div', { class: 'card-actions' }, [leiste.checkbox(s.id, s.name)])
+      el('span', { class: 'card-more', 'aria-hidden': 'true' }, ['Mehr erfahren', E.icon('pfeil-rechts', 'ed-icon--sm')]),
+      el('div', { class: 'ed-card__foot' }, [leiste.checkbox(s.id, s.name)])
     ]);
   }
 
@@ -1137,7 +951,7 @@ var Edufy = (function () {
     notfound.hidden = true;
     E.clear(detailView);
     detailView.appendChild(el('div', { class: 'back' }, [
-      el('button', { type: 'button', class: 'btn btn-secondary', id: 'back-btn', text: '← Alle Studiengänge' })
+      el('button', { type: 'button', class: 'ed-btn ed-btn--secondary', id: 'back-btn' }, [E.icon('pfeil-links'), 'Alle Studiengänge'])
     ]));
     detailView.appendChild(buildDetail(s));
     $('back-btn').addEventListener('click', goList);
@@ -1147,8 +961,8 @@ var Edufy = (function () {
     $('detail-title').focus({ preventScroll: true });
   }
 
-  function fact(k, v) {
-    return el('div', { class: 'fact' }, [el('span', { class: 'fact-k', text: k }), el('span', { class: 'fact-v', text: v })]);
+  function fact(k, v, ic) {
+    return el('div', { class: 'fact' }, [el('span', { class: 'fact-k' }, [ic ? E.icon(ic, 'ed-icon--sm') : null, k]), el('span', { class: 'fact-v', text: v })]);
   }
   function section(title, children) { return el('section', null, [el('h2', { text: title })].concat(children)); }
 
@@ -1158,10 +972,10 @@ var Edufy = (function () {
       el('h1', { id: 'detail-title', tabindex: '-1', text: s.name }),
       s.kurz ? el('p', { class: 'lead', text: s.kurz }) : null,
       el('div', { class: 'detail-actions' }, [E.merkButton('studium', s.id, s.name)]),
-      el('div', { class: 'facts' }, [
-        fact('Art', E.str(s.art) || 'keine Angabe'),
-        fact('Regelstudienzeit', E.semText(s.dauer_semester) || 'keine Angabe'),
-        fact('Bereich', E.str(s.bereich) || 'keine Angabe')
+      el('div', { class: 'facts facts--3' }, [
+        fact('Art', E.str(s.art) || 'keine Angabe', 'studium'),
+        fact('Regelstudienzeit', E.semText(s.dauer_semester) || 'keine Angabe', 'dauer'),
+        fact('Bereich', E.str(s.bereich) || 'keine Angabe', 'interesse')
       ]),
       s.hinweis_oeffentlich ? el('p', { class: 'small', text: E.str(s.hinweis_oeffentlich) }) : null
     ];
@@ -1198,7 +1012,7 @@ var Edufy = (function () {
 
   function shareBox(name) {
     var status = el('span', { class: 'small', role: 'status' });
-    var btn = el('button', { type: 'button', class: 'btn btn-secondary', text: 'Link teilen' });
+    var btn = el('button', { type: 'button', class: 'ed-btn ed-btn--secondary' }, [E.icon('teilen'), 'Link teilen']);
     btn.addEventListener('click', function () {
       var url = window.location.href;
       if (navigator.share) { navigator.share({ title: name + ' – Edufy', url: url }).catch(function () {}); return; }

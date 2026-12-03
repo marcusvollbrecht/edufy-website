@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="ed-legacy">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,130 +7,16 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="description" content="Leg dir dein kostenloses Edufy-Konto an: Berufe, Studium und Förderungen merken, vergleichen und deinen Weg planen. In etwa 2 Minuten erledigt." />
   <meta name="robots" content="noindex" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
-      --white: #FFFFFF; --off: #F8FAFC;
-      --text: #1E293B; --muted: #475569; --on-dark: #94A3B8; --border: #CBD5E1;
-      --error: #B91C1C; --error-bg: #FEF2F2; --ok-bg: #ECFDF5; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
-      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-    }
-    [hidden] { display: none !important; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-    a { color: var(--teal); }
-    a:hover { color: var(--teal-dark); }
-    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
-    .skip:focus { left: 1rem; top: 1rem; }
-
-    .site-header { background: var(--navy); padding: 0 1rem; }
-    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
-    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-    .logo span { color: var(--teall); }
-    .site-header a.header-link { color: var(--on-dark); text-decoration: none; font-size: .9375rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
-    .site-header a.header-link:hover { color: var(--white); text-decoration: underline; }
-    .site-header :focus-visible { outline-color: var(--teall); }
-
-    main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 6vw, 2.4rem); line-height: 1.15; color: var(--navy); margin-bottom: .75rem; }
-    .lead { color: var(--muted); margin-bottom: 1.25rem; }
-    .trust { list-style: none; display: grid; gap: .5rem; margin-bottom: 1.5rem; }
-    .trust li { display: flex; gap: .6rem; align-items: flex-start; }
-    .trust li::before { content: '✓'; color: var(--teal); font-weight: 700; flex: 0 0 auto; }
-
-    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
-    .notice:focus { outline: none; }
-    .notice:focus-visible { outline: 3px solid var(--teal); }
-    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
-    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
-    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
-    .notice strong { display: block; margin-bottom: .25rem; }
-    .notice ul, .notice ol { margin: .4rem 0 0 1.2rem; }
-    .notice li { margin-bottom: .25rem; }
-    .notice p { margin-top: .5rem; }
-    .notice a { color: inherit; font-weight: 600; }
-
-    .progress { margin-bottom: 1.25rem; }
-    .progress-label { font-weight: 600; color: var(--navy); margin-bottom: .5rem; }
-    .progress-bar { height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
-    .progress-bar span { display: block; height: 100%; background: var(--teal); border-radius: 100px; width: 33%; }
-    .progress-hint { font-size: .9375rem; color: var(--muted); margin-top: .4rem; }
-    .nutzen { background: var(--white); border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; }
-    .nutzen h2 { font-size: 1.0625rem; color: var(--navy); margin-bottom: .35rem; }
-    .nutzen ul { margin-left: 1.2rem; }
-
-    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); }
-    .step h2 { font-size: 1.375rem; color: var(--navy); margin-bottom: .35rem; line-height: 1.3; }
-    .step h2:focus { outline: none; }
-    .step h2:focus-visible { outline: 3px solid var(--teal); }
-    .step-intro { color: var(--muted); margin-bottom: 1.25rem; }
-    .field { margin-bottom: 1.1rem; }
-    .field > label, .field legend { display: block; font-weight: 600; margin-bottom: .3rem; color: var(--text); }
-    .opt { font-weight: 400; color: var(--muted); }
-    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
-    input[type="text"], input[type="email"], input[type="password"], select {
-      width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text);
-      background: var(--white); border: 2px solid #64748B; border-radius: 8px;
-    }
-    select { appearance: auto; }
-    input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
-    input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--error); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
-    .row-plz { display: grid; grid-template-columns: 2fr 1fr; gap: 0 1rem; }
-    fieldset { border: 0; min-width: 0; }
-    .choice { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .5rem 0; cursor: pointer; font-weight: 400; }
-    .choice input { width: 24px; height: 24px; margin-top: .15rem; flex: 0 0 auto; accent-color: var(--teal); cursor: pointer; }
-    .err { display: block; color: var(--error); font-weight: 600; font-size: .9375rem; margin-top: .3rem; }
-    .err:empty { display: none; }
-    .err::before { content: '⚠ '; }
-    .err:empty::before { content: ''; }
-    .einladung-feld { background: var(--info-bg); border: 1px solid #99F6E4; border-radius: 10px; padding: .9rem 1rem; margin-bottom: 1.1rem; color: #134E4A; }
-    .einladung-feld legend { float: left; width: 100%; font-weight: 700; color: #134E4A; padding: 0; margin-bottom: .25rem; }
-    .einladung-feld legend + * { clear: both; }
-    .einladung-feld .hint { color: #134E4A; margin: .35rem 0 0; }
-    .einladung-feld .choice { font-weight: 600; }
-    .ds-hinweis { background: var(--off); border: 1px solid #E2E8F0; border-radius: 10px; padding: .9rem 1rem; font-size: .9375rem; }
-    .ds-hinweis strong { color: var(--navy); }
-    .ds-hinweis ul { margin: .35rem 0 .35rem 1.2rem; }
-
-    .actions { display: flex; gap: .75rem; justify-content: space-between; flex-wrap: wrap; margin-top: 1.5rem; }
-    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.5rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-    .btn-primary { background: var(--teal); color: var(--white); }
-    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
-    .btn-primary[disabled] { background: #64748B; cursor: wait; }
-    .btn-secondary { background: var(--white); color: var(--navy); border-color: #64748B; }
-    .btn-secondary:hover { border-color: var(--navy); }
-    .btn-link { background: none; border: 0; color: inherit; text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0; }
-    .actions .spacer { flex: 1; }
-
-    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
-    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
-    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
-    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-    footer a:hover { color: var(--white); }
-    footer :focus-visible { outline-color: var(--teall); }
-
-    @media (max-width: 560px) {
-      main { padding-top: 1.25rem; }
-      .card { padding: 1.1rem; }
-      .row-2, .row-plz { grid-template-columns: 1fr; }
-      .actions .btn { flex: 1 1 100%; }
-      .actions .spacer { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <link rel="stylesheet" href="css/edufy-konto.css">
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<body class="ed-root">
+  <a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
   <!-- ED-SHELL:HEADER:START -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -203,46 +89,61 @@
 </header>
 <!-- ED-SHELL:HEADER:END -->
 
-  <main id="inhalt">
-    <h1>Dein kostenloses Edufy-Konto</h1>
-    <p class="lead">Ansehen kannst du alles auch ohne Konto. Mit Konto behältst du den Überblick. Das Anlegen dauert etwa 2 Minuten.</p>
-    <section class="nutzen" aria-labelledby="h-nutzen">
-      <h2 id="h-nutzen">Das bringt dir dein Konto heute</h2>
-      <ul>
-        <li>Berufe, Studiengänge und Förderungen auf deine <strong>Merkliste</strong> setzen</li>
-        <li>gemerkte Berufe und Studiengänge <strong>nebeneinander vergleichen</strong></li>
-        <li>bis zu 3 <strong>persönliche Pläne</strong> mit Schritten, Terminen und Notizen</li>
+  <main id="inhalt" class="konto">
+    <div class="konto-kopf">
+      <span class="ed-eyebrow">Schülerkonto</span>
+      <h1>Dein kostenloses Edufy-Konto</h1>
+      <p class="ed-lead">Ansehen kannst du alles auch ohne Konto. Mit Konto behältst du den Überblick. Das Anlegen dauert etwa 2 Minuten.</p>
+    </div>
+    <section class="ed-card" aria-labelledby="h-nutzen">
+      <h2 id="h-nutzen" class="ed-card__title">Das bringt dir dein Konto heute</h2>
+      <ul class="konto-haken">
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-merken"/></svg><span>Berufe, Studiengänge und Förderungen auf deine <strong>Merkliste</strong> setzen</span></li>
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-vergleich"/></svg><span>gemerkte Berufe und Studiengänge <strong>nebeneinander vergleichen</strong></span></li>
+        <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-plan"/></svg><span>bis zu 3 <strong>persönliche Pläne</strong> mit Schritten, Terminen und Notizen</span></li>
       </ul>
     </section>
-    <ul class="trust">
-      <li><span><strong>Kostenlos:</strong> Für Schülerinnen und Schüler kostet Edufy nichts.</span></li>
-      <li><span><strong>Wenig Daten:</strong> Wir fragen nur deinen Vornamen, Geburtsmonat und -jahr, Klasse, Schulform und deine E-Mail-Adresse. Keinen Nachnamen, keine Adresse, keine Noten.</span></li>
-      <li><span><strong>Unternehmen sehen dich nicht:</strong> Unternehmen bekommen von uns keine Daten über dich. Kontakt zu Unternehmen gibt es bei Edufy noch nicht – und später nur, wenn du ihn selbst startest.</span></li>
-      <li><span><strong>Unter 16?</strong> Dann fragen wir deine Eltern kurz per E-Mail, ob sie einverstanden sind. Du kannst trotzdem sofort loslegen.</span></li>
-    </ul>
-    <p style="margin-bottom:1.25rem"><a href="datenschutz.html#kurz-fuer-schueler">Datenschutz kurz erklärt</a></p>
+    <div class="ed-note ed-note--ok" role="note">
+      <div>
+        <ul class="konto-haken">
+          <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Kostenlos:</strong> Für Schülerinnen und Schüler kostet Edufy nichts.</span></li>
+          <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Wenig Daten:</strong> Wir fragen nur deinen Vornamen, Geburtsmonat und -jahr, Klasse, Schulform und deine E-Mail-Adresse. Keinen Nachnamen, keine Adresse, keine Noten.</span></li>
+          <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Unternehmen sehen dich nicht:</strong> Unternehmen bekommen von uns keine Daten über dich. Kontakt zu Unternehmen gibt es bei Edufy noch nicht – und später nur, wenn du ihn selbst startest.</span></li>
+          <li><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-haken"/></svg><span><strong>Unter 16?</strong> Dann fragen wir deine Eltern kurz per E-Mail, ob sie einverstanden sind. Du kannst trotzdem sofort loslegen.</span></li>
+        </ul>
+        <p><a href="datenschutz.html#kurz-fuer-schueler">Datenschutz kurz erklärt</a></p>
+      </div>
+    </div>
 
-    <div id="config-warning" class="notice notice-warn" role="status" hidden>
+    <div id="config-warning" class="ed-note ed-note--warn" role="status" hidden>
       <strong>Hinweis: Das Anlegen von Konten ist gerade noch nicht freigeschaltet.</strong>
       Du kannst das Formular schon ansehen, aber noch nicht absenden. Fragen? Schreib uns: <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>.
     </div>
 
-    <div id="einladung-hinweis" class="notice notice-info" role="status" hidden></div>
+    <div id="einladung-hinweis" class="ed-note ed-note--info" role="status" hidden></div>
 
-    <div class="progress" role="group" aria-label="Fortschritt">
-      <p class="progress-label" id="progress-label" aria-live="polite">Schritt 1 von 3: Über dich</p>
-      <div class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></div>
-      <p class="progress-hint" id="progress-hint">3 Schritte. Wenn du unter 16 bist, kommt vor dem letzten Schritt ein kurzer Zwischenschritt für deine Eltern dazu.</p>
-    </div>
+    <form id="wizard" class="ed-card ed-card--raised konto-wizard" novalidate>
+      <div class="konto-fortschritt" role="group" aria-label="Fortschritt">
+        <ol class="ed-steps" id="wizard-steps" aria-hidden="true">
+          <li data-schritt="ich" aria-current="step"><span class="ed-steps__label">Über dich</span></li>
+          <li data-schritt="schule"><span class="ed-steps__label">Deine Schule</span></li>
+          <li data-schritt="eltern" class="konto-steps__zwischen" hidden><span class="ed-steps__label">Deine Eltern</span></li>
+          <li data-schritt="zugang"><span class="ed-steps__label">Dein Zugang</span></li>
+        </ol>
+        <p class="konto-fortschritt__label" id="progress-label" aria-live="polite">Schritt 1 von 3: Über dich</p>
+        <div class="ed-progress" aria-hidden="true"><div class="ed-progress__bar"><span id="progress-fill" style="width:33%"></span></div></div>
+        <p class="ed-hint" id="progress-hint">3 Schritte. Wenn du unter 16 bist, kommt vor dem letzten Schritt ein kurzer Zwischenschritt für deine Eltern dazu.</p>
+      </div>
 
-    <form id="wizard" class="card" novalidate>
-      <div id="error-summary" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+      <div id="error-summary" class="ed-note ed-note--bad" role="alert" tabindex="-1" hidden></div>
 
       <!-- Schritt: Über dich -->
-      <section class="step" data-step="ich" aria-labelledby="h-ich">
+      <section class="konto-schritt" data-step="ich" aria-labelledby="h-ich">
         <h2 id="h-ich" tabindex="-1">Erzähl uns kurz von dir</h2>
-        <p class="step-intro">Deinen Vornamen brauchen wir für die Begrüßung. Dein Alter brauchen wir, weil bei unter 16-Jährigen die Eltern zustimmen müssen.</p>
-        <div id="too-young" class="notice notice-info" role="alert" tabindex="-1" hidden>
+        <p class="ed-muted">Deinen Vornamen brauchen wir für die Begrüßung. Dein Alter brauchen wir, weil bei unter 16-Jährigen die Eltern zustimmen müssen.</p>
+        <div id="too-young" class="ed-note" role="alert" tabindex="-1" hidden>
+          <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-info"/></svg>
+          <div>
           <strong>Ein eigenes Konto gibt es ab 12 Jahren.</strong>
           Schön, dass du dich schon für Berufe interessierst! Ohne Konto kannst du dir trotzdem alles ansehen:
           <ul>
@@ -250,19 +151,20 @@
             <li><a href="studium.html">Studiengänge ansehen</a></li>
             <li><a href="navigator.html">Bildungswege ausprobieren</a></li>
           </ul>
+          </div>
         </div>
-        <div class="field">
-          <label for="vorname">Vorname</label>
-          <input type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="50" required aria-describedby="vorname-err" />
-          <span class="err" id="vorname-err"></span>
+        <div class="ed-field">
+          <label class="ed-label" for="vorname">Vorname</label>
+          <input class="ed-input" type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="50" required aria-describedby="vorname-err" />
+          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="vorname-err"></span></span>
         </div>
-        <fieldset class="field" aria-describedby="geburt-hint geburt-err">
+        <fieldset class="ed-fieldset" aria-describedby="geburt-hint geburt-err">
           <legend>Wann bist du geboren?</legend>
-          <span class="hint" id="geburt-hint">Monat und Jahr reichen – den Tag brauchen wir nicht.</span>
-          <div class="row-2">
-            <div class="field">
-              <label for="geburtsmonat">Monat</label>
-              <select id="geburtsmonat" name="geburtsmonat" autocomplete="bday-month" required>
+          <p class="ed-hint" id="geburt-hint">Monat und Jahr reichen – den Tag brauchen wir nicht.</p>
+          <div class="konto-zeile konto-zeile--2">
+            <div class="ed-field">
+              <label class="ed-label" for="geburtsmonat">Monat</label>
+              <select class="ed-select" id="geburtsmonat" name="geburtsmonat" autocomplete="bday-month" required>
                 <option value="">Bitte wählen</option>
                 <option value="1">Januar</option><option value="2">Februar</option><option value="3">März</option>
                 <option value="4">April</option><option value="5">Mai</option><option value="6">Juni</option>
@@ -270,36 +172,36 @@
                 <option value="10">Oktober</option><option value="11">November</option><option value="12">Dezember</option>
               </select>
             </div>
-            <div class="field">
-              <label for="geburtsjahr">Jahr</label>
-              <select id="geburtsjahr" name="geburtsjahr" autocomplete="bday-year" required>
+            <div class="ed-field">
+              <label class="ed-label" for="geburtsjahr">Jahr</label>
+              <select class="ed-select" id="geburtsjahr" name="geburtsjahr" autocomplete="bday-year" required>
                 <option value="">Bitte wählen</option>
               </select>
             </div>
           </div>
-          <span class="err" id="geburt-err"></span>
+          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="geburt-err"></span></span>
         </fieldset>
       </section>
 
       <!-- Schritt: Schule -->
-      <section class="step" data-step="schule" aria-labelledby="h-schule" hidden>
+      <section class="konto-schritt" data-step="schule" aria-labelledby="h-schule" hidden>
         <h2 id="h-schule" tabindex="-1">Deine Schule</h2>
-        <p class="step-intro">Damit wir dir passende Inhalte zeigen können, zum Beispiel Bildungswege für deine Schulform. Bist du schon fertig mit der Schule, gib bei „Schulform“ deine letzte Schule an.</p>
-        <div class="row-2">
-          <div class="field">
-            <label for="klassenstufe">Klasse</label>
-            <select id="klassenstufe" name="klassenstufe" autocomplete="off" required aria-describedby="klassenstufe-err">
+        <p class="ed-muted">Damit wir dir passende Inhalte zeigen können, zum Beispiel Bildungswege für deine Schulform. Bist du schon fertig mit der Schule, gib bei „Schulform“ deine letzte Schule an.</p>
+        <div class="konto-zeile konto-zeile--2">
+          <div class="ed-field">
+            <label class="ed-label" for="klassenstufe">Klasse</label>
+            <select class="ed-select" id="klassenstufe" name="klassenstufe" autocomplete="off" required aria-describedby="klassenstufe-err">
               <option value="">Bitte wählen</option>
               <option value="5">5</option><option value="6">6</option><option value="7">7</option>
               <option value="8">8</option><option value="9">9</option><option value="10">10</option>
               <option value="11">11</option><option value="12">12</option><option value="13">13</option>
               <option value="fertig">Ich bin schon fertig mit der Schule</option>
             </select>
-            <span class="err" id="klassenstufe-err"></span>
+            <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="klassenstufe-err"></span></span>
           </div>
-          <div class="field">
-            <label for="schulform">Schulform</label>
-            <select id="schulform" name="schulform" autocomplete="off" required aria-describedby="schulform-err">
+          <div class="ed-field">
+            <label class="ed-label" for="schulform">Schulform</label>
+            <select class="ed-select" id="schulform" name="schulform" autocomplete="off" required aria-describedby="schulform-err">
               <option value="">Bitte wählen</option>
               <option value="hauptschule">Hauptschule / Mittelschule</option>
               <option value="realschule">Realschule</option>
@@ -314,37 +216,39 @@
               <option value="berufliches_gymnasium">Berufliches Gymnasium / Fachgymnasium</option>
               <option value="sonstige">Andere Schulform</option>
             </select>
-            <span class="err" id="schulform-err"></span>
+            <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="schulform-err"></span></span>
           </div>
         </div>
-        <p class="notice notice-info" id="klasse-hinweis" role="status" hidden></p>
+        <p class="ed-note ed-note--warn" id="klasse-hinweis" role="status" hidden></p>
         <!-- S-015: nur bei gültigem Einladungslink (#schule=<id>) -->
-        <fieldset class="einladung-feld" id="einladung-feld" hidden>
+        <fieldset class="ed-fieldset konto-einladung" id="einladung-feld" hidden>
           <legend id="einladung-frage">Du registrierst dich über die Einladung deiner Schule. Richtig?</legend>
-          <label class="choice"><input type="checkbox" id="schule_zuordnen" name="schule_zuordnen" checked aria-describedby="einladung-erklaerung" /> <span id="einladung-label">Ja, das ist meine Schule. Ordne mein Konto ihr zu.</span></label>
-          <p class="hint" id="einladung-erklaerung">Die Schule und ihr Förderverein bekommen von uns weder deinen Namen noch andere Daten von dir. Unternehmen sehen über eine Schule höchstens zusammengefasste Zahlen, zum Beispiel wie viele Schülerinnen und Schüler welcher Klassen dabei sind – und erst ab 10 Personen. Du kannst die Zuordnung jederzeit in deinem Konto entfernen. Nicht deine Schule? Dann nimm den Haken raus.</p>
+          <label class="ed-check"><input type="checkbox" id="schule_zuordnen" name="schule_zuordnen" checked aria-describedby="einladung-erklaerung" /> <span id="einladung-label">Ja, das ist meine Schule. Ordne mein Konto ihr zu.</span></label>
+          <p class="ed-hint" id="einladung-erklaerung">Die Schule und ihr Förderverein bekommen von uns weder deinen Namen noch andere Daten von dir. Unternehmen sehen über eine Schule höchstens zusammengefasste Zahlen, zum Beispiel wie viele Schülerinnen und Schüler welcher Klassen dabei sind – und erst ab 10 Personen. Du kannst die Zuordnung jederzeit in deinem Konto entfernen. Nicht deine Schule? Dann nimm den Haken raus.</p>
         </fieldset>
         <div id="schule-freitext">
-        <div class="row-plz">
-          <div class="field">
-            <label for="schule_name">Name deiner Schule <span class="opt">(freiwillig)</span></label>
-            <input type="text" id="schule_name" name="schule_name" autocomplete="off" maxlength="200" aria-describedby="schule-hint schule_name-err" />
-            <span class="err" id="schule_name-err"></span>
+        <div class="konto-zeile konto-zeile--plz">
+          <div class="ed-field">
+            <label class="ed-label" for="schule_name">Name deiner Schule <span class="ed-opt">(freiwillig)</span></label>
+            <input class="ed-input" type="text" id="schule_name" name="schule_name" autocomplete="off" maxlength="200" aria-describedby="schule-hint schule_name-err" />
+            <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="schule_name-err"></span></span>
           </div>
-          <div class="field">
-            <label for="plz">PLZ der Schule <span class="opt">(freiwillig)</span></label>
-            <input type="text" id="plz" name="plz" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="schule-hint plz-err" />
-            <span class="err" id="plz-err"></span>
+          <div class="ed-field">
+            <label class="ed-label" for="plz">PLZ der Schule <span class="ed-opt">(freiwillig)</span></label>
+            <input class="ed-input" type="text" id="plz" name="plz" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="schule-hint plz-err" />
+            <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="plz-err"></span></span>
           </div>
         </div>
-        <p class="hint" id="schule-hint">Freiwillig. Hilft uns, dich später deiner Schule zuzuordnen, wenn der Förderverein deiner Schule bei Edufy mitmacht.</p>
+        <p class="ed-hint" id="schule-hint">Freiwillig. Hilft uns, dich später deiner Schule zuzuordnen, wenn der Förderverein deiner Schule bei Edufy mitmacht.</p>
         </div>
       </section>
 
       <!-- Schritt: Eltern (nur unter 16) -->
-      <section class="step" data-step="eltern" aria-labelledby="h-eltern" hidden>
+      <section class="konto-schritt" data-step="eltern" aria-labelledby="h-eltern" hidden>
         <h2 id="h-eltern" tabindex="-1">Deine Eltern fragen</h2>
-        <div class="notice notice-info">
+        <div class="ed-note">
+          <svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-eltern"/></svg>
+          <div>
           <strong>Warum deine Eltern?</strong>
           Du bist jünger als 16. Dann fragen wir deine Eltern, ob sie einverstanden sind – so schützt das Datenschutzrecht Kinder und Jugendliche. So geht es:
           <ol>
@@ -354,49 +258,50 @@
           </ol>
           <p>Bis dahin kannst du schon alles ansehen, dir eine Merkliste anlegen und Pläne machen.</p>
           <p><strong>Und wenn deine Eltern nicht reagieren?</strong> Dann bleibt dein Konto einfach eingeschränkt – es wird nicht gelöscht. Der Link in der E-Mail gilt 14 Tage. Danach kannst du ihnen in deinem Konto eine neue E-Mail schicken (bis zu 3 am Tag). Wirst du 16, kannst du dein Konto selbst freischalten.</p>
+          </div>
         </div>
-        <div class="field">
-          <label for="eltern_email">E-Mail-Adresse deiner Mutter, deines Vaters oder einer anderen sorgeberechtigten Person</label>
-          <span class="hint" id="eltern-hint">Bitte nicht deine eigene Adresse und keine Adresse, die du selbst liest. Sag deinen Eltern am besten gleich Bescheid, dass eine E-Mail von Edufy kommt.</span>
-          <input type="email" id="eltern_email" name="eltern_email" autocomplete="off" maxlength="254" required aria-describedby="eltern-hint eltern_email-err" />
-          <span class="err" id="eltern_email-err"></span>
+        <div class="ed-field">
+          <label class="ed-label" for="eltern_email">E-Mail-Adresse deiner Mutter, deines Vaters oder einer anderen sorgeberechtigten Person</label>
+          <span class="ed-hint" id="eltern-hint">Bitte nicht deine eigene Adresse und keine Adresse, die du selbst liest. Sag deinen Eltern am besten gleich Bescheid, dass eine E-Mail von Edufy kommt.</span>
+          <input class="ed-input" type="email" id="eltern_email" name="eltern_email" autocomplete="off" maxlength="254" required aria-describedby="eltern-hint eltern_email-err" />
+          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="eltern_email-err"></span></span>
         </div>
       </section>
 
       <!-- Schritt: Zugang -->
-      <section class="step" data-step="zugang" aria-labelledby="h-zugang" hidden>
+      <section class="konto-schritt" data-step="zugang" aria-labelledby="h-zugang" hidden>
         <h2 id="h-zugang" tabindex="-1">Dein Zugang</h2>
-        <p class="step-intro">Mit deiner E-Mail-Adresse und deinem Passwort meldest du dich später an.</p>
-        <div class="field">
-          <label for="email">Deine E-Mail-Adresse</label>
-          <span class="hint" id="email-hint">Hierhin schicken wir dir einen Link zum Bestätigen. Öffne die E-Mail am besten auf diesem Gerät, dann geht es direkt weiter.</span>
-          <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint email-err" />
-          <span class="err" id="email-err"></span>
+        <p class="ed-muted">Mit deiner E-Mail-Adresse und deinem Passwort meldest du dich später an.</p>
+        <div class="ed-field">
+          <label class="ed-label" for="email">Deine E-Mail-Adresse</label>
+          <span class="ed-hint" id="email-hint">Hierhin schicken wir dir einen Link zum Bestätigen. Öffne die E-Mail am besten auf diesem Gerät, dann geht es direkt weiter.</span>
+          <input class="ed-input" type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint email-err" />
+          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="email-err"></span></span>
         </div>
-        <div class="field">
-          <label for="passwort">Passwort wählen</label>
-          <span class="hint" id="passwort-hint">Mindestens 8 Zeichen. Tipp: ein kurzer Satz lässt sich gut merken.</span>
-          <input type="password" id="passwort" name="passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="passwort-hint passwort-err" />
-          <label class="choice"><input type="checkbox" id="passwort-zeigen" /> Passwort anzeigen</label>
-          <span class="err" id="passwort-err"></span>
+        <div class="ed-field">
+          <label class="ed-label" for="passwort">Passwort wählen</label>
+          <span class="ed-hint" id="passwort-hint">Mindestens 8 Zeichen. Tipp: ein kurzer Satz lässt sich gut merken.</span>
+          <input class="ed-input" type="password" id="passwort" name="passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="passwort-hint passwort-err" />
+          <label class="ed-check"><input type="checkbox" id="passwort-zeigen" /> Passwort anzeigen</label>
+          <span class="ed-error konto-err"><svg class="ed-icon ed-icon--sm" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-warnung"/></svg><span id="passwort-err"></span></span>
         </div>
-        <div class="ds-hinweis" id="datenschutz-hinweis">
+        <div class="konto-ds" id="datenschutz-hinweis">
           <strong>Kurz zum Datenschutz</strong>
           <ul>
             <li>Wir speichern, was du hier eingibst, und deine Merkliste und Pläne. Dazu kommen technische Angaben für die Anmeldung, zum Beispiel wann du dich zuletzt angemeldet hast.</li>
             <li>Wir verkaufen keine Daten. Unternehmen bekommen von uns keine Daten über dich.</li>
             <li>Du kannst dein Konto jederzeit selbst löschen. Dann löschen wir dein Profil, deine Merkliste, deine Pläne und deinen Zugang.</li>
           </ul>
-          <a href="datenschutz.html#kurz-fuer-schueler" target="_blank" rel="noopener">Datenschutz kurz erklärt (öffnet in neuem Tab)</a> · Alles ganz genau steht in der <a href="datenschutz.html#registrierung-schueler" target="_blank" rel="noopener">Datenschutzerklärung (öffnet in neuem Tab)</a>. Fragen? <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>
+          <p><a href="datenschutz.html#kurz-fuer-schueler" target="_blank" rel="noopener">Datenschutz kurz erklärt (öffnet in neuem Tab)</a> · Alles ganz genau steht in der <a href="datenschutz.html#registrierung-schueler" target="_blank" rel="noopener">Datenschutzerklärung (öffnet in neuem Tab)</a>. Fragen? <a href="mailto:hallo@edufy.world">hallo@edufy.world</a></p>
         </div>
-        <div id="submit-error" class="notice notice-error" role="alert" tabindex="-1" hidden style="margin-top:1rem"></div>
+        <div id="submit-error" class="ed-note ed-note--bad" role="alert" tabindex="-1" hidden></div>
       </section>
 
-      <div class="actions">
-        <button type="button" class="btn btn-secondary" id="btn-back" hidden>Zurück</button>
-        <span class="spacer"></span>
-        <button type="button" class="btn btn-primary" id="btn-next">Weiter</button>
-        <button type="submit" class="btn btn-primary" id="btn-submit" hidden>Konto kostenlos anlegen</button>
+      <div class="konto-aktionen">
+        <button type="button" class="ed-btn ed-btn--secondary" id="btn-back" hidden><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-links"/></svg>Zurück</button>
+        <span class="konto-platz"></span>
+        <button type="button" class="ed-btn" id="btn-next">Weiter<svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-pfeil-rechts"/></svg></button>
+        <button type="submit" class="ed-btn ed-btn--accent" id="btn-submit" hidden>Konto kostenlos anlegen</button>
       </div>
     </form>
   </main>
@@ -648,6 +553,15 @@
       }
       $('progress-label').textContent = label;
       $('progress-fill').style.width = fill + '%';
+      // Schrittanzeige (ed-steps): erledigt / aktuell; Eltern-Punkt nur unter 16
+      var punkte = document.querySelectorAll('#wizard-steps li');
+      for (var p = 0; p < punkte.length; p++) {
+        var sid = punkte[p].getAttribute('data-schritt');
+        var pos = list.indexOf(sid);
+        punkte[p].hidden = pos === -1;
+        punkte[p].classList.toggle('is-done', pos !== -1 && pos < idx);
+        if (sid === step) punkte[p].setAttribute('aria-current', 'step'); else punkte[p].removeAttribute('aria-current');
+      }
       var last = idx === list.length - 1;
       btnBack.hidden = idx === 0;
       btnNext.hidden = last;
@@ -726,7 +640,7 @@
     }
     function einladungHinweis(typ, titel, text) {
       var box = $('einladung-hinweis');
-      box.className = 'notice notice-' + typ;
+      box.className = 'ed-note ed-note--' + typ;
       box.textContent = '';
       var st = document.createElement('strong');
       st.textContent = titel;

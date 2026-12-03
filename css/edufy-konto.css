@@ -1,0 +1,188 @@
+/*
+ * Edufy 2.0 – Bereich Schülerkonto (D-002, Stand 2026-12-03)
+ * Gemeinsam für registrierung-schueler.html, dashboard-schueler.html, eltern-freigabe.html.
+ * Voraussetzung: css/edufy-tokens.css + css/edufy-base.css (über ED-SHELL:HEAD) – diese Datei danach einbinden.
+ * Nur Ergänzungen zu den ed-Komponenten; Farben ausschließlich über Tokens (keine Hex-Werte).
+ * Präfix „konto-“ für Bereichsklassen.
+ */
+
+/* ================= Seitenrahmen ================= */
+body.ed-root { min-height: 100vh; display: flex; flex-direction: column; }
+.konto {
+  flex: 1; width: 100%; max-width: calc(44rem + 2 * var(--ed-gutter)); margin-inline: auto;
+  padding: var(--ed-space-6) var(--ed-gutter) var(--ed-space-7);
+}
+.konto--breit { max-width: calc(52rem + 2 * var(--ed-gutter)); }
+.konto > * + * { margin-top: var(--ed-space-5); }
+.konto h1 { font-size: clamp(1.875rem, 1.4rem + 2.4vw, 2.75rem); }
+.konto h1:focus, .konto h2:focus, .konto h3:focus { outline: none; }
+.konto h1:focus-visible, .konto h2:focus-visible, .konto h3:focus-visible { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 3px; border-radius: 4px; }
+.konto .ed-lead { margin-top: var(--ed-space-3); }
+.konto h1 + .ed-lead { margin-top: var(--ed-space-3); }
+.konto-kopf > * + * { margin-top: var(--ed-space-3); }
+
+/* ================= Abstände ================= */
+.konto-stapel > * + * { margin-top: var(--ed-space-5); }
+.konto-formular > * + * { margin-top: var(--ed-space-4); }
+
+/* ================= Karten ================= */
+.konto .ed-card { gap: var(--ed-space-4); }
+.konto .ed-card > h2, .konto .ed-card__title { font-size: var(--ed-fs-xl); }
+.konto .ed-card :where(ul, ol):not([class]) { padding-left: 1.25rem; display: grid; gap: var(--ed-space-2); }
+.konto-unterbox { border-top: 1px solid var(--ed-line); padding-top: var(--ed-space-4); }
+.konto-unterbox > * + * { margin-top: var(--ed-space-3); }
+
+/* ================= Hinweise =================
+ * Hinweise mit Symbol: <div class="ed-note"><svg class="ed-icon">…</svg><div>…</div></div> (Basis).
+ * Hinweise, die das Skript füllt (strong + Text + Absätze), haben kein Symbol: Fließtext statt Flex,
+ * erste <strong> wirkt als Titel. Zustand über Titeltext + Randstreifen, nie nur über Farbe. */
+.konto .ed-note:not(:has(> .ed-icon)) { display: block; }
+.konto .ed-note > strong:first-child, .konto .ed-note > div > strong:first-child { display: block; color: var(--_fg); margin-bottom: var(--ed-space-1); }
+.konto .ed-note :where(p, ul, ol) { margin-top: var(--ed-space-2); }
+.konto .ed-note :where(ul, ol):not([class]) { padding-left: 1.25rem; display: grid; gap: var(--ed-space-1); }
+.konto .ed-note .konto-haken { margin-top: 0; }
+.konto .ed-note a { color: var(--ed-text); font-weight: var(--ed-fw-semibold); }
+.konto .ed-note:focus { outline: none; }
+.konto .ed-note:focus-visible { outline: var(--ed-focus-width) solid var(--ed-focus); outline-offset: 2px; }
+.konto .ed-note .ed-row { margin-top: var(--ed-space-3); }
+/* Status-Banner im Dashboard: etwas kräftiger als ein normaler Hinweis */
+.konto-banner { padding: var(--ed-space-4); border-inline-start-width: 6px; }
+.konto-banner > .ed-icon { width: 1.75rem; height: 1.75rem; margin-top: 0; }
+.konto-banner > div { flex: 1; min-width: 0; }
+.konto-banner > div > strong:first-child { font-size: var(--ed-fs-lg); font-family: var(--ed-font-head); }
+
+/* ================= Formulare ================= */
+.konto-err:has(> span:empty) { display: none; }
+.konto .ed-field > .ed-hint { margin-top: -.15rem; }
+.konto-zeile { display: grid; gap: var(--ed-space-4); grid-template-columns: 1fr; }
+.konto-zeile > .ed-field + .ed-field { margin-top: 0; }
+@media (min-width: 36rem) {
+  .konto-zeile--2 { grid-template-columns: 1fr 1fr; }
+  .konto-zeile--plz { grid-template-columns: 2fr 1fr; }
+}
+.konto .ed-fieldset + .ed-field, .konto .ed-field + .ed-fieldset { margin-top: var(--ed-space-4); }
+.konto .ed-check { cursor: pointer; }
+.konto .ed-check input { cursor: pointer; }
+
+/* ================= Buttons ================= */
+/* Löschen/Ablehnen: Fehlerfarbe, Text in Kartenfarbe (hell 7,47 : 1, dunkel 8,73 : 1) – Wunsch an Design: .ed-btn--danger */
+.ed-btn.konto-btn--gefahr { --_bg: var(--ed-bad); --_fg: var(--ed-surface); --_bd: var(--ed-bad); }
+.ed-btn.konto-btn--gefahr:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--ed-bad); --_bd: var(--ed-text); box-shadow: inset 0 0 0 2px var(--ed-surface); }
+.ed-root .ed-btn.konto-btn--gefahr:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .2em; }
+.ed-btn.konto-btn--gefahr:disabled { --_bg: var(--ed-soft); --_fg: var(--ed-text-muted); --_bd: var(--ed-line); }
+.konto .ed-btn[aria-busy="true"] { cursor: progress; }
+.konto .ed-btn--ghost.konto-btn--klein { min-height: var(--ed-tap); padding-inline: .5rem; }
+.konto-aktionen { display: flex; flex-wrap: wrap; gap: var(--ed-space-3); align-items: center; justify-content: space-between; }
+.konto-aktionen .konto-platz { flex: 1; }
+@media (max-width: 35.99rem) {
+  .konto-aktionen .ed-btn, .konto .ed-row > .ed-btn { flex: 1 1 100%; }
+  .konto-aktionen .konto-platz { display: none; }
+}
+
+/* ================= Liste mit Haken (Kurzinfo, Vertrauen) ================= */
+.konto-haken { list-style: none; padding: 0; display: grid; gap: var(--ed-space-3); }
+.konto-haken li { display: flex; gap: var(--ed-space-3); align-items: flex-start; max-width: none; }
+.konto-haken .ed-icon { color: var(--ed-ok); --ed-icon-accent: transparent; margin-top: .05em; }
+
+/* ================= Registrierung (Wizard) ================= */
+.konto-wizard { gap: var(--ed-space-5); }
+.konto-wizard .ed-steps { margin-bottom: var(--ed-space-1); }
+/* Zwischenschritt „Eltern“: zählt nicht mit, kleiner Punkt statt Nummer */
+.ed-steps li.konto-steps__zwischen { counter-increment: none; flex: .7; }
+.ed-steps li.konto-steps__zwischen::before { content: ""; width: 1.25rem; height: 1.25rem; margin-block: .375rem; }
+.ed-steps li.konto-steps__zwischen.is-done::after { top: .62rem; width: .3rem; height: .55rem; border-width: 0 2px 2px 0; }
+.ed-steps li.konto-steps__zwischen[aria-current="step"]::before { content: ""; }
+.konto-fortschritt { display: grid; gap: var(--ed-space-2); }
+.konto-fortschritt__label { font-weight: var(--ed-fw-semibold); color: var(--ed-heading); }
+.konto-schritt > * + * { margin-top: var(--ed-space-4); }
+.konto-schritt > h2 { font-size: var(--ed-fs-xl); }
+.konto-schritt > .ed-muted { margin-top: var(--ed-space-2); }
+.konto-einladung {
+  padding: var(--ed-space-3) var(--ed-space-4); border-radius: var(--ed-radius-sm);
+  background: var(--ed-info-bg); border-inline-start: 4px solid var(--ed-info);
+}
+.konto-einladung > legend { float: left; width: 100%; padding: 0; margin-bottom: var(--ed-space-2); font-weight: var(--ed-fw-bold); }
+.konto-einladung > legend + * { clear: both; }
+.konto-einladung .ed-check { font-weight: var(--ed-fw-semibold); }
+.konto-ds { padding: var(--ed-space-4); border-radius: var(--ed-radius-sm); background: var(--ed-surface-alt); font-size: var(--ed-fs-sm); }
+.konto-ds > * + * { margin-top: var(--ed-space-2); }
+.konto-ds ul { padding-left: 1.25rem; display: grid; gap: var(--ed-space-1); }
+
+/* ================= Dashboard ================= */
+.konto-entdecken { list-style: none; padding: 0; display: grid; gap: var(--ed-space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.konto-entdecken li { max-width: none; }
+.konto-entdecken a {
+  display: flex; align-items: center; gap: var(--ed-space-3); min-height: 3.5rem; padding: .75rem 1rem;
+  border: 1px solid var(--ed-control); border-radius: var(--ed-radius-sm); background: var(--ed-surface);
+  color: var(--ed-text); font-weight: var(--ed-fw-semibold); text-decoration: none;
+}
+.konto-entdecken a:hover { background: var(--ed-soft); border-color: var(--ed-text); text-decoration: underline; }
+
+.konto-merkliste { list-style: none; padding: 0; }
+.konto-merkliste li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ed-space-2) var(--ed-space-3);
+  padding-block: var(--ed-space-2); border-bottom: 1px solid var(--ed-line); max-width: none;
+}
+.konto-merkliste li:last-child { border-bottom: 0; }
+.konto-merk__haupt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ed-space-2); flex: 1 1 12rem; min-width: 0; }
+.konto-merk__haupt .ed-bubble { align-self: center; }
+.konto-merk__haupt a { display: inline-flex; align-items: center; min-height: var(--ed-tap); font-weight: var(--ed-fw-semibold); overflow-wrap: anywhere; }
+.konto-merk__vergleich { display: inline-flex; align-items: center; gap: var(--ed-space-2); min-height: var(--ed-tap); font-size: var(--ed-fs-sm); cursor: pointer; }
+.konto-merk__vergleich input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ed-action); cursor: pointer; }
+.konto-vergleich { border-top: 1px solid var(--ed-line); padding-top: var(--ed-space-4); }
+.konto-vergleich > * + * { margin-top: var(--ed-space-3); }
+
+.konto-plan { gap: var(--ed-space-3); background: var(--ed-surface); }
+.konto-plan > h3 { font-size: var(--ed-fs-lg); }
+.konto-plan + .konto-plan { margin-top: var(--ed-space-4); }
+.konto-plan__meta { font-size: var(--ed-fs-sm); color: var(--ed-text-muted); }
+.konto-plan__fortschritt { font-weight: var(--ed-fw-semibold); }
+.konto-schritt-fs { border: 0; border-top: 1px solid var(--ed-line); margin: 0; padding: var(--ed-space-3) 0 var(--ed-space-1); min-width: 0; }
+.konto-schritt-fs > legend { padding: 0; font-weight: var(--ed-fw-bold); color: var(--ed-heading); overflow-wrap: anywhere; }
+.konto-schritt-fs:has(input[data-feld="erledigt"]:checked) > legend { text-decoration: line-through; text-decoration-thickness: 2px; }
+.konto-schritt__felder { display: grid; gap: var(--ed-space-2) var(--ed-space-4); align-items: start; grid-template-columns: 1fr; margin-top: var(--ed-space-2); }
+.konto-schritt__felder > .ed-field + .ed-field { margin-top: 0; }
+.konto-schritt__notiz { grid-column: 1 / -1; }
+@media (min-width: 36rem) { .konto-schritt__felder { grid-template-columns: 1fr 1fr; } }
+.konto-plan .ed-textarea { min-height: 4.5rem; }
+.konto-plan__aktionen { display: flex; flex-wrap: wrap; gap: var(--ed-space-3); align-items: center; margin-top: var(--ed-space-3); }
+.konto-plan form > .ed-note { margin-top: var(--ed-space-3); }
+
+.konto-daten { display: grid; grid-template-columns: minmax(9rem, 38%) 1fr; gap: var(--ed-space-2) var(--ed-space-4); margin: 0; }
+.konto-daten dt { color: var(--ed-text-muted); }
+.konto-daten dd { margin: 0; overflow-wrap: anywhere; font-weight: var(--ed-fw-medium); }
+@media (max-width: 35.99rem) {
+  .konto-daten { grid-template-columns: 1fr; gap: 0; }
+  .konto-daten dd { margin-bottom: var(--ed-space-2); }
+}
+.konto-status-zeile:empty { display: none; }
+
+/* ================= Eltern-Freigabe: ruhig, gut lesbar ================= */
+.konto--eltern { font-size: 1.0625rem; }
+.konto--eltern .ed-card :where(p, li) { max-width: 40rem; }
+.konto--eltern .ed-card > h2 + * { margin-top: calc(-1 * var(--ed-space-2)); }
+.konto-entscheidung { display: flex; flex-wrap: wrap; gap: var(--ed-space-3); }
+.konto-entscheidung .ed-btn { min-width: 13rem; }
+@media (max-width: 35.99rem) { .konto-entscheidung .ed-btn { flex: 1 1 100%; } }
+.konto--eltern .ed-check { padding: var(--ed-space-3) var(--ed-space-4); border: 1px solid var(--ed-control); border-radius: var(--ed-radius-sm); background: var(--ed-surface); }
+
+/* ================= Bewegung ================= */
+@media (prefers-reduced-motion: reduce) {
+  .konto *, .konto *::before, .konto *::after { transition: none !important; animation: none !important; }
+}
+
+/* ================= Druck: Info und Angaben lesbar, keine Bedienelemente ================= */
+@media print {
+  body.ed-root {
+    --ed-bg: white; --ed-surface: white; --ed-surface-alt: white; --ed-soft: white;
+    --ed-text: black; --ed-heading: black; --ed-text-muted: black; --ed-link: black; --ed-link-hover: black;
+    --ed-line: gray; --ed-control: gray;
+    --ed-ok: black; --ed-warn: black; --ed-bad: black; --ed-info: black;
+    --ed-ok-bg: white; --ed-warn-bg: white; --ed-bad-bg: white; --ed-info-bg: white;
+    display: block; background: white; color: black;
+  }
+  .konto { max-width: none; padding: 0; }
+  .konto .ed-card { break-inside: avoid; box-shadow: none; }
+  .konto form, .konto .ed-btn, .konto .konto-entscheidung, .ed-skip { display: none !important; }
+  .konto a[href^="datenschutz"]::after, .konto a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-weight: normal; }
+}

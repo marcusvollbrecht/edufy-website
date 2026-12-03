@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="ed-legacy">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,119 +7,21 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <meta name="description" content="Nächste Schritte nach der Registrierung Ihres Fördervereins bei Edufy." />
   <meta name="robots" content="noindex" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0B1F3A; --teal: #0B7A70; --teal-dark: #08625A; --teall: #5EEAD4;
-      --white: #FFFFFF; --off: #F8FAFC;
-      --text: #1E293B; --muted: #475569; --on-dark: #94A3B8; --border: #CBD5E1;
-      --error: #B91C1C; --error-bg: #FEF2F2; --ok-bg: #ECFDF5; --info-bg: #F0FDFA; --warn-bg: #FFFBEB;
-      --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-head: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-    }
-    [hidden] { display: none !important; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { font-family: var(--font); background: var(--off); color: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-    a { color: var(--teal); }
-    a:hover { color: var(--teal-dark); }
-    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-    .skip { position: absolute; left: -9999px; top: 0; background: var(--white); color: var(--navy); padding: .75rem 1rem; z-index: 100; }
-    .skip:focus { left: 1rem; top: 1rem; }
-
-    .site-header { background: var(--navy); padding: 0 1rem; }
-    .site-header-inner { max-width: 960px; margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-    .logo span { color: var(--teall); }
-    .site-header :focus-visible { outline-color: var(--teall); }
-    .header-btn { background: none; border: 1px solid rgba(148, 163, 184, .6); color: var(--white); font: inherit; font-size: .9375rem; min-height: 44px; padding: 0 1rem; border-radius: 8px; cursor: pointer; }
-    .header-btn:hover { border-color: var(--white); }
-
-    main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    h1 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.75rem, 5vw, 2.4rem); line-height: 1.15; color: var(--navy); margin-bottom: .75rem; }
-    h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: .75rem; line-height: 1.3; }
-    .lead { color: var(--muted); margin-bottom: 1.5rem; }
-
-    .notice { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; border: 1px solid; }
-    .notice:focus { outline: none; }
-    .notice-warn { background: var(--warn-bg); border-color: #F59E0B; color: #713F12; }
-    .notice-error { background: var(--error-bg); border-color: #FCA5A5; color: #7F1D1D; }
-    .notice-info { background: var(--info-bg); border-color: #99F6E4; color: #134E4A; }
-    .notice-ok { background: var(--ok-bg); border-color: #6EE7B7; color: #064E3B; }
-    .notice strong { display: block; margin-bottom: .25rem; }
-    .notice a { color: inherit; font-weight: 600; }
-    .notice .btn { margin-top: .25rem; }
-    .notice a.btn-primary { color: var(--white); }
-
-    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(11, 31, 58, .05); margin-bottom: 1.5rem; }
-    ol.steps { list-style: none; counter-reset: s; }
-    ol.steps > li { counter-increment: s; position: relative; padding: 0 0 1.25rem 3.25rem; }
-    ol.steps > li:last-child { padding-bottom: 0; }
-    ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--navy); color: var(--white); font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    ol.steps > li.done::before { content: '✓'; background: var(--teal); }
-    ol.steps h3 { font-size: 1.0625rem; color: var(--navy); margin-bottom: .2rem; line-height: 1.4; }
-    ol.steps p { color: var(--text); }
-    .badge { display: inline-block; font-size: .8125rem; font-weight: 700; background: #E2E8F0; color: var(--navy); border-radius: 100px; padding: .05rem .6rem; margin-left: .35rem; vertical-align: middle; }
-    .badge-ok { background: #D1FAE5; color: #064E3B; }
-    .vorlage { background: var(--off); border: 1px dashed var(--border); border-radius: 8px; padding: .75rem .9rem; margin-top: .6rem; white-space: pre-line; font-size: .9375rem; }
-
-    .field { margin-bottom: 1rem; }
-    .field label { display: block; font-weight: 600; margin-bottom: .3rem; }
-    input[type="email"], input[type="password"], input[type="text"], input[type="tel"], select { width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; color: var(--text); background: var(--white); border: 2px solid #94A3B8; border-radius: 8px; }
-    input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
-    input[readonly] { background: var(--off); }
-    .err { display: block; color: var(--error); font-size: .9375rem; margin-top: .25rem; font-weight: 600; }
-    .err:empty { display: none; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
-    dl.daten { display: grid; grid-template-columns: minmax(8rem, 30%) 1fr; gap: .35rem 1rem; margin-bottom: 1rem; }
-    dl.daten dt { font-weight: 600; color: var(--navy); }
-    dl.daten dd { overflow-wrap: anywhere; }
-    input[aria-invalid="true"] { border-color: var(--error); }
-    .btn { font: inherit; font-weight: 600; font-size: 1rem; min-height: 48px; padding: .7rem 1.5rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-    .btn-primary { background: var(--teal); color: var(--white); }
-    .btn-primary:hover { background: var(--teal-dark); color: var(--white); }
-    .btn[disabled] { background: #64748B; color: var(--white); cursor: wait; }
-    .btn-secondary { background: var(--white); color: var(--navy); border-color: #94A3B8; }
-    .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
-    .btn-row { display: flex; gap: .75rem; flex-wrap: wrap; }
-    .btn-link { background: none; border: 0; color: var(--teal); text-decoration: underline; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 .25rem; }
-    .btn-link:hover { color: var(--teal-dark); }
-    .notice .btn-link { color: inherit; padding: 0; }
-    .hint { display: block; font-size: .9375rem; color: var(--muted); margin-bottom: .35rem; }
-    .field label.choice { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .5rem 0; margin: 0; cursor: pointer; font-weight: 400; }
-    .choice input { width: 24px; height: 24px; margin-top: .15rem; flex: 0 0 auto; accent-color: var(--teal); cursor: pointer; }
-    .subbox { border-top: 1px solid #E2E8F0; margin-top: .75rem; padding-top: 1rem; }
-    .subbox h3 { font-size: 1.0625rem; color: var(--navy); margin-bottom: .3rem; }
-    .subbox p { margin-bottom: 1rem; }
-    form .notice { margin-top: 1rem; margin-bottom: 0; }
-    form .notice:first-child { margin-top: 0; margin-bottom: 1rem; }
-
-    footer { background: var(--navy); color: var(--on-dark); padding: 1.5rem 1rem; }
-    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; font-size: .9375rem; }
-    footer nav { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
-    footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-    footer a:hover { color: var(--white); }
-    footer :focus-visible { outline-color: var(--teall); }
-
-    @media (max-width: 560px) {
-      main { padding-top: 1.25rem; }
-      .card { padding: 1.1rem; }
-      .btn-row .btn { flex: 1 1 100%; }
-      ol.steps > li { padding-left: 2.9rem; }
-      .row { grid-template-columns: 1fr; }
-      dl.daten { grid-template-columns: 1fr; gap: 0; }
-      dl.daten dd { margin-bottom: .5rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-  </style>
   <!-- ED-SHELL:HEAD:START -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/edufy-tokens.css">
 <link rel="stylesheet" href="css/edufy-base.css">
 <script src="js/edufy-shell.js"></script>
 <!-- ED-SHELL:HEAD:END -->
+  <link rel="stylesheet" href="css/edufy-foerderverein.css">
+  <style>
+    /* Seitenspezifisch (Rest in css/edufy-foerderverein.css) */
+    .fv-steps .fv-vorlage { margin-top: var(--ed-space-2); }
+    #copy-status { display: block; font-size: var(--ed-fs-sm); color: var(--ed-text-muted); }
+  </style>
 </head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<body class="ed-root fv-seite">
+  <a class="ed-skip" href="#inhalt">Zum Inhalt springen</a>
   <!-- ED-SHELL:HEADER:START abmelden -->
 <header class="ed-header ed-root ed-shell" data-ed-header>
   <div class="ed-container ed-header__inner">
@@ -193,46 +95,46 @@
 </header>
 <!-- ED-SHELL:HEADER:END -->
 
-  <main id="inhalt">
+  <main id="inhalt" class="fv-main">
     <!-- Überschrift und Einleitung werden erst nach geprüftem Status gesetzt -->
     <h1 id="title">Stand Ihrer Registrierung</h1>
-    <p class="lead" id="lead">Einen Moment bitte – wir prüfen den Stand Ihrer Registrierung.</p>
+    <p class="ed-lead" id="lead">Einen Moment bitte – wir prüfen den Stand Ihrer Registrierung.</p>
 
     <!-- Dynamischer Status (E-Mail bestätigen / abgeschlossen / Fehler) -->
-    <div id="status" class="notice notice-info" role="status" aria-live="polite" tabindex="-1">
+    <div id="status" class="ed-note fv-note" role="status" aria-live="polite" tabindex="-1">
       <strong>Einen Moment bitte …</strong>
       Wir prüfen den Stand Ihrer Registrierung.
     </div>
 
     <!-- Neues Passwort festlegen (nach Klick auf den Link aus „Passwort vergessen?“) -->
-    <section class="card" id="neues-passwort" aria-labelledby="h-neues-passwort" hidden>
+    <section class="ed-card" id="neues-passwort" aria-labelledby="h-neues-passwort" hidden>
       <h2 id="h-neues-passwort">Neues Passwort festlegen</h2>
-      <form id="recovery-form" novalidate>
-        <div id="recovery-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
-        <div class="field">
-          <label for="neues-passwort-feld">Neues Passwort</label>
-          <span class="hint" id="neues-passwort-hint">Mindestens 8 Zeichen. Tipp: Notieren Sie sich das Passwort an einem sicheren Ort.</span>
-          <input type="password" id="neues-passwort-feld" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="neues-passwort-hint" />
-          <label class="choice"><input type="checkbox" id="neues-passwort-zeigen" /> Passwort anzeigen</label>
+      <form id="recovery-form" class="fv-stack" novalidate>
+        <div id="recovery-error" class="ed-note ed-note--bad fv-note" role="alert" tabindex="-1" hidden></div>
+        <div class="ed-field">
+          <label class="ed-label" for="neues-passwort-feld">Neues Passwort</label>
+          <span class="ed-hint" id="neues-passwort-hint">Mindestens 8 Zeichen. Tipp: Notieren Sie sich das Passwort an einem sicheren Ort.</span>
+          <input class="ed-input" type="password" id="neues-passwort-feld" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="neues-passwort-hint" />
+          <label class="ed-check"><input type="checkbox" id="neues-passwort-zeigen" /> Passwort anzeigen</label>
         </div>
-        <button type="submit" class="btn btn-primary" id="btn-recovery">Passwort speichern</button>
+        <button type="submit" class="ed-btn" id="btn-recovery">Passwort speichern</button>
       </form>
     </section>
 
     <!-- Nächste Schritte: nur bei abgeschlossener oder ausstehender (E-Mail) Registrierung -->
-    <section class="card" id="schritte" aria-labelledby="h-next" hidden>
+    <section class="ed-card" id="schritte" aria-labelledby="h-next" hidden>
       <h2 id="h-next">Ihre nächsten Schritte</h2>
-      <ol class="steps">
+      <ol class="fv-steps">
         <li id="step-email">
-          <h3>E-Mail-Adresse bestätigen <span class="badge" id="badge-email">offen</span></h3>
+          <h3>E-Mail-Adresse bestätigen <span class="ed-pill ed-pill--warn" id="badge-email">offen</span></h3>
           <p id="step-email-text">Wir haben Ihnen eine E-Mail mit einem Bestätigungslink geschickt<span id="email-target"></span>. Bitte klicken Sie auf den Link. Keine E-Mail bekommen? Schauen Sie bitte auch im Spam-Ordner nach oder <a href="#erneut-senden">lassen Sie sich die E-Mail erneut schicken</a>.</p>
         </li>
         <li>
           <h3>Vorstand informieren</h3>
           <p>Erzählen Sie Ihren Vorstandskolleginnen und -kollegen von Edufy. Diesen Text können Sie zum Beispiel per E-Mail weitergeben:</p>
-          <p class="vorlage" id="vorlage">Liebe Vorstandskolleginnen und -kollegen,
+          <p class="fv-vorlage" id="vorlage">Liebe Vorstandskolleginnen und -kollegen,
 ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Schülerinnen und Schülern bei der Berufs- und Studienorientierung. Unser Verein soll an den Einnahmen beteiligt werden, die Edufy mit Unternehmen über unsere Schule erzielt. Unternehmen testen Edufy zunächst kostenlos; in dieser Zeit gibt es noch keine Einnahmen und deshalb auch noch keine Auszahlung an unseren Verein. Die Registrierung ist kostenlos und unverbindlich. Bevor es losgeht, muss unsere Schulleitung zustimmen und der Vorstand eine kurze Pilotvereinbarung schließen; sie ist kostenlos und jederzeit kündbar. Eine Jahresvereinbarung folgt erst nach der Pilotphase. Die Beteiligung ist keine Spende, sondern eine Vergütung; die steuerlichen Folgen für unseren Verein klären wir vor der Jahresvereinbarung mit unserer Steuerberatung. Unternehmen sehen nur anonyme Statistiken je Schule. Persönliche Angaben einzelner Schülerinnen und Schüler erhalten sie nur, wenn diese selbst Kontakt zu einem Unternehmen aufnehmen – bei unter 16-Jährigen nur mit Freigabe der Eltern. Die Details erklärt uns Edufy in einem persönlichen Gespräch.</p>
-          <button type="button" class="btn btn-secondary" id="btn-copy" style="margin-top:.6rem">Text kopieren</button>
+          <button type="button" class="ed-btn ed-btn--secondary" id="btn-copy">Text kopieren</button>
           <span id="copy-status" role="status" aria-live="polite"></span>
         </li>
         <li>
@@ -247,12 +149,12 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
         <li>
           <h3>Pilotvereinbarung abschließen</h3>
           <p>Ihr Vorstand schließt eine kurze Pilotvereinbarung mit Edufy – im <a href="dashboard-foerderverein.html#pilot">Förderverein-Dashboard</a>. Sie ist kostenlos und jederzeit kündbar. Mit der Zustimmung der Schulleitung und der Pilotvereinbarung wird Ihr Verein aktiv.</p>
-          <p style="margin-top:.5rem">Pilotphase: Unternehmen testen Edufy zunächst kostenlos. In dieser Zeit gibt es noch keine Einnahmen und deshalb auch noch keine Auszahlung an Ihren Verein.</p>
+          <p>Pilotphase: Unternehmen testen Edufy zunächst kostenlos. In dieser Zeit gibt es noch keine Einnahmen und deshalb auch noch keine Auszahlung an Ihren Verein.</p>
         </li>
         <li>
           <h3>Jahresvereinbarung nach der Pilotphase</h3>
           <p>Wenn die Pilotphase endet und das erste Unternehmen zahlt, schließt Ihr Vorstand die Jahresvereinbarung mit Edufy. Erst ab dann wird Ihr Verein an den Einnahmen beteiligt.</p>
-          <p style="margin-top:.5rem">Die Beteiligung ist keine Spende, sondern eine Vergütung und kann für Ihren Verein steuerliche Folgen haben. Bitte stimmen Sie das vor der Jahresvereinbarung mit Ihrer Steuerberatung oder Ihrem Finanzamt ab.</p>
+          <p>Die Beteiligung ist keine Spende, sondern eine Vergütung und kann für Ihren Verein steuerliche Folgen haben. Bitte stimmen Sie das vor der Jahresvereinbarung mit Ihrer Steuerberatung oder Ihrem Finanzamt ab.</p>
         </li>
         <li>
           <h3>Schülerinnen und Schüler einladen</h3>
@@ -262,33 +164,33 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
     </section>
 
     <!-- F-003: Einladung als weitere Ansprechperson (Link aus der E-Mail: #einladung=<token>) -->
-    <section class="card" id="einladung" aria-labelledby="h-einladung" hidden>
+    <section class="ed-card" id="einladung" aria-labelledby="h-einladung" hidden>
       <h2 id="h-einladung">Einladung als Ansprechperson</h2>
-      <dl class="daten">
+      <dl class="fv-daten">
         <dt>Förderverein</dt><dd id="ei-verein"></dd>
         <dt>Schule</dt><dd id="ei-schule"></dd>
         <dt>Eingeladen von</dt><dd id="ei-von"></dd>
         <dt>Eingeladene Adresse</dt><dd id="ei-email"></dd>
         <dt>Gültig bis</dt><dd id="ei-ablauf"></dd>
       </dl>
-      <p id="ei-intro" style="margin-bottom:1rem">Als Ansprechperson sehen Sie im Förderverein-Dashboard den Stand Ihres Vereins und können die nächsten Schritte erledigen. Bitte nutzen Sie die E-Mail-Adresse, an die die Einladung ging.</p>
-      <form id="einladung-form" novalidate>
-        <div id="ei-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
-        <div class="row">
-          <div class="field">
-            <label for="ei-vorname">Vorname</label>
-            <input type="text" id="ei-vorname" autocomplete="given-name" maxlength="100" required aria-describedby="ei-vorname-err" />
-            <span class="err" id="ei-vorname-err"></span>
+      <p id="ei-intro">Als Ansprechperson sehen Sie im Förderverein-Dashboard den Stand Ihres Vereins und können die nächsten Schritte erledigen. Bitte nutzen Sie die E-Mail-Adresse, an die die Einladung ging.</p>
+      <form id="einladung-form" class="fv-stack" novalidate>
+        <div id="ei-error" class="ed-note ed-note--bad fv-note" role="alert" tabindex="-1" hidden></div>
+        <div class="fv-row">
+          <div class="ed-field">
+            <label class="ed-label" for="ei-vorname">Vorname</label>
+            <input class="ed-input" type="text" id="ei-vorname" autocomplete="given-name" maxlength="100" required aria-describedby="ei-vorname-err" />
+            <span class="ed-error" id="ei-vorname-err"></span>
           </div>
-          <div class="field">
-            <label for="ei-nachname">Nachname</label>
-            <input type="text" id="ei-nachname" autocomplete="family-name" maxlength="100" required aria-describedby="ei-nachname-err" />
-            <span class="err" id="ei-nachname-err"></span>
+          <div class="ed-field">
+            <label class="ed-label" for="ei-nachname">Nachname</label>
+            <input class="ed-input" type="text" id="ei-nachname" autocomplete="family-name" maxlength="100" required aria-describedby="ei-nachname-err" />
+            <span class="ed-error" id="ei-nachname-err"></span>
           </div>
         </div>
-        <div class="field">
-          <label for="ei-funktion">Funktion im Verein</label>
-          <select id="ei-funktion" required aria-describedby="ei-funktion-err">
+        <div class="ed-field">
+          <label class="ed-label" for="ei-funktion">Funktion im Verein</label>
+          <select class="ed-select" id="ei-funktion" required aria-describedby="ei-funktion-err">
             <option value="">Bitte auswählen</option>
             <option value="vorsitz">Vorsitz</option>
             <option value="stellv_vorsitz">Stellvertretender Vorsitz</option>
@@ -297,84 +199,84 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
             <option value="beisitz">Beisitz</option>
             <option value="sonstiges">Andere Funktion</option>
           </select>
-          <span class="err" id="ei-funktion-err"></span>
+          <span class="ed-error" id="ei-funktion-err"></span>
         </div>
-        <div class="field">
-          <label for="ei-telefon">Telefonnummer <span class="hint" style="display:inline">(freiwillig, nur für Rückfragen von Edufy)</span></label>
-          <input type="tel" id="ei-telefon" autocomplete="tel" maxlength="40" />
+        <div class="ed-field">
+          <label class="ed-label" for="ei-telefon">Telefonnummer <span class="ed-opt">(freiwillig, nur für Rückfragen von Edufy)</span></label>
+          <input class="ed-input" type="tel" id="ei-telefon" autocomplete="tel" maxlength="40" />
         </div>
-        <div id="ei-konto">
-          <div class="field">
-            <label for="ei-mail">E-Mail-Adresse</label>
-            <span class="hint" id="ei-mail-hint" hidden>Die Einladung gilt für diese Adresse. Sie ist deshalb schon eingetragen.</span>
-            <input type="email" id="ei-mail" autocomplete="email" maxlength="254" required aria-describedby="ei-mail-hint ei-mail-err" />
-            <span class="err" id="ei-mail-err"></span>
+        <div id="ei-konto" class="fv-stack">
+          <div class="ed-field">
+            <label class="ed-label" for="ei-mail">E-Mail-Adresse</label>
+            <span class="ed-hint" id="ei-mail-hint" hidden>Die Einladung gilt für diese Adresse. Sie ist deshalb schon eingetragen.</span>
+            <input class="ed-input" type="email" id="ei-mail" autocomplete="email" maxlength="254" required aria-describedby="ei-mail-hint ei-mail-err" />
+            <span class="ed-error" id="ei-mail-err"></span>
           </div>
-          <div class="field">
-            <label for="ei-passwort">Passwort wählen</label>
-            <span class="hint" id="ei-passwort-hint">Mindestens 8 Zeichen.</span>
-            <input type="password" id="ei-passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="ei-passwort-hint ei-passwort-err" />
-            <span class="err" id="ei-passwort-err"></span>
+          <div class="ed-field">
+            <label class="ed-label" for="ei-passwort">Passwort wählen</label>
+            <span class="ed-hint" id="ei-passwort-hint">Mindestens 8 Zeichen.</span>
+            <input class="ed-input" type="password" id="ei-passwort" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="ei-passwort-hint ei-passwort-err" />
+            <span class="ed-error" id="ei-passwort-err"></span>
           </div>
           <!-- F-014: Supabase verlangt für jedes neue Konto eine Bestätigung der Adresse (Projekteinstellung „Confirm email“).
                Eine Anlage ohne diese Mail ginge nur über die Admin-API mit Passwort in der Edge Function – bewusst nicht
                (CLAUDE.md Auth-Muster signUp). Deshalb erklären wir die zweite Mail vor dem Absenden. -->
-          <p class="notice notice-info" id="ei-zweite-mail" style="margin-bottom:1rem">Gut zu wissen: Nach dem Absenden schicken wir Ihnen noch eine kurze E-Mail an dieselbe Adresse. Unser Anmeldesystem verlangt diese Bestätigung einmalig für jedes neue Konto. Ein Klick auf den Link darin genügt – danach ist die Einladung angenommen.</p>
+          <p class="ed-note fv-note" id="ei-zweite-mail">Gut zu wissen: Nach dem Absenden schicken wir Ihnen noch eine kurze E-Mail an dieselbe Adresse. Unser Anmeldesystem verlangt diese Bestätigung einmalig für jedes neue Konto. Ein Klick auf den Link darin genügt – danach ist die Einladung angenommen.</p>
         </div>
-        <label class="choice"><input type="checkbox" id="ei-vertretung" aria-describedby="ei-vertretung-err" /> <span>Ich gehöre zum Vorstand dieses Vereins oder bin vom Vorstand beauftragt, Edufy für den Verein zu betreuen.</span></label>
-        <span class="err" id="ei-vertretung-err"></span>
-        <p class="hint" style="margin:.5rem 0 1rem">Datenschutz: Wir speichern Ihren Namen, Ihre Funktion, Ihre E-Mail-Adresse und – freiwillig – Ihre Telefonnummer, um Ihnen den Zugang für Ihren Verein zu geben (Art. 6 Abs. 1 lit. b DSGVO). Die anderen Ansprechpersonen Ihres Vereins sehen Name, Funktion und E-Mail-Adresse. Mehr in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-        <button type="submit" class="btn btn-primary" id="btn-einladung">Einladung annehmen</button>
+        <label class="ed-check"><input type="checkbox" id="ei-vertretung" aria-describedby="ei-vertretung-err" /> <span>Ich gehöre zum Vorstand dieses Vereins oder bin vom Vorstand beauftragt, Edufy für den Verein zu betreuen.</span></label>
+        <span class="ed-error" id="ei-vertretung-err"></span>
+        <p class="ed-hint">Datenschutz: Wir speichern Ihren Namen, Ihre Funktion, Ihre E-Mail-Adresse und – freiwillig – Ihre Telefonnummer, um Ihnen den Zugang für Ihren Verein zu geben (Art. 6 Abs. 1 lit. b DSGVO). Die anderen Ansprechpersonen Ihres Vereins sehen Name, Funktion und E-Mail-Adresse. Mehr in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <button type="submit" class="ed-btn" id="btn-einladung">Einladung annehmen</button>
       </form>
-      <p id="ei-login-hinweis" style="margin-top:1rem">Sie haben schon ein Edufy-Konto mit dieser Adresse? <button type="button" class="btn-link" id="btn-ei-login">Erst anmelden</button></p>
+      <p id="ei-login-hinweis">Sie haben schon ein Edufy-Konto mit dieser Adresse? <button type="button" class="ed-btn ed-btn--ghost fv-btn--text" id="btn-ei-login">Erst anmelden</button></p>
     </section>
 
     <!-- Anmeldung, z. B. wenn der Bestätigungslink auf einem anderen Gerät geöffnet wurde -->
-    <section class="card" id="anmelden" aria-labelledby="h-login" hidden>
+    <section class="ed-card" id="anmelden" aria-labelledby="h-login" hidden>
       <h2 id="h-login">Anmelden</h2>
-      <p style="margin-bottom:1rem">Sie haben Ihre E-Mail-Adresse bestätigt? Dann melden Sie sich hier an – auch von einem anderen Gerät aus. Wir schließen die Registrierung Ihres Vereins dann automatisch ab.</p>
-      <form id="login-form" novalidate>
-        <div id="login-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
-        <div class="field">
-          <label for="login-email">E-Mail-Adresse</label>
-          <input type="email" id="login-email" autocomplete="email" required />
+      <p>Sie haben Ihre E-Mail-Adresse bestätigt? Dann melden Sie sich hier an – auch von einem anderen Gerät aus. Wir schließen die Registrierung Ihres Vereins dann automatisch ab.</p>
+      <form id="login-form" class="fv-stack" novalidate>
+        <div id="login-error" class="ed-note ed-note--bad fv-note" role="alert" tabindex="-1" hidden></div>
+        <div class="ed-field">
+          <label class="ed-label" for="login-email">E-Mail-Adresse</label>
+          <input class="ed-input" type="email" id="login-email" autocomplete="email" required />
         </div>
-        <div class="field">
-          <label for="login-passwort">Passwort</label>
-          <input type="password" id="login-passwort" autocomplete="current-password" required />
+        <div class="ed-field">
+          <label class="ed-label" for="login-passwort">Passwort</label>
+          <input class="ed-input" type="password" id="login-passwort" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn btn-primary" id="btn-login">Anmelden</button>
+        <button type="submit" class="ed-btn" id="btn-login">Anmelden</button>
       </form>
-      <p style="margin-top:.75rem"><button type="button" class="btn-link" id="btn-forgot-toggle" aria-expanded="false" aria-controls="passwort-vergessen">Passwort vergessen?</button></p>
-      <div id="passwort-vergessen" class="subbox" hidden>
+      <p><button type="button" class="ed-btn ed-btn--ghost fv-btn--text" id="btn-forgot-toggle" aria-expanded="false" aria-controls="passwort-vergessen">Passwort vergessen?</button></p>
+      <div id="passwort-vergessen" class="fv-unterbox" hidden>
         <h3 id="h-reset">Passwort zurücksetzen</h3>
         <p>Geben Sie Ihre E-Mail-Adresse ein. Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.</p>
-        <form id="reset-form" novalidate>
-          <div class="field">
-            <label for="reset-email">E-Mail-Adresse</label>
-            <input type="email" id="reset-email" autocomplete="email" required />
+        <form id="reset-form" class="fv-stack" novalidate>
+          <div class="ed-field">
+            <label class="ed-label" for="reset-email">E-Mail-Adresse</label>
+            <input class="ed-input" type="email" id="reset-email" autocomplete="email" required />
           </div>
-          <button type="submit" class="btn btn-secondary" id="btn-reset">Link zum Zurücksetzen senden</button>
-          <div id="reset-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <button type="submit" class="ed-btn ed-btn--secondary" id="btn-reset">Link zum Zurücksetzen senden</button>
+          <div id="reset-status" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
       </div>
     </section>
 
     <!-- Bestätigungs-E-Mail erneut senden – funktioniert ohne Anmeldung und auf jedem Gerät -->
-    <section class="card" id="erneut-senden" aria-labelledby="h-resend" hidden>
+    <section class="ed-card" id="erneut-senden" aria-labelledby="h-resend" hidden>
       <h2 id="h-resend">Keine Bestätigungs-E-Mail bekommen?</h2>
-      <p style="margin-bottom:1rem">Geben Sie die E-Mail-Adresse ein, mit der Sie sich registriert haben. Wir schicken Ihnen den Bestätigungslink noch einmal. Bitte schauen Sie auch im Spam-Ordner nach.</p>
-      <form id="resend-form" novalidate>
-        <div class="field">
-          <label for="resend-email">E-Mail-Adresse</label>
-          <input type="email" id="resend-email" autocomplete="email" required />
+      <p>Geben Sie die E-Mail-Adresse ein, mit der Sie sich registriert haben. Wir schicken Ihnen den Bestätigungslink noch einmal. Bitte schauen Sie auch im Spam-Ordner nach.</p>
+      <form id="resend-form" class="fv-stack" novalidate>
+        <div class="ed-field">
+          <label class="ed-label" for="resend-email">E-Mail-Adresse</label>
+          <input class="ed-input" type="email" id="resend-email" autocomplete="email" required />
         </div>
-        <button type="submit" class="btn btn-secondary" id="btn-resend">Bestätigungs-E-Mail erneut senden</button>
-        <div id="resend-status" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <button type="submit" class="ed-btn ed-btn--secondary" id="btn-resend">Bestätigungs-E-Mail erneut senden</button>
+        <div id="resend-status" class="ed-note fv-note fv-note--kurz" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </form>
     </section>
 
-    <section class="card" aria-labelledby="h-kontakt">
+    <section class="ed-card" aria-labelledby="h-kontakt">
       <h2 id="h-kontakt">Fragen? Wir helfen gerne.</h2>
       <p>Schreiben Sie uns an <a href="mailto:hallo@edufy.world">hallo@edufy.world</a>. Wir antworten persönlich.</p>
     </section>
@@ -490,6 +392,11 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
       return dot > 0 && dot < domain.length - 2;
     }
 
+    // Hinweis-Klassen (Designsystem): info | ok | warn | error
+    function noteKlasse(type) {
+      return 'ed-note fv-note' + (type === 'error' ? ' ed-note--bad' : (type === 'ok' || type === 'warn') ? ' ed-note--' + type : '');
+    }
+
     function setHeading(title, lead) {
       $('title').textContent = title;
       $('lead').textContent = lead;
@@ -498,7 +405,7 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
     // Status-Box setzen; type: info | ok | warn | error
     function setStatus(type, title, text, focus) {
       statusEl.hidden = false;
-      statusEl.className = 'notice notice-' + type;
+      statusEl.className = noteKlasse(type);
       statusEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
       statusEl.textContent = '';
       var strong = document.createElement('strong');
@@ -510,16 +417,14 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
     function hideStatus() { statusEl.hidden = true; }
     function addStatusLink(href, label, asButton) {
       var p = document.createElement('p');
-      p.style.marginTop = '.75rem';
       var a = document.createElement('a');
       a.href = href; a.textContent = label;
-      if (asButton) a.className = 'btn btn-primary';
+      if (asButton) a.className = 'ed-btn';
       p.appendChild(a);
       statusEl.appendChild(p);
     }
     function addStatusText(text) {
       var p = document.createElement('p');
-      p.style.marginTop = '.5rem';
       p.textContent = text;
       statusEl.appendChild(p);
     }
@@ -530,7 +435,7 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
     // Kleine Rückmeldebox unter einem Formular (Erneut senden / Passwort zurücksetzen)
     function setBox(id, type, text) {
       var box = $(id);
-      box.className = 'notice notice-' + type;
+      box.className = noteKlasse(type) + ' fv-note--kurz';
       box.setAttribute('role', type === 'error' ? 'alert' : 'status');
       box.textContent = text;
       box.hidden = false;
@@ -551,10 +456,10 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
     }
 
     function markEmailDone() {
-      $('step-email').classList.add('done');
+      $('step-email').classList.add('is-done');
       var b = $('badge-email');
       b.textContent = 'erledigt';
-      b.className = 'badge badge-ok';
+      b.className = 'ed-pill ed-pill--ok';
       $('step-email-text').textContent = 'Ihre E-Mail-Adresse ist bestätigt.';
     }
 
@@ -850,11 +755,10 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
         addStatusText('Sie können auch die Ansprechpersonen des bestehenden Vereins um eine Einladung bitten. Dafür schicken wir ihnen Ihren Namen und Ihre E-Mail-Adresse. Wer das ist, teilen wir Ihnen nicht mit.');
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'btn btn-primary';
+        b.className = 'ed-btn';
         b.textContent = 'Ansprechperson des Vereins um Einladung bitten';
         b.addEventListener('click', function () { requestJoin(reg, email, b); });
         var bp = document.createElement('p');
-        bp.style.marginTop = '.5rem';
         bp.appendChild(b);
         statusEl.appendChild(bp);
       }
@@ -1139,7 +1043,7 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
           // Direkt anbieten: Bestätigungs-E-Mail an diese Adresse erneut senden
           var b = document.createElement('button');
           b.type = 'button';
-          b.className = 'btn btn-secondary';
+          b.className = 'ed-btn ed-btn--secondary';
           b.textContent = 'Bestätigungs-E-Mail erneut senden';
           b.addEventListener('click', function () {
             show('erneut-senden', true);
@@ -1152,7 +1056,7 @@ ich habe unseren Förderverein kostenlos bei Edufy registriert. Edufy hilft Sch�
         } else if (errText(e).indexOf('invalid login credentials') !== -1) {
           var a = document.createElement('button');
           a.type = 'button';
-          a.className = 'btn-link';
+          a.className = 'ed-btn ed-btn--ghost fv-btn--text';
           a.textContent = 'Passwort vergessen?';
           a.addEventListener('click', function () { openForgot(true); });
           var p2 = document.createElement('p');
