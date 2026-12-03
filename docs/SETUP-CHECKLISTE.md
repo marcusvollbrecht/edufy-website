@@ -9,6 +9,8 @@ Abhaken mit `[x]`.
 ## Phase A – Interner Test (jetzt)
 
 ### A1. Supabase-Testprojekt
+> **Aktuelle, vollständige Anleitung (inkl. Schüler, Unternehmen, Edge Functions, Aufräumläufe): `docs/SUPABASE-EINRICHTUNG.md`.** A1/A2 unten sind der ältere Kurzstand.
+
 - [ ] Unter supabase.com ein **neues Projekt** anlegen, Name z. B. `edufy-test`, **Region: Frankfurt (eu-central-1)**.
 - [ ] Ein starkes Datenbank-Passwort im Passwortmanager ablegen. Es kommt nie ins Repo.
 - [ ] **SQL Editor → New query**: den Inhalt von `supabase_schulen_foerdervereine.sql` einfügen und ausführen.
