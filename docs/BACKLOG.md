@@ -72,6 +72,8 @@ Status: abgeschlossen 2026-12-03. Testrunden: Schüler Lena 2 (vorher 2−), Jon
 1. parallel: S-017 → edufy-dev-schueler, F-015 → edufy-dev-foerderverein, U-008 → edufy-dev-unternehmen
 2. danach (berührt alle Seiten über die Shell): G-010 → edufy-design (Menü/Header) + edufy-dev-landing (index.html)
 3. G-011 wartet auf GmbH-Gründung
+4. G-012 Datenschutz-Nachtrag (edufy-dev-landing)
+Status: abgeschlossen 2026-12-03 (S-017, F-015, U-008, G-010, G-012). Gesamtlauf nach G-010 grün. PM-Prüfung: angebote.html zählt mit persistSession:false ohne Token – Aussage „kein Anmelde-Token“ in datenschutz.html stimmt. Offen: G-011 (GmbH), Entscheidungen Marcus.
 
 ## Sprint 4 (2026-12-02) — Ziel: so weit bauen wie ohne Marcus möglich (interner Test)
 Status: abgeschlossen 2026-12-02. Tests: `tests/run-all.sh` (1.064 SQL-Prüfungen, Deno, ~1.530 Playwright-Prüfungen) grün. Offen: G-001 + D-002 nach Design-Freigabe.
