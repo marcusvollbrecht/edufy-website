@@ -25,6 +25,19 @@ class _Leise(http.server.SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
+    def do_GET(self):
+        # Tests nie gegen das echte Supabase-Projekt: Konfiguration immer leer ausliefern
+        # (Tests mit Stub ersetzen die Datei per page.route).
+        if self.path.split('?')[0] == '/js/supabase-config.js':
+            body = b"window.EDUFY_SUPABASE = { url: '', anonKey: '' };\n"
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/javascript; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+
 
 def port_bereich():
     """Erster Port des festen Bereichs der aufrufenden Testdatei (lib/ports.json, 10 Ports je Datei)."""

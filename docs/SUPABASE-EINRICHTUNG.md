@@ -41,7 +41,7 @@ Erscheint bei Datei 1 ein NOTICE zu `schools_key_plz_uniq`: ähnliche Testschule
 
 ## 4. Öffentliche Schlüssel ins Repo
 Project Settings → API (bzw. „API Keys“):
-- **Project URL** und **anon / publishable key** in `js/supabase-config.js` eintragen (an den PM geben oder selbst committen).
+- Erledigt 2026-12-07: Project URL und Publishable Key stehen in `js/supabase-config.js`.
 - Den **service_role / secret key niemals** ins Repo, in Chats oder in die Seiten.
 
 ## 5. Authentication
@@ -96,20 +96,23 @@ Hinweise:
 - US-Anbieter (postmark/resend) nur mit `EDUFY_MAIL_ALLOW_NON_EU=true` – für Edufy **nicht** verwenden.
 
 ## 8. Edge Functions deployen
+Das Projekt nutzt die neuen API-Schlüssel (`sb_publishable_…`). Diese sind keine JWTs; die eingebaute JWT-Prüfung der
+Edge Functions würde Aufrufe ohne Anmeldung (Warteliste, Eltern-Entscheidung, Schulleitung, Beitrittsanfrage) ablehnen.
+Deshalb **alle vier** Functions mit `--no-verify-jwt` deployen. Das ist sicher, weil jede Function selbst prüft:
+angemeldete Aktionen über `/auth/v1/user` (echtes Login nötig), anonyme Aktionen über Token/Rate-Limit,
+`schueler-aufraeumen` über das Cron-Secret.
 ```bash
-supabase functions deploy schueler-eltern-freigabe
+supabase functions deploy schueler-eltern-freigabe --no-verify-jwt
 ```
 ```bash
-supabase functions deploy foerderverein-mails
+supabase functions deploy foerderverein-mails --no-verify-jwt
 ```
 ```bash
-supabase functions deploy warteliste-doi
+supabase functions deploy warteliste-doi --no-verify-jwt
 ```
 ```bash
 supabase functions deploy schueler-aufraeumen --no-verify-jwt
 ```
-`--no-verify-jwt` nur bei `schueler-aufraeumen`: Sie wird vom Cron-Job aufgerufen und ist durch den Header
-`x-edufy-cron-secret` geschützt. Die anderen drei behalten die JWT-Prüfung (der Anon-Key genügt).
 Kontrolle: Edge Functions → alle vier „Active“.
 
 ## 9. Tägliche Aufräumläufe einrichten

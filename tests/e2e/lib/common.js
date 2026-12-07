@@ -60,10 +60,17 @@ async function startServer() {
   }
   throw new Error('Ports ' + start + '–' + (start + 9) + ' belegt? EDUFY_TEST_PORT setzen. ' + (letzter && letzter.message));
 }
+const LEERE_KONFIG = "window.EDUFY_SUPABASE = { url: '', anonKey: '' };\n";
 function serverAuf(port) {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p.endsWith('/')) p += 'index.html';
+    // Tests nie gegen das echte Supabase-Projekt: Konfiguration immer leer ausliefern.
+    // Tests mit Supabase-Stub ersetzen die Datei per page.route (hat Vorrang vor dem Server).
+    if (p === '/js/supabase-config.js') {
+      res.writeHead(200, { 'content-type': TYPEN.js, 'cache-control': 'no-store' });
+      return res.end(LEERE_KONFIG);
+    }
     const datei = path.join(REPO, path.normalize(p).replace(/^([/\\])+/, ''));
     if (!datei.startsWith(REPO + path.sep)) { res.writeHead(403); return res.end(); }
     fs.readFile(datei, (err, buf) => {
