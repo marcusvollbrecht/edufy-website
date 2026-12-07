@@ -43,11 +43,11 @@ Abhaken mit `[x]`.
 - [ ] Gefundene Fehler an den PM melden. Er trägt sie ins Backlog ein.
 
 ### A4. Vercel nur geschützt (Pflicht bis zur GmbH)
-- [ ] **Die Website darf bis zur GmbH-Gründung nicht öffentlich erreichbar sein.** Umsetzung seit 2026-12-07: `middleware.js`
+- [x] **Die Website darf bis zur GmbH-Gründung nicht öffentlich erreichbar sein.** Umsetzung seit 2026-12-07: `middleware.js`
       verlangt auf allen Seiten (auch edufy.world) Benutzername + Testpasswort; ohne gesetztes Passwort ist die Seite gesperrt (503).
-- [ ] Vercel → Project → Settings → Environment Variables: `EDUFY_TEST_PASSWORT` (mind. 12 Zeichen, aus dem Passwortmanager),
+- [x] Vercel → Project → Settings → Environment Variables: `EDUFY_TEST_PASSWORT` (mind. 12 Zeichen, aus dem Passwortmanager),
       optional `EDUFY_TEST_BENUTZER` (Standard `edufy`), für **Production und Preview**. Danach neu deployen.
-- [ ] Prüfen: edufy.world fragt nach Benutzername/Passwort; im privaten Fenster ohne Login kommt nur „Zugang nur mit Testpasswort“.
+- [x] Prüfen (2026-12-07, Marcus): edufy.world fragt nach Benutzername/Passwort; im privaten Fenster ohne Login kommt nur „Zugang nur mit Testpasswort“.
 - [ ] Beim öffentlichen Start (Phase B) `middleware.js` löschen.
 
 ### A4b. Optional: Vercel-Preview für den internen Test
