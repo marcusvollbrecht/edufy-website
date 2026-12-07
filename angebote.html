@@ -126,10 +126,55 @@
       <label class="ed-label" for="f-beruf">Beruf</label>
       <select class="ed-select" id="f-beruf" autocomplete="off"><option value="">Alle Berufe</option></select>
     </div>
+    <!-- U-009: Praktikumsbörse – Umkreis (nur PLZ-Anfang, kein Geodienst), Alter (nur im Browser), Zeitraum, Ferien/Schulpraktikum -->
+    <button type="button" class="ed-btn ed-btn--secondary filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-more"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-filter"/></svg><span id="filter-toggle-label">Weitere Filter: Umkreis, Alter, Zeitraum, Ferien</span></button>
+    <div class="filter-more" id="filter-more">
+      <div class="field">
+        <label class="ed-label" for="f-umkreis">Umkreis</label>
+        <select class="ed-select" id="f-umkreis" autocomplete="off" aria-describedby="f-umkreis-hint">
+          <option value="">Nur diese Postleitzahl bzw. dieser Ort</option>
+          <option value="3">Nähere Umgebung (ersten 3 Ziffern der PLZ gleich)</option>
+          <option value="2">Weitere Region (ersten 2 Ziffern der PLZ gleich)</option>
+        </select>
+        <span class="ed-hint" id="f-umkreis-hint" aria-live="polite">Grob, ohne Kilometer – dafür oben eine vollständige Postleitzahl eingeben.</span>
+      </div>
+      <div class="field">
+        <label class="ed-label" for="f-alter">Dein Alter <span class="ed-opt">(freiwillig)</span></label>
+        <select class="ed-select" id="f-alter" autocomplete="off" aria-describedby="f-alter-hint">
+          <option value="">Keine Angabe</option>
+          <option value="12">12 Jahre</option>
+          <option value="13">13 Jahre</option>
+          <option value="14">14 Jahre</option>
+          <option value="15">15 Jahre</option>
+          <option value="16">16 Jahre</option>
+          <option value="17">17 Jahre</option>
+          <option value="18">18 Jahre oder älter</option>
+        </select>
+        <span class="ed-hint" id="f-alter-hint">Bleibt nur auf dieser Seite, wir speichern es nicht.</span>
+      </div>
+      <div class="field">
+        <label class="ed-label" for="f-von">Zeitraum von</label>
+        <input class="ed-input" type="date" id="f-von" autocomplete="off" aria-describedby="f-zeit-hint" />
+      </div>
+      <div class="field">
+        <label class="ed-label" for="f-bis">Zeitraum bis</label>
+        <input class="ed-input" type="date" id="f-bis" autocomplete="off" aria-describedby="f-zeit-hint" />
+        <span class="ed-hint" id="f-zeit-hint" aria-live="polite">Angebote „nach Absprache“ zeigen wir immer mit.</span>
+      </div>
+      <fieldset class="field ed-fieldset">
+        <legend class="ed-label">Praktikum</legend>
+        <label class="ed-check" for="f-ferien"><input type="checkbox" id="f-ferien" /> <span>In den Ferien möglich</span></label>
+        <label class="ed-check" for="f-schul"><input type="checkbox" id="f-schul" /> <span>Als Schulpraktikum (Pflichtpraktikum) möglich</span></label>
+      </fieldset>
+    </div>
   </form>
   <div class="filter-bar">
     <p class="result-count" id="count" aria-live="polite"></p>
     <button type="button" class="ed-btn ed-btn--ghost" id="reset" hidden>Filter zurücksetzen</button>
+  </div>
+  <div class="ed-note ed-note--symbol ed-note--sm" id="alter-hinweis" role="note" hidden>
+    <strong>Unter 15 Jahren</strong>
+    <p>Ein Praktikum mit Mitarbeit geht unter 15 nur als Praktikum über deine Schule. Deshalb zeigen wir dir hier nur Praktika, die als Schulpraktikum angeboten werden, und Informationsbesuche ohne Mitarbeit – dazu Ausbildung und duales Studium zum Stöbern.</p>
   </div>
   <div id="status" role="status"></div>
   <!-- ANWALT: Frage 4 (Unternehmen) – „So bewirbst du dich“: externer Bewerbungslink/-hinweis des
@@ -138,7 +183,8 @@
   <ul class="grid ed-grid ed-grid--3" id="list"></ul>
 
   <div class="info-foot info-foot--angebote">
-    <p><strong>So funktioniert die Liste:</strong> Wir zeigen die neuesten Angebote zuerst – für alle gleich, nicht nach deinem Profil sortiert. Deine Suche bleibt in deinem Browser; wir speichern und senden nichts davon.</p>
+    <p><strong>So funktioniert die Liste:</strong> Wir zeigen die neuesten Angebote zuerst – für alle gleich, nicht nach deinem Profil sortiert. Deine Suche bleibt in deinem Browser; wir speichern und senden nichts davon – auch nicht dein Alter oder deine Postleitzahl.</p>
+    <p><strong>Umkreis:</strong> Wir rechnen keine Entfernungen aus. Wir vergleichen nur den Anfang der Postleitzahl: gleiche erste 3 Ziffern sind meist ganz in der Nähe, gleiche erste 2 Ziffern eine größere Region. Orte gleich hinter einer Grenze von Postleitzahl-Bereichen fehlen dabei manchmal.</p>
     <p><strong>Anonyme Zählung:</strong> Wenn du eine Beschreibung öffnest oder auf „Zur Bewerbung“ tippst, zählen wir für das Angebot an diesem Tag eins hoch. Wir speichern dabei nur das Angebot, den Tag und die Zahl – nicht, wer du bist, keine IP-Adresse, keine Cookies. Das Unternehmen sieht nur die Summe.</p>
     <p>Die Angebote stammen von Unternehmen in der Pilotphase von Edufy. Für den Inhalt sind die Unternehmen verantwortlich. Stimmt etwas nicht? Schreib uns: <a href="mailto:hallo@edufy.world?subject=Hinweis%20zu%20einem%20Angebot">hallo@edufy.world</a>.</p>
     <p>Sie sind ein Unternehmen? <a href="registrierung-unternehmen.html">Für die Pilotphase registrieren</a> · <a href="unternehmen-bestaetigung.html?weiter=dashboard#anmelden">Anmelden</a></p>
@@ -218,17 +264,23 @@
     gesundheit_pflege: 'Gesundheit / Pflege', soziales: 'Soziales / Erziehung', gastronomie_tourismus: 'Gastronomie / Tourismus',
     logistik: 'Logistik / Verkehr', finanzen_versicherung: 'Banken / Versicherungen', oeffentlicher_dienst: 'Öffentlicher Dienst',
     landwirtschaft_umwelt: 'Landwirtschaft / Umwelt', medien_gestaltung: 'Medien / Gestaltung', dienstleistung: 'Dienstleistung', sonstige: 'Andere Branche' };
+  // U-009: Angebotsart bei Praktikum/Schnuppertag (Jugendarbeitsschutz)
+  var ANGEBOTSART = { betriebspraktikum_schule: 'Schulisches Betriebspraktikum', praktikum_freiwillig: 'Freiwilliges Praktikum mit Mitarbeit (ab 15)', informationsbesuch: 'Informationsbesuch ohne Mitarbeit' };
   var GROESSE = { '1-9': '1 bis 9 Beschäftigte', '10-49': '10 bis 49 Beschäftigte', '50-249': '50 bis 249 Beschäftigte', '250+': '250 und mehr Beschäftigte' };
 
   var BEISPIEL_ANGEBOTE = [
-    { id: 'b1', typ: 'praktikum', titel: 'Schülerpraktikum in der Elektrowerkstatt (m/w/d)', beschreibung: 'Zwei Wochen bei uns im Betrieb: Du hilfst beim Verlegen von Leitungen, lernst Messgeräte kennen und bist bei Kundenterminen dabei.\nMitbringen: Neugier und feste Schuhe.', beruf_id: 'elektroniker-handwerk', plz: '44137', ort: 'Dortmund', beginn: null, dauer: '2 Wochen', mindestalter: 14, sichtbarkeit: 'alle', plz_bereiche: [], verguetung_euro_monat: null, verguetung_text: null, bewerbung_url: null, bewerbung_hinweis: 'Ruf uns an oder komm einfach in der Werkstatt vorbei. Bring deine Praktikumsbescheinigung von der Schule mit.', firma_name: 'Elektro Beispiel', firma_ort: 'Dortmund', firma_branche: 'handwerk', firma_groesse: '1-9', firma_website: null, firma_beschreibung: 'Familienbetrieb seit 1987, Elektroinstallation für Häuser und kleine Firmen.' },
+    { id: 'b1', typ: 'praktikum', titel: 'Schülerpraktikum in der Elektrowerkstatt (m/w/d)', beschreibung: 'Zwei Wochen bei uns im Betrieb: Du hilfst beim Verlegen von Leitungen, lernst Messgeräte kennen und bist bei Kundenterminen dabei.\nMitbringen: Neugier und feste Schuhe.', beruf_id: 'elektroniker-handwerk', plz: '44137', ort: 'Dortmund', beginn: null, dauer: '2 Wochen', mindestalter: 14, angebotsart: 'betriebspraktikum_schule', ende: null, termine: [], plaetze: 2, stunden_pro_tag: 7, ferien_moeglich: false, schulpraktikum_moeglich: true, sichtbarkeit: 'alle', plz_bereiche: [], verguetung_euro_monat: null, verguetung_text: null, bewerbung_url: null, bewerbung_hinweis: 'Ruf uns an oder komm einfach in der Werkstatt vorbei. Bring deine Praktikumsbescheinigung von der Schule mit.', firma_name: 'Elektro Beispiel', firma_ort: 'Dortmund', firma_branche: 'handwerk', firma_groesse: '1-9', firma_website: null, firma_beschreibung: 'Familienbetrieb seit 1987, Elektroinstallation für Häuser und kleine Firmen.' },
     { id: 'b2', typ: 'ausbildung', titel: 'Ausbildung Industriekaufleute (m/w/d)', beschreibung: 'Drei Jahre Ausbildung in Einkauf, Vertrieb, Buchhaltung und Personal. Berufsschule in Dortmund.', beruf_id: 'industriekaufmann', plz: '44135', ort: 'Dortmund', beginn: '2027-08-01', dauer: '3 Jahre', mindestalter: null, sichtbarkeit: 'region', plz_bereiche: ['44', '45'], verguetung_euro_monat: 1050, verguetung_text: '1. Jahr 1.050 €, 2. Jahr 1.150 €, 3. Jahr 1.250 €', bewerbung_url: 'https://example.org/karriere', bewerbung_hinweis: 'Bewirb dich über unsere Karriereseite. Anschreiben und letztes Zeugnis reichen.', firma_name: 'Muster Maschinenbau GmbH', firma_ort: 'Dortmund', firma_branche: 'industrie', firma_groesse: '50-249', firma_website: 'https://example.org', firma_beschreibung: 'Wir bauen Verpackungsmaschinen.' },
-    { id: 'b3', typ: 'schnuppertag', titel: 'Schnuppertag Pflege', beschreibung: 'Einen Tag lang eine Pflegefachkraft begleiten und Fragen stellen.', beruf_id: 'pflegefachmann', plz: '50667', ort: 'Köln', beginn: null, dauer: '1 Tag', mindestalter: 15, sichtbarkeit: 'alle', plz_bereiche: [], verguetung_euro_monat: null, verguetung_text: null, bewerbung_url: null, bewerbung_hinweis: null, firma_name: 'Beispiel-Pflegedienst', firma_ort: 'Köln', firma_branche: 'gesundheit_pflege', firma_groesse: '10-49', firma_website: null, firma_beschreibung: null }
+    { id: 'b3', typ: 'schnuppertag', titel: 'Schnuppertag Pflege', beschreibung: 'Einen Tag lang eine Pflegefachkraft begleiten und Fragen stellen.', beruf_id: 'pflegefachmann', plz: '50667', ort: 'Köln', beginn: null, dauer: '1 Tag', mindestalter: 15, angebotsart: 'praktikum_freiwillig', ende: null, termine: [], plaetze: 3, stunden_pro_tag: null, ferien_moeglich: true, schulpraktikum_moeglich: false, sichtbarkeit: 'alle', plz_bereiche: [], verguetung_euro_monat: null, verguetung_text: null, bewerbung_url: null, bewerbung_hinweis: null, firma_name: 'Beispiel-Pflegedienst', firma_ort: 'Köln', firma_branche: 'gesundheit_pflege', firma_groesse: '10-49', firma_website: null, firma_beschreibung: null }
   ];
 
   var listEl = document.getElementById('list'), countEl = document.getElementById('count'), statusEl = document.getElementById('status');
   var fTyp = document.getElementById('f-typ'), fOrt = document.getElementById('f-ort'), fBeruf = document.getElementById('f-beruf');
   var resetBtn = document.getElementById('reset');
+  var fUmkreis = document.getElementById('f-umkreis'), fAlter = document.getElementById('f-alter'), fVon = document.getElementById('f-von'), fBis = document.getElementById('f-bis');
+  var fFerien = document.getElementById('f-ferien'), fSchul = document.getElementById('f-schul'), filterToggle = document.getElementById('filter-toggle');
+  var umkreisHint = document.getElementById('f-umkreis-hint'), zeitHint = document.getElementById('f-zeit-hint'), alterHinweis = document.getElementById('alter-hinweis');
+  var UMKREIS_HINT = umkreisHint.textContent, ZEIT_HINT = zeitHint.textContent;
   var angebote = [], berufe = {};
   var client = null;          // Supabase-Client ohne Sitzung (nur ohne ?beispiel=1)
   var gezaehlt = {};          // je Seitenaufruf jedes Angebot/Art höchstens einmal zählen (nur im Arbeitsspeicher)
@@ -307,9 +359,11 @@
     return Array.isArray(r.data) ? r.data : [];
   }
 
-  // Ort/PLZ-Filter: Ziffern → PLZ beginnt damit (oder PLZ-Bereich der Region passt), sonst Ortsname enthält Text
-  function passtOrt(a, q) {
+  // Ort/PLZ-Filter: Ziffern → PLZ beginnt damit (oder PLZ-Bereich der Region passt), sonst Ortsname enthält Text.
+  // U-009 Umkreis (grob, ohne Geodienst): bei vollständiger PLZ nur die ersten n Ziffern vergleichen.
+  function passtOrt(a, q, n) {
     if (!q) return true;
+    if (isDigits(q) && q.length === 5 && n) q = q.slice(0, n);
     if (isDigits(q)) {
       if (str(a.plz).indexOf(q) === 0) return true;
       var pb = Array.isArray(a.plz_bereiche) ? a.plz_bereiche : [];
@@ -319,6 +373,35 @@
     return norm(a.ort).indexOf(norm(q)) !== -1 || norm(a.firma_ort).indexOf(norm(q)) !== -1;
   }
 
+  // ---------- U-009: Praktikumsbörse ----------
+  function istPraktikum(typ) { return typ === 'praktikum' || typ === 'schnuppertag'; }
+  function isoOk(v) { return typeof v === 'string' && v.length >= 10; }
+  function termineVon(a) { return Array.isArray(a.termine) ? a.termine.filter(isoOk).map(function (t) { return t.slice(0, 10); }) : []; }
+  // Alter nur im Arbeitsspeicher. Unter 15: Praktika nur als schulisches Betriebspraktikum oder Informationsbesuch.
+  function passtAlter(a, alter) {
+    if (!alter) return true;
+    if (a.mindestalter && alter < Number(a.mindestalter)) return false;
+    if (alter < 15 && istPraktikum(a.typ) && a.angebotsart !== 'betriebspraktikum_schule' && a.angebotsart !== 'informationsbesuch') return false;
+    return true;
+  }
+  // Zeitraum: Termine im Bereich, Zeitraum überschneidet sich, Beginn im Bereich; „nach Absprache“ immer
+  function passtZeit(a, von, bis) {
+    if (!von && !bis) return true;
+    var lo = von || '0000-01-01', hi = bis || '9999-12-31';
+    var ter = termineVon(a);
+    if (ter.length) return ter.some(function (t) { return t >= lo && t <= hi; });
+    var b = isoOk(a.beginn) ? a.beginn.slice(0, 10) : '', e = isoOk(a.ende) ? a.ende.slice(0, 10) : '';
+    if (b && e) return b <= hi && e >= lo;
+    if (b) return b >= lo && b <= hi;
+    return true;
+  }
+  function zeitText(a) {
+    var ter = termineVon(a);
+    if (ter.length) return (ter.length === 1 ? 'Termin: ' : 'Termine: ') + ter.map(formatDate).join(', ');
+    if (isoOk(a.beginn) && isoOk(a.ende)) return 'Zeitraum: ' + formatDate(a.beginn) + ' bis ' + formatDate(a.ende);
+    return a.beginn ? 'Beginn: ' + formatDate(a.beginn) : 'Beginn: nach Absprache';
+  }
+
   function card(a, idx) {
     var li = el('li');
     var c = el('article', 'ed-card angebot');
@@ -326,15 +409,20 @@
     var meta = el('div', 'bubbles');
     meta.appendChild(el('span', TYP_BUBBLE[a.typ] || 'ed-bubble', TYP[a.typ] || a.typ));
     if (a.sichtbarkeit === 'schulen') meta.appendChild(el('span', 'ed-bubble ed-bubble--verein', 'Für deine Schule'));
+    if (a.ferien_moeglich === true) meta.appendChild(el('span', 'ed-bubble', 'In den Ferien möglich'));
+    if (a.schulpraktikum_moeglich === true) meta.appendChild(el('span', 'ed-bubble', 'Als Schulpraktikum möglich'));
     c.appendChild(meta);
     var h = el('h2', 'ed-card__title', a.titel); h.id = 'a-' + idx;
     c.appendChild(h);
     c.appendChild(el('p', 'firma', a.firma_name + (a.firma_ort ? ', ' + a.firma_ort : '')));
     var facts = el('ul', 'ed-card__meta');
     facts.appendChild(fact('ort', 'Ort: ' + a.plz + ' ' + a.ort));
-    facts.appendChild(fact('kalender', a.beginn ? 'Beginn: ' + formatDate(a.beginn) : 'Beginn: nach Absprache'));
+    if (a.angebotsart && ANGEBOTSART[a.angebotsart]) facts.appendChild(fact('praxis', ANGEBOTSART[a.angebotsart]));
+    facts.appendChild(fact('kalender', zeitText(a)));
     if (a.dauer) facts.appendChild(fact('dauer', 'Dauer: ' + a.dauer));
+    if (a.stunden_pro_tag) facts.appendChild(fact('dauer', 'Stunden pro Tag: ' + a.stunden_pro_tag));
     if (a.mindestalter) facts.appendChild(fact('nutzer', 'ab ' + a.mindestalter + ' Jahren'));
+    if (a.plaetze) facts.appendChild(fact('nutzer', Number(a.plaetze) === 1 ? '1 Platz' : 'Plätze: ' + a.plaetze));
     var vg = verguetung(a);
     if (vg) facts.appendChild(fact('foerderung', 'Vergütung: ' + vg));
     c.appendChild(facts);
@@ -399,13 +487,25 @@
 
   function render() {
     var typ = fTyp.value, q = fOrt.value.trim(), beruf = fBeruf.value;
+    var umkreis = Number(fUmkreis.value) || 0, alter = Number(fAlter.value) || 0, von = fVon.value, bis = fBis.value;
+    var ferien = fFerien.checked, schul = fSchul.checked;
+    var plzVoll = isDigits(q) && q.length === 5;
+    umkreisHint.textContent = umkreis && !plzVoll ? 'Für den Umkreis bitte oben eine vollständige Postleitzahl (5 Ziffern) eingeben.' : UMKREIS_HINT;
+    var zeitVerdreht = !!(von && bis && bis < von);
+    zeitHint.textContent = zeitVerdreht ? '„Bis“ liegt vor „von“ – der Zeitraum wird nicht berücksichtigt.' : ZEIT_HINT;
+    if (zeitVerdreht) { von = ''; bis = ''; }
+    alterHinweis.hidden = !(alter && alter < 15);
     var treffer = angebote.filter(function (a) {
-      return (!typ || a.typ === typ) && (!beruf || a.beruf_id === beruf) && passtOrt(a, q);
+      return (!typ || a.typ === typ) && (!beruf || a.beruf_id === beruf) && passtOrt(a, q, plzVoll ? umkreis : 0)
+        && passtAlter(a, alter) && passtZeit(a, von, bis)
+        && (!ferien || a.ferien_moeglich === true) && (!schul || a.schulpraktikum_moeglich === true);
     });
     listEl.textContent = '';
     treffer.forEach(function (a, i) { listEl.appendChild(card(a, i)); });
-    var aktiv = !!(typ || q || beruf);
+    var mehr = [umkreis, alter, fVon.value, fBis.value, ferien, schul].filter(function (x) { return !!x; }).length;
+    var aktiv = !!(typ || q || beruf || mehr);
     resetBtn.hidden = !aktiv;
+    document.getElementById('filter-toggle-label').textContent = 'Weitere Filter: Umkreis, Alter, Zeitraum, Ferien' + (mehr ? ' (' + mehr + ' aktiv)' : '');
     countEl.textContent = treffer.length === 1 ? '1 Angebot' : treffer.length + ' Angebote';
     if (!treffer.length) {
       var empty = el('li', 'empty');
@@ -414,7 +514,7 @@
         empty.appendChild(el('p', null, 'Die ersten Unternehmen starten gerade in die Pilotphase. Schau bald wieder vorbei – bis dahin findest du viele Berufe unter „Berufe“.'));
       } else {
         empty.appendChild(el('p', null, 'Keine Angebote zu deiner Auswahl.'));
-        empty.appendChild(el('p', null, 'Probier eine andere Art, einen anderen Ort oder setze die Filter zurück.'));
+        empty.appendChild(el('p', null, 'Probier eine andere Art, einen anderen Ort, einen größeren Umkreis oder setze die Filter zurück.'));
       }
       listEl.appendChild(empty);
     }
@@ -458,7 +558,18 @@
   fTyp.addEventListener('change', render);
   fBeruf.addEventListener('change', render);
   fOrt.addEventListener('input', render);
-  resetBtn.addEventListener('click', function () { fTyp.value = ''; fOrt.value = ''; fBeruf.value = ''; render(); fTyp.focus(); });
+  [fUmkreis, fAlter, fVon, fBis, fFerien, fSchul].forEach(function (f) { f.addEventListener('change', render); });
+  [fVon, fBis].forEach(function (f) { f.addEventListener('input', render); });
+  filterToggle.addEventListener('click', function () {
+    var open = filterToggle.getAttribute('aria-expanded') !== 'true';
+    filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.getElementById('filter-more').classList.toggle('open', open);
+  });
+  resetBtn.addEventListener('click', function () {
+    fTyp.value = ''; fOrt.value = ''; fBeruf.value = '';
+    fUmkreis.value = ''; fAlter.value = ''; fVon.value = ''; fBis.value = ''; fFerien.checked = false; fSchul.checked = false;
+    render(); fTyp.focus();
+  });
 
   async function init() {
     initNav();

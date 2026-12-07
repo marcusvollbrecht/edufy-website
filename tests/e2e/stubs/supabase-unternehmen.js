@@ -18,6 +18,24 @@
     if (!m) return null;
     return s.companies.filter(function (c) { return c.id === m.company_id; })[0] || null;
   }
+  // U-009: Sichtbarkeit wie edufy_offer_aktuell (Termine → ein Termin ab heute; sonst Ende; sonst Beginn)
+  function aktuell(o) {
+    var t = o.termine || [];
+    if (t.length) return t.some(function (d) { return d >= today(); });
+    if (o.ende) return o.ende >= today();
+    return !o.beginn || o.beginn >= today();
+  }
+  // U-009: CHECK-Regeln aus sql/unternehmen-u009.sql (Fehlermeldung wie Postgres)
+  function u009Fehler(o) {
+    var ps = o.typ === 'praktikum' || o.typ === 'schnuppertag';
+    function c(n) { return 'new row for relation "offers" violates check constraint "' + n + '"'; }
+    if (ps && (!o.angebotsart || !o.mindestalter)) return c('offers_jarbschg_pflicht_check');
+    if (o.angebotsart === 'praktikum_freiwillig' && (o.mindestalter || 0) < 15) return c('offers_jarbschg_alter_check');
+    if (o.ferien_moeglich && o.angebotsart !== 'informationsbesuch' && (o.mindestalter || 0) < 15) return c('offers_jarbschg_ferien_check');
+    if (!ps && (o.angebotsart || o.ferien_moeglich || o.schulpraktikum_moeglich || (o.termine || []).length)) return c('offers_u009_nur_praktikum_check');
+    if ((o.ende && (!o.beginn || o.ende < o.beginn)) || (o.ende && (o.termine || []).length) || (o.termine || []).length > 20) return c('offers_zeitraum_check');
+    return '';
+  }
   function userObj(u) { return u ? { id: u.id, email: u.email, user_metadata: u.user_metadata || {}, identities: [{ id: 'i' }] } : null; }
 
   var RPC = {
@@ -59,7 +77,7 @@
     list_public_offers: function (s) {
       return ok(s.offers.filter(function (o) {
         var c = s.companies.filter(function (x) { return x.id === o.company_id; })[0];
-        return o.veroeffentlicht && pilotLaeuft(c) && o.sichtbarkeit !== 'schulen' && (!o.beginn || o.beginn >= today());
+        return o.veroeffentlicht && pilotLaeuft(c) && o.sichtbarkeit !== 'schulen' && (s.ohneU009 ? (!o.beginn || o.beginn >= today()) : aktuell(o));
       }).map(function (o) {
         var c = s.companies.filter(function (x) { return x.id === o.company_id; })[0];
         return { id: o.id, typ: o.typ, titel: o.titel, beschreibung: o.beschreibung, beruf_id: o.beruf_id, plz: o.plz, ort: o.ort, beginn: o.beginn,
@@ -67,6 +85,14 @@
           verguetung_euro_monat: o.verguetung_euro_monat || null, verguetung_text: o.verguetung_text || null,
           bewerbung_url: s.extern !== false ? (o.bewerbung_url || null) : null, bewerbung_hinweis: s.extern !== false ? (o.bewerbung_hinweis || null) : null,
           firma_name: c.name, firma_ort: c.ort, firma_branche: c.branche, firma_groesse: c.groesse, firma_website: c.website, firma_beschreibung: c.kurzbeschreibung };
+      }).map(function (r, i, arr) {
+        if (s.ohneU009) return r;
+        var o = s.offers.filter(function (x) { return x.id === r.id; })[0];
+        r.angebotsart = o.angebotsart || null; r.ende = o.ende || null;
+        r.termine = (o.termine || []).filter(function (d) { return d >= today(); });
+        r.plaetze = o.plaetze || null; r.stunden_pro_tag = o.stunden_pro_tag || null;
+        r.ferien_moeglich = !!o.ferien_moeglich; r.schulpraktikum_moeglich = !!o.schulpraktikum_moeglich;
+        return r;
       }));
     }
   };
@@ -110,7 +136,7 @@
   function Query(table, anon) {
     this.table = table; this.anon = anon; this.op = 'select'; this.filters = []; this.payload = null; this.single = false;
   }
-  Query.prototype.select = function () { return this; };
+  Query.prototype.select = function (cols) { this.cols = cols || ''; return this; };
   Query.prototype.order = function () { return this; };
   Query.prototype.eq = function (k, v) { this.filters.push([k, v]); return this; };
   Query.prototype.maybeSingle = function () { this.single = true; return this; };
@@ -127,19 +153,28 @@
     function match(r) { return self.filters.every(function (f) { return r[f[0]] === f[1]; }); }
     var out;
     if (this.table === 'offers') {
-      if (this.op === 'select') out = ok(s.offers.filter(function (o) { return c && o.company_id === c.id; }).filter(match));
+      var payloadU9 = this.payload && ('angebotsart' in this.payload || 'termine' in this.payload);
+      if (s.ohneU009 && ((this.op === 'select' && String(this.cols).indexOf('angebotsart') !== -1) || payloadU9)) out = err('column offers.angebotsart does not exist');
+      else if (this.op === 'select') out = ok(s.offers.filter(function (o) { return c && o.company_id === c.id; }).filter(match));
       else if (this.op === 'insert') {
         if (!c || (c.status !== 'registriert' && !pilotLaeuft(c))) out = err('new row violates row-level security policy for table "offers"');
         else if (this.payload.veroeffentlicht && !pilotLaeuft(c)) out = err('EDUFY:PILOT_NICHT_AKTIV');
         else if ('company_id' in this.payload) out = err('permission denied for table offers');
         else {
           var o = JSON.parse(JSON.stringify(this.payload));
+          if (o.angebotsart === 'betriebspraktikum_schule') o.schulpraktikum_moeglich = true;
+          if (o.termine && o.termine.length) o.beginn = o.termine.slice().sort()[0];
+          var f9 = s.ohneU009 ? '' : u009Fehler(o);
+          if (f9) { save(s); return err(f9); }
           o.id = uid(s); o.company_id = c.id; o.updated_at = new Date().toISOString(); o.veroeffentlicht_am = o.veroeffentlicht ? new Date().toISOString() : null;
           s.offers.push(o); out = ok(null);
         }
       } else if (this.op === 'update') {
         rows = s.offers.filter(function (o) { return c && o.company_id === c.id; }).filter(match);
+        var f9u = '';
+        if (!s.ohneU009) rows.forEach(function (o) { var m = JSON.parse(JSON.stringify(o)); Object.keys(self.payload).forEach(function (k) { m[k] = self.payload[k]; }); f9u = f9u || u009Fehler(m); });
         if (this.payload.veroeffentlicht && !pilotLaeuft(c)) out = err('EDUFY:PILOT_NICHT_AKTIV');
+        else if (f9u) out = err(f9u);
         else { rows.forEach(function (o) { Object.keys(self.payload).forEach(function (k) { o[k] = self.payload[k]; }); o.veroeffentlicht_am = o.veroeffentlicht ? new Date().toISOString() : null; }); out = ok(null); }
       } else {
         s.offers = s.offers.filter(function (o) { return !(c && o.company_id === c.id && match(o)); }); out = ok(null);

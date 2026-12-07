@@ -201,6 +201,8 @@ async function formular(browser, width) {
     await p.selectOption('#o-typ', 'praktikum');
     await p.fill('#o-titel', 'Schnupperpraktikum Elektro (m/w/d)');
     await p.fill('#o-beschreibung', 'Zwei Wochen in der Werkstatt mitarbeiten und Messgeräte kennenlernen.');
+    await p.check('#o-angebotsart');   // U-009: Angebotsart + Mindestalter Pflicht
+    await p.selectOption('#o-alter', '14');
     ok(await p.locator('#o-jarbsch').isVisible(), 'Formular: JArbSchG-Hinweis bei Praktikum sichtbar, obwohl Abschnitt eingeklappt ' + L);
     // Fehler in eingeklapptem Abschnitt → Abschnitt öffnet sich
     await p.evaluate(() => { document.getElementById('o-bewerbung-url').value = 'http://www.muster.de'; });
@@ -210,6 +212,8 @@ async function formular(browser, width) {
     await p.selectOption('#o-typ', 'praktikum');
     await p.fill('#o-titel', 'Schnupperpraktikum Elektro (m/w/d)');
     await p.fill('#o-beschreibung', 'Zwei Wochen in der Werkstatt mitarbeiten und Messgeräte kennenlernen.');
+    await p.check('#o-angebotsart');   // U-009: Angebotsart + Mindestalter Pflicht
+    await p.selectOption('#o-alter', '14');
   }
   if (!(await p.locator('#o-grp-bewerbung').evaluate((d) => d.open))) await p.click('#o-grp-bewerbung > summary');
   // Tipp ?quelle=edufy + Knopf

@@ -182,6 +182,7 @@ async function run(width) {
   await page.click('#btn-offer-draft');
   check('Dash: Angebot-Fehlerliste ' + W, (await page.locator('#offer-errors li').count()) === 3);
   await page.selectOption('#o-typ', 'praktikum');
+  await page.check('#o-angebotsart');   // U-009: Angebotsart Pflicht (schulisches Betriebspraktikum)
   const berufOpts = await page.locator('#o-beruf option').count();
   check('Dash: Berufsliste aus data/berufe.json ' + W, berufOpts > 10, String(berufOpts));
   const berufId = await page.locator('#o-beruf option').nth(1).getAttribute('value');
@@ -267,6 +268,8 @@ async function run(width) {
   await oeffneGruppen(page);
   check('Dash: Schul-Sichtbarkeit im Pilot sichtbar ' + W, await page.locator('#o-sicht-schulen').isVisible());
   await page.selectOption('#o-typ', 'schnuppertag');
+  await page.check('#o-angebotsart-info');   // U-009: Angebotsart + Mindestalter Pflicht
+  await page.selectOption('#o-alter', '12');
   await page.fill('#o-titel', 'Schnuppertag nur Goethe');
   await page.fill('#o-beschreibung', 'Ein Tag in unserer Werkstatt für das Goethe-Gymnasium.');
   await page.check('#o-sicht-schulen');

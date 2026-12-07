@@ -8,7 +8,8 @@
 #   setup_zuerst: supabase_setup.sql → supabase_schulen_foerdervereine.sql → sql/unternehmen.sql → sql/landing_waitlist.sql
 #   fv_zuerst:    supabase_schulen_foerdervereine.sql → supabase_setup.sql → sql/unternehmen.sql → sql/landing_waitlist.sql
 # Jede Reihenfolge wird zweimal eingespielt (Idempotenz). Kopfzeile "-- @schemas: setup" in der Testdatei
-# = nur supabase_setup.sql (zweimal). Gibt es <test>.nach_reimport.sql, werden danach alle Schemas
+# = nur supabase_setup.sql (zweimal). Kopfzeile "-- @schemas: +u009" = zusätzlich sql/unternehmen-u009.sql direkt nach
+# sql/unternehmen.sql (U-009; nur für Tests, die die neuen Pflichtregeln für Praktika erwarten). Gibt es <test>.nach_reimport.sql, werden danach alle Schemas
 # erneut eingespielt und diese Datei ausgeführt (Daten müssen erhalten bleiben).
 # Jede Testdatei gibt am Ende eine Zeile "ERGEBNIS <bestanden> <fehlgeschlagen>" aus (gezählt wird die letzte;
 # die .nach_reimport.sql-Datei gibt die Gesamtzahl einschließlich der vorherigen Prüfungen aus).
@@ -30,7 +31,7 @@ if [ ${#files[@]} -eq 0 ]; then
 fi
 
 SETUP="$REPO/supabase_setup.sql"; FV="$REPO/supabase_schulen_foerdervereine.sql"
-UN="$REPO/sql/unternehmen.sql"; WL="$REPO/sql/landing_waitlist.sql"
+UN="$REPO/sql/unternehmen.sql"; WL="$REPO/sql/landing_waitlist.sql"; U9="$REPO/sql/unternehmen-u009.sql"
 LOGDIR="${EDUFY_TEST_LOGDIR:-$(mktemp -d "${TMPDIR:-/tmp}/edufy-sql-log.XXXXXX")}"
 mkdir -p "$LOGDIR"
 
@@ -45,14 +46,15 @@ for t in "${files[@]}"; do
   t="$(cd "$(dirname "$t")" && pwd)/$(basename "$t")"
   name=$(basename "$t" .sql)
   nur_setup=0; grep -q '^-- @schemas: setup' "$t" && nur_setup=1
+  un=("$UN"); grep -q '^-- @schemas: +u009' "$t" && un=("$UN" "$U9")
   for ord in setup_zuerst fv_zuerst; do
     if [ $nur_setup = 1 ]; then
       [ $ord = fv_zuerst ] && continue
       schemas=("$SETUP" "$SETUP"); ord=nur_setup
     elif [ $ord = setup_zuerst ]; then
-      schemas=("$SETUP" "$FV" "$UN" "$WL" "$SETUP" "$FV" "$UN" "$WL")
+      schemas=("$SETUP" "$FV" "${un[@]}" "$WL" "$SETUP" "$FV" "${un[@]}" "$WL")
     else
-      schemas=("$FV" "$SETUP" "$UN" "$WL" "$FV" "$SETUP" "$UN" "$WL")
+      schemas=("$FV" "$SETUP" "${un[@]}" "$WL" "$FV" "$SETUP" "${un[@]}" "$WL")
     fi
     db="t_${name#test_}_$ord"
     dropdb --if-exists "$db" >/dev/null 2>&1; createdb "$db" || { echo "createdb $db fehlgeschlagen"; exit 2; }
