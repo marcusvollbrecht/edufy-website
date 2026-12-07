@@ -100,7 +100,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 
 ## Offene Entscheidungen für Marcus
 - [ ] GmbH gründen (nach internem Test) – danach Impressumsangaben ausfüllen, Datenschutzerklärung finalisieren (nach Legal-Vorprüfung, mit Anwalt)
-- [ ] Supabase-Projekt-URL + Anon-Key für `js/supabase-config.js`
+- [x] Supabase-Projekt-URL + Publishable Key für `js/supabase-config.js` (2026-12-07, Testprojekt edufy-test; Rest der Einrichtung: docs/SUPABASE-EINRICHTUNG.md)
 - [ ] Postfach hallo@edufy.world einrichten
 - [ ] Anwalt beauftragen: Vorprüfung docs/legal/2026-11-25-… bestätigen lassen (A1–A13), vorrangig A1 (§ 331 StGB Schulleitung/Förderverein) und A2 (zulässige Bundesländer, Bayern Art. 84 BayEUG, NRW § 99 SchulG)
 - [ ] Interne Person als Datenschutzbeauftragte/n bestimmen und schulen lassen (nicht Geschäftsführung; DSFA für Daten Minderjähriger voraussichtlich Pflicht → § 38 BDSG)
@@ -121,7 +121,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
 ## Backlog
-- [ ] S-001 | S | P0 | Schülerbereich: Es existiert im Repo noch kein Schüler-Code/Schema (`supabase_setup.sql` fehlt) → statt Bestandsaufnahme Konzept + Aufbau: Content-Konzept (Berufs-/Studiumsbibliothek, Förderungen), Datenquellen, Schülerkonto inkl. U16-Eltern-Freigabe (S-002) — pilotkritisch laut Entscheidung — Quelle: Marcus — Umsetzung über S-002..S-009
+- [x] S-001 | S | P0 | Schülerbereich: Es existiert im Repo noch kein Schüler-Code/Schema (`supabase_setup.sql` fehlt) → statt Bestandsaufnahme Konzept + Aufbau: Content-Konzept (Berufs-/Studiumsbibliothek, Förderungen), Datenquellen, Schülerkonto inkl. U16-Eltern-Freigabe (S-002) — pilotkritisch laut Entscheidung — Quelle: Marcus — Umsetzung über S-002..S-009
 - [x] F-002 | F | P1 | Einladungslink/QR-Code für Schüler im Förderverein-Dashboard — Quelle: Marcus
 - [x] U-001 | U | P0 | Unternehmens-Registrierung + Firmenprofil (inkl. Supabase-Schema `companies` mit RLS) — Quelle: Marcus
 - [x] U-002 | U | P2 | Angebot anlegen (Praktikum/Ausbildung) und Sichtbarkeit für Schüler einer Schule — Quelle: Marcus
@@ -182,6 +182,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [x] G-010 | G | P2 | Navigation/Startseite: Menü „Jobs & Ausbildung“ ohne doppelte „Angebote“, „Für Unternehmen“ an passende Stelle; Kacheln „Stärken erkennen“/„Weg finden“ auf richtige Ziele; Widerspruch Warteliste „ab 16“ vs. Schülerkonto ab 12 auflösen; Startseite mobil kürzen (~17.500 px), du/Sie je Zielgruppe einheitlich; Nur-Icon-Knöpfe im Header (Abmelden mobil, Darstellung) mit sichtbarem Text/Tooltip — Owner: edufy-design (Shell) + edufy-dev-landing (index.html) — Quelle: feedback/schueler/2026-12-03-schuelerbereich-runde3-design.md — erledigt 2026-12-03 (offen: Datenschutz Nr. 5/Nr. 14 Warteliste „ab 16“ anpassen → edufy-dev-landing)
 - [ ] G-011 | G | P0 vor erstem echten Kontakt | Anbieterangaben: Impressum/Datenschutz-Platzhalter füllen; Zeile „Anbieter: … GmbH, Anschrift“ auf schulleitung-zustimmung.html, im Ausdruck, in der Bestätigungsmail und auf eltern-freigabe.html — blockiert durch GmbH-Gründung — Quelle: feedback/foerderverein/2026-12-03-runde4-design.md, feedback/schueler/2026-12-03-…
 - [x] G-012 | G | P2 | Datenschutzerklärung nach U-008: #angebote/#registrierung-unternehmen um Aufbewahrung der anonymen Zähler bis 400 Tage, Sicht seit Pilotstart, Monatsverlauf, Druck/CSV-Export ergänzen; außerdem nach G-010 Nr. 5 Warteliste (keine Rolle „Schüler ab 16“ mehr, Überschrift „Eltern / Lehrkräfte“) und Nr. 14 (Warteliste ab 16 veraltet) anpassen (Legal kurz prüfen) — Owner: edufy-dev-landing — Quelle: Bericht U-008 — erledigt 2026-12-03 (datenschutz.html; Legal-Prüfpunkt als ANWALT-Kommentar)
+- [ ] D-006 | G | P1 | Startseite: Hero mit szenischem Hintergrundbild nach Moodboard Marcus 2026-12-07 (links Glas-Bürogebäude/White-Collar, rechts Baustelle/Blue-Collar, Weg teilt sich in blau/orange leuchtende Pfade, Sonnenaufgang, Kompass-Logo zentral, Schilder Laptop/Bagger) – zunächst als eigene SVG-Illustration (keine Bildrechte-Frage), später ggf. Rasterbild von Marcus ohne Text — Owner: edufy-design — Quelle: Marcus
 
 ## Erledigt
 - [x] F-001 | F | P0 | Förderverein-Onboarding Ende-zu-Ende lauffähig inkl. Bestätigungsseite — Akzeptanz: Registrierung legt Profil in Supabase an, Nutzer sieht nächste Schritte — Quelle: Marcus — Owner: edufy-dev-foerderverein (+ Freigabe `js/supabase-config.js`, `js/supabase-client.js`) — erledigt 2026-11-25 (live ungetestet: Supabase noch nicht konfiguriert)
