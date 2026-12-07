@@ -115,6 +115,7 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - U-009: zusätzlich auf Kammer-Börsen verlinken (Lehrstellenradar Handwerk, „Meine Ausbildung in Deutschland“ u. a.), statt nachzubauen.
 - U-009: Zeitraum (bzw. Termine) und Stunden pro Tag werden ebenfalls Pflichtfelder (Empfehlung Legal).
 - IAB-Anfrage (Job-Futuromat): später – Entwurf liegt in docs/arbeitsmarkt/2026-12-07-nachpruefung-primaerquellen.md.
+- [x] S-020 | S | P2 | Navigator: Mehrfachauswahl Interessen (Wunsch Marcus 2026-12-07) — Owner: edufy-dev-schueler — erledigt 2026-12-07: Checkboxen in Schritt 3 (max. 3), Sortierung nach Zahl der Treffer, Fragment `interesse=a,b` (alte Links bleiben gültig), Plan speichert IDs; Tests in tests/e2e/schueler_inhalte.test.py
 
 ## Ideen-Backlog (Marcus, Brainstorming 04.–07.12.2026) — freigegeben in obiger Reihenfolge (Stufe 3 erst nach Anwalt/Steuerberater/GmbH)
 Quelle: `edufy-ideen-2026-12.md` (Google Drive, docs). Vision/Mission: `docs/VISION.md` (Arbeitsstand).

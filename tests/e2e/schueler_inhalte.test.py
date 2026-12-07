@@ -369,11 +369,12 @@ with sync_playwright() as pw:
             p.select_option('#klasse', '9'); p.click('#next')
             for v in ('it', 'handwerk', 'gesundheit', 'natur'):
                 p.locator('input[name="bereich"][value="' + v + '"]').click()
-            p.locator('input[name="bereich"][value="natur"]').focus()
+            p.keyboard.press('Shift+Tab'); p.keyboard.press('Tab')  # Fokus per Tastatur → sichtbarer Fokusrahmen
             check(c.overflow() <= 0, L + ' Schritt 3 ohne Overflow bei 390 px')
             if os.environ.get('EDUFY_TEST_SHOTS'):
                 os.makedirs(os.environ['EDUFY_TEST_SHOTS'], exist_ok=True)
-                p.locator('#nav-form').screenshot(path=os.path.join(os.environ['EDUFY_TEST_SHOTS'], 'navigator-mehrfach-390.png'))
+                p.set_viewport_size({'width': 390, 'height': 1600}); p.evaluate('window.scrollTo(0, 0)'); p.wait_for_timeout(100)
+                p.screenshot(path=os.path.join(os.environ['EDUFY_TEST_SHOTS'], 'navigator-mehrfach-390.png'))
         c.close()
 
     # ---------------- Fehlercodes der Konto-API und echte Datei js/schueler-konto.js
