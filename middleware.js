@@ -41,13 +41,15 @@ const KOPF = {
 };
 
 export default function middleware(request) {
-  const env = (typeof process !== 'undefined' && process.env) || {};
-  const passwort = env.EDUFY_TEST_PASSWORT || '';
-  const benutzer = env.EDUFY_TEST_BENUTZER || 'edufy';
+  // Wichtig: wörtlich process.env.NAME schreiben – Vercel setzt die Werte beim Build an genau diesen Stellen ein.
+  const passwort = String(process.env.EDUFY_TEST_PASSWORT || '').trim();
+  const benutzer = String(process.env.EDUFY_TEST_BENUTZER || '').trim() || 'edufy';
 
   if (passwort.length < 12) {
     // Lieber gesperrt als offen: ohne gültiges Passwort in Vercel kommt niemand hinein.
-    return new Response('Edufy ist im internen Test und derzeit nicht erreichbar.', { status: 503, headers: KOPF });
+    // Code ohne Rückschluss auf das Passwort: PW_FEHLT = Variable kommt nicht an, PW_ZU_KURZ = unter 12 Zeichen.
+    const code = passwort.length === 0 ? 'PW_FEHLT' : 'PW_ZU_KURZ';
+    return new Response('Edufy ist im internen Test und derzeit nicht erreichbar. (Code: ' + code + ')', { status: 503, headers: KOPF });
   }
 
   const z = zugangsdaten(request.headers.get('authorization'));
