@@ -11,6 +11,7 @@ const basic = (u, p) => 'Basic ' + Buffer.from(u + ':' + p, 'utf8').toString('ba
 const req = (auth) => new Request('https://edufy.world/index.html', auth ? { headers: { authorization: auth } } : {});
 
 pruef('matcher deckt alle Pfade ab', config && config.matcher === '/:path*');
+pruef('Node.js-Laufzeit statt veralteter Edge-Laufzeit', config && config.runtime === 'nodejs');
 
 delete process.env.EDUFY_TEST_PASSWORT; delete process.env.EDUFY_TEST_BENUTZER;
 let r = mw(req(basic('edufy', 'irgendwas')));

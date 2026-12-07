@@ -8,7 +8,8 @@
 //   EDUFY_TEST_BENUTZER  (optional, Standard "edufy")
 // Beim öffentlichen Start (Phase B, docs/SETUP-CHECKLISTE.md) diese Datei löschen.
 
-export const config = { matcher: '/:path*' };
+// runtime 'nodejs': Vercel hat die Edge-Laufzeit für Middleware als veraltet markiert (Build-Warnung 2026-12-07).
+export const config = { matcher: '/:path*', runtime: 'nodejs' };
 
 const REALM = 'Edufy interner Test'; // nur ASCII (HTTP-Header)
 
