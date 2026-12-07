@@ -1,6 +1,6 @@
 # Edufy – Vision & Mission
 
-> **Arbeitsstand, nicht final.** Quelle: Brainstorming Marcus 04.–07.12.2026 (`edufy-ideen-2026-12.md`, Google Drive).
+> **Entscheidung Marcus 2026-12-07: Diese Fassung gilt, nicht abschwächen.** (vorher: Arbeitsstand) Quelle: Brainstorming Marcus 04.–07.12.2026 (`edufy-ideen-2026-12.md`, Google Drive).
 > Vor jeder externen Verwendung (Website, Pitch, Social Media): Freigabe Marcus + Vorprüfung edufy-legal (UWG) –
 > Ticket L-005.
 
@@ -30,3 +30,8 @@ und jeder Kontakt zu einem Unternehmen bringt Geld in die Schulkasse.“
 - Finale Formulierung von Vision und Mission (Marketing-Agent liefert Varianten, Legal prüft, Marcus entscheidet).
 - Passt „Finanzierungslücke schließen“ zum heutigen Geldfluss (Beteiligung an Unternehmensverträgen über den Förderverein)
   oder braucht es eine bescheidenere Formulierung („einen Beitrag leisten“)?
+
+## Entscheidung 2026-12-07
+Marcus hat entschieden, Vision und Mission in dieser Fassung beizubehalten. Die Varianten aus `docs/marketing/2026-12-07-konzept-k002.md`
+werden nicht übernommen. Hinweis aus L-005 (`docs/legal/2026-12-07-vorpruefung-ideen-2026-12.md`, Abschnitt 8) bleibt als Frage an den
+Anwalt bestehen, bevor die Texte extern verwendet werden.

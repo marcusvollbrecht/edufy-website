@@ -98,7 +98,17 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - [ ] S-008 | S | P1 | Praktikums-/Kontaktanfrage an Pilotunternehmen (nur aktive Konten, U16 mit eigener Eltern-Freigabe + Info-Mail je Kontakt) — blockiert durch Anwalt (Briefing-Fragen 3–5, 19–30) und Unternehmensbereich U-001
 - [x] S-009 | S | P1 | Löschroutinen: 24 Monate Inaktivität (Vorwarnung 30 Tage), abgelaufene Eltern-Anfragen, Nachweisdaten-Fristen (Legal 3.6) — Edge Function/Cron
 
-## Ideen-Backlog (Marcus, Brainstorming 04.–07.12.2026) — NICHT freigegeben, nichts implementieren
+## Entschiedene Punkte (Marcus, 2026-12-07, nach Prüfaufträgen L-005/T-002/K-002/A-001)
+- D-006 Hero-Hintergrund: live stellen (freigegeben).
+- **Vision/Mission: Marcus' Fassung bleibt (docs/VISION.md), nicht abschwächen.** Marketing-/Legal-Varianten werden nicht übernommen.
+  Hinweis Legal L-005 (dokumentiert, keine Änderung): vor externer Verwendung durch den Anwalt prüfen lassen; bis zur GmbH ohnehin keine
+  öffentliche Kommunikation.
+- Reihenfolge Ideen (PM-Vorschlag angenommen): 1) U-009 Praktikumsbörse + S-019 Arbeitsmarkt-Statistiken, 2) S-018 KI-Zukunftsfähigkeit
+  + F-017 Leitfäden Schulgebäude, 3) Spendenfunktionen F-016, U-010, F-018, G-013 erst nach Anwalt, Steuerberater und GmbH-Gründung.
+- Spenden: Geld fließt nur direkt an den Verein (Vereinskonto oder Zahlungsanbieter mit dem Verein als Vertragspartner) – Edufy nimmt nie
+  Spendengeld an; im Pilot keine Gebühr für Edufy; Spenden erst ab 18; Spenden und Vergütung strikt getrennt.
+
+## Ideen-Backlog (Marcus, Brainstorming 04.–07.12.2026) — freigegeben in obiger Reihenfolge (Stufe 3 erst nach Anwalt/Steuerberater/GmbH)
 Quelle: `edufy-ideen-2026-12.md` (Google Drive, docs). Vision/Mission: `docs/VISION.md` (Arbeitsstand).
 Umsetzung erst nach Freigabe durch Marcus (Reihenfolge offen, siehe Offene Entscheidungen). Vorher laufen nur die
 Prüfaufträge L-005, T-002, K-002, A-001 (reine Berichte, kein Code) – ebenfalls erst nach Freigabe.
@@ -138,9 +148,9 @@ Prüf- und Konzeptaufträge zu den Ideen (Berichte, kein Code):
 - [ ] Förderverein: Wie und in welcher Frist klärt Edufy den Status „Gremien in Klärung“ (heute nur per SQL-Adminfunktion)? Konflikt mit 3-Monats-Frist Pilotvereinbarung Nr. 2.3 — Vorschlag: Edufy meldet sich binnen 10 Werktagen, Frist der Pilotvereinbarung beginnt erst nach Klärung
 - [ ] Förderverein: Pilotdauer für Vereine nennen? Vorschlag: gleich der Unternehmens-Pilotphase (6 Monate ab Pilotstart)
 - [ ] Eltern auf einladung.html/Aushang informieren, dass der Förderverein später eine Beteiligung erhält? Vorschlag: ja, ein Satz ohne Prozentsatz (Transparenz, Legal prüft Text)
-- [ ] **Ideen 2026-12:** Freigabe und Reihenfolge der Funktionen F-016, G-013, F-017, F-018, U-009, U-010, S-018, S-019 (PM-Vorschlag: Bericht an Marcus 2026-12-07); vorher Prüfaufträge L-005, T-002, A-001, K-002 freigeben?
-- [ ] Vision/Mission final formulieren (Arbeitsstand docs/VISION.md)
-- [ ] Spenden: Zahlungsweg (direkt an Vereinskonto vs. Anbieter mit Verein als Empfänger), Gebühr für Edufy ja/nein
+- [x] **Ideen 2026-12:** Freigabe und Reihenfolge der Funktionen F-016, G-013, F-017, F-018, U-009, U-010, S-018, S-019 (PM-Vorschlag: Bericht an Marcus 2026-12-07); vorher Prüfaufträge L-005, T-002, A-001, K-002 freigeben?
+- [x] Vision/Mission final formulieren (Arbeitsstand docs/VISION.md) → entschieden 2026-12-07, siehe oben
+- [x] Spenden: Zahlungsweg (direkt an Vereinskonto vs. Anbieter mit Verein als Empfänger), Gebühr für Edufy ja/nein → entschieden 2026-12-07, siehe oben
 - [ ] KI-/Arbeitsmarkt-Daten: Prüfrhythmus und Schwelle für „signifikante Änderung“
 - [ ] Steuerberater beauftragen: Vorprüfung docs/steuer/2026-11-25-vorpruefung-foerdervereinsmodell.md bestätigen lassen (20 Fragen)
 
