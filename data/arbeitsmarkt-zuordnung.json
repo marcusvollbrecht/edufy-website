@@ -1,13 +1,22 @@
 {
   "stand": "2026-12-07",
-  "hinweis": "Entwurf (S-019). Alle Zuordnungen „zu prüfen“: KldB-Codes und zuständige Stellen stammen aus den Berichten docs/arbeitsmarkt/2026-12-07-datenkonzept-operating-model.md (2.2) und 2026-12-07-kammern.md (2). geprueft: true erst nach Abgleich an der Primärquelle (KldB 2010 Fassung 2020, Alphabetisches Verzeichnis; BIBB-Verzeichnis der zuständigen Stellen).",
+  "hinweis": "KldB-Codes am 2026-12-07 an der Primärquelle abgeglichen (Alphabetisches Verzeichnis der Berufsbenennungen, KldB 2010 Fassung 2020, Stand 20.01.2026): siehe hinweis je Beruf und docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md. geprueft bleibt false, bis auch die zuständige Stelle im BIBB-Verzeichnis abgeglichen ist (das Feld steuert die Anzeige „prüfen wir gerade noch“ zur Stelle). zu prüfen: zuständige Stellen.",
   "quellen": [
     {
       "titel": "Klassifikation der Berufe 2010 – überarbeitete Fassung 2020, Systematik-Verzeichnisse",
       "herausgeber": "Statistik der Bundesagentur für Arbeit",
       "url": "https://statistik.arbeitsagentur.de/DE/Navigation/Grundlagen/Klassifikationen/Klassifikation-der-Berufe/KldB2010-Fassung2020/Systematik-Verzeichnisse/Systematik-Verzeichnisse-Nav.html",
-      "stand": "2020",
-      "abgerufen_am": null,
+      "stand": "2020-12-01",
+      "abgerufen_am": "2026-12-07",
+      "lizenz": "Impressum BA-Statistik",
+      "zitierhinweis": "© Statistik der Bundesagentur für Arbeit"
+    },
+    {
+      "titel": "Klassifikation der Berufe 2010 – überarbeitete Fassung 2020, Alphabetisches Verzeichnis der Berufsbenennungen",
+      "herausgeber": "Statistik der Bundesagentur für Arbeit",
+      "url": "https://statistik.arbeitsagentur.de/DE/Statischer-Content/Grundlagen/Klassifikationen/Klassifikation-der-Berufe/KldB2010-Fassung2020/Systematik-Verzeichnisse/Generische-Publikationen/Alphabetisches-Verzeichnis-Berufsbenennungen.xlsx?__blob=publicationFile&v=1",
+      "stand": "2026-01-20",
+      "abgerufen_am": "2026-12-07",
       "lizenz": "Impressum BA-Statistik",
       "zitierhinweis": "© Statistik der Bundesagentur für Arbeit"
     },
@@ -40,7 +49,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Schwerpunkte, eine Gattung"
+      "hinweis": "KldB 25212 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Fachrichtungen PKW, Nutzfahrzeug, Karosserie, System- und Hochvolttechnik = 25212; Motorradtechnik 25252, Fahrzeugkommunikationstechnik 26332. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "kaufmann-buero",
@@ -60,7 +69,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 71402 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Eintrag „Kaufmann/-frau - Büromanagement“. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "verkaeufer",
@@ -80,7 +89,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L1: gleiche Gattung wie kaufmann-einzelhandel"
+      "hinweis": "KldB 62102 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. L1: gleiche Gattung wie kaufmann-einzelhandel. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "kaufmann-einzelhandel",
@@ -100,7 +109,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L1: gleiche Gattung wie verkaeufer"
+      "hinweis": "KldB 62102 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. L1: gleiche Gattung wie verkaeufer; Einträge mit Warenbereich (z. B. Lebensmittel 62302) liegen in anderen Gattungen. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "medizinische-fachangestellte",
@@ -118,7 +127,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Landesärztekammer"
+      "hinweis": "KldB 81102 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "zahnmedizinische-fachangestellte",
@@ -136,15 +145,20 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Landeszahnärztekammer"
+      "hinweis": "KldB 81112 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "fachinformatiker",
-      "kldb2010": [],
+      "kldb2010": [
+        "43412",
+        "43102",
+        "43312",
+        "43112"
+      ],
       "kldb2010_berufsgruppe": [
-        "432",
-        "433",
-        "434"
+        "434",
+        "431",
+        "433"
       ],
       "luecken": [
         "L2"
@@ -156,7 +170,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: vier Fachrichtungen in verschiedenen Gattungen"
+      "hinweis": "KldB 43412, 43102, 43312, 43112 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). L2: Anwendungsentwicklung 43412, Systemintegration 43102, Digitale Vernetzung 43312, Daten- und Prozessanalyse 43112; Berufsgruppe 432 korrigiert zu 431. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "industriekaufmann",
@@ -174,7 +188,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 71302 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "elektroniker-handwerk",
@@ -194,7 +208,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: Fachrichtungen (Energie- und Gebäudetechnik ≠ Automatisierungs- und Systemtechnik); 26212 = Bauelektrik"
+      "hinweis": "KldB 26212 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. L2: 26212 = Energie- und Gebäudetechnik; Automatisierungs- und Systemtechnik 26122, Informations- und Telekommunikationstechnik 26312. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "anlagenmechaniker-shk",
@@ -214,7 +228,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 34212 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "industriemechaniker",
@@ -232,7 +246,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 25102 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Fachrichtung Produktionstechnik 24202, Geräte- und Feinwerktechnik 24512. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "fachkraft-lagerlogistik",
@@ -252,11 +266,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L1: wahrscheinlich gleiche Gattung wie fachlagerist"
+      "hinweis": "KldB 51312 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. L1: gleiche Gattung wie fachlagerist. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "kaufmann-gross-aussenhandel",
-      "kldb2010": [],
+      "kldb2010": [
+        "61212"
+      ],
       "kldb2010_berufsgruppe": [
         "612"
       ],
@@ -270,7 +286,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L3: Neuordnung 2020, Futuromat-Eintrag prüfen"
+      "hinweis": "KldB 61212 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Groß- und Außenhandelsmanagement (Groß- und Außenhandel) = 61212. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "steuerfachangestellte",
@@ -288,7 +304,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 72302 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "bankkaufmann",
@@ -306,11 +322,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 72112 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "elektroniker-betriebstechnik",
-      "kldb2010": [],
+      "kldb2010": [
+        "26252"
+      ],
       "kldb2010_berufsgruppe": [
         "262"
       ],
@@ -322,7 +340,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Gattung offen"
+      "hinweis": "KldB 26252 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "mechatroniker",
@@ -340,7 +358,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 26112 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "tischler",
@@ -358,7 +376,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. In der Industrie gibt es eigene IHK-Holzberufe (anderer Beruf)"
+      "hinweis": "KldB 22342 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "fachlagerist",
@@ -378,7 +396,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L1 (2-jährig, trotzdem Fachkraft-Niveau)"
+      "hinweis": "KldB 51312 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. L1: gleiche Gattung wie fachkraft-lagerlogistik. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "verwaltungsfachangestellte",
@@ -399,7 +417,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L5: Stellen werden oft nicht der BA gemeldet; § 73 BBiG"
+      "hinweis": "KldB 73202 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Fachrichtungen Bund, Land, Kommune = 73202; Kirchen, HWK/IHK, Allgemeine Innere Verwaltung des Bundes = 73282. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "friseur",
@@ -417,11 +435,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 82312 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "maler-lackierer",
-      "kldb2010": [],
+      "kldb2010": [
+        "33212"
+      ],
       "kldb2010_berufsgruppe": [
         "332"
       ],
@@ -433,7 +453,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Fachrichtungen"
+      "hinweis": "KldB 33212 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Fachrichtungen überwiegend 33212; Dämmarbeiten 33312. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "koch",
@@ -451,11 +471,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 29302 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "kaufmann-spedition",
-      "kldb2010": [],
+      "kldb2010": [
+        "51622"
+      ],
       "kldb2010_berufsgruppe": [
         "516"
       ],
@@ -467,7 +489,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 51622 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "metallbauer",
@@ -485,11 +507,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Fachrichtungen"
+      "hinweis": "KldB 24412 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Konstruktionstechnik, Metallgestaltung = 24412; Nutzfahrzeugbau 25222. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "zimmerer",
-      "kldb2010": [],
+      "kldb2010": [
+        "33322"
+      ],
       "kldb2010_berufsgruppe": [
         "333"
       ],
@@ -503,11 +527,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 33322 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "hotelfachmann",
-      "kldb2010": [],
+      "kldb2010": [
+        "63222"
+      ],
       "kldb2010_berufsgruppe": [
         "632"
       ],
@@ -521,11 +547,14 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L3: Neuordnung 2022 (Hotelfachmann/-frau)"
+      "hinweis": "KldB 63222 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "fachverkaeufer-lebensmittelhandwerk",
-      "kldb2010": [],
+      "kldb2010": [
+        "62312",
+        "62322"
+      ],
       "kldb2010_berufsgruppe": [
         "623"
       ],
@@ -539,11 +568,16 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: Schwerpunkte Bäckerei/Konditorei/Fleischerei"
+      "hinweis": "KldB 62312, 62322 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). L2: Bäckerei/Konditorei 62312, Fleischerei 62322. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "gaertner",
-      "kldb2010": [],
+      "kldb2010": [
+        "12112",
+        "12122",
+        "12132",
+        "12142"
+      ],
       "kldb2010_berufsgruppe": [
         "121"
       ],
@@ -558,11 +592,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: sieben Fachrichtungen"
+      "hinweis": "KldB 12112, 12122, 12132, 12142 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). L2: Obst-/Gemüsebau 12112, Baumschule/Stauden/Zierpflanzen 12122, Friedhofsgärtnerei 12132, Garten- und Landschaftsbau 12142. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "elektroniker-geraete-systeme",
-      "kldb2010": [],
+      "kldb2010": [
+        "26302"
+      ],
       "kldb2010_berufsgruppe": [
         "263"
       ],
@@ -574,7 +610,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 26302 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "land-baumaschinenmechatroniker",
@@ -592,7 +628,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 25222 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "maurer",
@@ -612,11 +648,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 32122 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "strassenbauer",
-      "kldb2010": [],
+      "kldb2010": [
+        "32222"
+      ],
       "kldb2010_berufsgruppe": [
         "322"
       ],
@@ -630,11 +668,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 32222 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "dachdecker",
-      "kldb2010": [],
+      "kldb2010": [
+        "32142"
+      ],
       "kldb2010_berufsgruppe": [
         "321"
       ],
@@ -646,12 +686,12 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 32142 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "kaufmann-versicherungen",
       "kldb2010": [
-        "72122"
+        "72132"
       ],
       "kldb2010_berufsgruppe": [
         "721"
@@ -664,11 +704,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB am 2026-12-07 am Alphabetischen Verzeichnis (KldB 2010, Fassung 2020, Stand 20.01.2026) geprüft und korrigiert: 72122 → 72132. korrigiert: 72122 → 72132 (Versicherungskaufleute); nur die Variante „Finanzberatung“ liegt in 72122. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "immobilienkaufmann",
-      "kldb2010": [],
+      "kldb2010": [
+        "61312"
+      ],
       "kldb2010_berufsgruppe": [
         "613"
       ],
@@ -680,14 +722,15 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 61312 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "automobilkaufmann",
-      "kldb2010": [],
+      "kldb2010": [
+        "62272"
+      ],
       "kldb2010_berufsgruppe": [
-        "622",
-        "612"
+        "622"
       ],
       "luecken": [],
       "zustaendige_stelle": [
@@ -697,14 +740,15 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Zuordnung unklar (622 oder 612)"
+      "hinweis": "KldB 62272 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Berufsgruppe 622 (nicht 612). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "kaufmann-e-commerce",
-      "kldb2010": [],
+      "kldb2010": [
+        "61282"
+      ],
       "kldb2010_berufsgruppe": [
-        "612",
-        "611"
+        "612"
       ],
       "luecken": [
         "L3"
@@ -716,7 +760,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L3: Beruf seit 2018, kurze Zeitreihen; 612 oder 611"
+      "hinweis": "KldB 61282 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Berufsgruppe 612 (nicht 611). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "landwirt",
@@ -737,11 +781,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L5: viele Selbstständige, wenig gemeldete Stellen"
+      "hinweis": "KldB 11102 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. L5. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "tiermedizinische-fachangestellte",
-      "kldb2010": [],
+      "kldb2010": [
+        "81142"
+      ],
       "kldb2010_berufsgruppe": [
         "811"
       ],
@@ -753,11 +799,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 81142 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "pharmazeutisch-kaufmaennische-angestellte",
-      "kldb2010": [],
+      "kldb2010": [
+        "62412"
+      ],
       "kldb2010_berufsgruppe": [
         "624"
       ],
@@ -769,11 +817,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Berufsgruppe 624 vermutlich"
+      "hinweis": "KldB 62412 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "rechtsanwaltsfachangestellte",
-      "kldb2010": [],
+      "kldb2010": [
+        "73112"
+      ],
       "kldb2010_berufsgruppe": [
         "731"
       ],
@@ -785,11 +835,14 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Für ReNoFa ggf. auch Notarkammer (zu prüfen)"
+      "hinweis": "KldB 73112 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Für ReNoFa ggf. auch Notarkammer (Stelle zu prüfen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "berufskraftfahrer",
-      "kldb2010": [],
+      "kldb2010": [
+        "52122",
+        "52132"
+      ],
       "kldb2010_berufsgruppe": [
         "521"
       ],
@@ -803,11 +856,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: Güter- vs. Personenverkehr"
+      "hinweis": "KldB 52122, 52132 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). L2: Güterverkehr 52122, Personenverkehr 52132. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "mediengestalter",
-      "kldb2010": [],
+      "kldb2010": [
+        "23212"
+      ],
       "kldb2010_berufsgruppe": [
         "232"
       ],
@@ -819,11 +874,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Fachrichtungen"
+      "hinweis": "KldB 23212 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Fachrichtung Beratung und Planung 61122. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "augenoptiker",
-      "kldb2010": [],
+      "kldb2010": [
+        "82522"
+      ],
       "kldb2010_berufsgruppe": [
         "825"
       ],
@@ -835,14 +892,15 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 82522 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "kaufmann-gesundheitswesen",
-      "kldb2010": [],
+      "kldb2010": [
+        "73222"
+      ],
       "kldb2010_berufsgruppe": [
-        "713",
-        "714"
+        "732"
       ],
       "luecken": [],
       "zustaendige_stelle": [
@@ -852,11 +910,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Zuordnung unklar (713 oder 714)"
+      "hinweis": "KldB 73222 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Berufsgruppe korrigiert: 732 (nicht 713/714). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "chemikant",
-      "kldb2010": [],
+      "kldb2010": [
+        "41312"
+      ],
       "kldb2010_berufsgruppe": [
         "413"
       ],
@@ -868,7 +928,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 41312 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "zerspanungsmechaniker",
@@ -886,11 +946,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Gegenstück im Handwerk: Feinwerkmechaniker (anderer Beruf)"
+      "hinweis": "KldB 24232 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Schleiftechnik 24222. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "elektroniker-automatisierungstechnik",
-      "kldb2010": [],
+      "kldb2010": [
+        "26122"
+      ],
       "kldb2010_berufsgruppe": [
         "261"
       ],
@@ -902,11 +964,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Nicht verwechseln mit der HWK-Fachrichtung des Elektronikers (Handwerk)"
+      "hinweis": "KldB 26122 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "fachmann-systemgastronomie",
-      "kldb2010": [],
+      "kldb2010": [
+        "63312"
+      ],
       "kldb2010_berufsgruppe": [
         "633"
       ],
@@ -918,7 +982,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+      "hinweis": "KldB 63312 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "pflegefachmann",
@@ -941,12 +1005,12 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: Beschäftigung verteilt auf 813/821; L4 schulisch; PflBG"
+      "hinweis": "KldB 81302 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Eintrag „Pflegefachmann/-frau (Ausbildung)“ = 81302; Vertiefung Altenpflege 82102. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "erzieher",
       "kldb2010": [
-        "83112"
+        "83113"
       ],
       "kldb2010_berufsgruppe": [
         "831"
@@ -963,11 +1027,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L4 schulisch, Stellen teils bei öffentlichen Trägern (L5)"
+      "hinweis": "KldB am 2026-12-07 am Alphabetischen Verzeichnis (KldB 2010, Fassung 2020, Stand 20.01.2026) geprüft und korrigiert: 83112 → 83113. korrigiert: 83112 → 83113 (amtlich Anforderungsniveau 3, komplexe Spezialistentätigkeiten). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "sozialassistent",
-      "kldb2010": [],
+      "kldb2010": [
+        "83142"
+      ],
       "kldb2010_berufsgruppe": [
         "831"
       ],
@@ -982,12 +1048,12 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L4, Vorstufe zu erzieher; eigener Futuromat-Eintrag prüfen"
+      "hinweis": "KldB 83142 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "physiotherapeut",
       "kldb2010": [
-        "81712"
+        "81713"
       ],
       "kldb2010_berufsgruppe": [
         "817"
@@ -1003,7 +1069,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L4; MPhG"
+      "hinweis": "KldB am 2026-12-07 am Alphabetischen Verzeichnis (KldB 2010, Fassung 2020, Stand 20.01.2026) geprüft und korrigiert: 81712 → 81713. korrigiert: 81712 → 81713 (amtlich Anforderungsniveau 3). Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "notfallsanitaeter",
@@ -1024,11 +1090,13 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L4, Ausbildung oft bei Hilfsorganisationen und Kommunen; NotSanG"
+      "hinweis": "KldB 81342 am 2026-12-07 im Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) bestätigt. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     },
     {
       "id": "polizei-mittlerer-dienst",
-      "kldb2010": [],
+      "kldb2010": [
+        "53212"
+      ],
       "kldb2010_berufsgruppe": [
         "532"
       ],
@@ -1043,7 +1111,7 @@
       "berufenet_link": null,
       "geprueft": false,
       "geprueft_am": null,
-      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L6: Beamte, keine BA-Arbeitsmarktdaten"
+      "hinweis": "KldB 53212 am 2026-12-07 aus dem Alphabetischen Verzeichnis der Berufsbenennungen (KldB 2010, Fassung 2020, Stand 20.01.2026) ergänzt (vorher offen). Polizeivollzugsbeamter/-beamtin (mittlerer nichttechnischer Dienst) = 53212; L6. Zuständige Stelle zu prüfen (laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2; BIBB-Verzeichnis noch nicht abgeglichen) – geprueft bleibt false, weil berufe.html mit geprueft:true die Stelle als geprüft anzeigt. Protokoll: docs/arbeitsmarkt/2026-12-07-datenlieferung-ba.md"
     }
   ]
 }
