@@ -913,13 +913,14 @@
     var wegeCache = null;
     async function wegeInfo() {
       if (wegeCache) return wegeCache;
-      var info = { wege: {}, schulformen: {} };
+      var info = { wege: {}, schulformen: {}, interessen: {} };
       try {
         var res = await fetch('data/bildungswege.json', { credentials: 'same-origin' });
         if (res.ok) {
           var j = await res.json();
           ((j && j.wege) || []).forEach(function (w) { if (w && w.id) info.wege[w.id] = w.titel; });
           ((j && j.schulformen) || []).forEach(function (sf) { if (sf && sf.id) info.schulformen[sf.id] = sf.name; });
+          ((j && j.interessen) || []).forEach(function (it) { if (it && it.id && it.name) info.interessen[it.id] = it.name; });
         }
       } catch (e) { /* Titel sind nur Komfort */ }
       wegeCache = info;
@@ -951,6 +952,15 @@
       return n === 0 ? 0 : Math.round((d / n) * 100);
     }
 
+    // S-020: Navigator speichert neu Interessen-IDs mit Komma („it,handwerk“), alte Pläne einen Namen
+    // („IT & Computer“, auch mit Komma im Namen) – nur wenn alle Teile bekannte IDs sind, Namen anzeigen.
+    function interessenText(bereich, wi) {
+      var teile = String(bereich).split(',').map(function (t) { return t.trim(); });
+      var alleIds = teile.length > 0 && teile.every(function (t) { return Object.prototype.hasOwnProperty.call(wi.interessen, t); });
+      if (!alleIds) return 'Interesse: ' + bereich;
+      return (teile.length > 1 ? 'Interessen: ' : 'Interesse: ') + teile.map(function (t) { return wi.interessen[t]; }).join(', ');
+    }
+
     function renderPlan(p, i, wi) {
       var schritte = Array.isArray(p.schritte) ? p.schritte : [];
       var aus = (p.auswahl && typeof p.auswahl === 'object') ? p.auswahl : {};
@@ -965,7 +975,7 @@
       if (wi.wege[p.weg_id] && wi.wege[p.weg_id] !== p.titel) meta.push('Weg: ' + wi.wege[p.weg_id]);
       if (aus.schulform) meta.push('Schulform: ' + (wi.schulformen[aus.schulform] || aus.schulform));
       if (aus.klasse) meta.push(aus.klasse === 'fertig' ? 'Schule abgeschlossen' : 'Klasse ' + aus.klasse);
-      if (aus.bereich) meta.push('Interesse: ' + aus.bereich);
+      if (aus.bereich) meta.push(interessenText(aus.bereich, wi));
       if (meta.length) art.appendChild(el('p', meta.join(' · '), 'konto-plan__meta'));
       var fort = el('p', fortschrittText(schritte), 'konto-plan__fortschritt');
       fort.id = 'plan-fort-' + i;

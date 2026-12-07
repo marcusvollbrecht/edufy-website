@@ -123,8 +123,9 @@
     </fieldset>
     <fieldset class="step" id="step3" aria-describedby="bereich-hint" hidden>
       <legend>Was interessiert dich?</legend>
-      <p class="small step-hint" id="bereich-hint">Wir sortieren passende Wege nach oben – es fällt kein Weg weg.</p>
+      <p class="small step-hint" id="bereich-hint"><strong>Mehrfachauswahl möglich</strong> – wähl bis zu 3 Interessen. Wir sortieren passende Wege nach oben – es fällt kein Weg weg. Du weißt es noch nicht? Dann geh einfach ohne Auswahl weiter.</p>
       <div class="opts" id="bereich-opts"></div>
+      <p class="small step-hint" id="bereich-limit" role="status"></p>
     </fieldset>
     <p class="form-error ed-error" id="nav-error" role="alert"></p>
     <div class="check-actions">
@@ -810,6 +811,8 @@ var Edufy = (function () {
   var berufListe = [], studiumListe = [];
   var FERTIG = 'fertig';
   var MAX_BEISPIELE = 6;
+  /* S-020: höchstens 3 Interessen – mehr würde die Sortierung verwässern (fast jeder Weg passt dann zu irgendetwas) */
+  var MAX_INTERESSEN = 3;
   var DQR_VERGLEICH = { 3: 'wie eine zweijährige Ausbildung', 4: 'wie eine dreijährige Ausbildung', 6: 'wie Bachelor und Meister/-in', 7: 'wie Master' };
   /* S-012: Ziel-Art eines Wegs (bildungswege.json → ziel_art) */
   var ZIEL_BERUFSABSCHLUSS = { ausbildung: true, schulisch: true };
@@ -904,13 +907,17 @@ var Edufy = (function () {
     [berufListe, studiumListe].forEach(function (l) { l.sort(function (a, b) { return E.str(a.name).localeCompare(E.str(b.name), 'de'); }); });
     total = interessen.length ? 3 : 2;
 
-    schulformen.forEach(function (sf, i) { $('sf-opts').appendChild(radio('schulform', sf.value, sf.label, 'sf' + i)); });
+    schulformen.forEach(function (sf, i) { $('sf-opts').appendChild(auswahlFeld('radio', 'schulform', sf.value, sf.label, 'sf' + i)); });
     fuelleKlassen(null);
     Array.prototype.forEach.call(form.querySelectorAll('input[name="schulform"]'), function (inp) {
       inp.addEventListener('change', function () { fuelleKlassen(sfByValue(inp.value)); });
     });
-    interessen.forEach(function (it, i) { $('bereich-opts').appendChild(radio('bereich', it.id, it.name, 'b' + i)); });
-    $('bereich-opts').appendChild(radio('bereich', '', 'Weiß ich noch nicht', 'b-x'));
+    /* S-020: Mehrfachauswahl (Checkboxen, höchstens MAX_INTERESSEN); ohne Auswahl = ohne Interesse */
+    interessen.forEach(function (it, i) {
+      var opt = auswahlFeld('checkbox', 'bereich', it.id, it.name, 'b' + i);
+      opt.firstChild.addEventListener('change', begrenzeInteressen);
+      $('bereich-opts').appendChild(opt);
+    });
 
     form.addEventListener('submit', function (e) { e.preventDefault(); next(); });
     prevBtn.addEventListener('click', function () { show(current - 1, true); });
@@ -938,10 +945,21 @@ var Edufy = (function () {
     hint.textContent = !sf ? '' : (kl ? 'Wir zeigen die Klassen ' + kl[0] + ' bis ' + kl[1] + ' – so ist es an dieser Schulform meistens, je nach Bundesland etwas anders.'
       : 'Diese Schule besuchst du nach einer Ausbildung. Wähl „Ich bin schon fertig mit der Schule“.');
   }
-  function radio(name, value, label, id) {
-    return el('label', { class: 'ed-choice opt', for: 'opt-' + id }, [el('input', { type: 'radio', name: name, value: value, id: 'opt-' + id }), label]);
+  function auswahlFeld(typ, name, value, label, id) {
+    return el('label', { class: 'ed-choice opt', for: 'opt-' + id }, [el('input', { type: typ, name: name, value: value, id: 'opt-' + id }), label]);
   }
   function checked(name) { var c = form.querySelector('input[name="' + name + '"]:checked'); return c ? c : null; }
+  function alleGewaehlt(name) { return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked')); }
+  /* S-020: mehr als MAX_INTERESSEN → letzte Auswahl zurücknehmen, freundlicher Hinweis (role=status) */
+  function begrenzeInteressen(e) {
+    var box = $('bereich-limit'), n = alleGewaehlt('bereich').length;
+    if (n > MAX_INTERESSEN && e && e.target && e.target.checked) {
+      e.target.checked = false;
+      box.textContent = 'Du kannst bis zu ' + MAX_INTERESSEN + ' Interessen wählen. Nimm eins heraus, wenn du ein anderes nehmen möchtest.';
+      return;
+    }
+    box.textContent = '';
+  }
 
   function show(i, focus) {
     current = Math.max(0, Math.min(total - 1, i));
@@ -956,6 +974,7 @@ var Edufy = (function () {
     prevBtn.hidden = current === 0;
     nextBtn.textContent = current === total - 1 ? 'Wege anzeigen' : 'Weiter';
     errorBox.textContent = '';
+    $('bereich-limit').textContent = '';
     if (focus) {
       var f = steps[current].querySelector('input:checked') || steps[current].querySelector('input, select');
       if (f) { f.focus(); }
@@ -972,32 +991,55 @@ var Edufy = (function () {
   function interesseById(id) { return interessen.filter(function (i) { return i.id === id; })[0] || null; }
 
   function selection() {
-    var sfInput = checked('schulform'), bInput = checked('bereich');
+    var sfInput = checked('schulform');
     var sf = null;
     if (sfInput) { schulformen.forEach(function (s) { if (s.value === sfInput.value) { sf = s; } }); }
-    return { sf: sf, klasse: klasseSel.value, interesse: total === 3 && bInput ? interesseById(bInput.value) : null };
+    var gewaehlt = total === 3 ? alleGewaehlt('bereich').map(function (inp) { return interesseById(inp.value); }).filter(Boolean).slice(0, MAX_INTERESSEN) : [];
+    return { sf: sf, klasse: klasseSel.value, interessen: gewaehlt };
   }
 
-  /* Alte Links (#…&bereich=IT) auf das passende Interesse abbilden */
-  function interesseAusHash(p) {
-    var v = p.get('interesse') || p.get('bereich') || '';
+  /* Ein Wert (ID, Name oder alter Bereich wie „IT“) → Interesse-ID oder '' */
+  function interesseZuWert(v) {
     if (!v) { return ''; }
     if (interesseById(v)) { return v; }
-    var n = E.norm(v), hit = interessen.filter(function (i) { return i.bereiche.indexOf(n) !== -1 || E.norm(i.name) === n; })[0];
+    var n = E.norm(v), hit = interessen.filter(function (i) { return i.bereiche.indexOf(n) !== -1 || E.norm(i.name) === n || i.id === n; })[0];
     return hit ? hit.id : '';
+  }
+  /* S-020: Liste aus dem Fragment bzw. aus einem gespeicherten Plan lesen.
+     Neu: interesse=it,handwerk (IDs). Alt: interesse=it, bereich=IT, bereich=„Gesundheit, Soziales & Erziehung“ (Name mit Komma).
+     Teile werden von links gierig zusammengesetzt, damit Namen mit Komma erkannt werden. */
+  function interessenAusText(v) {
+    v = E.str(v).trim();
+    if (!v) { return []; }
+    var ganz = interesseZuWert(v);
+    if (ganz) { return [ganz]; }
+    var teile = v.split(','), out = [], i = 0;
+    while (i < teile.length) {
+      var treffer = '', bis = i;
+      for (var j = teile.length - 1; j >= i && !treffer; j--) {
+        treffer = interesseZuWert(teile.slice(i, j + 1).join(',').trim());
+        if (treffer) { bis = j; }
+      }
+      if (treffer && out.indexOf(treffer) === -1) { out.push(treffer); }
+      i = treffer ? bis + 1 : i + 1;
+    }
+    return out.slice(0, MAX_INTERESSEN);
+  }
+  function interessenAusHash(p) {
+    return interessenAusText(p.get('interesse') || p.get('bereich') || '');
   }
 
   function restoreFromHash() {
     var p = new URLSearchParams(window.location.hash.slice(1));
-    var sf = p.get('schulform'), k = p.get('klasse'), b = interesseAusHash(p);
+    var sf = p.get('schulform'), k = p.get('klasse'), b = interessenAusHash(p);
     if (!sf || !k) { return false; }
-    var sfInput = null, bInput = null;
+    var sfInput = null;
     Array.prototype.forEach.call(form.querySelectorAll('input[name="schulform"]'), function (inp) { if (inp.value === sf) { sfInput = inp; } });
-    Array.prototype.forEach.call(form.querySelectorAll('input[name="bereich"]'), function (inp) { if (inp.value === b) { bInput = inp; } });
     if (sfInput) { fuelleKlassen(sfByValue(sf)); }
     var kOk = Array.prototype.some.call(klasseSel.options, function (o) { return o.value === k && k !== ''; });
     if (!sfInput || !kOk) { return false; }
-    sfInput.checked = true; klasseSel.value = k; if (bInput) { bInput.checked = true; }
+    sfInput.checked = true; klasseSel.value = k;
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="bereich"]'), function (inp) { inp.checked = b.indexOf(inp.value) !== -1; });
     show(total - 1, false);
     showResults(false);
     return true;
@@ -1018,24 +1060,51 @@ var Edufy = (function () {
     if (art === 'dual' && st >= 3) { return studiumListe.filter(function (t) { return t.art === 'dual'; }); }
     return [];
   }
-  /* S-012: Sortieren statt filtern. treffer 2 = Beispiel des Wegs passt, 1 = passende Beispiele aus den Daten, 0 = keine */
-  function bewerte(w, interesse) {
+  /* S-012/S-020: Sortieren statt filtern. Ein Weg passt, wenn er zu mindestens einem gewählten Interesse Beispiele hat.
+     treffer = Zahl der gewählten Interessen mit Beispielen; direkt = ein eigenes Beispiel des Wegs passt (Gleichstand).
+     Beispiele: je Interesse erst die eigenen, dann aus den Daten – abwechselnd je Interesse, ohne Dubletten, höchstens MAX_BEISPIELE. */
+  function bewerte(w, gewaehlt) {
     var eigene = E.arr(w.ziel_beispiele).filter(function (id) { return lookup[id]; });
-    if (!interesse) { return { treffer: 0, beispiele: eigene.slice(0, MAX_BEISPIELE), passend: false }; }
-    var iid = interesse.id;
-    var direkt = eigene.filter(function (id) { return lookup[id].interessen.indexOf(iid) !== -1; });
-    var dazu = pool(w).filter(function (t) { return t.interessen.indexOf(iid) !== -1 && direkt.indexOf(t.id) === -1; }).map(function (t) { return t.id; });
-    var alle = direkt.concat(dazu).slice(0, MAX_BEISPIELE);
-    if (!alle.length) { return { treffer: 0, beispiele: eigene.slice(0, MAX_BEISPIELE), passend: false }; }
-    return { treffer: direkt.length ? 2 : 1, beispiele: alle, passend: true };
+    var ohne = { treffer: 0, direkt: 0, beispiele: eigene.slice(0, MAX_BEISPIELE), passend: false, zu: [] };
+    if (!gewaehlt.length) { return ohne; }
+    var kandidaten = pool(w), direktDa = false, zu = [], listen = [];
+    gewaehlt.forEach(function (it) {
+      var iid = it.id;
+      var direkt = eigene.filter(function (id) { return lookup[id].interessen.indexOf(iid) !== -1; });
+      var dazu = kandidaten.filter(function (t) { return t.interessen.indexOf(iid) !== -1 && direkt.indexOf(t.id) === -1; }).map(function (t) { return t.id; });
+      if (direkt.length) { direktDa = true; }
+      if (direkt.length || dazu.length) { zu.push(it); listen.push(direkt.concat(dazu)); }
+    });
+    if (!zu.length) { return ohne; }
+    var alle = [], pos = 0, weiter = true;
+    while (alle.length < MAX_BEISPIELE && weiter) {
+      weiter = false;
+      listen.forEach(function (l) {
+        if (pos < l.length) { weiter = true; if (alle.length < MAX_BEISPIELE && alle.indexOf(l[pos]) === -1) { alle.push(l[pos]); } }
+      });
+      pos++;
+    }
+    return { treffer: zu.length, direkt: direktDa ? 1 : 0, beispiele: alle, passend: true, zu: zu };
+  }
+  /* „A“ · „A“ oder „B“ · „A“, „B“ oder „C“ */
+  function oderListe(liste) {
+    var q = liste.map(function (i) { return '„' + i.name + '“'; });
+    if (q.length < 2) { return q.join(''); }
+    return q.slice(0, -1).join(', ') + ' oder ' + q[q.length - 1];
+  }
+  /* Neues Fragment: interesse=a,b (Komma lesbar, IDs enthalten kein Komma) */
+  function fragment(s) {
+    var p = new URLSearchParams();
+    p.set('schulform', s.sf.value); p.set('klasse', s.klasse);
+    var h = p.toString();
+    if (s.interessen.length) { h += '&interesse=' + s.interessen.map(function (i) { return encodeURIComponent(i.id); }).join(','); }
+    return h;
   }
 
   function showResults(focus) {
     var s = selection();
     if (!s.sf) { show(0, true); return; }
-    var p = new URLSearchParams();
-    p.set('schulform', s.sf.value); p.set('klasse', s.klasse); if (s.interesse) { p.set('interesse', s.interesse.id); }
-    history.replaceState(null, '', window.location.pathname + window.location.search + '#' + p.toString());
+    history.replaceState(null, '', window.location.pathname + window.location.search + '#' + fragment(s));
 
     var kNum = s.klasse === FERTIG ? 99 : parseInt(s.klasse, 10);
     var notes = [];
@@ -1045,19 +1114,20 @@ var Edufy = (function () {
     var byClass = auswahl.filter(function (w) { return !(E.isNum(w.von.klasse_max) && isFinite(kNum) && kNum > w.von.klasse_max); });
     if (byClass.length) { auswahl = byClass; }
     var info = {};
-    auswahl.forEach(function (w) { info[w.id] = bewerte(w, s.interesse); });
+    auswahl.forEach(function (w) { info[w.id] = bewerte(w, s.interessen); });
     var shown = auswahl.slice().sort(function (a, b) {
-      return (info[b.id].treffer - info[a.id].treffer) || (rang(a) - rang(b)) ||
+      return (info[b.id].treffer - info[a.id].treffer) || (info[b.id].direkt - info[a.id].direkt) || (rang(a) - rang(b)) ||
         ((a.von.klasse_min || 0) - (b.von.klasse_min || 0)) || (sumMonths(a) - sumMonths(b));
     });
     var jetzt = shown.filter(function (w) { return w.stufe !== 'spaeter'; });
     var spaeter = shown.filter(function (w) { return w.stufe === 'spaeter'; });
     if (!jetzt.length) { jetzt = spaeter; spaeter = []; }
-    if (s.interesse) {
+    if (s.interessen.length) {
       var n = jetzt.filter(function (w) { return info[w.id].passend; }).length;
+      var mehrere = s.interessen.length > 1;
       notes.push(n
-        ? 'Wege mit Beispielen zu „' + s.interesse.name + '“ stehen oben. Die anderen Wege zeigen wir trotzdem – sie können auch zu dir passen.'
-        : 'Zu „' + s.interesse.name + '“ haben wir für deine Schulform noch keine Beispiele. Hier sind alle Wege für dich.');
+        ? 'Wege mit Beispielen zu ' + oderListe(s.interessen) + ' stehen oben' + (mehrere ? ' – zuerst die, die zu mehreren deiner Interessen passen' : '') + '. Die anderen Wege zeigen wir trotzdem – sie können auch zu dir passen.'
+        : 'Zu ' + oderListe(s.interessen) + ' haben wir für deine Schulform noch keine Beispiele. Hier sind alle Wege für dich.');
     }
 
     /* Hinweis zur Klasse einmal oben statt auf jeder Karte */
@@ -1068,7 +1138,7 @@ var Edufy = (function () {
     if (ungeprueft) { notes.push('Die Wege sind vereinfacht dargestellt und noch nicht an den amtlichen Quellen geprüft.'); }
 
     var klasseText = s.klasse === FERTIG ? 'Schule abgeschlossen' : 'Klasse ' + s.klasse;
-    $('res-summary').textContent = s.sf.label + ' · ' + klasseText + (s.interesse ? ' · Interesse: ' + s.interesse.name : '') +
+    $('res-summary').textContent = s.sf.label + ' · ' + klasseText + (s.interessen.length ? ' · ' + (s.interessen.length > 1 ? 'Interessen: ' : 'Interesse: ') + s.interessen.map(function (i) { return i.name; }).join(', ') : '') +
       ' – ' + (jetzt.length === 1 ? '1 naheliegender Weg' : jetzt.length + ' naheliegende Wege') +
       (spaeter.length ? ', ' + spaeter.length + ' für später' : '');
     var note = $('res-note');
@@ -1156,7 +1226,7 @@ var Edufy = (function () {
     var ziele = inf.beispiele;
     items.push(el('li', { class: 'tl-goal' }, [
       el('span', { class: 'tl-title', text: ziel ? 'Ziel: ' + ziel : 'Ziel' }),
-      ziele.length ? el('span', { class: 'tl-sub', text: s.interesse && inf.passend ? 'Zum Beispiel (passend zu „' + s.interesse.name + '“):' : 'Zum Beispiel:' }) : null,
+      ziele.length ? el('span', { class: 'tl-sub', text: inf.passend ? 'Zum Beispiel (passend zu ' + oderListe(inf.zu) + '):' : 'Zum Beispiel:' }) : null,
       ziele.length ? el('ul', { class: 'link-list' }, ziele.map(function (id) {
         var t = lookup[id];
         var dual = t.typ === 'Duales Studium';
@@ -1169,14 +1239,15 @@ var Edufy = (function () {
       return {
         titel: title.slice(0, 120),
         weg_id: E.str(w.basis_id || w.id),
-        auswahl: { schulform: s.sf.value, klasse: s.klasse, bereich: s.interesse ? s.interesse.name.slice(0, 80) : null },
+        /* S-020: bereich = Interessen-IDs mit Komma („it,handwerk“, max. 3 → passt in 80 Zeichen); alte Pläne: ein Name */
+        auswahl: { schulform: s.sf.value, klasse: s.klasse, bereich: s.interessen.length ? s.interessen.map(function (i) { return i.id; }).join(',').slice(0, 80) : null },
         schritte: planSchritte(w, s, kNum)
       };
     };
     return el('article', { class: 'weg ed-card', 'aria-labelledby': hid }, [
       el('h3', { id: hid, text: title }),
       meta.length ? el('p', { class: 'weg-meta' }, [E.icon('weg', 'ed-icon--sm'), el('span', { text: meta.join(' · ') })]) : null,
-      s.interesse && !inf.passend ? el('p', { class: 'small', text: 'Zu „' + s.interesse.name + '“ haben wir bei diesem Weg noch keine Beispiele.' }) : null,
+      s.interessen.length && !inf.passend ? el('p', { class: 'small', text: 'Zu ' + oderListe(s.interessen) + ' haben wir bei diesem Weg noch keine Beispiele.' }) : null,
       el('ol', { class: 'timeline' }, items),
       w.hinweis_laender ? el('p', { class: 'small', text: 'Hinweis: ' + E.str(w.hinweis_laender) }) : null,
       w.hinweis_oeffentlich ? el('p', { class: 'small', text: E.str(w.hinweis_oeffentlich) }) : null,

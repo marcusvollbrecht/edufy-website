@@ -61,7 +61,7 @@ TABLES = {
         {'id': 'f4', 'student_id': 'u1', 'typ': 'foerderung', 'ref_id': 'bafoeg', 'created_at': '2026-11-28T10:02:00Z'},
         {'id': 'fx', 'student_id': 'andere', 'typ': 'beruf', 'ref_id': 'fremd', 'created_at': '2026-11-28T10:01:00Z'}],
     'student_plans': [{'id': 'p1', 'student_id': 'u1', 'titel': 'Mittlerer Schulabschluss → duale Ausbildung', 'weg_id': 'msa-ausbildung',
-                       'auswahl': {'schulform': 'realschule', 'klasse': '9', 'bereich': None},
+                       'auswahl': {'schulform': 'realschule', 'klasse': '9', 'bereich': 'it,handwerk'},  # S-020: neue Form (IDs)
                        'schritte': [{'titel': 'Mittlerer Schulabschluss', 'erledigt': False, 'faellig_am': None, 'notiz': ''},
                                     {'titel': 'Ausbildung suchen', 'erledigt': True, 'faellig_am': '2027-02-01', 'notiz': 'Tierarzt'}],
                        'updated_at': '2026-11-28'}]
@@ -200,7 +200,9 @@ with sync_playwright() as p:
         pruef(t + 'dash: Plan speichern sendet Schritte', sch == [{'titel': 'Mittlerer Schulabschluss', 'erledigt': True, 'faellig_am': '2027-06-30', 'notiz': 'MSA schaffen'},
                                                        {'titel': 'Ausbildung suchen', 'erledigt': True, 'faellig_am': '2027-02-01', 'notiz': 'Tierarzt'}], sch)
         nav = page.get_attribute('.konto-plan a.ed-btn--ghost', 'href')
-        pruef(t + 'dash: Navigator-Link', nav == 'navigator.html#schulform=realschule&klasse=9', nav)
+        pruef(t + 'dash: Navigator-Link', nav == 'navigator.html#schulform=realschule&klasse=9&bereich=it%2Chandwerk', nav)
+        meta = page.inner_text('.konto-plan__meta')
+        pruef(t + 'dash: S-020 Interessen-IDs als Namen', 'Interessen: IT & Computer, Handwerk & Bau' in meta, meta)
         pruef(t + 'dash: alle Felder beschriftet', not unbeschriftet(page), unbeschriftet(page))
         pruef(t + 'dash: kein horizontales Scrollen', kein_hscroll(page))
         page.click('.konto-plan .konto-plan__aktionen .ed-btn--secondary')
