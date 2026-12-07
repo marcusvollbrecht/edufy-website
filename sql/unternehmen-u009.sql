@@ -27,11 +27,20 @@
 --     ende                     letzter Tag des Zeitraums (beginn = erster Tag)
 --     termine                  einzelne Termine (höchstens 20), z. B. Schnuppertage
 --     plaetze                  Anzahl Plätze (1–99, freiwillig)
---     stunden_pro_tag          Stunden pro Tag (1–10, freiwillig; Legal empfiehlt Pflicht → offene Entscheidung)
+--     stunden_pro_tag          Stunden pro Tag (1–10; bei Praktikum/Schnuppertag PFLICHT, Entscheidung Marcus
+--                              2026-12-07 Runde 2; unter 15 bzw. Informationsbesuch höchstens 7, siehe unten)
 --     ferien_moeglich          „in den Ferien möglich“
 --     schulpraktikum_moeglich  „als Schulpraktikum (Pflichtpraktikum) möglich“
 -- * Jugendarbeitsschutz (Legal-Vorprüfung 2026-12-07, Abschnitt 9; keine Rechtsprüfung durch Edufy):
---     - Praktikum/Schnuppertag: Angebotsart UND Mindestalter sind Pflicht (CHECK).
+--     - Praktikum/Schnuppertag: Angebotsart, Mindestalter, Zeitraum (Beginn UND Ende) oder
+--       mindestens ein Termin sowie Stunden pro Tag sind Pflicht (CHECK offers_jarbschg_pflicht_check;
+--       Entscheidung Marcus 2026-12-07 Runde 2, Empfehlung Legal).
+--     - Stunden pro Tag: bei Mindestalter unter 15 oder Informationsbesuch höchstens 7
+--       (CHECK offers_jarbschg_stunden_check). ANNAHME, keine Rechtsprüfung: vorsichtige
+--       technische Obergrenze, angelehnt an die 7-Stunden-Grenze für Kinder im Betriebspraktikum
+--       (§ 5 Abs. 2 i. V. m. § 7 S. 1 Nr. 2 JArbSchG) und an einen Schultag als Maßstab für den
+--       Informationsbesuch. Ob im Einzelfall weniger zulässig ist (z. B. 2 Stunden nach § 5 Abs. 3),
+--       prüft das Unternehmen selbst. Ab 15 bleibt die allgemeine Grenze 1–10.
 --     - „Freiwilliges Praktikum mit Mitarbeit“ erst ab 15 (CHECK). Unter 15 also nur
 --       schulisches Betriebspraktikum oder Informationsbesuch ohne Mitarbeit.
 --     - „In den Ferien möglich“ mit Mindestalter unter 15 nur als Informationsbesuch
@@ -39,11 +48,13 @@
 --       veranstaltet, sind grundsätzlich unzulässig; Schul-Veranstaltungen in den
 --       Ferien sind die Ausnahme und hier bewusst nicht abgebildet).
 --     - Schulisches Betriebspraktikum ⇒ „als Schulpraktikum möglich“ (Trigger setzt es).
--- * Altbestand: veröffentlichte Praktika/Schnuppertage ohne Angebotsart oder ohne
---   Mindestalter werden beim Einspielen ZURÜCKGEZOGEN (Entwurf). Das Unternehmen
---   muss die Angaben ergänzen und neu veröffentlichen. Die Pflicht-Regel wird für
---   den Altbestand erst geprüft, wenn eine Zeile geändert wird (NOT VALID); gibt es
---   keinen Altbestand, wird sie sofort vollständig geprüft (VALIDATE).
+-- * Altbestand: veröffentlichte Praktika/Schnuppertage ohne eine der Pflichtangaben
+--   (Angebotsart, Mindestalter, Zeitraum/Termin, Stunden pro Tag) oder mit mehr als
+--   7 Stunden unter 15 bzw. beim Informationsbesuch werden beim Einspielen
+--   ZURÜCKGEZOGEN (Entwurf). Das Unternehmen muss die Angaben ergänzen und neu
+--   veröffentlichen („bitte ergänzen“ im Dashboard). Beide Regeln werden für den
+--   Altbestand erst geprüft, wenn eine Zeile geändert wird (NOT VALID); gibt es
+--   keinen Altbestand, werden sie sofort vollständig geprüft (VALIDATE).
 -- * Sichtbarkeit: Ein Angebot ist öffentlich, solange es „aktuell“ ist
 --   (edufy_offer_aktuell): Termine → mindestens ein Termin heute oder später;
 --   sonst Zeitraum-Ende → Ende heute oder später; sonst wie bisher Beginn leer
@@ -137,7 +148,7 @@ comment on column public.offers.angebotsart is
 comment on column public.offers.ende is 'U-009: letzter Tag des Zeitraums (erster Tag = beginn). Nur mit beginn, nicht zusammen mit termine.';
 comment on column public.offers.termine is 'U-009: einzelne Termine (höchstens 20, sortiert, ohne Doppelte); beginn = erster Termin (Trigger).';
 comment on column public.offers.plaetze is 'U-009: Anzahl Plätze (freiwillig, 1–99).';
-comment on column public.offers.stunden_pro_tag is 'U-009: Stunden pro Tag (freiwillig, 1–10). Keine Prüfung der Arbeitszeitgrenzen durch Edufy.';
+comment on column public.offers.stunden_pro_tag is 'U-009: Stunden pro Tag (1–10; Pflicht bei Praktikum/Schnuppertag; unter 15 oder Informationsbesuch höchstens 7 – vorsichtige Annahme). Keine Rechtsprüfung der Arbeitszeitgrenzen durch Edufy.';
 comment on column public.offers.ferien_moeglich is 'U-009: „in den Ferien möglich“ (nur Praktikum/Schnuppertag; unter 15 nur als Informationsbesuch).';
 comment on column public.offers.schulpraktikum_moeglich is 'U-009: „als Schulpraktikum (Pflichtpraktikum) möglich“ (nur Praktikum/Schnuppertag).';
 
@@ -145,13 +156,16 @@ comment on column public.offers.schulpraktikum_moeglich is 'U-009: „als Schulp
 -- 3. Altbestand: unvollständige veröffentlichte Praktika/Schnuppertage zurückziehen
 --    (vor den Constraints; offers_pruefen setzt veroeffentlicht_am auf null)
 -- ---------------------------------------------------------------------
--- (bei erneutem Einspielen zuerst die Pflicht-Regel entfernen; sie wird unten neu angelegt)
+-- (bei erneutem Einspielen zuerst die Pflicht- und Stunden-Regel entfernen; sie werden unten neu angelegt)
 alter table public.offers drop constraint if exists offers_jarbschg_pflicht_check;
+alter table public.offers drop constraint if exists offers_jarbschg_stunden_check;
 update public.offers
    set veroeffentlicht = false
  where veroeffentlicht
    and typ in ('praktikum', 'schnuppertag')
-   and (angebotsart is null or mindestalter is null);
+   and (angebotsart is null or mindestalter is null or stunden_pro_tag is null
+        or not (cardinality(termine) > 0 or (beginn is not null and ende is not null))
+        or (stunden_pro_tag > 7 and (coalesce(mindestalter, 0) < 15 or angebotsart = 'informationsbesuch')));
 
 -- ---------------------------------------------------------------------
 -- 4. Constraints
@@ -193,17 +207,37 @@ alter table public.offers add constraint offers_plaetze_check check (
   (plaetze is null or plaetze between 1 and 99)
   and (stunden_pro_tag is null or stunden_pro_tag between 1 and 10));
 
--- PFLICHT: Praktikum/Schnuppertag nur mit Angebotsart und Mindestalter.
+-- PFLICHT: Praktikum/Schnuppertag nur mit Angebotsart, Mindestalter, Stunden pro Tag und
+-- Zeitraum (Beginn UND Ende) oder mindestens einem Termin (Trigger setzt Beginn = erster Termin).
 -- NOT VALID: Altbestand (Entwürfe ohne diese Angaben) bleibt erhalten und löschbar,
 -- jede Änderung einer solchen Zeile verlangt die Angaben. Ohne Altbestand → VALIDATE.
 alter table public.offers drop constraint if exists offers_jarbschg_pflicht_check;
 alter table public.offers add constraint offers_jarbschg_pflicht_check check (
-  typ not in ('praktikum', 'schnuppertag') or (angebotsart is not null and mindestalter is not null)) not valid;
+  typ not in ('praktikum', 'schnuppertag')
+  or (angebotsart is not null and mindestalter is not null and stunden_pro_tag is not null
+      and (cardinality(termine) > 0 or (beginn is not null and ende is not null)))) not valid;
+
+-- Stunden pro Tag unter 15 bzw. beim Informationsbesuch höchstens 7 (vorsichtige Annahme, siehe Kopf).
+alter table public.offers drop constraint if exists offers_jarbschg_stunden_check;
+alter table public.offers add constraint offers_jarbschg_stunden_check check (
+  typ not in ('praktikum', 'schnuppertag')
+  or stunden_pro_tag is null
+  or stunden_pro_tag <= 7
+  or (coalesce(mindestalter, 0) >= 15 and angebotsart is distinct from 'informationsbesuch')) not valid;
+
 do $$
 begin
   if not exists (select 1 from public.offers
-                  where typ in ('praktikum', 'schnuppertag') and (angebotsart is null or mindestalter is null)) then
+                  where typ in ('praktikum', 'schnuppertag')
+                    and (angebotsart is null or mindestalter is null or stunden_pro_tag is null
+                         or not (cardinality(termine) > 0 or (beginn is not null and ende is not null)))) then
     alter table public.offers validate constraint offers_jarbschg_pflicht_check;
+  end if;
+  if not exists (select 1 from public.offers
+                  where typ in ('praktikum', 'schnuppertag')
+                    and stunden_pro_tag > 7
+                    and (coalesce(mindestalter, 0) < 15 or angebotsart = 'informationsbesuch')) then
+    alter table public.offers validate constraint offers_jarbschg_stunden_check;
   end if;
 end;
 $$;

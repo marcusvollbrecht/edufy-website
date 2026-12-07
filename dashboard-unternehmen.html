@@ -229,25 +229,25 @@
           </div>
           <!-- U-008: freiwillige Angaben als aufklappbare Abschnitte (mobil kürzer); Kurzstatus im Titel per JS -->
           <details class="eu-opt-group" id="o-grp-details">
-            <summary><span class="eu-opt-group__title"><span id="o-grp-details-titel">Beginn, Dauer, Beruf</span> <span class="ed-opt">(freiwillig)</span></span><span class="eu-opt-group__status" id="o-grp-details-status">keine Angaben</span></summary>
+            <summary><span class="eu-opt-group__title"><span id="o-grp-details-titel">Beginn, Dauer, Beruf</span> <span class="ed-opt" id="o-grp-details-opt">(freiwillig)</span></span><span class="eu-opt-group__status" id="o-grp-details-status">keine Angaben</span></summary>
             <div class="eu-opt-group__body">
           <div class="eu-row-2">
             <div class="ed-field">
-              <label class="ed-label" for="o-beginn"><span id="o-beginn-label">Beginn</span> <span class="ed-opt">(freiwillig)</span></label>
+              <label class="ed-label" for="o-beginn"><span id="o-beginn-label">Beginn</span> <span class="ed-opt" id="o-beginn-opt">(freiwillig)</span></label>
               <span class="ed-hint" id="o-beginn-hint">Leer lassen = nach Absprache. Nach dem Beginn wird das Angebot nicht mehr öffentlich angezeigt.</span>
               <input class="ed-input" type="date" id="o-beginn" aria-describedby="o-beginn-hint o-beginn-err" />
               <span class="ed-error" id="o-beginn-err"></span>
             </div>
             <div class="ed-field" id="o-ende-wrap" hidden>
-              <label class="ed-label" for="o-ende">Zeitraum bis <span class="ed-opt">(freiwillig)</span></label>
-              <span class="ed-hint" id="o-ende-hint">Letzter möglicher Tag. Bis dahin bleibt das Angebot sichtbar.</span>
+              <label class="ed-label" for="o-ende">Zeitraum bis</label>
+              <span class="ed-hint" id="o-ende-hint">Letzter Tag (bei einem Tag: gleiches Datum wie „von“). Bis dahin bleibt das Angebot sichtbar.</span>
               <input class="ed-input" type="date" id="o-ende" aria-describedby="o-ende-hint o-ende-err" />
               <span class="ed-error" id="o-ende-err"></span>
             </div>
           </div>
           <div class="ed-field" id="o-termine-wrap" hidden>
-            <label class="ed-label" for="o-termine">Oder einzelne Termine <span class="ed-opt">(freiwillig)</span></label>
-            <span class="ed-hint" id="o-termine-hint">Statt Zeitraum, z. B. für Schnuppertage: Datum als Tag.Monat.Jahr, durch Komma getrennt – z. B. „12.03.2027, 19.03.2027“. Höchstens 20.</span>
+            <label class="ed-label" for="o-termine">Oder einzelne Termine</label>
+            <span class="ed-hint" id="o-termine-hint">Pflicht ist ein Zeitraum (von und bis) oder mindestens ein Termin. Statt Zeitraum, z. B. für Schnuppertage: Datum als Tag.Monat.Jahr, durch Komma getrennt – z. B. „12.03.2027, 19.03.2027“. Höchstens 20.</span>
             <input class="ed-input" type="text" id="o-termine" maxlength="240" autocomplete="off" aria-describedby="o-termine-hint o-termine-err" />
             <span class="ed-error" id="o-termine-err"></span>
           </div>
@@ -258,8 +258,8 @@
               <input class="ed-input" type="text" id="o-dauer" maxlength="60" autocomplete="off" aria-describedby="o-dauer-hint" />
             </div>
             <div class="ed-field" id="o-stunden-wrap" hidden>
-              <label class="ed-label" for="o-stunden">Stunden pro Tag <span class="ed-opt">(freiwillig)</span></label>
-              <span class="ed-hint" id="o-stunden-hint">Ganze Stunden, 1 bis 10</span>
+              <label class="ed-label" for="o-stunden">Stunden pro Tag</label>
+              <span class="ed-hint" id="o-stunden-hint">Pflicht. Ganze Stunden, 1 bis 10; unter 15 Jahren und beim Informationsbesuch höchstens 7.</span>
               <input class="ed-input" type="text" id="o-stunden" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="o-stunden-hint o-stunden-err" />
               <span class="ed-error" id="o-stunden-err"></span>
             </div>
@@ -800,7 +800,13 @@
       return o.beginn ? 'Beginn ' + formatDate(o.beginn) : 'Beginn nach Absprache';
     }
     // Altbestand vor U-009: Praktikum/Schnuppertag ohne Angebotsart oder Mindestalter
-    function fehltJarbschg(o) { return state.u009 && istPraktikum(o.typ) && (!o.angebotsart || !o.mindestalter); }
+    // Runde 2 (Marcus 2026-12-07): auch Zeitraum (von und bis) bzw. Termin und Stunden pro Tag; unter 15/Informationsbesuch höchstens 7 Std.
+    function stundenMax(alter, art) { return (alter && Number(alter) < 15) || art === 'informationsbesuch' ? 7 : 10; }
+    function fehltJarbschg(o) {
+      if (!state.u009 || !istPraktikum(o.typ)) return false;
+      var hatZeit = (o.termine && o.termine.length) || (o.beginn && o.ende);
+      return !o.angebotsart || !o.mindestalter || !o.stunden_pro_tag || !hatZeit || o.stunden_pro_tag > stundenMax(o.mindestalter, o.angebotsart);
+    }
     function canEdit() {
       var c = state.info.company;
       return c.status === 'registriert' || state.pilot;
@@ -824,7 +830,8 @@
       if (m.indexOf('row-level security') !== -1) return 'Ihr Unternehmen kann gerade keine Angebote anlegen oder ändern (Pilot beendet oder nicht aufgenommen).';
       if (m.indexOf('companies_name_plz_uniq') !== -1 || m.indexOf('duplicate key') !== -1) return 'Ein Unternehmen mit diesem Namen und dieser Postleitzahl gibt es bei Edufy schon.';
       if (m.indexOf('offers_bewerbung_url_check') !== -1) return 'Der Bewerbungslink wurde nicht akzeptiert. Bitte eine sichere Adresse mit https:// angeben.';
-      if (m.indexOf('offers_jarbschg_pflicht_check') !== -1) return 'Bei Praktikum und Schnuppertag sind Angebotsart und Mindestalter Pflicht (Jugendarbeitsschutz). Bitte ergänzen Sie beides über „Bearbeiten“.';
+      if (m.indexOf('offers_jarbschg_pflicht_check') !== -1) return 'Bei Praktikum und Schnuppertag sind Angebotsart, Mindestalter, Zeitraum oder Termine und Stunden pro Tag Pflicht (Jugendarbeitsschutz). Bitte ergänzen Sie die Angaben über „Bearbeiten“.';
+      if (m.indexOf('offers_jarbschg_stunden_check') !== -1) return 'Unter 15 Jahren und beim Informationsbesuch sind höchstens 7 Stunden pro Tag möglich. Bitte passen Sie die Stunden über „Bearbeiten“ an.';
       if (m.indexOf('offers_jarbschg_alter_check') !== -1) return 'Ein freiwilliges Praktikum mit Mitarbeit ist erst ab 15 Jahren möglich.';
       if (m.indexOf('offers_jarbschg_ferien_check') !== -1) return 'In den Ferien ist unter 15 Jahren nur ein Informationsbesuch ohne Mitarbeit möglich.';
       if (m.indexOf('offers_zeitraum_check') !== -1) return 'Zeitraum oder Termine passen nicht: Das Ende braucht einen Beginn und darf nicht davor liegen; Zeitraum und einzelne Termine nicht zugleich; höchstens 20 Termine.';
@@ -1200,7 +1207,7 @@
         li.appendChild(el('p', 'offer-meta', meta.join(' · ')));
         var unvollstaendig = fehltJarbschg(o);
         if (unvollstaendig) {
-          li.appendChild(el('p', 'ed-note ed-note--warn ed-note--symbol ed-note--sm eu-mt-sm', 'Bitte ergänzen Sie Angebotsart und Mindestalter (Jugendarbeitsschutz). Vorher kann dieses Angebot nicht veröffentlicht werden.'));
+          li.appendChild(el('p', 'ed-note ed-note--warn ed-note--symbol ed-note--sm eu-mt-sm', 'Bitte ergänzen Sie Angebotsart, Mindestalter, Zeitraum oder Termine und Stunden pro Tag (unter 15 Jahren und beim Informationsbesuch höchstens 7). Vorher kann dieses Angebot nicht veröffentlicht werden.'));
         }
         if (state.stats && (o.veroeffentlicht || state.stats[o.id])) li.appendChild(offerStatsZeile(o));
         if (editable) {
@@ -1440,7 +1447,17 @@
         else if (ter.length > 20) tMsg = 'Bitte höchstens 20 Termine angeben.';
         else if (ter.length && (von || bis)) tMsg = 'Bitte entweder einen Zeitraum oder einzelne Termine angeben, nicht beides.';
         check('o-termine', !tMsg, tMsg);
-        check('o-stunden', !(typeof parseKlein(val('o-stunden'), 1, 10) === 'number' && isNaN(parseKlein(val('o-stunden'), 1, 10))), 'Bitte geben Sie die Stunden pro Tag als ganze Zahl von 1 bis 10 an – oder lassen Sie das Feld leer.');
+        // Pflicht: Zeitraum (von und bis) oder mindestens ein Termin
+        if (!zMsg && !tMsg && ter && !ter.length) {
+          if (!von && !bis) check('o-beginn', false, 'Bitte geben Sie einen Zeitraum (von und bis) oder einzelne Termine an (Pflicht bei Praktikum und Schnuppertag).');
+          else if (!bis) check('o-ende', false, 'Bitte geben Sie auch das Ende des Zeitraums an (bei einem Tag: dasselbe Datum).');
+        }
+        var stMax = stundenMax(alt, art), stV = parseKlein(val('o-stunden'), 1, 10);
+        var stMsg = '';
+        if (stV === null) stMsg = 'Bitte geben Sie die Stunden pro Tag an (Pflicht bei Praktikum und Schnuppertag).';
+        else if (isNaN(stV)) stMsg = 'Bitte geben Sie die Stunden pro Tag als ganze Zahl von 1 bis 10 an.';
+        else if (stV > stMax) stMsg = 'Unter 15 Jahren und beim Informationsbesuch sind höchstens 7 Stunden pro Tag möglich.';
+        check('o-stunden', !stMsg, stMsg);
         check('o-plaetze', !(typeof parseKlein(val('o-plaetze'), 1, 99) === 'number' && isNaN(parseKlein(val('o-plaetze'), 1, 99))), 'Bitte geben Sie die Anzahl der Plätze als ganze Zahl von 1 bis 99 an – oder lassen Sie das Feld leer.');
       }
       var sicht = sichtValue();
@@ -1572,11 +1589,16 @@
       $('o-alter-hint').hidden = !ps;
       $('o-alter').required = ps;
       $('o-alter').options[0].textContent = ps ? 'Bitte auswählen' : 'Kein Mindestalter';
-      $('o-pflicht-titel').textContent = ps ? 'Pflicht sind 6 Angaben:' : 'Pflicht sind nur 4 Angaben:';
-      $('o-pflicht-text').textContent = ps ? 'Art, Angebotsart, Mindestalter, Titel, Beschreibung und Einsatzort.' : 'Art, Titel, Beschreibung und Einsatzort.';
-      $('o-grp-details-titel').textContent = ps ? 'Zeitraum, Termine, Plätze, Ferien, Beruf' : 'Beginn, Dauer, Beruf';
+      $('o-pflicht-titel').textContent = ps ? 'Pflicht sind 8 Angaben:' : 'Pflicht sind nur 4 Angaben:';
+      $('o-pflicht-text').textContent = ps ? 'Art, Angebotsart, Mindestalter, Titel, Beschreibung, Einsatzort, Zeitraum oder Termine und Stunden pro Tag.' : 'Art, Titel, Beschreibung und Einsatzort.';
+      $('o-grp-details-titel').textContent = ps ? 'Zeitraum, Termine, Stunden, Plätze, Ferien, Beruf' : 'Beginn, Dauer, Beruf';
+      $('o-grp-details-opt').textContent = ps ? '(Zeitraum und Stunden Pflicht)' : '(freiwillig)';
+      $('o-beginn-opt').hidden = ps;
       $('o-beginn-label').textContent = ps ? 'Zeitraum von' : 'Beginn';
-      $('o-beginn-hint').textContent = ps ? 'Erster möglicher Tag. Leer lassen = nach Absprache.' : 'Leer lassen = nach Absprache. Nach dem Beginn wird das Angebot nicht mehr öffentlich angezeigt.';
+      $('o-beginn-hint').textContent = ps ? 'Erster Tag. Pflicht ist ein Zeitraum (von und bis) oder mindestens ein Termin.' : 'Leer lassen = nach Absprache. Nach dem Beginn wird das Angebot nicht mehr öffentlich angezeigt.';
+      $('o-stunden').setAttribute('aria-required', ps ? 'true' : 'false');
+      // Pflichtangaben stecken im Abschnitt → bei Praktikum/Schnuppertag aufklappen
+      if (ps) $('o-grp-details').open = true;
       // Schulisches Betriebspraktikum ist immer als Schulpraktikum möglich
       var schul = angebotsartValue() === 'betriebspraktikum_schule';
       if (schul) $('o-schulpraktikum').checked = true;
@@ -1617,7 +1639,9 @@
     // Beim Öffnen des Formulars: auf breiten Bildschirmen alles offen, mobil eingeklappt
     function setzeGruppen() {
       var offen = !!(BREIT && BREIT.matches);
-      GRUPPEN.forEach(function (id) { $(id).open = offen; });
+      // Praktikum/Schnuppertag: Zeitraum/Termine und Stunden sind Pflicht → Abschnitt immer offen
+      var psOffen = state.u009 && istPraktikum(val('o-typ'));
+      GRUPPEN.forEach(function (id) { $(id).open = offen || (psOffen && id === 'o-grp-details'); });
       updateGruppenStatus();
     }
     // Fehler in einem eingeklappten Abschnitt: Abschnitt öffnen, damit Feld und Meldung sichtbar sind

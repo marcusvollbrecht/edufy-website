@@ -8,7 +8,7 @@ select t.ok((select termine = array[public.edufy_heute() - 5, public.edufy_heute
 select t.ok((select plaetze = 2 and stunden_pro_tag = 6 and schulpraktikum_moeglich from public.offers where titel = 'Schulpraktikum Werkstatt'), 'Reimport: Plätze, Stunden, Schulpraktikum erhalten');
 select t.ok(exists (select 1 from pg_proc p, unnest(p.proargnames) a where p.proname = 'list_public_offers' and a = 'angebotsart'), 'Reimport: list_public_offers liefert wieder U-009-Felder');
 select t.ok(has_column_privilege('authenticated', 'public.offers', 'angebotsart', 'UPDATE'), 'Reimport: Spaltenrechte für neue Spalten wiederhergestellt');
-select t.ok((select count(*) from pg_constraint where conrelid = 'public.offers'::regclass and conname in ('offers_jarbschg_pflicht_check', 'offers_jarbschg_alter_check', 'offers_jarbschg_ferien_check', 'offers_u009_nur_praktikum_check', 'offers_zeitraum_check', 'offers_plaetze_check', 'offers_schulpraktikum_check', 'offers_angebotsart_check')) = 8, 'Reimport: alle 8 U-009-Regeln vorhanden');
+select t.ok((select count(*) from pg_constraint where conrelid = 'public.offers'::regclass and conname in ('offers_jarbschg_pflicht_check', 'offers_jarbschg_alter_check', 'offers_jarbschg_ferien_check', 'offers_u009_nur_praktikum_check', 'offers_zeitraum_check', 'offers_plaetze_check', 'offers_schulpraktikum_check', 'offers_angebotsart_check', 'offers_jarbschg_stunden_check')) = 9, 'Reimport: alle 9 U-009-Regeln vorhanden');
 select t.ok((select count(*) from pg_trigger where tgrelid = 'public.offers'::regclass and tgname = 'offers_u009_pruefen') = 1, 'Reimport: Trigger einmal vorhanden');
 
 \pset tuples_only on

@@ -1,0 +1,111 @@
+{
+  "stand": "2026-12-07",
+  "status": "keine_daten",
+  "hinweis": "Noch keine Werte. Die Zahlen werden an der Primärquelle (Statistik der BA: Ausbildungsmarktstatistik, Engpassanalyse) beschafft und nach Freigabe (PM bzw. Marcus, A-001 4.3) eingetragen. Bis dahin bleibt status = keine_daten und berufe leer.",
+  "quellen": [],
+  "regionen": [
+    {
+      "schluessel": "DE",
+      "typ": "bund",
+      "name": "Deutschland",
+      "uebergeordnet": null
+    },
+    {
+      "schluessel": "01",
+      "typ": "land",
+      "name": "Schleswig-Holstein",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "02",
+      "typ": "land",
+      "name": "Hamburg",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "03",
+      "typ": "land",
+      "name": "Niedersachsen",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "04",
+      "typ": "land",
+      "name": "Bremen",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "05",
+      "typ": "land",
+      "name": "Nordrhein-Westfalen",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "06",
+      "typ": "land",
+      "name": "Hessen",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "07",
+      "typ": "land",
+      "name": "Rheinland-Pfalz",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "08",
+      "typ": "land",
+      "name": "Baden-Württemberg",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "09",
+      "typ": "land",
+      "name": "Bayern",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "10",
+      "typ": "land",
+      "name": "Saarland",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "11",
+      "typ": "land",
+      "name": "Berlin",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "12",
+      "typ": "land",
+      "name": "Brandenburg",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "13",
+      "typ": "land",
+      "name": "Mecklenburg-Vorpommern",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "14",
+      "typ": "land",
+      "name": "Sachsen",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "15",
+      "typ": "land",
+      "name": "Sachsen-Anhalt",
+      "uebergeordnet": "DE"
+    },
+    {
+      "schluessel": "16",
+      "typ": "land",
+      "name": "Thüringen",
+      "uebergeordnet": "DE"
+    }
+  ],
+  "berufe": []
+}

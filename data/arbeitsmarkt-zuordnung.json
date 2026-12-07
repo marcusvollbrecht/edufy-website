@@ -1,0 +1,1049 @@
+{
+  "stand": "2026-12-07",
+  "hinweis": "Entwurf (S-019). Alle Zuordnungen „zu prüfen“: KldB-Codes und zuständige Stellen stammen aus den Berichten docs/arbeitsmarkt/2026-12-07-datenkonzept-operating-model.md (2.2) und 2026-12-07-kammern.md (2). geprueft: true erst nach Abgleich an der Primärquelle (KldB 2010 Fassung 2020, Alphabetisches Verzeichnis; BIBB-Verzeichnis der zuständigen Stellen).",
+  "quellen": [
+    {
+      "titel": "Klassifikation der Berufe 2010 – überarbeitete Fassung 2020, Systematik-Verzeichnisse",
+      "herausgeber": "Statistik der Bundesagentur für Arbeit",
+      "url": "https://statistik.arbeitsagentur.de/DE/Navigation/Grundlagen/Klassifikationen/Klassifikation-der-Berufe/KldB2010-Fassung2020/Systematik-Verzeichnisse/Systematik-Verzeichnisse-Nav.html",
+      "stand": "2020",
+      "abgerufen_am": null,
+      "lizenz": "Impressum BA-Statistik",
+      "zitierhinweis": "© Statistik der Bundesagentur für Arbeit"
+    },
+    {
+      "titel": "Berufesuche – zuständige Stellen",
+      "herausgeber": "Bundesinstitut für Berufsbildung (BIBB)",
+      "url": "https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php/competent_bodies/",
+      "stand": "zu prüfen",
+      "abgerufen_am": null,
+      "lizenz": "zu prüfen",
+      "zitierhinweis": ""
+    }
+  ],
+  "zuordnung": [
+    {
+      "id": "kfz-mechatroniker",
+      "kldb2010": [
+        "25212"
+      ],
+      "kldb2010_berufsgruppe": [
+        "252"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk",
+        "ihk"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Meist ist die Handwerkskammer zuständig, in Industriebetrieben die IHK.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Schwerpunkte, eine Gattung"
+    },
+    {
+      "id": "kaufmann-buero",
+      "kldb2010": [
+        "71402"
+      ],
+      "kldb2010_berufsgruppe": [
+        "714"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk",
+        "hwk"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Je nach Ausbildungsbetrieb die IHK oder die Handwerkskammer.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "verkaeufer",
+      "kldb2010": [
+        "62102"
+      ],
+      "kldb2010_berufsgruppe": [
+        "621"
+      ],
+      "luecken": [
+        "L1"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L1: gleiche Gattung wie kaufmann-einzelhandel"
+    },
+    {
+      "id": "kaufmann-einzelhandel",
+      "kldb2010": [
+        "62102"
+      ],
+      "kldb2010_berufsgruppe": [
+        "621"
+      ],
+      "luecken": [
+        "L1"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L1: gleiche Gattung wie verkaeufer"
+    },
+    {
+      "id": "medizinische-fachangestellte",
+      "kldb2010": [
+        "81102"
+      ],
+      "kldb2010_berufsgruppe": [
+        "811"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "fb_aerzte"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Landesärztekammer"
+    },
+    {
+      "id": "zahnmedizinische-fachangestellte",
+      "kldb2010": [
+        "81112"
+      ],
+      "kldb2010_berufsgruppe": [
+        "811"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "fb_zahnaerzte"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Landeszahnärztekammer"
+    },
+    {
+      "id": "fachinformatiker",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "432",
+        "433",
+        "434"
+      ],
+      "luecken": [
+        "L2"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: vier Fachrichtungen in verschiedenen Gattungen"
+    },
+    {
+      "id": "industriekaufmann",
+      "kldb2010": [
+        "71302"
+      ],
+      "kldb2010_berufsgruppe": [
+        "713"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "elektroniker-handwerk",
+      "kldb2010": [
+        "26212"
+      ],
+      "kldb2010_berufsgruppe": [
+        "262"
+      ],
+      "luecken": [
+        "L2"
+      ],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: Fachrichtungen (Energie- und Gebäudetechnik ≠ Automatisierungs- und Systemtechnik); 26212 = Bauelektrik"
+    },
+    {
+      "id": "anlagenmechaniker-shk",
+      "kldb2010": [
+        "34212"
+      ],
+      "kldb2010_berufsgruppe": [
+        "342"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk",
+        "ihk"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Meist ist die Handwerkskammer zuständig, in Industriebetrieben die IHK.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "industriemechaniker",
+      "kldb2010": [
+        "25102"
+      ],
+      "kldb2010_berufsgruppe": [
+        "251"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "fachkraft-lagerlogistik",
+      "kldb2010": [
+        "51312"
+      ],
+      "kldb2010_berufsgruppe": [
+        "513"
+      ],
+      "luecken": [
+        "L1"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L1: wahrscheinlich gleiche Gattung wie fachlagerist"
+    },
+    {
+      "id": "kaufmann-gross-aussenhandel",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "612"
+      ],
+      "luecken": [
+        "L3"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L3: Neuordnung 2020, Futuromat-Eintrag prüfen"
+    },
+    {
+      "id": "steuerfachangestellte",
+      "kldb2010": [
+        "72302"
+      ],
+      "kldb2010_berufsgruppe": [
+        "723"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "fb_steuerberater"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "bankkaufmann",
+      "kldb2010": [
+        "72112"
+      ],
+      "kldb2010_berufsgruppe": [
+        "721"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "elektroniker-betriebstechnik",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "262"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Gattung offen"
+    },
+    {
+      "id": "mechatroniker",
+      "kldb2010": [
+        "26112"
+      ],
+      "kldb2010_berufsgruppe": [
+        "261"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "tischler",
+      "kldb2010": [
+        "22342"
+      ],
+      "kldb2010_berufsgruppe": [
+        "223"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. In der Industrie gibt es eigene IHK-Holzberufe (anderer Beruf)"
+    },
+    {
+      "id": "fachlagerist",
+      "kldb2010": [
+        "51312"
+      ],
+      "kldb2010_berufsgruppe": [
+        "513"
+      ],
+      "luecken": [
+        "L1"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L1 (2-jährig, trotzdem Fachkraft-Niveau)"
+    },
+    {
+      "id": "verwaltungsfachangestellte",
+      "kldb2010": [
+        "73202"
+      ],
+      "kldb2010_berufsgruppe": [
+        "732"
+      ],
+      "luecken": [
+        "L5"
+      ],
+      "zustaendige_stelle": [
+        "oed"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Welche Stelle zuständig ist, legt jedes Bundesland selbst fest.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L5: Stellen werden oft nicht der BA gemeldet; § 73 BBiG"
+    },
+    {
+      "id": "friseur",
+      "kldb2010": [
+        "82312"
+      ],
+      "kldb2010_berufsgruppe": [
+        "823"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "maler-lackierer",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "332"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Fachrichtungen"
+    },
+    {
+      "id": "koch",
+      "kldb2010": [
+        "29302"
+      ],
+      "kldb2010_berufsgruppe": [
+        "293"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "kaufmann-spedition",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "516"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "metallbauer",
+      "kldb2010": [
+        "24412"
+      ],
+      "kldb2010_berufsgruppe": [
+        "244"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Fachrichtungen"
+    },
+    {
+      "id": "zimmerer",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "333"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk",
+        "ihk"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Meist ist die Handwerkskammer zuständig, in der Bauindustrie die IHK.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "hotelfachmann",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "632"
+      ],
+      "luecken": [
+        "L3"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L3: Neuordnung 2022 (Hotelfachmann/-frau)"
+    },
+    {
+      "id": "fachverkaeufer-lebensmittelhandwerk",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "623"
+      ],
+      "luecken": [
+        "L2"
+      ],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: Schwerpunkte Bäckerei/Konditorei/Fleischerei"
+    },
+    {
+      "id": "gaertner",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "121"
+      ],
+      "luecken": [
+        "L2"
+      ],
+      "zustaendige_stelle": [
+        "lw"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Je nach Bundesland eine Landwirtschaftskammer oder eine Landesbehörde.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: sieben Fachrichtungen"
+    },
+    {
+      "id": "elektroniker-geraete-systeme",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "263"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "land-baumaschinenmechatroniker",
+      "kldb2010": [
+        "25222"
+      ],
+      "kldb2010_berufsgruppe": [
+        "252"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "maurer",
+      "kldb2010": [
+        "32122"
+      ],
+      "kldb2010_berufsgruppe": [
+        "321"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk",
+        "ihk"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Meist ist die Handwerkskammer zuständig, in der Bauindustrie die IHK.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "strassenbauer",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "322"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk",
+        "ihk"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Meist ist die Handwerkskammer zuständig, in der Bauindustrie die IHK.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "dachdecker",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "321"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "kaufmann-versicherungen",
+      "kldb2010": [
+        "72122"
+      ],
+      "kldb2010_berufsgruppe": [
+        "721"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "immobilienkaufmann",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "613"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "automobilkaufmann",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "622",
+        "612"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Zuordnung unklar (622 oder 612)"
+    },
+    {
+      "id": "kaufmann-e-commerce",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "612",
+        "611"
+      ],
+      "luecken": [
+        "L3"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L3: Beruf seit 2018, kurze Zeitreihen; 612 oder 611"
+    },
+    {
+      "id": "landwirt",
+      "kldb2010": [
+        "11102"
+      ],
+      "kldb2010_berufsgruppe": [
+        "111"
+      ],
+      "luecken": [
+        "L5"
+      ],
+      "zustaendige_stelle": [
+        "lw"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Je nach Bundesland eine Landwirtschaftskammer oder eine Landesbehörde.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L5: viele Selbstständige, wenig gemeldete Stellen"
+    },
+    {
+      "id": "tiermedizinische-fachangestellte",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "811"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "fb_tieraerzte"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "pharmazeutisch-kaufmaennische-angestellte",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "624"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "fb_apotheker"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Berufsgruppe 624 vermutlich"
+    },
+    {
+      "id": "rechtsanwaltsfachangestellte",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "731"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "fb_rechtsanwaelte"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Für ReNoFa ggf. auch Notarkammer (zu prüfen)"
+    },
+    {
+      "id": "berufskraftfahrer",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "521"
+      ],
+      "luecken": [
+        "L2"
+      ],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: Güter- vs. Personenverkehr"
+    },
+    {
+      "id": "mediengestalter",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "232"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Fachrichtungen"
+    },
+    {
+      "id": "augenoptiker",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "825"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "hwk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "kaufmann-gesundheitswesen",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "713",
+        "714"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Zuordnung unklar (713 oder 714)"
+    },
+    {
+      "id": "chemikant",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "413"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "zerspanungsmechaniker",
+      "kldb2010": [
+        "24232"
+      ],
+      "kldb2010_berufsgruppe": [
+        "242"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Gegenstück im Handwerk: Feinwerkmechaniker (anderer Beruf)"
+    },
+    {
+      "id": "elektroniker-automatisierungstechnik",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "261"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. Nicht verwechseln mit der HWK-Fachrichtung des Elektronikers (Handwerk)"
+    },
+    {
+      "id": "fachmann-systemgastronomie",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "633"
+      ],
+      "luecken": [],
+      "zustaendige_stelle": [
+        "ihk"
+      ],
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen"
+    },
+    {
+      "id": "pflegefachmann",
+      "kldb2010": [
+        "81302"
+      ],
+      "kldb2010_berufsgruppe": [
+        "813",
+        "821"
+      ],
+      "luecken": [
+        "L2",
+        "L4"
+      ],
+      "zustaendige_stelle": [
+        "keine"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Die Ausbildung ist im Pflegeberufegesetz geregelt. Zuständig ist eine Behörde deines Bundeslandes.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L2: Beschäftigung verteilt auf 813/821; L4 schulisch; PflBG"
+    },
+    {
+      "id": "erzieher",
+      "kldb2010": [
+        "83112"
+      ],
+      "kldb2010_berufsgruppe": [
+        "831"
+      ],
+      "luecken": [
+        "L4",
+        "L5"
+      ],
+      "zustaendige_stelle": [
+        "keine"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Die Ausbildung an der Fachschule ist im Landesrecht geregelt.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L4 schulisch, Stellen teils bei öffentlichen Trägern (L5)"
+    },
+    {
+      "id": "sozialassistent",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "831"
+      ],
+      "luecken": [
+        "L4"
+      ],
+      "zustaendige_stelle": [
+        "keine"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Die Ausbildung an der Berufsfachschule ist im Landesrecht geregelt.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L4, Vorstufe zu erzieher; eigener Futuromat-Eintrag prüfen"
+    },
+    {
+      "id": "physiotherapeut",
+      "kldb2010": [
+        "81712"
+      ],
+      "kldb2010_berufsgruppe": [
+        "817"
+      ],
+      "luecken": [
+        "L4"
+      ],
+      "zustaendige_stelle": [
+        "keine"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Die Ausbildung ist in einem eigenen Bundesgesetz geregelt. Zuständig ist eine Behörde deines Bundeslandes.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L4; MPhG"
+    },
+    {
+      "id": "notfallsanitaeter",
+      "kldb2010": [
+        "81342"
+      ],
+      "kldb2010_berufsgruppe": [
+        "813"
+      ],
+      "luecken": [
+        "L4"
+      ],
+      "zustaendige_stelle": [
+        "keine"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Die Ausbildung ist in einem eigenen Bundesgesetz geregelt. Zuständig ist eine Behörde deines Bundeslandes.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L4, Ausbildung oft bei Hilfsorganisationen und Kommunen; NotSanG"
+    },
+    {
+      "id": "polizei-mittlerer-dienst",
+      "kldb2010": [],
+      "kldb2010_berufsgruppe": [
+        "532"
+      ],
+      "luecken": [
+        "L6"
+      ],
+      "zustaendige_stelle": [
+        "keine"
+      ],
+      "zustaendige_stelle_hinweis_oeffentlich": "Die Ausbildung ist eine Beamtenausbildung. Zuständig ist die Polizei des Landes oder des Bundes.",
+      "futuromat_beruf": null,
+      "berufenet_link": null,
+      "geprueft": false,
+      "geprueft_am": null,
+      "hinweis": "zu prüfen: KldB-Codes aus Fachwissen (A-001, Tabelle 2.2), nicht an der Primärquelle geprüft; zuständige Stelle laut docs/arbeitsmarkt/2026-12-07-kammern.md, Abschnitt 2, im BIBB-Verzeichnis zu prüfen. L6: Beamte, keine BA-Arbeitsmarktdaten"
+    }
+  ]
+}

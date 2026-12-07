@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edufy.world/schema/arbeitsmarkt.schema.json",
+  "title": "Edufy – Arbeitsmarktkennzahlen je Beruf und Region (S-019, nach A-001 Abschnitt 3.2)",
+  "description": "Abgestimmte Fassung edufy-dev-schueler/edufy-arbeitsmarkt. Abweichungen zu A-001 3.2: Kopffeld status (keine_daten|daten), quelle-Definition hier eingebettet, additionalProperties false gegen Tippfehler. Prüfung: node tests/daten/arbeitsmarkt_schema.test.js",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stand", "status", "quellen", "regionen", "berufe"],
+  "properties": {
+    "stand": { "type": "string", "format": "date" },
+    "status": { "enum": ["keine_daten", "daten"], "description": "keine_daten: berufe ist leer, die Seite zeigt den Hinweis ohne Daten" },
+    "hinweis": { "type": "string", "description": "intern" },
+    "hinweis_oeffentlich": { "type": "string" },
+    "quellen": { "type": "array", "items": { "$ref": "#/$defs/quelle" } },
+    "regionen": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schluessel", "typ", "name"],
+        "properties": {
+          "schluessel": { "type": "string", "pattern": "^(DE|[0-9]{2}|[0-9]{3,5})$", "description": "'DE', Länderschlüssel '01'..'16', später Agenturnummer" },
+          "typ": { "enum": ["bund", "land", "agenturbezirk"] },
+          "name": { "type": "string", "minLength": 1 },
+          "uebergeordnet": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "berufe": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kldb2010", "werte"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "id aus data/berufe.json" },
+          "kldb2010": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9]{5}$" } },
+          "gilt_fuer_berufsgruppe": { "type": ["string", "null"], "description": "Lücke L1: Name der Gattung, wenn sie mehrere Edufy-Berufe umfasst (wird angezeigt)" },
+          "werte": { "type": "array", "items": { "$ref": "#/$defs/regionswert" } },
+          "historie": { "type": "array", "items": { "$ref": "#/$defs/historie_status" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "quelle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titel", "herausgeber", "url", "stand"],
+      "properties": {
+        "titel": { "type": "string", "minLength": 1, "description": "Produkt, z. B. 'Ausbildungsmarktstatistik, Bilanz zum 30.09.'" },
+        "herausgeber": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "stand": { "type": "string", "minLength": 1, "description": "Datenstand: 'JJJJ-MM-TT', 'JJJJ-MM' oder 'JJJJ'" },
+        "abgerufen_am": { "type": ["string", "null"], "format": "date" },
+        "lizenz": { "type": "string" },
+        "zitierhinweis": { "type": "string" }
+      }
+    },
+    "freigabe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["entwurf", "zur_freigabe", "freigegeben", "zurueckgezogen"] },
+        "durch": { "enum": ["Marcus", "PM", null] },
+        "am": { "type": ["string", "null"], "format": "date" },
+        "bericht": { "type": "string", "description": "Pfad zum Prüfbericht in docs/arbeitsmarkt/" }
+      }
+    },
+    "regionswert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["region", "quelle", "eigene_berechnung", "geprueft", "freigabe"],
+      "properties": {
+        "region": { "type": "string" },
+        "ausbildungsmarkt": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["kategorie"],
+          "properties": {
+            "berichtsjahr": { "type": "string", "pattern": "^[0-9]{4}/[0-9]{2}$", "description": "z. B. '2025/26'" },
+            "stichtag": { "type": "string", "format": "date" },
+            "gemeldete_stellen": { "type": ["integer", "null"], "minimum": 0 },
+            "unbesetzte_stellen": { "type": ["integer", "null"], "minimum": 0 },
+            "gemeldete_bewerber": { "type": ["integer", "null"], "minimum": 0 },
+            "unversorgte_bewerber": { "type": ["integer", "null"], "minimum": 0 },
+            "stellen_je_bewerber": { "type": ["number", "null"], "minimum": 0, "description": "Eigene Berechnung (kennzeichnen), wird nicht angezeigt" },
+            "kategorie": { "enum": ["viele_plaetze", "ausgeglichen", "viele_bewerber", "zu_wenig_daten"] }
+          }
+        },
+        "engpass": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["analysejahr", "status"],
+          "properties": {
+            "analysejahr": { "type": "integer", "minimum": 2000 },
+            "anforderungsniveau": { "enum": ["fachkraft", "spezialist", "experte"] },
+            "status": { "enum": ["engpass", "beobachtung", "kein_engpass", "nicht_bewertet"] },
+            "mittelwert": { "type": ["number", "null"], "description": "intern, wird nicht angezeigt" }
+          }
+        },
+        "quelle": { "$ref": "#/$defs/quelle" },
+        "eigene_berechnung": { "type": "boolean", "description": "true, wenn Edufy Kategorie oder Relation berechnet hat → Kennzeichnung Pflicht" },
+        "geprueft": { "type": "boolean" },
+        "geprueft_am": { "type": ["string", "null"], "format": "date" },
+        "hinweis": { "type": "string", "description": "intern" },
+        "hinweis_oeffentlich": { "type": "string" },
+        "freigabe": { "$ref": "#/$defs/freigabe" }
+      }
+    },
+    "historie_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datum", "region", "merkmal", "alt", "neu", "quelle_neu", "freigabe_durch"],
+      "properties": {
+        "datum": { "type": "string", "format": "date" },
+        "region": { "type": "string" },
+        "merkmal": { "enum": ["engpass.status", "ausbildungsmarkt.kategorie"] },
+        "alt": { "type": "string" },
+        "neu": { "type": "string" },
+        "quelle_neu": { "$ref": "#/$defs/quelle" },
+        "grund": { "enum": ["erstveroeffentlichung", "neue_daten", "korrektur", "methodik_edufy", "quellenwechsel", "zuordnung_geaendert"] },
+        "freigabe_durch": { "enum": ["Marcus", "PM"] }
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
-// Playwright: U-009 Praktikumsbörse – Dashboard: Angebotsart + Mindestalter Pflicht bei Praktikum/Schnuppertag,
+// Playwright: U-009 Praktikumsbörse – Dashboard: Angebotsart, Mindestalter, Zeitraum/Termin und Stunden pro Tag Pflicht bei
+// Praktikum/Schnuppertag (Runde 2: höchstens 7 Std. unter 15/Informationsbesuch), Kasten mit externen Börsen auf angebote.html,
 // Jugendarbeitsschutz-Regeln (unter 15 nur Schulpraktikum/Informationsbesuch, Ferien), Zeitraum/Termine/Plätze/Stunden,
 // Ferien/Schulpraktikum, Altbestand ohne Angebotsart, Fallback ohne sql/unternehmen-u009.sql.
 // angebote.html: Filter Umkreis (PLZ-Anfang), Alter (nur lokal), Zeitraum, Ferien/Schulpraktikum, Anzeige der neuen Felder,
@@ -101,14 +102,20 @@ async function fehlerText(p, id) { return (await p.locator('#' + id + '-err').in
 async function dashboard(browser, width, schema) {
   const L = schema + '@' + width;
   const alt = offer({ id: 'alt1', typ: 'praktikum', titel: 'Altes Praktikum ohne Angebotsart', veroeffentlicht: false, veroeffentlicht_am: null, mindestalter: null });
-  const s = await neueSeite(browser, { width, schema, seed: seed([alt]) });
+  // Stand Runde 1: Angebotsart und Mindestalter vorhanden, aber kein Zeitraum und keine Stunden → ebenfalls „bitte ergänzen“
+  const alt2 = offer({ id: 'alt2', typ: 'schnuppertag', titel: 'Infotag Runde 1 ohne Termin', veroeffentlicht: false, veroeffentlicht_am: null,
+    angebotsart: 'informationsbesuch', mindestalter: 12 });
+  const s = await neueSeite(browser, { width, schema, seed: seed([alt, alt2]) });
   const p = s.page;
   await p.goto(BASE + 'dashboard-unternehmen.html');
   await p.waitForSelector('#app:not([hidden])');
 
   // Altbestand: Hinweis, kein „Veröffentlichen“
-  const altLi = p.locator('#offers-list .offer').first();
-  ok((await altLi.innerText()).includes('Bitte ergänzen Sie Angebotsart und Mindestalter'), 'Altbestand: Hinweis „Angebotsart und Mindestalter ergänzen“ ' + L);
+  const altLi = p.locator('#offers-list .offer', { hasText: 'Altes Praktikum ohne Angebotsart' });
+  const altTxt = await altLi.innerText();
+  ok(altTxt.includes('Bitte ergänzen Sie Angebotsart, Mindestalter, Zeitraum oder Termine und Stunden pro Tag'), 'Altbestand: Hinweis „Angebotsart, Mindestalter, Zeitraum, Stunden ergänzen“ ' + L, altTxt);
+  const alt2Li = p.locator('#offers-list .offer', { hasText: 'Infotag Runde 1 ohne Termin' });
+  ok((await alt2Li.innerText()).includes('Bitte ergänzen Sie') && (await alt2Li.locator('button:has-text("Veröffentlichen")').count()) === 0, 'Altbestand Runde 1 (ohne Zeitraum/Stunden): „bitte ergänzen“, kein „Veröffentlichen“ ' + L);
   ok((await altLi.locator('button:has-text("Veröffentlichen")').count()) === 0 && (await altLi.locator('button:has-text("Bearbeiten")').count()) === 1, 'Altbestand: kein „Veröffentlichen“, aber „Bearbeiten“ ' + L);
 
   await p.click('#btn-new-offer');
@@ -121,9 +128,13 @@ async function dashboard(browser, width, schema) {
     pflicht: document.getElementById('o-pflicht').innerText, info: !document.getElementById('o-jarbsch-info').hidden,
     felder: ['o-ende-wrap', 'o-termine-wrap', 'o-stunden-wrap', 'o-plaetze-wrap', 'o-wann-wrap'].every((id) => !document.getElementById(id).hidden),
     label: document.getElementById('o-beginn-label').textContent, gruppe: document.getElementById('o-grp-details-titel').textContent,
-    radios: document.querySelectorAll('#o-art-wrap input[type=radio]').length, legend: document.querySelector('#o-art-wrap legend').textContent
+    radios: document.querySelectorAll('#o-art-wrap input[type=radio]').length, legend: document.querySelector('#o-art-wrap legend').textContent,
+    offen: document.getElementById('o-grp-details').open, grpOpt: document.getElementById('o-grp-details-opt').textContent,
+    beginnOpt: document.getElementById('o-beginn-opt').hidden, stReq: document.getElementById('o-stunden').getAttribute('aria-required'),
+    stLabel: document.querySelector('label[for="o-stunden"]').textContent, stHint: document.getElementById('o-stunden-hint').textContent
   }));
-  ok(ui.art && ui.opt && ui.pflicht.includes('Pflicht sind 6 Angaben') && ui.pflicht.includes('Angebotsart, Mindestalter'), 'Praktikum: Angebotsart sichtbar, Mindestalter Pflicht, „6 Angaben“ ' + L + ' ' + JSON.stringify(ui));
+  ok(ui.art && ui.opt && ui.pflicht.includes('Pflicht sind 8 Angaben') && ui.pflicht.includes('Angebotsart, Mindestalter') && ui.pflicht.includes('Zeitraum oder Termine und Stunden pro Tag'), 'Praktikum: Angebotsart sichtbar, Mindestalter/Zeitraum/Stunden Pflicht, „8 Angaben“ ' + L + ' ' + JSON.stringify(ui));
+  ok(ui.offen && ui.grpOpt.includes('Pflicht') && ui.beginnOpt && ui.stReq === 'true' && !ui.stLabel.includes('freiwillig') && ui.stHint.includes('höchstens 7'), 'Praktikum: Abschnitt Zeitraum offen, nicht mehr „freiwillig“, Stunden aria-required, Hinweis 7 Std. ' + L + ' ' + JSON.stringify(ui));
   ok(ui.felder && ui.label === 'Zeitraum von' && ui.gruppe.includes('Zeitraum') && ui.radios === 3 && ui.legend === 'Angebotsart', 'Praktikum: Zeitraum/Termine/Stunden/Plätze/Ferien-Felder, 3 Angebotsarten ' + L);
   const info = await p.locator('#o-jarbsch-info').innerText();
   ok(info.includes('Jugendarbeitsschutz') && info.includes('keine Rechtsberatung') && info.includes('4 Wochen') && !/geprüft|konform/i.test(info.replace('prüft Angebote nicht', '')), 'JArbSchG-Hinweis neutral, ohne „geprüft/konform“ ' + L);
@@ -132,7 +143,8 @@ async function dashboard(browser, width, schema) {
   await p.fill('#o-beschreibung', 'Zwei Wochen in der Werkstatt mitarbeiten, Leitungen verlegen.');
   await p.click('#btn-offer-publish');
   ok((await fehlerText(p, 'o-angebotsart')).includes('Angebotsart') && (await fehlerText(p, 'o-alter')).includes('Mindestalter'), 'Pflicht: Fehler bei fehlender Angebotsart und fehlendem Mindestalter ' + L);
-  ok((await p.locator('#offer-errors li').count()) === 2, 'Pflicht: Fehlerliste mit 2 Einträgen ' + L);
+  ok((await fehlerText(p, 'o-beginn')).includes('Zeitraum (von und bis) oder einzelne Termine') && (await fehlerText(p, 'o-stunden')).includes('Stunden pro Tag an'), 'Pflicht: Fehler bei fehlendem Zeitraum/Termin und fehlenden Stunden ' + L);
+  ok((await p.locator('#offer-errors li').count()) === 4, 'Pflicht: Fehlerliste mit 4 Einträgen ' + L);
   ok((await p.locator('#o-angebotsart').getAttribute('aria-invalid')) === 'true', 'Pflicht: Angebotsart als ungültig markiert (aria-invalid) ' + L);
 
   await p.check('#o-angebotsart-freiwillig');
@@ -161,14 +173,20 @@ async function dashboard(browser, width, schema) {
   await p.click('#btn-offer-publish');
   ok((await fehlerText(p, 'o-termine')).includes('nicht beides'), 'Termine und Zeitraum zugleich abgelehnt ' + L);
   await p.fill('#o-termine', '');
+  await p.fill('#o-ende', '');
   await p.fill('#o-plaetze', '2');
+  await p.fill('#o-stunden', '8');
+  await p.click('#btn-offer-publish');
+  ok((await fehlerText(p, 'o-ende')).includes('Ende des Zeitraums'), 'Pflicht: nur Beginn ohne Ende abgelehnt ' + L);
+  ok((await fehlerText(p, 'o-stunden')).includes('höchstens 7'), 'Stunden: 8 Std. mit 14 Jahren abgelehnt (Obergrenze 7) ' + L);
+  await p.fill('#o-ende', plusDays(70));
   await p.fill('#o-stunden', '7');
   ok((await p.locator('#o-grp-details-status').innerText()).includes(de(plusDays(40)) + ' bis ' + de(plusDays(70))) && (await p.locator('#o-grp-details-status').innerText()).includes('2 Plätze'), 'Kurzstatus: Zeitraum und Plätze ' + L + ' ' + await p.locator('#o-grp-details-status').innerText());
   await axe(p, 'Formular Praktikum ' + L);
   await ueberlauf(p, 'Formular Praktikum ' + L);
   await p.screenshot({ path: path.join(HERE, 'formular-' + schema + '-' + width + '.png'), fullPage: true });
   await p.click('#btn-offer-publish');
-  await p.waitForFunction(() => document.querySelectorAll('#offers-list .offer').length === 2);
+  await p.waitForFunction(() => document.querySelectorAll('#offers-list .offer').length === 3);
   let st = await stub(p);
   const ins = st.calls.filter((c) => c.t === 'from' && c.table === 'offers' && c.op === 'insert').pop();
   const pl = ins && ins.payload;
@@ -189,12 +207,20 @@ async function dashboard(browser, width, schema) {
   await oeffneDetails(p);
   await p.fill('#o-termine', '19.03.2027; 12.3.27, 19.03.2027');
   await p.check('#o-ferien');
+  await p.click('#btn-offer-publish');
+  ok((await fehlerText(p, 'o-stunden')).includes('Pflicht'), 'Schnuppertag: Stunden pro Tag Pflicht ' + L);
+  await p.selectOption('#o-alter', '16');
+  await p.fill('#o-stunden', '8');
+  await p.click('#btn-offer-publish');
+  ok((await fehlerText(p, 'o-stunden')).includes('höchstens 7'), 'Informationsbesuch: 8 Std. auch ab 16 abgelehnt ' + L);
+  await p.selectOption('#o-alter', '12');
+  await p.fill('#o-stunden', '3');
   ok((await p.locator('#o-grp-details-status').innerText()).includes('2 Termine') && (await p.locator('#o-grp-details-status').innerText()).includes('Ferien'), 'Kurzstatus: Termine und Ferien ' + L);
   await p.click('#btn-offer-publish');
-  await p.waitForFunction(() => document.querySelectorAll('#offers-list .offer').length === 3);
+  await p.waitForFunction(() => document.querySelectorAll('#offers-list .offer').length === 4);
   st = await stub(p);
   const pl2 = st.calls.filter((c) => c.t === 'from' && c.table === 'offers' && c.op === 'insert').pop().payload;
-  ok(JSON.stringify(pl2.termine) === '["2027-03-12","2027-03-19"]' && pl2.beginn === '2027-03-12' && pl2.ende === null && pl2.ferien_moeglich === true && pl2.angebotsart === 'informationsbesuch' && pl2.schulpraktikum_moeglich === false,
+  ok(JSON.stringify(pl2.termine) === '["2027-03-12","2027-03-19"]' && pl2.beginn === '2027-03-12' && pl2.ende === null && pl2.ferien_moeglich === true && pl2.angebotsart === 'informationsbesuch' && pl2.schulpraktikum_moeglich === false && pl2.stunden_pro_tag === 3,
      'Insert: Termine sortiert/ohne Doppelte, Beginn = erster Termin, Ferien ' + L, JSON.stringify(pl2));
   ok((await p.locator('#offers-list').innerText()).includes('Termine 12.03.2027, 19.03.2027'), 'Liste: Termine ' + L);
 
@@ -204,10 +230,10 @@ async function dashboard(browser, width, schema) {
   await p.fill('#o-titel', 'Ausbildung Elektroniker (m/w/d)');
   await p.fill('#o-beschreibung', 'Drei Jahre Ausbildung im Handwerksbetrieb.');
   await p.click('#btn-offer-draft');
-  await p.waitForFunction(() => document.querySelectorAll('#offers-list .offer').length === 4);
+  await p.waitForFunction(() => document.querySelectorAll('#offers-list .offer').length === 5);
   st = await stub(p);
   const pl3 = st.calls.filter((c) => c.t === 'from' && c.table === 'offers' && c.op === 'insert').pop().payload;
-  ok(pl3.angebotsart === null && pl3.ende === null && pl3.termine.length === 0 && pl3.plaetze === null && pl3.ferien_moeglich === false && pl3.schulpraktikum_moeglich === false && pl3.mindestalter === null,
+  ok(pl3.angebotsart === null && pl3.ende === null && pl3.termine.length === 0 && pl3.plaetze === null && pl3.stunden_pro_tag === null && pl3.ferien_moeglich === false && pl3.schulpraktikum_moeglich === false && pl3.mindestalter === null,
      'Ausbildung: ohne Mindestalter, U-009-Felder leer ' + L, JSON.stringify(pl3));
 
   // Altbestand bearbeiten → Pflichtangaben ergänzen → veröffentlichen
@@ -216,10 +242,15 @@ async function dashboard(browser, width, schema) {
   await p.check('#o-angebotsart');
   await p.selectOption('#o-alter', '14');
   await p.click('#btn-offer-publish');
-  await p.waitForFunction(() => !document.getElementById('offers-list').innerText.includes('Bitte ergänzen Sie Angebotsart'));
+  ok((await fehlerText(p, 'o-beginn')).includes('Zeitraum') && (await fehlerText(p, 'o-stunden')).includes('Pflicht'), 'Altbestand: ohne Zeitraum/Stunden nicht veröffentlichbar ' + L);
+  await p.fill('#o-beginn', plusDays(20));
+  await p.fill('#o-ende', plusDays(30));
+  await p.fill('#o-stunden', '6');
+  await p.click('#btn-offer-publish');
+  await p.waitForFunction(() => Array.from(document.querySelectorAll('#offers-list .offer')).some((li) => li.innerText.includes('Altes Praktikum ohne Angebotsart') && !li.innerText.includes('Bitte ergänzen')));
   st = await stub(p);
   const altNeu = st.offers.filter((o) => o.id === 'alt1')[0];
-  ok(altNeu.veroeffentlicht === true && altNeu.angebotsart === 'betriebspraktikum_schule', 'Altbestand: ergänzt und veröffentlicht ' + L);
+  ok(altNeu.veroeffentlicht === true && altNeu.angebotsart === 'betriebspraktikum_schule' && altNeu.stunden_pro_tag === 6 && altNeu.ende === plusDays(30), 'Altbestand: ergänzt und veröffentlicht ' + L);
   await axe(p, 'Dashboard Liste ' + L);
   ok(s.fehler.length === 0 && s.extern.length === 0, 'Dashboard: keine JS-Fehler/externen Requests ' + L + ' ' + s.fehler.concat(s.extern).join(' | '));
   await s.context.close();
@@ -266,6 +297,21 @@ async function angebote(browser, width, schema) {
      'Karte: Angebotsart, Zeitraum, Plätze, Stunden, Alter, Schulpraktikum ' + L, k1);
   const k3 = await p.locator('#list article', { hasText: 'Infotag Labor' }).innerText();
   ok(k3.includes('Termin: ' + de(plusDays(20))) && !k3.includes(de(plusDays(-3))) && k3.includes('In den Ferien möglich') && k3.includes('Informationsbesuch ohne Mitarbeit'), 'Karte: nur künftige Termine, Ferien, Informationsbesuch ' + L, k3);
+
+  // Runde 2: Kasten „Mehr Praktika und Ausbildungsplätze“ – nur die drei geprüften URLs, ohne Parameter, neues Tab, noopener
+  const ext = await p.evaluate(() => {
+    const box = document.getElementById('extern-boersen');
+    if (!box) return null;
+    return { titel: box.innerText, label: box.getAttribute('aria-labelledby'),
+      links: Array.from(box.querySelectorAll('a')).map((a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel') || '' })),
+      alleExtern: Array.from(document.querySelectorAll('main a[href^="http"]')).map((a) => a.getAttribute('href')) };
+  });
+  const SOLL = ['https://www.lehrstellen-radar.de/', 'https://www.arbeitsagentur.de/jobsuche/', 'https://www.arbeitsagentur.de/bildung/ausbildung'];
+  ok(ext && ext.titel.includes('Mehr Praktika und Ausbildungsplätze') && ext.label === 'extern-titel', 'Externe Börsen: Kasten mit Titel ' + L);
+  ok(ext && JSON.stringify(ext.links.map((x) => x.href)) === JSON.stringify(SOLL), 'Externe Börsen: genau die drei geprüften URLs ' + L, ext && JSON.stringify(ext.links));
+  ok(ext && ext.links.every((x) => x.target === '_blank' && x.rel.split(' ').includes('noopener') && x.href.indexOf('?') === -1 && x.href.indexOf('#') === -1), 'Externe Börsen: target=_blank, rel=noopener, ohne Parameter ' + L);
+  ok(ext && ext.titel.includes('externe Angebote') && ext.titel.includes('nicht verantwortlich für deren Inhalte'), 'Externe Börsen: Hinweis „externe Angebote, nicht verantwortlich“ ' + L);
+  ok(ext && !/ihk|meine-?ausbildung/i.test(ext.alleExtern.join(' ')), 'Externe Börsen: kein IHK-Link bis zur Bestätigung ' + L);
 
   // Mobil: weitere Filter eingeklappt
   if (width < 760) {

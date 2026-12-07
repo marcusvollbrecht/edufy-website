@@ -51,6 +51,7 @@ if will syntax; then
     [ $rc = 0 ] && zeile "Syntax: Inline-Skripte (*.html)" "$n" 0 ok || { zeile "Syntax: Inline-Skripte (*.html)" "$n" "$f" FEHLER "Log: $LOG/syntax.log"; grep -A3 '^FEHLER' "$LOG/syntax.log" | head -20; }
     for js in js/*.js tests/e2e/stubs/*.js; do node --check "$js" >>"$LOG/syntax.log" 2>&1 || { zeile "Syntax: $js" 0 1 FEHLER; }; done
     node tests/middleware/middleware.test.mjs > "$LOG/middleware.log" 2>&1; ergebnis "Middleware: Zugangsschutz" "$LOG/middleware.log" $?
+    node tests/daten/arbeitsmarkt_schema.test.js > "$LOG/daten-arbeitsmarkt.log" 2>&1; ergebnis "Daten: Arbeitsmarkt-Schema (S-019)" "$LOG/daten-arbeitsmarkt.log" $?
   else zeile "Syntax" - - übersprungen "node fehlt"; fi
 fi
 

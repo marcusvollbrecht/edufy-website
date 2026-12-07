@@ -828,7 +828,8 @@ var Edufy = (function () {
   var leiste = null;
 
   count.textContent = 'Berufe werden geladen …';
-  Promise.all([E.loadJson('berufe'), E.loadJson('studium').catch(function () { return null; })]).then(init, fail);
+  Promise.all([E.loadJson('berufe'), E.loadJson('studium').catch(function () { return null; }),
+    amLaden('arbeitsmarkt'), amLaden('arbeitsmarkt-zuordnung')]).then(init, fail);
 
   function fail() {
     form.hidden = true; count.textContent = ''; resetBtn.hidden = true;
@@ -849,6 +850,7 @@ var Edufy = (function () {
   function init(res) {
     var data = res[0];
     headData = data;
+    amInit(res[2], res[3]);
     berufe = E.arr(data && data.berufe).filter(function (b) { return b && E.isId(b.id) && b.name; });
     if (!berufe.length) { fail(); return; }
     berufe.sort(function (a, b) { return E.str(a.name).localeCompare(E.str(b.name), 'de'); });
@@ -1098,6 +1100,184 @@ var Edufy = (function () {
     return out;
   }
 
+  /* ---------- S-019 Arbeitsmarkt (A-001 3.2/5.1/5.3, Entscheidungen Marcus 2026-12-07) ----------
+     Nur auf der Detailseite, nur Kategorien (keine Zahlen, keine Rangliste, kein Filter), Start Bund + Land.
+     Angezeigt werden nur Werte mit freigabe.status "freigegeben"; Kategorie/Relation sind eigene Berechnungen
+     und werden so gekennzeichnet. Neutrale Gestaltung für alle Kategorien (keine Ampel).
+     Die Auswahl des Bundeslands bleibt im Arbeitsspeicher dieser Seite: nichts wird gespeichert oder gesendet. */
+  var AM_JOBSUCHE = 'https://www.arbeitsagentur.de/jobsuche/';
+  var AM_LEHRSTELLENRADAR = 'https://www.lehrstellen-radar.de/';
+  var AM_BA_STATISTIK = 'https://statistik.arbeitsagentur.de/';
+  var AM_ZITAT = '© Statistik der Bundesagentur für Arbeit';
+  var AM_KATEGORIE = {
+    viele_plaetze: { label: 'Viele freie Ausbildungsplätze', text: 'In {r} gab es zuletzt mehr gemeldete Ausbildungsplätze als Bewerberinnen und Bewerber. Deine Chancen auf einen Platz sind hier gut.' },
+    ausgeglichen: { label: 'Ungefähr so viele Plätze wie Bewerbungen', text: 'In {r} gab es zuletzt ungefähr so viele Ausbildungsplätze wie Bewerberinnen und Bewerber.' },
+    viele_bewerber: { label: 'Mehr Bewerbungen als Plätze', text: 'In {r} haben sich zuletzt mehr Menschen beworben, als Plätze gemeldet waren. Bewirb dich früh und bei mehreren Betrieben. Auch ein Praktikum hilft.' },
+    zu_wenig_daten: { label: 'Zu wenige Daten für eine Aussage', text: 'Für {r} gibt es zu wenige Daten für eine Aussage.' }
+  };
+  var AM_ENGPASS = { label: 'Fachkräfte gesucht', text: 'Fertig ausgebildete Fachkräfte in diesem Beruf werden in {r} gesucht. Die Bundesagentur für Arbeit zählt ihn zu den Engpassberufen (Analyse {j}).' };
+  var AM_ENGPASS_LABEL = { engpass: 'Engpassberuf', beobachtung: 'unter Beobachtung', kein_engpass: 'kein Engpassberuf', nicht_bewertet: 'nicht bewertet' };
+  var AM_STELLE = {
+    ihk: 'Industrie- und Handelskammer (IHK)', hwk: 'Handwerkskammer (HWK)',
+    lw: 'Landwirtschaftskammer oder zuständige Landesbehörde', oed: 'Zuständige Stelle für den öffentlichen Dienst in deinem Bundesland',
+    fb_aerzte: 'Ärztekammer', fb_zahnaerzte: 'Zahnärztekammer', fb_tieraerzte: 'Tierärztekammer',
+    fb_rechtsanwaelte: 'Rechtsanwaltskammer', fb_steuerberater: 'Steuerberaterkammer', fb_apotheker: 'Apothekerkammer'
+  };
+  var amRegionen = {}, amLaender = [], amWerte = {}, amZuordnung = {}, amRegion = 'DE';
+
+  /* Arbeitsmarktdaten immer aus data/ (auch mit ?beispiel=1); fehlt eine Datei → „noch keine Daten“ */
+  function amLaden(name) {
+    return fetch('data/' + name + '.json', { cache: 'no-cache', credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+      .catch(function () { return null; });
+  }
+  function amInit(werte, zuordnung) {
+    E.arr(werte && werte.regionen).forEach(function (r) {
+      if (!r || !E.str(r.schluessel) || !E.str(r.name)) { return; }
+      if (r.typ === 'bund' || r.typ === 'land') {
+        amRegionen[r.schluessel] = r;
+        if (r.typ === 'land') { amLaender.push(r); }
+      }
+    });
+    if (!amRegionen.DE) { amRegionen.DE = { schluessel: 'DE', typ: 'bund', name: 'Deutschland' }; }
+    amLaender.sort(function (a, b) { return E.str(a.name).localeCompare(E.str(b.name), 'de'); });
+    if (werte && werte.status === 'daten') {
+      E.arr(werte.berufe).forEach(function (b) { if (b && E.isId(b.id)) { amWerte[b.id] = b; } });
+    }
+    E.arr(zuordnung && zuordnung.zuordnung).forEach(function (z) { if (z && E.isId(z.id)) { amZuordnung[z.id] = z; } });
+  }
+  function amText(vorlage, region, jahr) {
+    return vorlage.split('{r}').join(region).split('{j}').join(E.str(jahr));
+  }
+  /* 'JJJJ-MM-TT' → 'TT.MM.JJJJ', 'JJJJ-MM' → 'MM/JJJJ', sonst unverändert */
+  function amDatum(s) {
+    var p = E.str(s).split('-');
+    if (p.length === 3 && p[0].length === 4) { return p[2] + '.' + p[1] + '.' + p[0]; }
+    return E.standText(s);
+  }
+  /* Nur freigegebene (oder zurückgezogene, dann mit Hinweis) Werte bekannter Regionen */
+  function amWertFuer(b, region) {
+    var e = amWerte[b.id];
+    if (!e) { return null; }
+    return E.arr(e.werte).filter(function (w) {
+      return w && w.region === region && amRegionen[region] && w.freigabe &&
+        (w.freigabe.status === 'freigegeben' || w.freigabe.status === 'zurueckgezogen');
+    })[0] || null;
+  }
+  function amSichtbar(w) {
+    if (!w || w.freigabe.status !== 'freigegeben') { return false; }
+    var am = w.ausbildungsmarkt, ep = w.engpass;
+    return !!((am && AM_KATEGORIE[am.kategorie]) || (ep && ep.status === 'engpass'));
+  }
+  function amQuelle(w) {
+    var q = w.quelle || {};
+    var nodes = [];
+    if (E.str(q.herausgeber).indexOf('Bundesagentur für Arbeit') !== -1) {
+      var text = 'Quelle: ' + AM_ZITAT + (q.titel ? ', ' + E.str(q.titel) : '') + (q.stand ? ', Stand ' + amDatum(q.stand) : '') +
+        (w.eigene_berechnung ? '; Einordnung: eigene Berechnung Edufy' + (w.geprueft_am ? ' (am ' + amDatum(w.geprueft_am) + ')' : '') : '') + ' · ';
+      nodes.push(el('p', { class: 'source am-quelle' }, [text, E.externalLink(AM_BA_STATISTIK, 'Statistik der Bundesagentur für Arbeit')]));
+    } else {
+      var s = E.sourceNode(q);
+      if (s) { nodes.push(s); }
+      if (w.eigene_berechnung) { nodes.push(el('p', { class: 'small', text: 'Einordnung: eigene Berechnung Edufy' + (w.geprueft_am ? ' (am ' + amDatum(w.geprueft_am) + ')' : '') })); }
+    }
+    return nodes;
+  }
+  function amErgebnis(b, region) {
+    var r = amRegionen[region] || amRegionen.DE;
+    var w = amWertFuer(b, r.schluessel);
+    var out = [];
+    if (w && w.freigabe.status === 'zurueckgezogen') {
+      out.push(E.note('', 'info', [el('p', { text: 'Diese Angabe wird gerade überprüft. Schau bald wieder vorbei.' })], { 'class': 'am-hinweis' }));
+      return out;
+    }
+    if (!amSichtbar(w)) {
+      out.push(E.note('', 'info', [
+        el('p', null, [el('strong', { text: 'Noch keine Arbeitsmarktdaten für diesen Beruf.' })]),
+        el('p', { text: 'Freie Ausbildungsplätze kannst du trotzdem schon jetzt suchen, zum Beispiel bei der Bundesagentur für Arbeit.' })
+      ], { 'class': 'am-leer' }));
+      return out;
+    }
+    var e = amWerte[b.id];
+    if (e.gilt_fuer_berufsgruppe) {
+      out.push(el('p', { class: 'small', text: 'Diese Einordnung gilt für die Berufsgruppe „' + E.str(e.gilt_fuer_berufsgruppe) + '“. Dazu gehören auch ähnliche Berufe.' }));
+    }
+    var am = w.ausbildungsmarkt, ep = w.engpass;
+    if (am && AM_KATEGORIE[am.kategorie]) {
+      var k = AM_KATEGORIE[am.kategorie];
+      out.push(E.note('', 'info', [
+        el('p', null, [el('strong', { class: 'ed-note__title', text: k.label })]),
+        el('p', { text: amText(k.text, r.name, '') }),
+        am.berichtsjahr ? el('p', { class: 'small', text: 'Ausbildungsjahr ' + E.str(am.berichtsjahr) }) : null
+      ], { 'class': 'am-kategorie', 'data-kategorie': am.kategorie }));
+    }
+    if (ep && ep.status === 'engpass') {
+      out.push(E.note('', 'perspektive', [
+        el('p', null, [el('strong', { class: 'ed-note__title', text: AM_ENGPASS.label })]),
+        el('p', { text: amText(AM_ENGPASS.text, r.name, ep.analysejahr) })
+      ], { 'class': 'am-engpass' }));
+    }
+    E.arr(e.historie).filter(function (h) {
+      return h && h.region === r.schluessel && (h.merkmal === 'ausbildungsmarkt.kategorie' || h.merkmal === 'engpass.status');
+    }).forEach(function (h) {
+      var alt = h.merkmal === 'engpass.status' ? AM_ENGPASS_LABEL[h.alt] : (AM_KATEGORIE[h.alt] && AM_KATEGORIE[h.alt].label);
+      if (!alt) { return; }
+      out.push(el('p', { class: 'small am-historie', text: 'Aktualisiert am ' + amDatum(h.datum) + ' – früher eingeordnet als: ' + alt + '.' }));
+    });
+    if (w.hinweis_oeffentlich) { out.push(el('p', { class: 'small', text: E.str(w.hinweis_oeffentlich) })); }
+    return out.concat(amQuelle(w));
+  }
+  function amStelle(b) {
+    var z = amZuordnung[b.id];
+    if (!z) { return []; }
+    var stellen = E.arr(z.zustaendige_stelle).filter(function (s) { return s === 'keine' || AM_STELLE[s]; });
+    if (!stellen.length) { return []; }
+    var kinder = [];
+    if (stellen[0] === 'keine') {
+      kinder.push(el('p', null, [el('strong', { text: 'Keine Kammer zuständig.' })]));
+      if (z.zustaendige_stelle_hinweis_oeffentlich) { kinder.push(el('p', { text: E.str(z.zustaendige_stelle_hinweis_oeffentlich) })); }
+    } else {
+      kinder.push(el('p', null, [el('strong', { text: stellen.map(function (s) { return AM_STELLE[s]; }).join(' oder ') })]));
+      if (z.zustaendige_stelle_hinweis_oeffentlich) { kinder.push(el('p', { text: E.str(z.zustaendige_stelle_hinweis_oeffentlich) })); }
+      kinder.push(el('p', { text: 'Dort wird dein Ausbildungsvertrag eingetragen. Bei Fragen rund um deine Ausbildung kannst du dich dort beraten lassen.' }));
+    }
+    if (z.geprueft !== true) { kinder.push(el('p', { class: 'small', text: 'Diese Zuordnung prüfen wir gerade noch an der offiziellen Quelle.' })); }
+    /* flach in den Abschnitt, damit die Abstände aus .detail section greifen */
+    return [el('h3', { class: 'am-stelle', text: 'Wer ist zuständig?' })].concat(kinder);
+  }
+  function amSection(b) {
+    var kinder = [];
+    /* Bundesland-Auswahl nur, wenn es für diesen Beruf freigegebene Werte auf Landesebene gibt;
+       ein zuvor gewähltes Land gilt weiter, wenn es dafür Werte gibt, sonst ganz Deutschland */
+    var laender = amLaender.filter(function (r) { return amSichtbar(amWertFuer(b, r.schluessel)); });
+    var start = laender.some(function (r) { return r.schluessel === amRegion; }) ? amRegion : 'DE';
+    var ergebnis = el('div', { class: 'am-ergebnis', id: 'am-ergebnis', 'aria-live': 'polite' }, amErgebnis(b, start));
+    if (laender.length) {
+      var select = el('select', { class: 'ed-select', id: 'am-region', name: 'am-region', autocomplete: 'off', 'aria-describedby': 'am-region-hint' },
+        [el('option', { value: 'DE', text: 'Ganz Deutschland' })].concat(laender.map(function (r) { return el('option', { value: r.schluessel, text: E.str(r.name) }); })));
+      select.value = start;
+      select.addEventListener('change', function () {
+        amRegion = select.value;
+        E.clear(ergebnis);
+        amErgebnis(b, amRegion).forEach(function (n) { ergebnis.appendChild(n); });
+      });
+      kinder.push(el('div', { class: 'ed-field am-region' }, [
+        el('label', { class: 'ed-label', for: 'am-region', text: 'Bundesland' }),
+        select,
+        el('p', { class: 'small', id: 'am-region-hint', text: 'Deine Auswahl bleibt nur auf dieser Seite und wird nicht gespeichert.' })
+      ]));
+    }
+    kinder.push(ergebnis);
+    var z = amZuordnung[b.id];
+    var links = [el('li', null, [E.externalLink(AM_JOBSUCHE, 'Ausbildungsplätze bei der Bundesagentur suchen')])];
+    if (z && E.arr(z.zustaendige_stelle).indexOf('hwk') !== -1) {
+      links.push(el('li', null, [E.externalLink(AM_LEHRSTELLENRADAR, 'Lehrstellenradar des Handwerks')]));
+    }
+    kinder.push(el('ul', { class: 'link-list am-links' }, links));
+    kinder = kinder.concat(amStelle(b));
+    return el('section', { class: 'am', 'aria-labelledby': 'am-h' }, [el('h2', { id: 'am-h', text: 'Ausbildungsplätze und Chancen' })].concat(kinder));
+  }
+
   function buildDetail(b) {
     var pay = payFirst(b);
     var v = b.verguetung || {};
@@ -1121,6 +1301,7 @@ var Edufy = (function () {
     if (E.arr(b.taetigkeiten).length) { parts.push(section('Das machst du', [bullets(b.taetigkeiten)])); }
     if (E.arr(b.staerken).length) { parts.push(section('Das hilft dir', [bullets(b.staerken)])); }
     if (b.bewerbung) { parts.push(section('Bewerbung', [el('p', { text: E.str(b.bewerbung) })])); }
+    parts.push(amSection(b));
     parts.push(section(E.str(b.art) === 'beamtenausbildung' ? 'Geld während der Ausbildung' : 'Ausbildungsvergütung', payTable(b)));
     var auf = E.arr(b.aufstieg).filter(function (a) { return a && a.abschluss; });
     if (auf.length) {

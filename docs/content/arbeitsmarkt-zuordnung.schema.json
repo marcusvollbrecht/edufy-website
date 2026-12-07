@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edufy.world/schema/arbeitsmarkt-zuordnung.schema.json",
+  "title": "Edufy – Zuordnung Beruf → KldB 2010 → zuständige Stelle (S-019, nach A-001 3.2 und Kammern-Bericht Abschnitt 2)",
+  "description": "Prüfung: node tests/daten/arbeitsmarkt_schema.test.js",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stand", "quellen", "zuordnung"],
+  "properties": {
+    "stand": { "type": "string", "format": "date" },
+    "hinweis": { "type": "string", "description": "intern" },
+    "quellen": { "type": "array", "items": { "$ref": "arbeitsmarkt.schema.json#/$defs/quelle" } },
+    "zuordnung": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kldb2010", "kldb2010_berufsgruppe", "luecken", "zustaendige_stelle", "geprueft", "hinweis"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "kldb2010": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{5}$" }, "description": "5-Steller (Kandidaten, solange geprueft false); leer = Gattung offen" },
+          "kldb2010_berufsgruppe": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9]{3}$" } },
+          "luecken": { "type": "array", "items": { "enum": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"] } },
+          "zustaendige_stelle": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "enum": ["ihk", "hwk", "lw", "oed", "fb_aerzte", "fb_zahnaerzte", "fb_tieraerzte", "fb_rechtsanwaelte", "fb_steuerberater", "fb_apotheker", "keine"] },
+            "description": "Hauptbereich zuerst"
+          },
+          "zustaendige_stelle_hinweis_oeffentlich": { "type": "string", "maxLength": 200 },
+          "futuromat_beruf": { "type": ["string", "null"] },
+          "berufenet_link": { "type": ["string", "null"], "format": "uri" },
+          "geprueft": { "type": "boolean" },
+          "geprueft_am": { "type": ["string", "null"], "format": "date" },
+          "hinweis": { "type": "string", "description": "intern; solange geprueft false mit Vermerk „zu prüfen“" }
+        }
+      }
+    }
+  }
+}

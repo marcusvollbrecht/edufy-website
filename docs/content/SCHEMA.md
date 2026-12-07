@@ -68,3 +68,23 @@ Länderunterschiede nur allgemein benennen („je nach Bundesland“), nichts er
 
 ## Ergänzungen S-017 (2026-12-03)
 - `bildungswege.schulformen[].navigator_klassen`: `[von, bis]` (Zahlen) = Klassen, die der Navigator in Schritt 2 für diese Schulform anbietet; `[]` = nur „Ich bin schon fertig mit der Schule“ (z. B. Fachschule). Ohne Feld: 5–13. Neue Schulform `foerderschule` (Förderschule / Förderzentrum) mit eigenen Wegen (`foerderschule-berufsvorbereitung`, `esa-ausbildung--foerderschule`, `foerderschule-fachpraktiker`, `aufstieg-bachelor-professional--foerderschule`).
+
+## S-019 Arbeitsmarkt (2026-12-07): data/arbeitsmarkt.json, data/arbeitsmarkt-zuordnung.json
+
+Schemas (abgestimmt mit edufy-arbeitsmarkt, Grundlage A-001 Abschnitt 3.2 und Kammern-Bericht Abschnitt 2):
+`docs/content/arbeitsmarkt.schema.json`, `docs/content/arbeitsmarkt-zuordnung.schema.json`.
+Prüfung: `node tests/daten/arbeitsmarkt_schema.test.js` (läuft in `tests/run-all.sh syntax`).
+
+- **Zuordnung** je Beruf (alle Ids aus `berufe.json`): `kldb2010` (5-Steller-Kandidaten, leer = Gattung offen),
+  `kldb2010_berufsgruppe` (3-Steller), `luecken` (L1–L8), `zustaendige_stelle` (`ihk`, `hwk`, `lw`, `oed`, `fb_aerzte`,
+  `fb_zahnaerzte`, `fb_tieraerzte`, `fb_rechtsanwaelte`, `fb_steuerberater`, `fb_apotheker`, `keine`; Hauptbereich zuerst),
+  optional `zustaendige_stelle_hinweis_oeffentlich` (≤ 200 Zeichen, wird angezeigt), `geprueft`, `geprueft_am`,
+  `hinweis` (intern, solange ungeprüft mit „zu prüfen“). Angezeigt wird die zuständige Stelle mit Prüfvermerk.
+- **Werte:** Kopf `stand`, `status` (`keine_daten` → `berufe` leer | `daten`), `quellen`, `regionen` (DE + Länder 01–16;
+  Agenturbezirke erst Stufe 2), `berufe[]` mit `id`, `kldb2010`, optional `gilt_fuer_berufsgruppe` (L1, wird angezeigt),
+  `werte[]` je Region (`ausbildungsmarkt.kategorie`, `engpass.status`, `quelle`, `eigene_berechnung`, `geprueft`,
+  `freigabe`) und `historie[]` (nur anhängen). Angezeigt werden nur Werte mit `freigabe.status = "freigegeben"`, nur als
+  Kategorie (keine Zahlen); `zurueckgezogen` → „Diese Angabe wird gerade überprüft“.
+- Abweichungen zum Entwurf 3.2: Kopffeld `status`; `regionswert` verlangt `eigene_berechnung` und `geprueft`;
+  `ausbildungsmarkt` verlangt `kategorie`, `engpass` verlangt `analysejahr` und `status`; `historie_status.grund` optional;
+  `additionalProperties: false` (Tippfehler fallen im Test auf).

@@ -73,6 +73,8 @@ tests/
     pgrest_mock.ts           Mini-PostgREST (/rest/v1/rpc → psql als service_role) + Mail-Mock (Brevo-Format)
     aufraeumen_e2e.sh        schueler-aufraeumen → Mock → Postgres (Fristen, Mails, Protokoll)
     warteliste_doi_e2e.sh    warteliste-doi → Mock → Postgres (Double-Opt-In, Limit, Abmelden)
+  daten/
+    arbeitsmarkt_schema.test.js  data/arbeitsmarkt*.json gegen docs/content/arbeitsmarkt*.schema.json + Fachregeln (läuft im Bereich syntax)
   e2e/
     lib/common.js, lib/edufy_pw.py   Server-Start im Skript, Modulsuche, Prüf-/Ergebnis-Helfer
     lib/ports.json           feste Port-Blöcke je Testdatei (neue Testdatei = neuer Block eintragen)
