@@ -147,7 +147,7 @@ async function einklappen(b, BASE) {
           ok(ziele === 'berufe.html,navigator.html,vergleich.html,foerderungen.html', 'Feature-Leiste verlinkt echte Funktionen (G-010) ' + ziele);
           const titel = await p.$$eval('.ed-features .ed-feature__title', (es) => es.map((e) => e.textContent).join());
           ok(titel === 'Berufe entdecken,Weg finden,Vergleichen,Förderungen', 'Kacheltitel ohne „Stärken erkennen“/„Durchstarten“ ' + titel);
-          ok((await p.locator('.ed-hero__art').count()) === 1, 'Hero-Illustration (SVG)');
+          ok((await p.locator('#hero img.lp-hero__bg[src="assets/hero/hero-szene.svg"][alt=""]').count()) === 1 && (await p.locator('.lp-art').count()) === 0, 'Hero-Hintergrundbild (SVG, D-006) statt .lp-art');
           const quellen = await p.textContent('#problem');
           ok(quellen.includes('über 11 Mio.') && quellen.includes('Destatis') && quellen.includes('BIBB, Ausbildungsmarkt zum 30.09.2025'), 'bisherige Hero-Zahlen mit Fußnoten erhalten');
           for (const id of ['problem', 'ziele', 'funktionen', 'wege', 'netzwerk', 'foerderung', 'unternehmen', 'waitlist', 'ueberblick']) {
