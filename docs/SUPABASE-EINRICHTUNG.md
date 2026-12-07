@@ -29,6 +29,7 @@ SQL Editor → New query → kompletten Dateiinhalt einfügen → **Run**. Jede 
 | 2 | `supabase_setup.sql` | Schülerkonten, Eltern-Freigabe, Nachweise, Merkliste, Plan, Löschroutinen |
 | 3 | `sql/unternehmen.sql` | Unternehmen, Angebote, Schulstatistik, Aufrufzähler, Kennzahlen (bricht bei falscher Reihenfolge ohne Änderung ab) |
 | 4 | `sql/landing_waitlist.sql` | Warteliste mit Double-Opt-In |
+| 5 | `sql/unternehmen-u009.sql` | Praktikumsbörse (U-009): Termine, Plätze, Ferien/Schulpraktikum, Mindestalter (Jugendarbeitsschutz). **Immer nach Datei 3 – wird Datei 3 erneut eingespielt, danach auch Datei 5 erneut ausführen.** |
 
 Kontrolle danach (SQL Editor):
 ```sql
