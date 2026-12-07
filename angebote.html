@@ -130,16 +130,8 @@
     <button type="button" class="ed-btn ed-btn--secondary filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-more"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#ed-i-filter"/></svg><span id="filter-toggle-label">Weitere Filter: Umkreis, Alter, Zeitraum, Ferien</span></button>
     <div class="filter-more" id="filter-more">
       <div class="field">
-        <label class="ed-label" for="f-umkreis">Umkreis</label>
-        <select class="ed-select" id="f-umkreis" autocomplete="off" aria-describedby="f-umkreis-hint">
-          <option value="">Nur diese Postleitzahl bzw. dieser Ort</option>
-          <option value="3">Nähere Umgebung (ersten 3 Ziffern der PLZ gleich)</option>
-          <option value="2">Weitere Region (ersten 2 Ziffern der PLZ gleich)</option>
-        </select>
-        <span class="ed-hint" id="f-umkreis-hint" aria-live="polite">Grob, ohne Kilometer – dafür oben eine vollständige Postleitzahl eingeben.</span>
-      </div>
-      <div class="field">
         <label class="ed-label" for="f-alter">Dein Alter <span class="ed-opt">(freiwillig)</span></label>
+        <span class="ed-hint" id="f-alter-hint">Nur hier im Browser, wir speichern es nicht.</span>
         <select class="ed-select" id="f-alter" autocomplete="off" aria-describedby="f-alter-hint">
           <option value="">Keine Angabe</option>
           <option value="12">12 Jahre</option>
@@ -150,22 +142,30 @@
           <option value="17">17 Jahre</option>
           <option value="18">18 Jahre oder älter</option>
         </select>
-        <span class="ed-hint" id="f-alter-hint">Bleibt nur auf dieser Seite, wir speichern es nicht.</span>
       </div>
       <div class="field">
-        <label class="ed-label" for="f-von">Zeitraum von</label>
-        <input class="ed-input" type="date" id="f-von" autocomplete="off" aria-describedby="f-zeit-hint" />
-      </div>
-      <div class="field">
-        <label class="ed-label" for="f-bis">Zeitraum bis</label>
-        <input class="ed-input" type="date" id="f-bis" autocomplete="off" aria-describedby="f-zeit-hint" />
-        <span class="ed-hint" id="f-zeit-hint" aria-live="polite">Angebote „nach Absprache“ zeigen wir immer mit.</span>
+        <label class="ed-label" for="f-umkreis">Umkreis</label>
+        <span class="ed-hint" id="f-umkreis-hint" aria-live="polite">Grob, ohne Kilometer – dafür oben eine vollständige Postleitzahl eingeben.</span>
+        <select class="ed-select" id="f-umkreis" autocomplete="off" aria-describedby="f-umkreis-hint">
+          <option value="">Nur diese PLZ bzw. dieser Ort</option>
+          <option value="3">Nähere Umgebung (erste 3 Ziffern der PLZ gleich)</option>
+          <option value="2">Weitere Region (erste 2 Ziffern der PLZ gleich)</option>
+        </select>
       </div>
       <fieldset class="field ed-fieldset">
         <legend class="ed-label">Praktikum</legend>
         <label class="ed-check" for="f-ferien"><input type="checkbox" id="f-ferien" /> <span>In den Ferien möglich</span></label>
         <label class="ed-check" for="f-schul"><input type="checkbox" id="f-schul" /> <span>Als Schulpraktikum (Pflichtpraktikum) möglich</span></label>
       </fieldset>
+      <div class="field">
+        <label class="ed-label" for="f-von">Zeitraum von</label>
+        <input class="ed-input" type="date" id="f-von" autocomplete="off" aria-describedby="f-zeit-hint" />
+      </div>
+      <div class="field">
+        <label class="ed-label" for="f-bis">Zeitraum bis</label>
+        <span class="ed-hint" id="f-zeit-hint" aria-live="polite">Angebote „nach Absprache“ zeigen wir immer mit.</span>
+        <input class="ed-input" type="date" id="f-bis" autocomplete="off" aria-describedby="f-zeit-hint" />
+      </div>
     </div>
   </form>
   <div class="filter-bar">

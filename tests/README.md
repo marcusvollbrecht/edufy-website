@@ -84,7 +84,8 @@ tests/
 `supabase_setup.sql → supabase_schulen_foerdervereine.sql → sql/unternehmen.sql → sql/landing_waitlist.sql`
 **und** in einer zweiten Datenbank `supabase_schulen_foerdervereine.sql → supabase_setup.sql → …`;
 jede Reihenfolge wird **zweimal** eingespielt (Idempotenz). Kopfzeile `-- @schemas: setup` = nur
-`supabase_setup.sql`. Die Testdateien sind dadurch voneinander und von der Reihenfolge unabhängig.
+`supabase_setup.sql`; Kopfzeile `-- @schemas: +u009` = zusätzlich `sql/unternehmen-u009.sql` direkt nach
+`sql/unternehmen.sql`. Die Testdateien sind dadurch voneinander und von der Reihenfolge unabhängig.
 
 ## Was abgedeckt ist
 
@@ -96,6 +97,7 @@ jede Reihenfolge wird **zweimal** eingespielt (Idempotenz). Kopfzeile `-- @schem
 | sql/test_foerderverein.sql | F-001…F-012: Registrierung, Dashboard-RPC, Einladungen, Schulleitungs-Anfrage/-Entscheidung, Pilot, Einladungscode, Löschen, Kündigung, Aufräumen |
 | sql/test_foerderverein_f014.sql | F-014: Statusmodell, Gremien-Frage, Bestätigungsmail vorbereiten, Widerruf, Kurzcode, Einladung mit Adresse |
 | sql/test_unternehmen.sql | U-001…U-006: Registrierung, Pilot (max. 20, Ablauf), Angebote + RLS, anonyme Schulstatistik (k-Anonymität, Abrufbremse), Bewerbungsweg, Vergütung, Aufrufzähler |
+| sql/test_unternehmen_u009.sql (+ .nach_reimport) | U-009: Angebotsart/Mindestalter Pflicht bei Praktikum/Schnuppertag, JArbSchG-Regeln (unter 15, Ferien), Zeitraum/Termine/Plätze/Stunden, Sichtbarkeit nach Zeitraum-Ende/Terminen, list_public_offers + Zähler, RLS/Rechte, Altbestand (Zurückziehen, NOT VALID), erneutes Einspielen |
 | sql/test_warteliste.sql | G-002/G-005: keine Rechte für anon, Double-Opt-In, Rate-Limit, Status/Bestätigen/Abmelden, Ablauf 30 Tage, Aufräumen |
 | sql/migration_f014.sh | Migration Altstand → F-014 (Status-Bugfix, 12→8-stellige Codes) |
 | deno/foerderverein_mails*_test.ts | Einladung, Schulleitungs-Mail (v2), Bestätigungsmail, Beitritt, Fehlercodes; SL-Texte identisch in Seite, Dashboard, Mail und SQL |
@@ -107,6 +109,7 @@ jede Reihenfolge wird **zweimal** eingespielt (Idempotenz). Kopfzeile `-- @schem
 | e2e/schueler_inhalte.test.py | Berufe, Studium, Förderungen/Selbstcheck, Navigator, Vergleich; Merken/Plan; echte js/schueler-konto.js; Schalter vorläufige Werte |
 | e2e/foerderverein*.test.js | Registrierung + Bestätigungsseite (echte supabase-js gegen nachgebildetes Backend), Dashboard in allen Status, Schulleitungsseite, Einladung, QR, Druck/PDF |
 | e2e/unternehmen.test.js | Registrierung, Bestätigung, Dashboard (Pilot, Angebote, Statistik), öffentliche Angebote |
+| e2e/unternehmen_u009.test.js | U-009: Dashboard-Formular (Pflichtfelder, JArbSchG-Prüfungen, Zeitraum/Termine, Payload), Altbestand, Rückfall ohne U-009-SQL; angebote.html Filter Umkreis/Alter/Zeitraum/Ferien/Schulpraktikum, nichts gespeichert oder gesendet, axe 390/1280 hell/dunkel |
 | e2e/landing.test.js | Landingpage, Warteliste über Edge Function (Stub), Bestätigungsseite, Navigation, lokale Schriften, Rechtsseiten |
 | e2e/*_design.test.* | Design „Edufy 2.0“ je Bereich: axe hell/dunkel, 320/390/1280, Tippziele, Fokus, Druck |
 | e2e/shell.test.js | Header/Footer = Vorlage (`tools/shell.py --check`), Menüs, Mobilmenü, Darstellung inkl. theme-color, axe |
