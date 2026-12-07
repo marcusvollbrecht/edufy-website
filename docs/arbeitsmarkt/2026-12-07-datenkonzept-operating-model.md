@@ -1,5 +1,7 @@
 # A-001 – Arbeitsmarkt-Datenkonzept und Operating Model
 
+> **Nachträge 2026-12-07:** [Nachprüfung an Primärquellen](2026-12-07-nachpruefung-primaerquellen.md) (BA-Daten nutzbar mit Quellenangabe; Futuromat nur mit Zustimmung des IAB) · [Kammern und zuständige Stellen](2026-12-07-kammern.md)
+
 Stand: 2026-12-07 · erstellt von edufy-arbeitsmarkt · Ticket A-001 (freigegeben von Marcus am 2026-12-07)
 Bezug: S-018 (Zukunftsfähigkeit von Berufen, KI), S-019 (Arbeitsmarkt-Statistiken), L-005 (Haftung/Kennzeichnung)
 
