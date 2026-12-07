@@ -266,6 +266,116 @@ with sync_playwright() as pw:
             common(c, L + ' vergleich')
             c.close()
 
+    # ---------------- S-020: Navigator – Mehrfachauswahl Interessen (Wunsch Marcus 2026-12-07)
+    def passend_zu(p):
+        """je naheliegendem Weg die Zahl der Interessen in „passend zu …“ (0 = kein Treffer)"""
+        return p.eval_on_selector_all('#res-list .weg', '''ws => ws.map(w => {
+            const s = w.querySelector('.tl-goal .tl-sub'); const t = s ? s.textContent : '';
+            return t.indexOf('passend zu') === -1 ? 0 : (t.split('„').length - 1); })''')
+    def beispiele(p):
+        return p.eval_on_selector_all('#res-list .weg', 'ws => ws.map(w => Array.from(w.querySelectorAll(".link-list a")).map(a => a.getAttribute("href")))')
+    def gewaehlt(p):
+        return p.eval_on_selector_all('input[name="bereich"]:checked', 'is => is.map(i => i.value)')
+    for width in (390, 1280):
+        L = f'[{width}px] S-020'
+        c = Ctx(pw, width, 'an'); p = c.page
+        c.goto('navigator.html')
+        p.check('input[name="schulform"][value="realschule"]'); p.click('#next')
+        p.select_option('#klasse', '9'); p.click('#next')
+        check(p.is_visible('#step3') and p.text_content('#stepper') == 'Schritt 3 von 3', L + ' Schritt 3 sichtbar')
+        check(p.evaluate("document.querySelector('#step3').tagName") == 'FIELDSET' and p.inner_text('#step3 legend') == 'Was interessiert dich?', L + ' fieldset/legend')
+        n_cb = p.locator('#bereich-opts input[type="checkbox"][name="bereich"]').count()
+        check(n_cb >= 5 and p.locator('#bereich-opts input[type="radio"]').count() == 0, L + f' Checkboxen statt Radios ({n_cb})')
+        check(p.locator('#bereich-opts label.ed-choice > input[type="checkbox"]').count() == n_cb, L + ' jede Checkbox im <label> (ed-choice)')
+        check('Mehrfachauswahl möglich' in p.inner_text('#bereich-hint') and 'bis zu 3' in p.inner_text('#bereich-hint'), L + ' Hinweis Mehrfachauswahl')
+        check(p.get_attribute('#step3', 'aria-describedby') == 'bereich-hint', L + ' Hinweis per aria-describedby')
+        # Tastatur: Fokus liegt auf der ersten Checkbox, Leertaste wählt, Tab geht weiter, Fokus sichtbar
+        check(p.evaluate("document.activeElement && document.activeElement.name") == 'bereich', L + ' Fokus auf erster Checkbox')
+        p.keyboard.press('Space')
+        check(gewaehlt(p) == ['it'], L + ' Leertaste wählt „IT & Computer“ ' + str(gewaehlt(p)))
+        p.keyboard.press('Tab'); p.keyboard.press('Space')
+        check(gewaehlt(p) == ['it', 'technik'], L + ' Tab + Leertaste wählt das nächste ' + str(gewaehlt(p)))
+        ol = p.evaluate("getComputedStyle(document.activeElement.closest('label')).outlineStyle")
+        check(ol not in ('none', ''), L + ' Fokus sichtbar (outline ' + ol + ')')
+        p.keyboard.press('Space')  # Technik wieder abwählen
+        # Obergrenze 3 mit freundlichem Hinweis
+        for v in ('handwerk', 'gesundheit'):
+            p.check('input[name="bereich"][value="' + v + '"]')
+        check(p.inner_text('#bereich-limit') == '', L + ' 3 gewählt → kein Hinweis')
+        p.click('label[for="' + p.get_attribute('input[name="bereich"][value="handel"]', 'id') + '"]')
+        check(not p.is_checked('input[name="bereich"][value="handel"]') and len(gewaehlt(p)) == 3, L + ' 4. Interesse wird nicht gewählt')
+        check('bis zu 3 Interessen' in p.inner_text('#bereich-limit') and p.get_attribute('#bereich-limit', 'role') == 'status', L + ' Hinweis Obergrenze (role=status)')
+        p.uncheck('input[name="bereich"][value="gesundheit"]')
+        check(p.inner_text('#bereich-limit') == '', L + ' Hinweis verschwindet nach Abwahl')
+        # Ergebnis mit zwei Interessen
+        p.click('#next'); p.wait_for_timeout(200)
+        h = p.evaluate('location.hash')
+        check(h == '#schulform=realschule&klasse=9&interesse=it,handwerk', L + ' Fragment interesse=a,b ' + h)
+        summ = p.inner_text('#res-summary')
+        check('Interessen: IT & Computer, Handwerk & Bau' in summ, L + ' Zusammenfassung ' + summ)
+        check('Wege mit Beispielen zu „IT & Computer“ oder „Handwerk & Bau“ stehen oben' in p.inner_text('#res-note'), L + ' Hinweis „A“ oder „B“')
+        pz = passend_zu(p)
+        check(pz and pz[0] >= 1 and pz == sorted(pz, reverse=True), L + ' sortiert nach Zahl der Treffer ' + str(pz))
+        check(any(x == 2 for x in pz), L + ' mind. ein Weg passt zu beiden ' + str(pz))
+        bsp = beispiele(p)
+        check(all(len(b) <= 6 and len(b) == len(set(b)) for b in bsp), L + ' Beispiele ≤ 6, ohne Dubletten')
+        erster = p.inner_text('#res-list .weg >> nth=0')
+        check('passend zu „IT & Computer“ oder „Handwerk & Bau“' in erster and 'fachinformatiker' in ' '.join(bsp[0]), L + ' Beispiele aus beiden Interessen ' + str(bsp[0]))
+        p.locator('#res-list .weg').first.locator('button').click(); p.wait_for_timeout(250)
+        call = p.evaluate('window.__konto.calls')[-1]
+        check(call[0] == 'planSpeichern' and call[1]['auswahl'] == {'schulform': 'realschule', 'klasse': '9', 'bereich': 'it,handwerk'}, L + ' Plan speichert IDs ' + json.dumps(call[1]['auswahl'], ensure_ascii=False))
+        # „Auswahl ändern“: Formular von vorn, Wahl bleibt erhalten
+        p.click('#restart'); p.click('#next'); p.click('#next')
+        check(gewaehlt(p) == ['it', 'handwerk'] and p.evaluate("document.activeElement && document.activeElement.value") == 'it', L + ' Auswahl ändern: Haken bleiben, Fokus auf erstem Haken')
+        common(c, L + ' Mehrfachauswahl')
+        # drei Interessen: „A“, „B“ oder „C“
+        c.goto('navigator.html#schulform=realschule&klasse=9&interesse=it,gesundheit,handwerk'); p.wait_for_timeout(200)
+        check('zu „IT & Computer“, „Gesundheit, Soziales & Erziehung“ oder „Handwerk & Bau“ stehen oben' in p.inner_text('#res-note'), L + ' Hinweis bei 3 Interessen')
+        check(p.inner_text('#res-summary').count('Interessen: ') == 1, L + ' Zusammenfassung bei 3 Interessen')
+        c.goto('navigator.html#schulform=realschule&klasse=9&interesse=it,gesundheit,handwerk,handel'); p.wait_for_timeout(200)
+        check(gewaehlt(p) == ['it', 'gesundheit', 'handwerk'] and p.evaluate('location.hash').endswith('interesse=it,gesundheit,handwerk'), L + ' Link mit 4 Interessen → die ersten 3')
+        # alte Links (ein Wert) und gespeicherte Pläne (Name, auch mit Komma)
+        for frag, erw in (('interesse=it', ['it']), ('bereich=IT', ['it']), ('bereich=IT%20%26%20Computer', ['it']),
+                          ('bereich=Gesundheit%2C%20Soziales%20%26%20Erziehung', ['gesundheit']),
+                          ('bereich=it%2Chandwerk', ['it', 'handwerk']), ('bereich=Natur%2C+Tiere+%26+Umwelt%2CIT+%26+Computer', ['it', 'natur']),
+                          ('interesse=unbekannt', [])):
+            c.goto('navigator.html#schulform=realschule&klasse=9&' + frag); p.wait_for_timeout(150)
+            ok = p.is_visible('#results') and sorted(gewaehlt(p)) == sorted(erw)
+            summ = p.inner_text('#res-summary')
+            if len(erw) == 1:
+                ok = ok and 'Interesse: ' in summ and 'Interessen:' not in summ
+            if not erw:
+                ok = ok and 'Interesse' not in summ and 'interesse=' not in p.evaluate('location.hash')
+            check(ok, L + ' alter/gespeicherter Link ' + frag + ' → ' + str(gewaehlt(p)))
+        check('passend zu „IT & Computer“' not in p.inner_text('#results'), L + ' unbekanntes Interesse ignoriert')
+        # keine Auswahl: wie bisher ohne Interesse
+        c.goto('navigator.html')
+        p.check('input[name="schulform"][value="realschule"]'); p.click('#next')
+        p.select_option('#klasse', '9'); p.click('#next'); p.click('#next'); p.wait_for_timeout(200)
+        t = p.inner_text('#results')
+        check(p.is_visible('#results') and p.evaluate('location.hash') == '#schulform=realschule&klasse=9', L + ' ohne Auswahl weiter ' + p.evaluate('location.hash'))
+        check('Interesse' not in p.inner_text('#res-summary') and 'passend zu' not in t and 'noch keine Beispiele' not in t, L + ' ohne Auswahl: keine Interessen-Texte')
+        check(names(p, '#res-list .weg h3')[0].startswith('Mittlerer Schulabschluss → duale Ausbildung'), L + ' ohne Auswahl: Reihenfolge wie bisher')
+        p.locator('#res-list .weg').first.locator('button').click(); p.wait_for_timeout(250)
+        check(p.evaluate('window.__konto.calls')[-1][1]['auswahl']['bereich'] is None, L + ' ohne Auswahl: Plan bereich = null')
+        # keine Beispiele zu den gewählten Interessen
+        c.goto('navigator.html#schulform=foerderschule&klasse=9&interesse=it,wirtschaft'); p.wait_for_timeout(200)
+        check('Zu „IT & Computer“ oder „Wirtschaft & Verwaltung“ haben wir für deine Schulform noch keine Beispiele' in p.inner_text('#res-note'), L + ' Hinweis ohne Beispiele (2 Interessen)')
+        check('Zu „IT & Computer“ oder „Wirtschaft & Verwaltung“ haben wir bei diesem Weg noch keine Beispiele.' in p.inner_text('#res-list .weg >> nth=0'), L + ' Karte ohne Beispiele (2 Interessen)')
+        common(c, L + ' alte Links/keine Auswahl')
+        if width == 390:
+            c.goto('navigator.html')
+            p.check('input[name="schulform"][value="realschule"]'); p.click('#next')
+            p.select_option('#klasse', '9'); p.click('#next')
+            for v in ('it', 'handwerk', 'gesundheit', 'natur'):
+                p.locator('input[name="bereich"][value="' + v + '"]').click()
+            p.locator('input[name="bereich"][value="natur"]').focus()
+            check(c.overflow() <= 0, L + ' Schritt 3 ohne Overflow bei 390 px')
+            if os.environ.get('EDUFY_TEST_SHOTS'):
+                os.makedirs(os.environ['EDUFY_TEST_SHOTS'], exist_ok=True)
+                p.locator('#nav-form').screenshot(path=os.path.join(os.environ['EDUFY_TEST_SHOTS'], 'navigator-mehrfach-390.png'))
+        c.close()
+
     # ---------------- Fehlercodes der Konto-API und echte Datei js/schueler-konto.js
     c = Ctx(pw, 390, 'an'); p = c.page
     c.goto('navigator.html#schulform=realschule&klasse=9')
