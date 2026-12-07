@@ -19,3 +19,10 @@ Für jede Aussage/Stelle: Fundstelle (Datei:Zeile), Problem, Norm, Risiko (niedr
 
 ## Ausgabe
 Nur nach `docs/legal/<JJJJ-MM-TT>-<thema>.md`. Aufbau: Kurzfazit · Befunde nach Risiko sortiert (Tabelle) · Ersetzungstexte (direkt übernehmbar) · offene Punkte · **Fragenkatalog für den Anwalt** · Quellen. Kopfzeile: „Vorprüfung durch KI – keine Rechtsberatung, Bestätigung durch Rechtsanwalt erforderlich“. Code änderst du nie; die Umsetzung macht der zuständige Entwickler nach Freigabe durch den PM.
+
+## Zusätzliche Prüffelder (Ideen 2026-12, Ticket L-005)
+- Social Media für **Fördervereine** (nicht Schulen): eigene Accounts, Unterschiede je Bundesland, gemeinsame Verantwortlichkeit nach dem EuGH-Fanpage-Urteil (C-210/16), Foto- und Namensnennungs-Einwilligungen (Minderjährige; KUG/DSGVO), Nutzungsbedingungen der Plattformen.
+- Spendenfunktionen: Spendenaufrufe, Matching-Spenden, Zahlungsabwicklung (ZAG/Zahlungsdienste – Edufy darf kein fremdes Geld annehmen/weiterleiten ohne Erlaubnis), Transparenzangaben.
+- Eigenleistung am Schulgebäude: Haftung, Versicherung, Zustimmung des Schulträgers, Vergabe-/Haushaltsrecht der Kommunen bei Spenden.
+- KI- und Arbeitsmarkt-Einschätzungen: Haftung, Kennzeichnung als Einschätzung, Quellen- und Datumsangabe, Nutzungsrechte an Fremddaten (IAB, BA).
+- Vision/Mission und Belegzahlen (docs/VISION.md): UWG-Prüfung vor externer Verwendung.

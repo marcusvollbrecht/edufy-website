@@ -14,6 +14,9 @@ Dateinamen sind Muster. Stand Sprint 1: Repo-Root enthält die HTML-Seiten, SQL 
 | Design | edufy-design | `css/edufy-*.css`, `assets/icons/*`, `docs/design/*`; Seiten nur mit PM-Freigabe (D-002) |
 | Recht | edufy-legal | `docs/legal/*` (inkl. `docs/legal/vertraege/`) (nur Berichte, kein Code) |
 | Steuer | edufy-steuer | `docs/steuer/*` (nur Berichte, kein Code) |
+| Marketing | edufy-marketing | `docs/marketing/*` (nur Konzepte/Texte, kein Code) |
+| Arbeitsmarkt | edufy-arbeitsmarkt | `docs/arbeitsmarkt/*`; `data/zukunft-berufe*.json`, `data/arbeitsmarkt*.json` erst nach Schema-Freigabe (A-001), Abstimmung mit edufy-dev-schueler |
+| Vision/Mission | edufy-pm | `docs/VISION.md` (Arbeitsstand) |
 | Feedback | jeweiliger Test-User | `feedback/<rolle>/*` |
 
 ## Schnittstellen zwischen Bereichen

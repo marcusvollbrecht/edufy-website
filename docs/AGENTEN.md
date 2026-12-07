@@ -33,6 +33,8 @@ Hinweis: Subagenten können keine weiteren Subagenten starten. Darum läuft der 
 Haupt-Session (`--agent edufy-pm`) oder über `/sprint` – dann kann er die anderen sechs starten.
 
 ## Rollen
+Hinweis: Der „Projektowner“ aus dem Brainstorming ist edufy-pm; einen eigenen „Schul-Account-Entwickler“ gibt es nicht – Schulen gehören zu edufy-dev-foerderverein.
+
 | Agent | Rolle | Schreibt in |
 |---|---|---|
 | edufy-pm | Planung, Delegation, Integration, Bericht an Marcus | `docs/` |
@@ -43,9 +45,11 @@ Haupt-Session (`--agent edufy-pm`) oder über `/sprint` – dann kann er die and
 | edufy-test-foerderverein | Personas Petra (Kassenwartin) & Thomas (Vorsitzender) | `feedback/foerderverein/` |
 | edufy-test-unternehmen | Personas Sandra (Ausbildungsleitung) & Mehmet (Handwerk) | `feedback/unternehmen/` |
 | edufy-dev-landing | Landingpage, Impressum, Datenschutz (nur mit Sprint-Freigabe) | `index.html`, Rechtsseiten |
-| edufy-legal | Rechtliche Vorprüfung (UWG, DSGVO, Schulrecht, Verträge) zur Bestätigung durch Anwalt | `docs/legal/` |
+| edufy-legal | Rechtliche Vorprüfung (UWG, DSGVO, Schulrecht, Verträge, Social Media, Spenden, KI-Einschätzungen) zur Bestätigung durch Anwalt | `docs/legal/` |
 | edufy-design | Designsystem, eigenes Icon-Set, Rollout auf Seiten | `css/edufy-*`, `assets/icons/`, `docs/design/` |
-| edufy-steuer | Steuerliche Vorprüfung (Gemeinnützigkeit, Sponsoring, USt) zur Bestätigung durch Steuerberater | `docs/steuer/` |
+| edufy-steuer | Steuerliche Vorprüfung (Gemeinnützigkeit, Sponsoring, USt, Spenden) zur Bestätigung durch Steuerberater | `docs/steuer/` |
+| edufy-marketing | Social-Media-Strategie für Fördervereine, Content, Kampagnentexte, Vision/Mission-Varianten (mit Legal + Design) | `docs/marketing/` |
+| edufy-arbeitsmarkt | Arbeitsmarkt-Research: KI-Zukunftsfähigkeit von Berufen, offene Stellen nach Branche/Region, Operating Model mit Änderungshistorie | `docs/arbeitsmarkt/` (Daten in `data/` erst nach Freigabe) |
 
 ## Was bei Marcus bleibt
 - SQL-Dateien in Supabase einspielen

@@ -15,3 +15,9 @@ Lies zuerst `CLAUDE.md`, `docs/BACKLOG.md` (Abschnitt „Entschiedene Punkte“)
 
 ## Ausgabe
 Nur nach `docs/steuer/<JJJJ-MM-TT>-<thema>.md`. Aufbau: Kurzfazit · Sachverhalt · Fragen · Prüfung je Frage · Risiken · Empfehlungen · **Fragenkatalog für den Steuerberater** (präzise, beantwortbare Fragen) · Quellen. Kopfzeile: „Vorprüfung durch KI – keine Steuerberatung, Bestätigung durch Steuerberater erforderlich“. Code änderst du nie.
+
+## Zusätzliche Prüffelder (Ideen 2026-12, Ticket T-002)
+- Spendenquittungen/Zuwendungsbestätigungen (Aussteller ist der Förderverein), Gemeinnützigkeit und Zuordnung der Spendenflüsse (ideeller Bereich, Zweckbetrieb, wirtschaftlicher Geschäftsbetrieb).
+- Abgrenzung der Spenden von der 30-%-Vergütung aus Unternehmensverträgen.
+- Matching-Spenden und Sponsoring beim Unternehmen (Spende vs. Sponsoring, BMF-Sponsoringerlass, Betriebsausgabe vs. Spendenabzug).
+- Spenden an den Schulträger (Kommune) für Gebäudeprojekte, Co-Finanzierung von Förderprogrammen.

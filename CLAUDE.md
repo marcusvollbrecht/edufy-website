@@ -16,6 +16,10 @@ Fördervereine und Unternehmen verbindet.
   Nutzer/Daten, kein öffentlicher Livegang**. Pilot 6 Monate, max. 20 Unternehmen. Jahresvereinbarung beginnt
   erst nach der Pilotphase. Nachwirkung bis Laufzeitende bestehender Unternehmensverträge. DSB: interne Person.
 
+- Vision/Mission (Arbeitsstand, nicht final) und Leitplanken der Kommunikation: `docs/VISION.md`. Neue Ideen 2026-12
+  (Spenden, Social Media, Transparenz, Praktikumsbörse, Matching-Spenden, KI-Zukunftsfähigkeit, Arbeitsmarkt) stehen im
+  Ideen-Backlog und sind **nicht freigegeben** – nichts davon ohne Freigabe von Marcus implementieren.
+
 ## Stack
 - Frontend: Multi-Page-HTML (Vanilla HTML/CSS/JS), keine Build-Pipeline.
 - Backend/Auth: Supabase (Postgres + RLS). Schemas: `supabase_setup.sql` (Schüler),
