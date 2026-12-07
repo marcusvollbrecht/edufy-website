@@ -108,6 +108,14 @@ Status: abgeschlossen 2026-11-29 – Testrunde 2: Lena 2− (vorher 4+), Jonas 3
 - Spenden: Geld fließt nur direkt an den Verein (Vereinskonto oder Zahlungsanbieter mit dem Verein als Vertragspartner) – Edufy nimmt nie
   Spendengeld an; im Pilot keine Gebühr für Edufy; Spenden erst ab 18; Spenden und Vergütung strikt getrennt.
 
+## Entschiedene Punkte (Marcus, 2026-12-07, Runde 2)
+- U-009 Praktikumsbörse live stellen (main), SQL `sql/unternehmen-u009.sql` spielt Marcus ein.
+- Arbeitsmarkt (A-001 E-1…E-9) wie empfohlen: Start Bund + Land; nur Kategorie, kein Prozentwert; nur Detailseite; IAB-Werte bis zur
+  Zustimmung nur verlinken (E-7 b); Freigabe: PM für nicht signifikante, Marcus für signifikante Änderungen und Texte. → S-019 starten.
+- U-009: zusätzlich auf Kammer-Börsen verlinken (Lehrstellenradar Handwerk, „Meine Ausbildung in Deutschland“ u. a.), statt nachzubauen.
+- U-009: Zeitraum (bzw. Termine) und Stunden pro Tag werden ebenfalls Pflichtfelder (Empfehlung Legal).
+- IAB-Anfrage (Job-Futuromat): später – Entwurf liegt in docs/arbeitsmarkt/2026-12-07-nachpruefung-primaerquellen.md.
+
 ## Ideen-Backlog (Marcus, Brainstorming 04.–07.12.2026) — freigegeben in obiger Reihenfolge (Stufe 3 erst nach Anwalt/Steuerberater/GmbH)
 Quelle: `edufy-ideen-2026-12.md` (Google Drive, docs). Vision/Mission: `docs/VISION.md` (Arbeitsstand).
 Umsetzung erst nach Freigabe durch Marcus (Reihenfolge offen, siehe Offene Entscheidungen). Vorher laufen nur die
