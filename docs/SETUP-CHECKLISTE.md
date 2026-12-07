@@ -43,8 +43,12 @@ Abhaken mit `[x]`.
 - [ ] Gefundene Fehler an den PM melden. Er trägt sie ins Backlog ein.
 
 ### A4. Vercel nur geschützt (Pflicht bis zur GmbH)
-- [ ] **Die Website darf bis zur GmbH-Gründung nicht öffentlich erreichbar sein.** Die Landingpage verlinkt echte Registrierungsformulare; ohne Schutz könnten sich echte Personen (auch Minderjährige) anmelden.
-- [ ] Vercel → Settings → Deployment Protection: Schutz für **alle** Deployments (auch Production) aktivieren, und edufy.world erst nach der Gründung verbinden.
+- [ ] **Die Website darf bis zur GmbH-Gründung nicht öffentlich erreichbar sein.** Umsetzung seit 2026-12-07: `middleware.js`
+      verlangt auf allen Seiten (auch edufy.world) Benutzername + Testpasswort; ohne gesetztes Passwort ist die Seite gesperrt (503).
+- [ ] Vercel → Project → Settings → Environment Variables: `EDUFY_TEST_PASSWORT` (mind. 12 Zeichen, aus dem Passwortmanager),
+      optional `EDUFY_TEST_BENUTZER` (Standard `edufy`), für **Production und Preview**. Danach neu deployen.
+- [ ] Prüfen: edufy.world fragt nach Benutzername/Passwort; im privaten Fenster ohne Login kommt nur „Zugang nur mit Testpasswort“.
+- [ ] Beim öffentlichen Start (Phase B) `middleware.js` löschen.
 
 ### A4b. Optional: Vercel-Preview für den internen Test
 Nur wenn du auf echten Geräten testen willst. Die Preview bleibt passwortgeschützt und nur für das eigene Team sichtbar.
@@ -87,7 +91,7 @@ Nur wenn du auf echten Geräten testen willst. Die Preview bleibt passwortgesch�
 - [ ] Die Zahlen in `docs/ZAHLEN-PRUEFEN.md` an amtlichen Quellen prüfen und dokumentieren.
 - [ ] Double-Opt-In für die Warteliste umsetzen (Backlog G-005), bevor die erste Mail an die Warteliste rausgeht.
 - [ ] Pull Request `claude/friendly-hamilton-rqw23h` → `main` mergen und in Vercel die Domain edufy.world verbinden.
-- [ ] In `vercel.json` den Header `X-Robots-Tag: noindex, nofollow` entfernen (bis zum öffentlichen Start bewusst gesetzt).
+- [ ] In `vercel.json` den Header `X-Robots-Tag: noindex, nofollow` entfernen (bis zum öffentlichen Start bewusst gesetzt) und `middleware.js` (Testpasswort) löschen.
 - [ ] Nach dem ersten Deploy prüfen, dass z. B. `https://edufy.world/docs/BACKLOG.md` und `/feedback/` mit 404 antworten (`.vercelignore`).
 - [ ] Nach dem Deploy je einen echten Testeintrag in der Warteliste und in der Förderverein-Registrierung machen.
 

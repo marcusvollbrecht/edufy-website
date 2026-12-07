@@ -48,11 +48,11 @@ Project Settings → API (bzw. „API Keys“):
 1. **Sign In / Providers → Email**: aktiviert, **„Confirm email“ an**. Andere Anbieter (Google usw.) aus lassen.
 2. **Passwort**: Mindestlänge **8** (die Formulare prüfen ebenfalls 8).
 3. **URL Configuration**
-   - Site URL: `http://localhost:8080` (lokaler Test) bzw. später die geschützte Vercel-Preview-URL.
+   - Site URL: `https://edufy.world` (passwortgeschützt per `middleware.js`); für lokale Tests zusätzlich localhost als Redirect URL.
    - Redirect URLs (alle eintragen, die Seiten leiten genau dorthin um):
      ```
      http://localhost:8080/**
-     https://<deine-preview>.vercel.app/**
+     https://edufy.world/**
      ```
      Betroffene Seiten: `dashboard-schueler.html`, `foerderverein-bestaetigung.html`, `unternehmen-bestaetigung.html`
      (Bestätigungs-Link) sowie die Dashboards mit `?modus=passwort` (Passwort vergessen).
