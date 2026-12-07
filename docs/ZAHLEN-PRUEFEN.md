@@ -15,3 +15,4 @@ Wiedervorlage: jährlich zum 1. Januar (Kindergeld, Förderbeträge) bzw. bei ne
 | 7 | Förderkarten | Deutschlandstipendium 300 €/Monat | | | |
 | 8 | Förderkarten | Aufstiegs-BAföG bis zu 75 % bzw. 50 % Zuschuss + 50 % Erlass Restdarlehen | | | |
 | 9 | Förderkarten | „Stand: November 2026“ – nur zulässig, wenn 5–8 geprüft sind | | | |
+| 10 | docs/VISION.md (noch nicht auf der Website) | Investitionsrückstand Schulgebäude rund 67,8 Mrd. € (2025) | KfW-Kommunalpanel 2025, Pressemitteilung KfW | | betrifft Gebäude (Schulträger), nicht Ausstattung – nur mit dieser Einschränkung verwenden |
