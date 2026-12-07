@@ -14,7 +14,7 @@ Dauer: ca. 45–60 Minuten.
 1. supabase.com → **New project**, Name `edufy-test`, **Region: Central EU (Frankfurt, eu-central-1)**.
    Die Seiten rufen die Edge Functions mit `region: 'eu-central-1'` auf – eine andere Region passt nicht.
 2. Datenbank-Passwort erzeugen und **nur im Passwortmanager** speichern.
-3. Project Settings → General: **Reference ID** notieren (`<projekt-ref>`, z. B. `abcd1234…`).
+3. Bereits angelegt: Testprojekt `https://wfhjsmfqvboqmdxraggr.supabase.co` (Reference ID `wfhjsmfqvboqmdxraggr`). Region unter Project Settings → General prüfen: muss **Frankfurt (eu-central-1)** sein.
 
 ## 2. Erweiterungen aktivieren (vor dem SQL!)
 Database → Extensions → **pg_cron** und **pg_net** aktivieren.
@@ -75,7 +75,7 @@ Im Terminal (Repo-Ordner):
 supabase login
 ```
 ```bash
-supabase link --project-ref <projekt-ref>
+supabase link --project-ref wfhjsmfqvboqmdxraggr
 ```
 Cron-Secret erzeugen (mind. 32 Zeichen):
 ```bash
@@ -115,13 +115,13 @@ Kontrolle: Edge Functions → alle vier „Active“.
 ## 9. Tägliche Aufräumläufe einrichten
 **9a – Probelauf Schüler** (ändert nichts, verschickt nichts):
 ```bash
-curl -s -X POST -H "x-edufy-cron-secret: <cron-secret>" "https://<projekt-ref>.supabase.co/functions/v1/schueler-aufraeumen?dry_run=1"
+curl -s -X POST -H "x-edufy-cron-secret: <cron-secret>" "https://wfhjsmfqvboqmdxraggr.supabase.co/functions/v1/schueler-aufraeumen?dry_run=1"
 ```
 Erwartet: `{"ok":true,"dry_run":true,…,"fehler":[]}`.
 
 **9b – Jobs anlegen** (SQL Editor, Werte ersetzen, einmal ausführen):
 ```sql
-select vault.create_secret('https://<projekt-ref>.supabase.co', 'edufy_projekt_url');
+select vault.create_secret('https://wfhjsmfqvboqmdxraggr.supabase.co', 'edufy_projekt_url');
 select vault.create_secret('<cron-secret>', 'edufy_cron_secret');
 
 select cron.schedule('edufy-schueler-aufraeumen', '15 3 * * *', $job$
